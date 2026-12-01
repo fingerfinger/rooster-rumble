@@ -683,10 +683,10 @@ code {
         </ul>
       </div>
       <div class="info-card">
-        <h4>② 다운 시 재기립 배제 및 즉시 KO 종료</h4>
+        <h4>② 체력 0 다운 즉시 KO 종료 &amp; 다운 카운트 배제</h4>
         <ul>
-          <li>권투처럼 바닥에 쓰러진 뒤 다운 카운트를 세거나 다시 일어나는(재기립) 연출은 <strong>인위적인 승패 조작 오해</strong>를 유발하므로 전면 배제 (<code>QA 07·09번 확정</code>)</li>
-          <li>경기 도중 큰 충격을 입었을 때는 서서 비틀거리는 <strong>짧은 '스탠딩 그로기(Groggy)' 상태</strong>로만 표현하며, 체력이 0이 되어 <strong>바닥에 다운(Knockdown)되는 순간 즉시 경기 종료(KO)</strong>로 판정</li>
+          <li>권투처럼 바닥에 쓰러진 뒤 10초 다운 카운트를 세며 기사회생하는 연출은 <strong>인위적인 승패 조작 오해</strong>를 유발하므로 전면 배제 (<code>QA 07·09번 확정</code>)</li>
+          <li>경기 도중 큰 충격을 입었을 때는 <strong>짧은 '스탠딩 그로기(Groggy)'</strong> 또는 <strong>잔여 HP ≥ 20% 상태의 2.0초 넉다운(<code>15_Down_Land_30f</code>·카운트 없이 기상 재대치)</strong>으로 표현하며, 체력이 0이 되어 <strong>완전 KO 다운(<code>13_Down_Land_60f</code>)되는 순간 카운트 없이 즉시 경기 종료(KO)</strong>로 판정 (§6.3 참조)</li>
         </ul>
       </div>
       <div class="info-card">
@@ -1273,8 +1273,8 @@ code {
     <div class="callout-card">
       <div class="callout-title">■ QA 체크리스트(07·09번) 및 작업자용 실행 가이드 확정 기준</div>
       <ul>
-        <li>권투처럼 바닥에 쓰러진 뒤 다운 카운트를 세거나 재기립(기상)하는 연출은 <strong>인위적인 승패 조작 오해 소지</strong>가 있으므로 전면 배제</li>
-        <li>경기 도중 발생하는 위기 상태는 바닥에 눕지 않고 서서 비틀거리는 <strong>짧은 '스탠딩 그로기(Groggy)'</strong>로만 표현하며, 체력이 0이 되어 <strong>바닥에 다운(Knockdown)되는 순간 즉시 경기 종료(KO)</strong>로 확정</li>
+        <li>권투처럼 바닥에 쓰러진 뒤 10초 다운 카운트를 세며 기사회생하는 연출은 <strong>인위적인 승패 조작 오해 소지</strong>가 있으므로 전면 배제</li>
+        <li>경기 도중 발생하는 위기 상태는 <strong>짧은 '스탠딩 그로기(Groggy)'</strong> 또는 <strong>잔여 HP ≥ 20% 상태의 2.0초 넉다운(<code>15_Down_Land_30f</code>·카운트 없이 기상 재대치)</strong>으로 표현하며, 체력이 0이 되어 <strong>완전 KO 바닥 다운(<code>13_Down_Land_60f</code>)되는 순간 카운트 없이 즉시 경기 종료(KO)</strong>로 확정 (§6.3 참조)</li>
       </ul>
     </div>
 

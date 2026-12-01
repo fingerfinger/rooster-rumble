@@ -17,6 +17,11 @@
       "src": "derby-race-demos",
       "dest": "docs/race/demo/derby-race-demos",
       "desc": "3D 경주 인터랙티브 데모 폴더"
+    },
+    {
+      "src": "data",
+      "dest": "docs/data",
+      "desc": "공용 마스터 CSV 데이터 (01~06) 폴더"
     }
   ],
   "menu_sections": [
@@ -395,7 +400,7 @@
       "is_final": true,
       "badge": "최종확정",
       "badge_type": "primary",
-      "desc": "6마리 닭 경주 인게임 연출 및 트랙 규칙 상세 기획서",
+      "desc": "6마리 닭 경주 인게임 연출, 트랙 규칙 및 VIP 단일 포인트(Points/Cashable)·내부 환전 상세 기획서",
       "tags": [
         "경주",
         "MVP",
@@ -814,7 +819,7 @@
       "is_final": true,
       "badge": "최종확정",
       "badge_type": "primary",
-      "desc": "1:1 투계 격투 모드의 전체 게임 사이클 및 전투 인터페이스 기획서",
+      "desc": "1:1 투계 격투 모드의 전체 게임 사이클, 9대 전투 기술(F33/F34), 다운/KO 분리 및 VIP 단일 포인트 기획서 (v1.4.0)",
       "tags": [
         "격투",
         "MVP",
@@ -1034,7 +1039,7 @@
       "is_demo": true,
       "badge": "인터랙티브 UI 데모",
       "badge_type": "success",
-      "desc": "사운드 효과음, 베팅 칩 선택 및 배치, 반응형 인터랙션이 실제로 동작하는 웹 로비 UI 샘플",
+      "desc": "사운드 효과음, 베팅 칩 선택 및 배치, VIP 단일 포인트(Points/Cashable)·1:1 내부 환전 전환이 동작하는 웹 로비 UI 샘플",
       "tags": [
         "격투",
         "UI",

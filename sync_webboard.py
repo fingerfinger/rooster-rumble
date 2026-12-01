@@ -60,6 +60,7 @@ def copy_with_path_fix(src_path, dst_path, docs_dir):
                 content = f.read()
 
             content_fixed = re.sub(r'(["\'\(])assets/', rf'\1{prefix}assets/', content)
+            content_fixed = re.sub(r'(href|src)=(["\'])data/', rf'\1=\2{prefix}data/', content_fixed)
 
             with open(dst_path, "w", encoding="utf-8") as f:
                 f.write(content_fixed)

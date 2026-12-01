@@ -1321,8 +1321,8 @@
             </div>
           </div>
           <div class="match-card-actions">
-            <div style="font-size:0.80rem; color:var(--text-dim);">
-              수령 완료 (2,400 Gold 정산 완료)
+            <div id="claimedHistoryLabel" style="font-size:0.80rem; color:var(--text-dim);">
+              수령 완료 (2,400 Cashable / $24.00 정산 완료)
             </div>
             <button class="btn-action-replay" onclick="openBroadcastModal('#040', 'replay')">
               🎬 #040 리플레이 보기
@@ -1772,6 +1772,15 @@
     document.getElementById('iconBetCurrency').textContent = isVip ? '💳' : '🎟️';
     document.getElementById('labelPayoutRule').textContent = isVip ? 'VIP Points 베팅 ➔ Cashable 당첨 ($100.00 상한)' : '상한 100,000 Credit 적용';
 
+    const maxBet = isVip ? 10000 : 50000;
+    const betInput = document.getElementById('inputBetAmount');
+    if (betInput) betInput.max = maxBet;
+
+    const chl = document.getElementById('claimedHistoryLabel');
+    if (chl) {
+      chl.textContent = isVip ? '수령 완료 (2,400 Cashable / $24.00 정산 완료)' : '수령 완료 (2,400 Gold 정산 완료)';
+    }
+
     const rcTitle = document.getElementById('resultClaimTitle');
     const rcBtn = document.getElementById('btnClaimItem');
     const fcText = document.getElementById('floatingClaimText');
@@ -1798,9 +1807,11 @@
   function addChip(val) {
     if (state.isLocked) return;
     const avail = getBetBalance();
+    const maxCap = state.serviceMode === 'vip' ? 10000 : 50000;
+    const limit = Math.min(avail, maxCap);
     let cur = parseInt(document.getElementById('inputBetAmount').value) || 0;
     cur += val;
-    if (cur > avail) cur = avail;
+    if (cur > limit) cur = limit;
     document.getElementById('inputBetAmount').value = cur;
     updatePayoutCalc();
   }
@@ -1832,7 +1843,8 @@
 
     const btnConfirm = document.getElementById('btnConfirmBet');
     const avail = getBetBalance();
-    if (amount <= 0 || amount > avail || state.isLocked || state.isBankrupt) {
+    const maxBet = state.serviceMode === 'vip' ? 10000 : 50000;
+    if (amount <= 0 || amount > avail || amount > maxBet || state.isLocked || state.isBankrupt) {
       btnConfirm.disabled = true;
     } else {
       btnConfirm.disabled = false;
@@ -1844,6 +1856,16 @@
     if (state.isLocked || state.isBankrupt) return;
     const amount = parseInt(document.getElementById('inputBetAmount').value) || 0;
     const avail = getBetBalance();
+    const maxBet = state.serviceMode === 'vip' ? 10000 : 50000;
+    if (amount > maxBet) {
+      showToast(
+        state.serviceMode === 'vip'
+          ? 'VIP 1회 최대 베팅 한도는 10,000 Points ($100.00)입니다.'
+          : '1회 최대 베팅 한도는 50,000 Credit입니다.',
+        'error'
+      );
+      return;
+    }
     if (amount <= 0 || amount > avail) {
       if (state.serviceMode === 'vip' && state.vipCashable >= amount && amount > 0) {
         showToast('Points가 부족합니다! 상단 [🔄 환전]으로 Cashable ➔ Points 전환이 가능합니다.', 'error');
