@@ -502,6 +502,42 @@
 
   </div>
 
+  <!-- SECTION 3: Rumble Farm (VIP 라운지 4대 기능 · 단일 포인트/내부 환전) -->
+  <div class="mode-section page-break">
+    <div class="mode-header">
+      <div class="mode-title">🌾 Rumble Farm (미국 VIP 라운지 4대 기능 · 단일 포인트/내부 환전) QA 체크리스트</div>
+      <div class="mode-tag">VIP 단일 재화 · 보안/오결제 방어</div>
+    </div>
+
+    <div class="cat-group">
+      <div class="cat-header">■ I. VIP 단일 포인트(Points/Cashable) &amp; 내부 환전 검증</div>
+
+      <div class="qa-card">
+        <div class="qa-head">
+          <span class="qa-badge">01 · 재화 이원화 및 1:1 내부 환전</span>
+          <div class="qa-question">VIP 단일 포인트 체계(<code>Points</code> 베팅/구매 vs <code>Cashable</code> 출금 전용, <code>1 Point = $0.01</code>) 및 <code>Cashable ➔ Points</code> 1:1 단방향 환전 정합성</div>
+        </div>
+        <div class="qa-desc">💡 모바일 재화(Gold/Gem/사료) HUD 미노출, <code>Cashable</code> 직접 구매/베팅 차단, <code>Points ➔ Cashable</code> 역환전 시도 시 서버 거절 및 원자적 트랜잭션 검증</div>
+      </div>
+
+      <div class="qa-card">
+        <div class="qa-head">
+          <span class="qa-badge">02 · VIP 럼블 팜 4대 기능 표준 단가 &amp; 무료 트랙</span>
+          <div class="qa-question">유료 알 가차(100P/1,000P·10연 천장)·직접구매(100P/300P), 슬롯 확장(500P), 즉시 부화(50P), 급속 훈련(50~100P), 스파(100P), 유료 교배(300P)+쿨다운 스킵(100P) 및 무료 <code>0P</code> 트랙 동작</div>
+        </div>
+        <div class="qa-desc">💡 일반 8종 훈련 <code>0P</code>(15~30분 대기) 및 영양 사료 <code>0P</code>(마리당 일 3회, 피로도 -20 / 컨디션 +10) 무료 처리 및 CSV 2단계 추첨 RNG(20:8:2 티어 롤 ➔ 티어 내 균등) 검증</div>
+      </div>
+
+      <div class="qa-card">
+        <div class="qa-head">
+          <span class="qa-badge">03 · VIP 제외 기능 차단 &amp; 어뷰징/오결제 방어</span>
+          <div class="qa-question">미반영 기능 <code>403 Feature_Not_Available_In_VIP</code> 차단 및 스파 중복 결제·교배 상태·쓰다듬기 상한 방어 로직</div>
+        </div>
+        <div class="qa-desc">💡 무료 3스탬프/NAT 알/광고/거래소/퀘스트·업적·칭호 차단, 만컨디션 스파 중복 결제 차단, 교배 부모 <code>IDLE</code> 상태 엄격 체크, 3D 쓰다듬기(<code>PET_HAPPY</code>) 일 3회(+6) 상한 검증</div>
+      </div>
+    </div>
+  </div>
+
   <div class="page-footer-meta">
     <span>ROOSTER RUMBLE SPECIFICATION DECK - QA CHECKLIST</span>
     <span>CONFIDENTIAL &amp; PROPRIETARY</span>

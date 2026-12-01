@@ -321,10 +321,19 @@ th { background: var(--bg-secondary); color: var(--primary); position: sticky; t
   </div>
 
   <div class="hud-resources">
-    <div class="res-chip">🪙 <span id="val-gold">50,000</span> G</div>
-    <div class="res-chip">💎 <span id="val-gem">2,500</span> Gem</div>
-    <div class="res-chip" id="chip-vip" style="display:none; border-color:var(--amber);">💳 <span id="val-vip">5,000</span> C</div>
-    <div class="res-chip">🌾 사료 <span id="val-feed">30</span>개</div>
+    <div class="res-chip" id="chip-gold">🪙 <span id="val-gold">50,000</span> G</div>
+    <div class="res-chip" id="chip-gem">💎 <span id="val-gem">2,500</span> Gem</div>
+    <div class="res-chip" id="chip-feed">🌾 사료 <span id="val-feed">30</span>개</div>
+    <div class="res-chip" id="chip-vip-points" style="display:none; border-color:var(--amber); background:rgba(245,158,11,0.12);" title="VIP 충전·환전 전용 Points (1P = $0.01 · 직접 출금 불가)">
+      💳 Points <span id="val-vip-points" style="color:var(--amber);">5,000 P</span>
+      <span id="val-vip-points-usd" style="font-size:0.7rem; color:var(--text-muted);">($50.00)</span>
+      <button class="btn btn-sm btn-amber" style="padding:2px 6px; font-size:0.68rem;" onclick="chargeVipPoints(1000)">+ 키오스크</button>
+    </div>
+    <div class="res-chip" id="chip-vip-cashable" style="display:none; border-color:var(--green); background:rgba(34,197,94,0.12);" title="VIP 당첨 출금 전용 Cashable (직접 구매/베팅 불가 · Points 1:1 환전 가능)">
+      💵 Cashable <span id="val-vip-cashable" style="color:var(--green);">2,500 P</span>
+      <span id="val-vip-cashable-usd" style="font-size:0.7rem; color:var(--text-muted);">($25.00)</span>
+      <button class="btn btn-sm btn-green" style="padding:2px 6px; font-size:0.68rem;" onclick="openExchangeModal()">🔄 환전</button>
+    </div>
     <select id="sel-speed" class="ctrl-chip" onchange="setSpeed(Number(this.value))" title="시뮬레이션 배속">
       <option value="1">⏱ 1x 실시간</option>
       <option value="60" selected>⚡ 60x 테스트</option>
@@ -342,7 +351,7 @@ th { background: var(--bg-secondary); color: var(--primary); position: sticky; t
 
 <nav class="tab-nav" id="tab-nav">
   <button class="tab-btn active" data-tab="tab-map" onclick="switchTab('tab-map')">🏡 3D 농장 마당</button>
-  <button class="tab-btn" data-tab="tab-eggs" onclick="switchTab('tab-eggs')">🥚 3D 알 상점·가차·거래소 <span class="vip-tag">VIP ①</span></button>
+  <button class="tab-btn" data-tab="tab-eggs" onclick="switchTab('tab-eggs')"><span id="tab-eggs-label">🥚 3D 알 상점·가차·거래소</span> <span class="vip-tag">VIP ①</span></button>
   <button class="tab-btn" data-tab="tab-hatch" onclick="switchTab('tab-hatch')">🐣 3D 부화 온실 <span class="vip-tag">VIP ③</span></button>
   <button class="tab-btn" data-tab="tab-train" onclick="switchTab('tab-train')">🏋️ 3D 개화 훈련장 (8종) <span class="vip-tag">VIP ③</span></button>
   <button class="tab-btn" data-tab="tab-coop" onclick="switchTab('tab-coop')">♨️ 3D 닭장·온천 스파·기술 <span class="vip-tag">VIP ④</span></button>
@@ -427,8 +436,8 @@ th { background: var(--bg-secondary); color: var(--primary); position: sticky; t
         <div style="display:flex; flex-wrap:wrap; gap:7px; margin-bottom:12px;">
           <button class="btn btn-primary" onclick="pullGacha(1)">🥚 3D 알 1회 뽑기 (<span id="cost-gacha1">100 Gem</span>)</button>
           <button class="btn btn-amber" onclick="pullGacha(10)">✨ 3D 알 10연 뽑기 (<span id="cost-gacha10">1,000 Gem</span> · 전설 100%)</button>
-          <button class="btn btn-sm" onclick="buyDirectEgg('PAID_T1')">Superior 직접구매</button>
-          <button class="btn btn-sm" onclick="buyDirectEgg('PAID_T2')">Rare 직접구매</button>
+          <button class="btn btn-sm" onclick="buyDirectEgg('PAID_T1')">Superior 직접구매 (<span id="cost-direct-t1">3,000G</span>)</button>
+          <button class="btn btn-sm" onclick="buyDirectEgg('PAID_T2')">Rare 직접구매 (<span id="cost-direct-t2">10,000G</span>)</button>
           <button class="btn btn-sm btn-green" id="btn-open-all-gacha" style="display:none;" onclick="openAllGachaEggs()">💥 둥지 알 한꺼번에 개봉!</button>
         </div>
         <hr style="border:0; border-top:1px solid var(--border); margin:10px 0;">
@@ -455,8 +464,8 @@ th { background: var(--bg-secondary); color: var(--primary); position: sticky; t
         <span>📚 65종 알 마스터 도감 (<code>06_egg_gacha_master_list_65.csv</code>)</span>
         <div style="display:flex; gap:6px; flex-wrap:wrap;">
           <select id="filter-egg-tier" class="ctrl-chip" onchange="renderEggEncyclopedia()">
-            <option value="ALL">전체 65종</option>
-            <option value="NAT">무료 Natural (30종 · VIP 제외)</option>
+            <option id="opt-egg-all" value="ALL">전체 65종</option>
+            <option id="opt-egg-nat" value="NAT">무료 Natural (30종 · VIP 제외)</option>
             <option value="PAID_T1">유료 1단계 Superior (20종)</option>
             <option value="PAID_T2">유료 2단계 Rare (10종)</option>
             <option value="PAID_T3">유료 3단계 Legendary (5종)</option>
@@ -474,7 +483,7 @@ th { background: var(--bg-secondary); color: var(--primary); position: sticky; t
       <div class="card">
         <div class="card-title">
           <span>🔥 3D 인큐베이터 슬롯 (<span id="slot-cnt">2</span>/4) · VIP ③ 유/무료 성장</span>
-          <button class="btn btn-sm" id="btn-expand-slot" onclick="expandHatchSlot()">➕ 슬롯 확장 (300 Gem)</button>
+          <button class="btn btn-sm" id="btn-expand-slot" onclick="expandHatchSlot()">➕ 슬롯 확장 (<span id="cost-expand-slot">300 Gem</span>)</button>
         </div>
         <div id="hatch-slots-grid" class="grid-2" style="grid-template-columns:repeat(auto-fit,minmax(230px,1fr));"></div>
         <hr style="border:0; border-top:1px solid var(--border); margin:12px 0;">
@@ -589,7 +598,10 @@ th { background: var(--bg-secondary); color: var(--primary); position: sticky; t
           </div>
         </div>
         <div id="breed-validation-box" style="margin-bottom:10px;"></div>
-        <button id="btn-do-breed" class="btn btn-rose" onclick="executeBreeding()">💕 3D 구애 댄스 &amp; 유료 교배 (<span id="cost-breed">150 Gem / 10,000G</span>)</button>
+        <div style="display:flex; flex-wrap:wrap; gap:8px;">
+          <button id="btn-do-breed" class="btn btn-rose" onclick="executeBreeding()">💕 3D 구애 댄스 &amp; 유료 교배 (<span id="cost-breed">150 Gem / 10,000G</span>)</button>
+          <button id="btn-skip-breed-cd" class="btn btn-sm btn-amber" style="display:none;" onclick="skipBreedCooldown()">⚡ 24h 쿨다운 스킵 (<span id="cost-skip-breed">100P</span>)</button>
+        </div>
       </div>
 
       <div class="card">
@@ -648,14 +660,14 @@ const MASTER_EGGS_65 = [{"id": "EGG-NAT-001", "name": "시골 재래 알", "tier
 const MASTER_ROOSTERS_30 = [{"id": "블레이징-윙-(-blazing-wing)", "name": "블레이징 윙 (Blazing Wing)", "raceStyle": "도주", "fightStyle": "아웃파이터", "STR": 56, "DEX": 77, "VIT": 54, "MEN": 43, "LCK": 68, "POT": 37}, {"id": "썬더-스트라이크-(-thunder-strike)", "name": "썬더 스트라이크 (Thunder Strike)", "raceStyle": "도주", "fightStyle": "아웃파이터", "STR": 55, "DEX": 83, "VIT": 47, "MEN": 45, "LCK": 75, "POT": 30}, {"id": "래피드-로드-(-rapid-road)", "name": "래피드 로드 (Rapid Road)", "raceStyle": "도주", "fightStyle": "아웃파이터", "STR": 35, "DEX": 68, "VIT": 63, "MEN": 42, "LCK": 83, "POT": 44}, {"id": "윈드-러너-(-wind-runner)", "name": "윈드 러너 (Wind Runner)", "raceStyle": "도주", "fightStyle": "아웃파이터", "STR": 62, "DEX": 80, "VIT": 53, "MEN": 48, "LCK": 43, "POT": 30}, {"id": "페더-대시-(-feather-dash)", "name": "페더 대시 (Feather Dash)", "raceStyle": "도주", "fightStyle": "아웃파이터", "STR": 75, "DEX": 91, "VIT": 44, "MEN": 47, "LCK": 29, "POT": 30}, {"id": "나이트-호크-(-night-hawk)", "name": "나이트 호크 (Night Hawk)", "raceStyle": "추입", "fightStyle": "브롤러", "STR": 84, "DEX": 52, "VIT": 81, "MEN": 70, "LCK": 0, "POT": 30}, {"id": "섀도우-페더-(-shadow-feather)", "name": "섀도우 페더 (Shadow Feather)", "raceStyle": "추입", "fightStyle": "브롤러", "STR": 71, "DEX": 41, "VIT": 74, "MEN": 50, "LCK": 58, "POT": 30}, {"id": "사일런트-킬러-(-silent-killer)", "name": "사일런트 킬러 (Silent Killer)", "raceStyle": "추입", "fightStyle": "브롤러", "STR": 80, "DEX": 37, "VIT": 66, "MEN": 58, "LCK": 48, "POT": 30}, {"id": "아이언-힐-(-iron-heel)", "name": "아이언 힐 (Iron Heel)", "raceStyle": "추입", "fightStyle": "브롤러", "STR": 64, "DEX": 55, "VIT": 80, "MEN": 50, "LCK": 36, "POT": 30}, {"id": "라스트-스퍼터-(-last-spurter)", "name": "라스트 스퍼터 (Last Spurter)", "raceStyle": "추입", "fightStyle": "브롤러", "STR": 79, "DEX": 52, "VIT": 72, "MEN": 63, "LCK": 19, "POT": 30}, {"id": "레드-불릿-(-red-bullet)", "name": "레드 불릿 (Red Bullet)", "raceStyle": "선행", "fightStyle": "인파이터", "STR": 64, "DEX": 73, "VIT": 59, "MEN": 46, "LCK": 48, "POT": 30}, {"id": "스피디-피닉스-(-speedy-phoenix)", "name": "스피디 피닉스 (Speedy Phoenix)", "raceStyle": "선행", "fightStyle": "인파이터", "STR": 59, "DEX": 75, "VIT": 54, "MEN": 51, "LCK": 46, "POT": 30}, {"id": "에어로-대시-(-aero-dash)", "name": "에어로 대시 (Aero Dash)", "raceStyle": "선행", "fightStyle": "인파이터", "STR": 74, "DEX": 65, "VIT": 56, "MEN": 48, "LCK": 63, "POT": 30}, {"id": "골든-크레스트-(-golden-crest)", "name": "골든 크레스트 (Golden Crest)", "raceStyle": "선행", "fightStyle": "인파이터", "STR": 52, "DEX": 82, "VIT": 57, "MEN": 48, "LCK": 48, "POT": 30}, {"id": "스프린트-마스터-(-sprint-master)", "name": "스프린트 마스터 (Sprint Master)", "raceStyle": "선행", "fightStyle": "인파이터", "STR": 67, "DEX": 83, "VIT": 60, "MEN": 52, "LCK": 23, "POT": 30}, {"id": "아이언-cluck-(-iron-cluck)", "name": "아이언 Cluck (Iron Cluck)", "raceStyle": "자재", "fightStyle": "밸런서", "STR": 61, "DEX": 63, "VIT": 71, "MEN": 50, "LCK": 43, "POT": 30}, {"id": "골리앗-(-goliath)", "name": "골리앗 (Goliath)", "raceStyle": "자재", "fightStyle": "밸런서", "STR": 56, "DEX": 54, "VIT": 72, "MEN": 46, "LCK": 58, "POT": 30}, {"id": "엔듀어런스-(-endurance)", "name": "엔듀어런스 (Endurance)", "raceStyle": "자재", "fightStyle": "밸런서", "STR": 64, "DEX": 67, "VIT": 65, "MEN": 52, "LCK": 37, "POT": 30}, {"id": "스톤-벽-(-stone-wall)", "name": "스톤 벽 (Stone Wall)", "raceStyle": "자재", "fightStyle": "밸런서", "STR": 56, "DEX": 52, "VIT": 77, "MEN": 44, "LCK": 57, "POT": 30}, {"id": "마라토너-(-marathoner)", "name": "마라토너 (Marathoner)", "raceStyle": "자재", "fightStyle": "밸런서", "STR": 61, "DEX": 66, "VIT": 66, "MEN": 51, "LCK": 41, "POT": 30}, {"id": "서니-cluck-(-sunny-cluck)", "name": "서니 Cluck (Sunny Cluck)", "raceStyle": "선입", "fightStyle": "밸런서", "STR": 74, "DEX": 74, "VIT": 67, "MEN": 47, "LCK": 23, "POT": 30}, {"id": "이븐-킬-(-even-keel)", "name": "이븐 킬 (Even Keel)", "raceStyle": "선입", "fightStyle": "밸런서", "STR": 65, "DEX": 74, "VIT": 66, "MEN": 47, "LCK": 34, "POT": 30}, {"id": "블루-리본-(-blue-ribbon)", "name": "블루 리본 (Blue Ribbon)", "raceStyle": "선입", "fightStyle": "밸런서", "STR": 72, "DEX": 70, "VIT": 63, "MEN": 52, "LCK": 29, "POT": 30}, {"id": "스태빌리티-(-stability)", "name": "스태빌리티 (Stability)", "raceStyle": "선입", "fightStyle": "밸런서", "STR": 64, "DEX": 72, "VIT": 72, "MEN": 49, "LCK": 28, "POT": 30}, {"id": "퍼펙트-밸런스-(-perfect-balance)", "name": "퍼펙트 밸런스 (Perfect Balance)", "raceStyle": "선입", "fightStyle": "밸런서", "STR": 67, "DEX": 75, "VIT": 63, "MEN": 52, "LCK": 29, "POT": 30}, {"id": "매드-루스터-(-mad-rooster)", "name": "매드 루스터 (Mad Rooster)", "raceStyle": "변칙", "fightStyle": "테크니션", "STR": 71, "DEX": 57, "VIT": 49, "MEN": 59, "LCK": 63, "POT": 30}, {"id": "와일드-카드-(-wild-card)", "name": "와일드 카드 (Wild Card)", "raceStyle": "변칙", "fightStyle": "테크니션", "STR": 40, "DEX": 61, "VIT": 64, "MEN": 51, "LCK": 78, "POT": 30}, {"id": "러시안-룰렛-(-russian-roulette)", "name": "러시안 룰렛 (Russian Roulette)", "raceStyle": "변칙", "fightStyle": "테크니션", "STR": 82, "DEX": 49, "VIT": 41, "MEN": 54, "LCK": 77, "POT": 32}, {"id": "카오스-(-chaos)", "name": "카오스 (Chaos)", "raceStyle": "변칙", "fightStyle": "테크니션", "STR": 38, "DEX": 69, "VIT": 68, "MEN": 42, "LCK": 89, "POT": 30}, {"id": "더스트-스퍼-(-dust-spur)", "name": "더스트 스퍼 (Dust Spur)", "raceStyle": "변칙", "fightStyle": "테크니션", "STR": 34, "DEX": 57, "VIT": 59, "MEN": 55, "LCK": 87, "POT": 46}];
 
 const TRAINING_LIST = [
-  { id:"TR_01", name:"고속 트랙 주행", mode:"더비", target:"DEX +1 (부스트 +2)", stat1:"DEX", stat2:null, gold:1000, gem:20, vipC:60, sec:900, sound:"SFX_TRAIN_TRACK", quirk:"TRAIN_TREADMILL_SLIP", prop:"treadmill", desc:"3D 러닝머신 전력 질주 & 타이밍 미스 시 헛바퀴" },
-  { id:"TR_02", name:"타이어 튀기기", mode:"더비", target:"DEX +1, LCK +1", stat1:"DEX", stat2:"LCK", gold:1000, gem:20, vipC:60, sec:900, sound:"SFX_TRAIN_TIRE", quirk:"TRAIN_BALANCE_WOBBLE", prop:"tire", desc:"3D 거대 고무 타이어 위 아슬아슬 점프 스쿼트" },
-  { id:"TR_03", name:"모래언덕 오르기", mode:"더비", target:"VIT +1, MEN +1", stat1:"VIT", stat2:"MEN", gold:1200, gem:25, vipC:75, sec:1200, sound:"SFX_TRAIN_TRACK", quirk:"TRAIN_TREADMILL_SLIP", prop:"sand", desc:"3D 모래언덕 경사로 오르기 & 구르기" },
-  { id:"TR_04", name:"통나무 타격하기", mode:"핏", target:"STR +1 (부스트 +2)", stat1:"STR", stat2:null, gold:1000, gem:20, vipC:60, sec:900, sound:"SFX_TRAIN_WOOD", quirk:"TRAIN_PECK_RUSH", prop:"log", desc:"3D 통나무 고속 부리 쪼기 & 가끔 부리 박힘!" },
-  { id:"TR_05", name:"과녁 정밀 타격", mode:"핏", target:"DEX +1, MEN +1", stat1:"DEX", stat2:"MEN", gold:1200, gem:25, vipC:75, sec:1200, sound:"SFX_TRAIN_WOOD", quirk:"TRAIN_PECK_RUSH", prop:"target", desc:"3D 회전 과녁판 정밀 타격 수련" },
-  { id:"TR_06", name:"깃털 부풀려 버티기 수련", mode:"핏", target:"DEX +1, STR +1", stat1:"DEX", stat2:"STR", gold:1000, gem:20, vipC:60, sec:900, sound:"SFX_TRAIN_TIRE", quirk:"TRAIN_BALANCE_WOBBLE", prop:"feather", desc:"바람 펀치백 앞에서 몸집 2배 부풀려 버티기" },
-  { id:"TR_07", name:"외나무 밸런스 균형대", mode:"핏", target:"MEN +1, VIT +1", stat1:"MEN", stat2:"VIT", gold:1500, gem:30, vipC:90, sec:1800, sound:"SFX_TRAIN_WOOD", quirk:"TRAIN_BALANCE_WOBBLE", prop:"beam", desc:"흔들리는 3D 외나무 위 양날개 프로펠러 균형잡기" },
-  { id:"TR_08", name:"진흙탕 극기 훈련", mode:"공용", target:"VIT +2, LCK +3", stat1:"VIT", stat2:"LCK", gold:1500, gem:30, vipC:90, sec:1800, sound:"SFX_SPA_WATER_IN", quirk:"TRAIN_MUD_ROLL", prop:"mud", bonus:{VIT:2, LCK:3}, desc:"3D 진흙탕 배 깔고 데굴데굴 구르기 특훈!" }
+  { id:"TR_01", name:"고속 트랙 주행", mode:"더비", target:"DEX +3~+5 (부스트 +2)", stat1:"DEX", stat2:null, gold:1000, feedCost:10, gem:20, vipP:50, sec:900, sound:"SFX_TRAIN_TRACK", quirk:"TRAIN_TREADMILL_SLIP", prop:"treadmill", desc:"3D 러닝머신 전력 질주 & 타이밍 미스 시 헛바퀴" },
+  { id:"TR_02", name:"타이어 튀기기", mode:"더비", target:"DEX·LCK +3~+4 (부스트 +2)", stat1:"DEX", stat2:"LCK", gold:1000, feedCost:10, gem:20, vipP:50, sec:900, sound:"SFX_TRAIN_TIRE", quirk:"TRAIN_BALANCE_WOBBLE", prop:"tire", desc:"3D 거대 고무 타이어 위 아슬아슬 점프 스쿼트" },
+  { id:"TR_03", name:"모래언덕 오르기", mode:"더비", target:"VIT·MEN +3~+4 (부스트 +2)", stat1:"VIT", stat2:"MEN", gold:1200, feedCost:12, gem:25, vipP:75, sec:1200, sound:"SFX_TRAIN_TRACK", quirk:"TRAIN_TREADMILL_SLIP", prop:"sand", desc:"3D 모래언덕 경사로 오르기 & 구르기" },
+  { id:"TR_04", name:"통나무 타격하기", mode:"핏", target:"STR +3~+5 (부스트 +2)", stat1:"STR", stat2:null, gold:1000, feedCost:10, gem:20, vipP:50, sec:900, sound:"SFX_TRAIN_WOOD", quirk:"TRAIN_PECK_RUSH", prop:"log", desc:"3D 통나무 고속 부리 쪼기 & 가끔 부리 박힘!" },
+  { id:"TR_05", name:"과녁 정밀 타격", mode:"핏", target:"DEX·MEN +3~+4 (부스트 +2)", stat1:"DEX", stat2:"MEN", gold:1200, feedCost:12, gem:25, vipP:75, sec:1200, sound:"SFX_TRAIN_WOOD", quirk:"TRAIN_PECK_RUSH", prop:"target", desc:"3D 회전 과녁판 정밀 타격 수련" },
+  { id:"TR_06", name:"깃털 부풀려 버티기 수련", mode:"핏", target:"DEX·STR +3~+4 (부스트 +2)", stat1:"DEX", stat2:"STR", gold:1000, feedCost:10, gem:20, vipP:50, sec:900, sound:"SFX_TRAIN_TIRE", quirk:"TRAIN_BALANCE_WOBBLE", prop:"feather", desc:"바람 펀치백 앞에서 몸집 2배 부풀려 버티기" },
+  { id:"TR_07", name:"외나무 밸런스 균형대", mode:"핏", target:"MEN·VIT +3~+4 (부스트 +2)", stat1:"MEN", stat2:"VIT", gold:1500, feedCost:15, gem:30, vipP:100, sec:1800, sound:"SFX_TRAIN_WOOD", quirk:"TRAIN_BALANCE_WOBBLE", prop:"beam", desc:"흔들리는 3D 외나무 위 양날개 프로펠러 균형잡기" },
+  { id:"TR_08", name:"진흙탕 극기 훈련", mode:"공용", target:"VIT +4, LCK +5 (부스트 +2)", stat1:"VIT", stat2:"LCK", gold:1500, feedCost:15, gem:30, vipP:100, sec:1800, sound:"SFX_SPA_WATER_IN", quirk:"TRAIN_MUD_ROLL", prop:"mud", bonus:{VIT:4, LCK:5}, desc:"3D 진흙탕 배 깔고 데굴데굴 구르기 특훈!" }
 ];
 
 const PIT_SKILLS_9 = [
@@ -707,7 +719,8 @@ const STATUS_LABELS = {
   RETIRED: { text:"교배은퇴(5/5)", cls:"badge-rose" }
 };
 
-// ==================== STATE ====================
+// ==================== STATE & ISOLATED DB PROFILES ====================
+const dbProfiles = { mobile: null, vip: null };
 const state = {
   platform: "mobile",
   speed: 60,
@@ -718,7 +731,8 @@ const state = {
   interactTool: "pet", // "pet" | "poke" | "feed"
   gold: 50000,
   gem: 2500,
-  vipCredit: 5000,
+  vipPoints: 5000,   // $50.00 (미국 센트 단위 · 베팅/구매 전용)
+  vipCashable: 2500, // $25.00 (미국 센트 단위 · 당첨 출금 전용)
   feed: 30,
   pity: 0,
   stamp: 1,
@@ -817,6 +831,8 @@ function createRoosterInstance(src, tierCode = "PAID_T1", gender = null, gen = 1
     breedCount: src.breedCount ?? 0,
     cooldownSec: 0,
     breedCdSec: 0,
+    petCountToday: src.petCountToday ?? 0,
+    feedCountToday: src.feedCountToday ?? 0,
     trainJob: null,
     shellHatUntil: 0,
     skills: Array.from(new Set(skills)),
@@ -1824,12 +1840,20 @@ function interactWithRooster3D(uid) {
   const pos = actor?.parts.grp.position || { x:0, y:0.8, z:0 };
 
   if (state.interactTool === "pet") {
+    r.petCountToday = r.petCountToday || 0;
+    if (r.petCountToday >= 3) {
+      ThreeStage.triggerQuirk(uid, "PET_HAPPY", 1200);
+      ThreeStage.say(uid, "오늘 쓰다듬기 보너스는 이미 꽉 찼어요~", 1800);
+      playSFX("SFX_CHICK_CHIRP");
+      return showToast(`✋ [${r.name}] 쓰다듬기 컨디션 +2 보너스는 마리당 일 3회(+6)까지 적용됩니다.`);
+    }
+    r.petCountToday++;
     r.condition = Math.min(100, r.condition + 2);
     ThreeStage.triggerQuirk(uid, "PET_HAPPY", 1600);
-    ThreeStage.say(uid, "기분 좋아요! ♥ 컨디션+2", 1800);
+    ThreeStage.say(uid, `기분 좋아요! ♥ 컨디션+2 (${r.petCountToday}/3)`, 1800);
     ThreeStage.spawnParticles(pos.x, pos.y + 1.3, pos.z, 0xf43f5e, 14, 0.09);
     playSFX("SFX_CHICK_CHIRP");
-    showToast(`✋ ${r.name} 쓰다듬기! 컨디션 +2 (현재 ${r.condition})`);
+    showToast(`✋ ${r.name} 쓰다듬기! 컨디션 +2 (현재 ${r.condition} · 일일 ${r.petCountToday}/3)`);
   } else if (state.interactTool === "poke") {
     ThreeStage.triggerQuirk(uid, "POKE_SURPRISE", 1200);
     ThreeStage.say(uid, "깜짝이야!! 꼬끼오!! 👀", 1500);
@@ -1888,26 +1912,124 @@ function switchTab(tabId) {
   renderAll();
 }
 
+function snapshotProfile() {
+  return JSON.parse(JSON.stringify({
+    gold: state.gold,
+    gem: state.gem,
+    vipPoints: state.vipPoints,
+    vipCashable: state.vipCashable,
+    feed: state.feed,
+    pity: state.pity,
+    stamp: state.stamp,
+    slotCount: state.slotCount,
+    eggs: state.eggs,
+    hatchSlots: state.hatchSlots,
+    selectedSlotIdx: state.selectedSlotIdx,
+    roosters: state.roosters,
+    selectedRoosterId: state.selectedRoosterId
+  }));
+}
+
+function restoreProfile(prof) {
+  state.gold = prof.gold;
+  state.gem = prof.gem;
+  state.vipPoints = prof.vipPoints;
+  state.vipCashable = prof.vipCashable;
+  state.feed = prof.feed;
+  state.pity = prof.pity;
+  state.stamp = prof.stamp;
+  state.slotCount = prof.slotCount;
+  state.eggs = prof.eggs;
+  state.hatchSlots = prof.hatchSlots;
+  state.selectedSlotIdx = prof.selectedSlotIdx;
+  state.roosters = prof.roosters;
+  state.selectedRoosterId = prof.roosters.some(x => x.uid === prof.selectedRoosterId) ? prof.selectedRoosterId : (prof.roosters[0]?.uid || null);
+}
+
 function setPlatformMode(mode) {
-  state.platform = mode;
+  if (state.platform !== mode) {
+    dbProfiles[state.platform] = snapshotProfile();
+    state.platform = mode;
+    if (dbProfiles[mode]) restoreProfile(dbProfiles[mode]);
+    state.trainCheer.active = false;
+    document.getElementById("train-cheer-overlay")?.classList.remove("active");
+    if (mode === "vip" && document.getElementById("filter-egg-tier").value === "NAT") {
+      document.getElementById("filter-egg-tier").value = "ALL";
+    }
+  }
   const isVip = mode === "vip";
   document.getElementById("btn-mode-mobile").className = "mode-pill " + (!isVip ? "active-mobile" : "");
   document.getElementById("btn-mode-vip").className = "mode-pill " + (isVip ? "active-vip" : "");
-  document.getElementById("chip-vip").style.display = isVip ? "flex" : "none";
+  document.getElementById("chip-gold").style.display = isVip ? "none" : "flex";
+  document.getElementById("chip-gem").style.display = isVip ? "none" : "flex";
+  document.getElementById("chip-feed").style.display = isVip ? "none" : "flex";
+  document.getElementById("chip-vip-points").style.display = isVip ? "flex" : "none";
+  document.getElementById("chip-vip-cashable").style.display = isVip ? "flex" : "none";
+  document.getElementById("tab-eggs-label").innerText = isVip ? "🥚 3D 알 상점·가차" : "🥚 3D 알 상점·가차·거래소";
+  document.getElementById("opt-egg-all").innerText = isVip ? "VIP 유료 35종 전체" : "전체 65종";
+  document.getElementById("opt-egg-nat").style.display = isVip ? "none" : "block";
   document.getElementById("hud-db-badge").innerText = isVip
-    ? "연결 DB: VIP Lounge Local DB (독립) · 4대 기능 한정 서비스"
+    ? "연결 DB: VIP Lounge Local DB (독립) · 단일 포인트(Points/Cashable)"
     : "연결 DB: Mobile App DB (독립) · 실시간 3D 교감 스테이지 · 알 65종 & 30두 탑재";
 
   const banner = document.getElementById("policy-banner");
   banner.className = isVip ? "vip-policy-bar" : "mobile-policy-bar";
   banner.innerHTML = isVip
-    ? `<span><strong>👑 미국 VIP 라운지 (4대 기능 한정)</strong> · 반영: <strong>① 알 유료 획득(35종/천장) · ② 유료 교배 · ③ 유/무료 성장 · ④ 유/무료 회복</strong> | <span style="color:var(--rose);">제외: 무료 알·광고·거래소·퀘스트·칭호·업적</span></span><span class="badge badge-amber">VIP Lounge Local DB</span>`
+    ? `<span><strong>👑 미국 VIP 라운지 (단일 포인트 1P=$0.01 · 4대 기능)</strong> · 반영: <strong>① 알 유료(100P) · ② 교배(300P) · ③ 성장(무료0P/급속50~100P) · ④ 회복(사료0P/스파100P)</strong> · <span style="color:var(--green);">Cashable➔Points 1:1 내부 환전</span></span><span class="badge badge-amber">VIP Lounge Local DB</span>`
     : `<span><strong>📱 모바일 스토어 풀버전 활성</strong> · 전체 기능(3스탬프 무료 알 · 보상형 광고 3종 · 거래소 8% / [큰손] 7% · 퀘스트/업적/칭호 20종 · 유/무료 3D 성장·회복·교배) 사용 가능</span><span class="badge badge-sky">Mobile App DB</span>`;
   document.getElementById("admin-tab-tag").className = isVip ? "lock-tag" : "badge badge-green";
   document.getElementById("admin-tab-tag").innerText = isVip ? "VIP 제외" : "모바일";
   document.getElementById("summary-mode-badge").className = isVip ? "badge badge-amber" : "badge badge-sky";
   document.getElementById("summary-mode-badge").innerText = isVip ? "VIP 라운지 (4대)" : "모바일 풀버전";
   playSFX("SFX_FARM_EGG_TAP");
+  ThreeStage.buildSceneForTab(state.activeTab);
+  renderAll();
+}
+
+function chargeVipPoints(amount) {
+  state.vipPoints += amount;
+  playSFX("SFX_SPA_HEAL_CHIME");
+  logNet("VIP 키오스크 충전", { addPoints: amount }, `points=${state.vipPoints}`);
+  showToast(`💳 키오스크 +${amount.toLocaleString()} Points ($${(amount/100).toFixed(2)}) 충전 완료!`);
+  renderHUD();
+}
+
+function openExchangeModal() {
+  const cUsd = (state.vipCashable / 100).toFixed(2);
+  const pUsd = (state.vipPoints / 100).toFixed(2);
+  openProtoModal("🔄 VIP 내부 포인트 환전 (Cashable ➔ Points · 1:1)", `
+    <p style="font-size:0.8rem; color:var(--text-body); margin-bottom:10px;">
+      경주·격투 베팅 당첨금(<code>Cashable</code>)을 농장 구매 및 베팅에 쓰이는 <code>Points</code>로 1:1 전환합니다. (<code>1 Point = $0.01</code>)
+    </p>
+    <div class="grid-2" style="margin-bottom:10px;">
+      <div class="card" style="padding:10px;"><div style="font-size:0.72rem; color:var(--text-muted);">💵 출금 가능 Cashable</div><strong style="font-size:1.05rem; color:var(--green);">${state.vipCashable.toLocaleString()} P ($${cUsd})</strong></div>
+      <div class="card" style="padding:10px;"><div style="font-size:0.72rem; color:var(--text-muted);">💳 사용 가능 Points</div><strong style="font-size:1.05rem; color:var(--amber);">${state.vipPoints.toLocaleString()} P ($${pUsd})</strong></div>
+    </div>
+    <div style="display:flex; flex-wrap:wrap; gap:6px; margin-bottom:8px;">
+      <button class="btn btn-sm" onclick="document.getElementById('farm-ex-amt').value=100">+100P ($1)</button>
+      <button class="btn btn-sm" onclick="document.getElementById('farm-ex-amt').value=500">+500P ($5)</button>
+      <button class="btn btn-sm" onclick="document.getElementById('farm-ex-amt').value=1000">+1,000P ($10)</button>
+      <button class="btn btn-sm btn-primary" onclick="document.getElementById('farm-ex-amt').value=${state.vipCashable}">전액</button>
+    </div>
+    <input id="farm-ex-amt" type="number" class="ctrl-chip" min="100" step="100" value="${Math.min(500, state.vipCashable)}" style="width:100%; padding:8px 10px; margin-bottom:10px; font-size:0.9rem;">
+    <div style="font-size:0.75rem; color:var(--rose); margin-bottom:12px;">⛔ 보안 정책: <code>Cashable ➔ Points</code> 단방향 전환만 가능하며, <code>Points ➔ Cashable</code> 역환전은 차단됩니다.</div>
+    <div style="display:flex; justify-content:flex-end; gap:8px;">
+      <button class="btn btn-sm" onclick="closeProtoModal()">닫기</button>
+      <button class="btn btn-green" onclick="executeFarmExchange()">🔄 Points로 1:1 환전 실행</button>
+    </div>
+  `);
+}
+
+function executeFarmExchange() {
+  const amt = parseInt(document.getElementById("farm-ex-amt")?.value, 10) || 0;
+  if (amt <= 0) return showToast("⛔ 0 이하 및 역환전(Points ➔ Cashable)은 허용되지 않습니다.");
+  if (amt > state.vipCashable) return showToast("⚠️ 출금 가능 Cashable 잔액이 부족합니다.");
+  state.vipCashable -= amt;
+  state.vipPoints += amt;
+  closeProtoModal();
+  playSFX("SFX_SPA_HEAL_CHIME");
+  logNet("VIP 내부 환전", { from: "Cashable", to: "Points", amount: amt }, `points=${state.vipPoints}, cashable=${state.vipCashable}`);
+  showToast(`🔄 ${amt.toLocaleString()} Cashable ➔ Points ($${(amt/100).toFixed(2)}) 1:1 환전 완료!`);
   renderAll();
 }
 
@@ -1918,12 +2040,20 @@ function progressQuest(qid, delta = 1) {
   if (q && q.cur < q.max) q.cur = Math.min(q.max, q.cur + delta);
 }
 
+function drawPaidEgg2Stage(sup, rare, leg) {
+  // 2단계 추첨: 1) 등급 풀(20:8:2 -> 66.7%:26.7%:6.6%) 결정, 2) 등급 내 균등 1/N 추첨
+  const tierRoll = Math.random() * 30;
+  if (tierRoll < 2) return { egg: leg[Math.floor(Math.random() * leg.length)], isLeg: true };
+  if (tierRoll < 10) return { egg: rare[Math.floor(Math.random() * rare.length)], isLeg: false };
+  return { egg: sup[Math.floor(Math.random() * sup.length)], isLeg: false };
+}
+
 function pullGacha(count) {
   const isVip = state.platform === "vip";
-  const costVip = count * 300, costGem = count * 100;
+  const costVip = count * 100, costGem = count * 100;
   if (isVip) {
-    if (state.vipCredit < costVip && state.gem < costGem) return showToast("VIP 크레딧 또는 Gem 부족");
-    if (state.vipCredit >= costVip) state.vipCredit -= costVip; else state.gem -= costGem;
+    if (state.vipPoints < costVip) return showToast(`VIP Points ${costVip.toLocaleString()}P 부족 (키오스크 충전 또는 🔄 환전 필요)`);
+    state.vipPoints -= costVip;
   } else {
     if (state.gem < costGem) return showToast("Gem 부족");
     state.gem -= costGem;
@@ -1935,23 +2065,24 @@ function pullGacha(count) {
   for (let i = 0; i < count; i++) {
     state.pity++;
     let picked;
-    if (state.pity >= 10) { picked = leg[Math.floor(Math.random()*leg.length)]; state.pity = 0; }
-    else {
-      const r = Math.random() * 100;
-      if (r < 6.6) { picked = leg[Math.floor(Math.random()*leg.length)]; state.pity = 0; }
-      else if (r < 33.3) picked = rare[Math.floor(Math.random()*rare.length)];
-      else picked = sup[Math.floor(Math.random()*sup.length)];
+    if (state.pity >= 10) {
+      picked = leg[Math.floor(Math.random() * leg.length)];
+      state.pity = 0;
+    } else {
+      const drawn = drawPaidEgg2Stage(sup, rare, leg);
+      picked = drawn.egg;
+      if (drawn.isLeg) state.pity = 0;
     }
     const inst = { uid: nextUid("EGG"), ...picked };
     state.eggs.push(inst); res.push(inst);
   }
   progressQuest("QD5", 1);
-  if (res.some(x => x.code === "PAID_T3")) {
+  if (!isVip && res.some(x => x.code === "PAID_T3")) {
     const a3 = state.achievements.find(a => a.id === "A3");
     if (a3) a3.cur = 1;
   }
   ThreeStage.dropGachaEggs3D(res);
-  logNet("유료 알 가차", { mode: state.platform, count }, `pity=${state.pity}, dropped3D=${res.length}`);
+  logNet("유료 알 가차", { mode: state.platform, count, cost: isVip ? costVip + "P" : costGem + "Gem" }, `pity=${state.pity}, dropped3D=${res.length}`);
   showToast(`🥚 3D 둥지에 ${res.length}개 알이 떨어졌습니다! 3D 알을 클릭해 개봉하세요!`);
   renderAll();
 }
@@ -1963,13 +2094,19 @@ function openAllGachaEggs() {
 function buyDirectEgg(code) {
   const pool = MASTER_EGGS_65.filter(e => e.code === code);
   const picked = pool[Math.floor(Math.random() * pool.length)];
-  const gCost = code === "PAID_T1" ? 3000 : 10000, vCost = code === "PAID_T1" ? 150 : 500;
-  if (state.platform === "vip") { if (state.vipCredit < vCost) return showToast("VIP 크레딧 부족"); state.vipCredit -= vCost; }
-  else { if (state.gold < gCost) return showToast("Gold 부족"); state.gold -= gCost; }
+  const gCost = code === "PAID_T1" ? 3000 : 10000, vCost = code === "PAID_T1" ? 100 : 300;
+  if (state.platform === "vip") {
+    if (state.vipPoints < vCost) return showToast(`VIP Points ${vCost}P 부족 (키오스크 충전 또는 🔄 환전 필요)`);
+    state.vipPoints -= vCost;
+  } else {
+    if (state.gold < gCost) return showToast("Gold 부족");
+    state.gold -= gCost;
+  }
   const inst = { uid: nextUid("EGG"), ...picked };
   state.eggs.push(inst);
   ThreeStage.dropGachaEggs3D([inst]);
-  showToast(`${inst.name} 구매! 3D 둥지에서 직접 클릭해 확인하세요!`);
+  logNet("유료 알 직접 구매 (천장 미포함)", { code, cost: state.platform === "vip" ? vCost + "P" : gCost + "G" }, `egg=${inst.name}`);
+  showToast(`${inst.name} 직접 구매 완료! (천장 카운트 미포함)`);
   renderAll();
 }
 
@@ -2037,25 +2174,33 @@ function placeEggInSlot(eggUid) {
 
 function expandHatchSlot() {
   if (state.slotCount >= 4) return;
-  if (state.gem < 300) return showToast("Gem 300 필요");
-  state.gem -= 300; state.slotCount++;
+  if (state.platform === "vip") {
+    if (state.vipPoints < 500) return showToast("VIP 500 Points ($5.00) 필요");
+    state.vipPoints -= 500;
+  } else {
+    if (state.gem < 300) return showToast("Gem 300 필요");
+    state.gem -= 300;
+  }
+  state.slotCount++;
   playSFX("SFX_SPA_HEAL_CHIME");
+  logNet("인큐베이터 슬롯 확장", { slotCount: state.slotCount, mode: state.platform }, "expanded");
+  showToast(`➕ 부화 슬롯 ${state.slotCount}번 해금 완료!`);
   renderAll();
 }
 
 function fastHatch(slotIdx) {
   const s = state.hatchSlots[slotIdx]; if (!s || s.remainSec <= 0) return;
-  const costGem = 40, costVip = 120;
+  const costGem = 40, costVip = 50;
   if (state.platform === "vip") {
-    if (state.vipCredit < costVip && state.gem < costGem) return showToast("VIP 크레딧/Gem 부족");
-    if (state.vipCredit >= costVip) state.vipCredit -= costVip; else state.gem -= costGem;
+    if (state.vipPoints < costVip) return showToast(`VIP ${costVip} Points ($0.50) 부족`);
+    state.vipPoints -= costVip;
   } else {
     if (state.gem < costGem) return showToast("Gem 40 필요"); state.gem -= costGem;
   }
   s.remainSec = 0; state.selectedSlotIdx = slotIdx;
   ThreeStage.spawnParticles(0, 1.2, 0, 0xfbbf24, 28, 0.2);
   playSFX("SFX_FARM_EGG_CRACK");
-  logNet("유료 즉시 부화", { slot: slotIdx+1 }, "0s complete");
+  logNet("유료 즉시 부화", { slot: slotIdx+1, cost: state.platform === "vip" ? "50P" : "40Gem" }, "0s complete");
   ThreeStage.buildSceneForTab("tab-hatch");
   renderAll();
 }
@@ -2080,7 +2225,10 @@ function claimHatchedEgg(slotIdx) {
   state.selectedRoosterId = rooster.uid;
   progressQuest("QD1", 1);
   if (egg.code === "PAID_T2" || egg.code === "PAID_T3") progressQuest("QW3", 1);
-  const a2 = state.achievements.find(a => a.id === "A2"); if (a2) a2.cur = Math.max(a2.cur, state.roosters.length);
+  if (state.platform !== "vip") {
+    const a2 = state.achievements.find(a => a.id === "A2");
+    if (a2) a2.cur = Math.max(a2.cur, state.roosters.length);
+  }
   playSFX("SFX_FARM_EGG_HATCH"); setTimeout(() => playSFX("SFX_CHICK_CHIRP"), 260);
   logNet("부화 완료 수령", { slot: slotIdx+1 }, `uid=${rooster.uid}, POT=${pot}`);
   switchTab("tab-coop");
@@ -2131,19 +2279,26 @@ function runTraining(trId, isPaid) {
 
   if (isPaid) {
     if (state.platform === "vip") {
-      if (state.vipCredit < tr.vipC && state.gem < tr.gem) return showToast("VIP 크레딧/Gem 부족");
-      if (state.vipCredit >= tr.vipC) state.vipCredit -= tr.vipC; else state.gem -= tr.gem;
-    } else { if (state.gem < tr.gem) return showToast("Gem 부족"); state.gem -= tr.gem; }
+      if (state.vipPoints < tr.vipP) return showToast(`VIP ${tr.vipP} Points ($${(tr.vipP/100).toFixed(2)}) 부족`);
+      state.vipPoints -= tr.vipP;
+    } else {
+      if (state.gem < tr.gem) return showToast("Gem 부족");
+      state.gem -= tr.gem;
+    }
     applyTrainingReward(r, tr, true, 1);
     ThreeStage.buildSceneForTab("tab-train");
     ThreeStage.triggerQuirk(r.uid, tr.quirk, 2200, { oops: false });
     ThreeStage.say(r.uid, "⚡ 0초 초고속 폭풍 성장!", 2000);
     ThreeStage.spawnParticles(0, 1.3, 0, 0xfbbf24, 24, 0.18);
-    logNet("유료 급속 훈련", { rooster: r.uid, trId }, "instant +boost");
+    logNet("유료 급속 훈련", { rooster: r.uid, trId, cost: state.platform === "vip" ? tr.vipP + "P" : tr.gem + "Gem" }, "instant +boost(+2)");
     showToast(`⚡ 급속 부스트 훈련 완료! (${tr.name})`);
   } else {
-    if (state.gold < tr.gold && state.platform !== "vip") return showToast("Gold 부족");
-    if (state.platform !== "vip") state.gold -= tr.gold;
+    if (state.platform !== "vip") {
+      if (state.gold < tr.gold) return showToast(`Gold ${tr.gold.toLocaleString()} 부족`);
+      if (state.feed < tr.feedCost) return showToast(`사료 ${tr.feedCost}개 부족`);
+      state.gold -= tr.gold;
+      state.feed -= tr.feedCost;
+    }
     r.status = "TRAINING";
     r.trainJob = { trId, remainSec: state.speed >= 999999 ? 1 : tr.sec, totalSec: tr.sec, cheerBonus: 0 };
     state.trainCheer = { active: true, pos: 50, dir: 1, bonus: 0, roosterUid: r.uid, trId };
@@ -2151,7 +2306,7 @@ function runTraining(trId, isPaid) {
     ThreeStage.triggerQuirk(r.uid, tr.quirk, 4000, { oops: false });
     ThreeStage.say(r.uid, `으쌰으쌰! ${tr.name} 중~`, 2000);
     playSFX(tr.sound);
-    logNet("무료 훈련 시작", { rooster: r.uid, trId }, `cheerReady=true`);
+    logNet("무료/일반 훈련 시작", { rooster: r.uid, trId, cost: state.platform === "vip" ? "0P" : `${tr.gold}G+${tr.feedCost}feed` }, `cheerReady=true`);
   }
   renderAll();
 }
@@ -2181,18 +2336,20 @@ function hitTrainCheer() {
 
 function applyTrainingReward(r, tr, isBoost, cheerBonus = 0) {
   const mult = getCondMult(r.condition);
-  const baseInc = (isBoost ? 2 : 1) + cheerBonus;
-  const applyDelta = (key, amt) => {
-    const val = Math.max(1, Math.round(amt * mult));
+  const rollBase = (min, max) => min + Math.floor(Math.random() * (max - min + 1));
+  const applyDelta = (key, baseGain) => {
+    const val = Math.max(1, Math.round(baseGain * mult)) + (isBoost ? 2 : 0) + cheerBonus;
     const cap = Math.max(r.POT, r[key]);
     r[key] = Math.min(cap, r[key] + val);
   };
   if (tr.bonus) {
-    applyDelta("VIT", tr.bonus.VIT * (isBoost ? 1.5 : 1) + cheerBonus);
-    applyDelta("LCK", tr.bonus.LCK * (isBoost ? 1.5 : 1) + cheerBonus);
+    applyDelta("VIT", tr.bonus.VIT);
+    applyDelta("LCK", tr.bonus.LCK);
+  } else if (tr.stat2) {
+    applyDelta(tr.stat1, rollBase(3, 4));
+    applyDelta(tr.stat2, rollBase(3, 4));
   } else {
-    applyDelta(tr.stat1, baseInc);
-    if (tr.stat2) applyDelta(tr.stat2, baseInc);
+    applyDelta(tr.stat1, rollBase(3, 5));
   }
   r.fatigue = Math.min(100, r.fatigue + 15);
   r.condition = Math.max(20, r.condition - 8);
@@ -2205,7 +2362,10 @@ function applyTrainingReward(r, tr, isBoost, cheerBonus = 0) {
   if (locked) {
     r.skills.push(locked.id);
     if (r.equippedSkills.length < r.slotCap) r.equippedSkills.push(locked.id);
-    const a4 = state.achievements.find(a => a.id === "A4"); if (a4) a4.cur = Math.max(a4.cur, r.skills.length);
+    if (state.platform !== "vip") {
+      const a4 = state.achievements.find(a => a.id === "A4");
+      if (a4) a4.cur = Math.max(a4.cur, r.skills.length);
+    }
   }
   progressQuest("QD2", 1);
   playSFX(tr.sound);
@@ -2221,14 +2381,22 @@ function toggleRest(uid) {
 }
 function feedRooster(uid) {
   const r = state.roosters.find(x => x.uid === uid); if (!r) return;
-  if (state.feed < 10) return showToast("영양 사료 10개 필요");
-  state.feed -= 10; r.fatigue = Math.max(0, r.fatigue - 20);
+  r.feedCountToday = r.feedCountToday || 0;
+  if (r.feedCountToday >= 3) return showToast(`🍽️ [${r.name}] 영양 사료 급여는 마리당 일 3회까지 가능합니다.`);
+  if (state.platform !== "vip") {
+    if (state.feed < 10) return showToast("영양 사료 10개 필요");
+    state.feed -= 10;
+  }
+  r.feedCountToday++;
+  r.fatigue = Math.max(0, r.fatigue - 20);
+  r.condition = Math.min(100, r.condition + 10);
   if (r.status === "FATIGUED" && r.fatigue < 70) r.status = "IDLE";
   progressQuest("QD4", 1);
   ThreeStage.dropFoodAt(0, 0.6);
   ThreeStage.triggerQuirk(uid, "FEED_FRENZY", 2000);
-  ThreeStage.say(uid, "사료 폭풍 흡입! 피로 -20", 1800);
-  logNet("영양 사료 급여", { uid }, `fatigue=${r.fatigue}`);
+  ThreeStage.say(uid, `냠냠! 피로 -20 / 컨디션 +10 (${r.feedCountToday}/3)`, 1800);
+  logNet("영양 사료 급여", { uid, mode: state.platform, cost: state.platform === "vip" ? "0P" : "10feed", daily: `${r.feedCountToday}/3` }, `fatigue=${r.fatigue}, cond=${r.condition}`);
+  showToast(`🌾 [${r.name}] 사료 회복 완료! (${state.platform === "vip" ? "VIP 0P 무료" : "사료 -10"} · 피로 -20 / 컨디션 +10)`);
   renderAll();
 }
 function adHealRooster(uid) {
@@ -2244,11 +2412,14 @@ function adHealRooster(uid) {
 }
 function usePremiumSpa(uid) {
   const r = state.roosters.find(x => x.uid === uid); if (!r) return;
+  if (r.fatigue === 0 && r.status === "IDLE" && (r.spa24h || r.condition >= 100)) {
+    return showToast("⚠️ 이미 피로도 0 · 최상 컨디션(100) 상태입니다. 스파 중복 결제가 차단되었습니다.");
+  }
   if (state.platform === "vip") {
-    if (state.vipCredit < 150 && state.gem < 50) return showToast("VIP 크레딧/Gem 부족");
-    if (state.vipCredit >= 150) state.vipCredit -= 150; else state.gem -= 50;
+    if (state.vipPoints < 100) return showToast("VIP 100 Points ($1.00) 부족");
+    state.vipPoints -= 100;
   } else {
-    if (state.gem >= 50) state.gem -= 50; else if (state.gold >= 5000) state.gold -= 5000; else return showToast("비용 부족");
+    if (state.gem >= 50) state.gem -= 50; else if (state.gold >= 5000) state.gold -= 5000; else return showToast("비용 부족 (50 Gem 또는 5,000 G)");
   }
   r.fatigue = 0; r.condition = 100; r.spa24h = true; r.resting = false;
   r.status = r.breedCount >= 5 ? "RETIRED" : "IDLE";
@@ -2257,7 +2428,7 @@ function usePremiumSpa(uid) {
   ThreeStage.buildSceneForTab("tab-coop");
   ThreeStage.spawnParticles(0, 0.8, 0, 0xf8fafc, 24, 0.16);
   ThreeStage.say(uid, "♨️ 온천 극락~ 피로 0 완치!", 2500);
-  logNet("유료 프리미엄 스파", { uid }, "3D hot spring bliss");
+  logNet("유료 프리미엄 스파", { uid, cost: state.platform === "vip" ? "100P" : "50Gem/5000G" }, "3D hot spring bliss");
   showToast("♨️ 3D 프리미엄 스파 입욕! 피로 0 · 부상 완치 · 24h 최상 100!");
   renderAll();
 }
@@ -2279,19 +2450,33 @@ function simulateMatch(uid, kind) {
   const r = state.roosters.find(x => x.uid === uid); if (!r) return;
   if (r.status === "INJURED") return showToast("🏥 부상 상태(머리 붕대!) — 스파 완치 후 출전하세요.");
   if (r.cooldownSec > 0 && state.speed < 999999) return showToast("출전 쿨다운 대기중");
+  const isVip = state.platform === "vip";
+  const vipBet = 100;
+  if (isVip) {
+    if (state.vipPoints < vipBet) return showToast("VIP 경기 베팅 100 Points ($1.00) 부족 (충전 또는 🔄 환전 필요)");
+    state.vipPoints -= vipBet;
+  }
   const won = Math.random() < Math.min(0.85, 0.35 + (r.POT - 30) / 140);
   r.fatigue = Math.min(100, r.fatigue + 25); r.spa24h = false;
   r.cooldownSec = state.speed >= 999999 ? 0 : 1800;
   const injured = r.fatigue >= 90 && Math.random() < 0.30;
   r.status = injured ? "INJURED" : r.fatigue >= 70 ? "FATIGUED" : "COOLDOWN";
-  const reward = kind === "derby" ? (won ? 4000 : 800) : (won ? 5000 : 1000);
-  if (state.platform === "vip") state.vipCredit += won ? 450 : 100; else state.gold += reward;
+  const rewardGold = kind === "derby" ? (won ? 4000 : 800) : (won ? 5000 : 1000);
+  const winCashable = won ? (kind === "derby" ? 200 : 250) : 0;
+  if (isVip) {
+    if (winCashable > 0) state.vipCashable += winCashable;
+  } else {
+    state.gold += rewardGold;
+  }
   progressQuest("QD3", 1); progressQuest("QW1", 1);
   if (won) playSFX("SFX_ROOSTER_CROW"); else playSFX("SFX_POKE_BOING");
   ThreeStage.buildSceneForTab("tab-coop");
   ThreeStage.triggerQuirk(uid, injured ? "POKE_SURPRISE" : "SKILL_DEMO", 1800, { sid: "F14" });
   ThreeStage.say(uid, injured ? "으악 붕대 부상!! 🤕" : won ? "🏆 승리 1등 먹었다!!" : "다음엔 꼭 이긴다!", 2400);
-  logNet(`${kind} 모의 출전`, { uid, won }, `fatigue=${r.fatigue}, injured=${injured}`);
+  logNet(`${kind} 모의 출전`, { uid, won, mode: state.platform }, isVip ? `bet=100P, cashable=+${winCashable}P` : `gold=+${rewardGold}G`);
+  if (isVip) {
+    showToast(won ? `🏆 승리! +${winCashable} Cashable ($${(winCashable/100).toFixed(2)}) 출금 가능 잔액 적립!` : `아쉬운 패배 (100P 베팅 차감 · 피로 +25)`);
+  }
   renderAll();
 }
 
@@ -2304,15 +2489,37 @@ function computeGeneticPreview(a, b) {
   });
   return { childPot, stats };
 }
+function skipBreedCooldown() {
+  const s = state.roosters.find(r => r.uid === document.getElementById("sel-sire").value);
+  const d = state.roosters.find(r => r.uid === document.getElementById("sel-dam").value);
+  if (!s && !d) return;
+  if ((s?.breedCdSec || 0) <= 0 && (d?.breedCdSec || 0) <= 0) return showToast("교배 쿨다운 중인 부모가 없습니다.");
+  if (state.platform === "vip") {
+    if (state.vipPoints < 100) return showToast("VIP 쿨다운 스킵 100 Points ($1.00) 부족");
+    state.vipPoints -= 100;
+  } else {
+    if (state.gem < 50) return showToast("Gem 50 필요");
+    state.gem -= 50;
+  }
+  if (s) s.breedCdSec = 0;
+  if (d) d.breedCdSec = 0;
+  playSFX("SFX_SPA_HEAL_CHIME");
+  logNet("교배 24h 쿨다운 스킵", { sire: s?.uid, dam: d?.uid, cost: state.platform === "vip" ? "100P" : "50Gem" }, "breedCd=0");
+  showToast("⚡ 교배 24h 쿨다운 즉시 해제 완료!");
+  renderAll();
+}
 function executeBreeding() {
   const sire = state.roosters.find(r => r.uid === document.getElementById("sel-sire").value);
   const dam = state.roosters.find(r => r.uid === document.getElementById("sel-dam").value);
-  if (!sire || !dam || sire.breedCount >= 5 || dam.breedCount >= 5 || sire.status === "INJURED" || dam.status === "INJURED" || sire.breedCdSec > 0 || dam.breedCdSec > 0) return showToast("교배 조건 미충족");
+  if (!sire || !dam) return showToast("부계/모계를 선택하세요.");
+  if (sire.breedCount >= 5 || dam.breedCount >= 5) return showToast("생애 교배 5회 초과(은퇴) 닭 포함");
+  if (sire.status !== "IDLE" || dam.status !== "IDLE") return showToast("⚠️ 부계와 모계 모두 IDLE(대기) 상태여야 교배할 수 있습니다.");
+  if (sire.breedCdSec > 0 || dam.breedCdSec > 0) return showToast("24h 교배 쿨다운 중입니다. [⚡ 쿨다운 스킵] 가능");
   if (state.platform === "vip") {
-    if (state.vipCredit < 500 && state.gem < 150) return showToast("VIP 크레딧/Gem 부족");
-    if (state.vipCredit >= 500) state.vipCredit -= 500; else state.gem -= 150;
+    if (state.vipPoints < 300) return showToast("VIP 유료 교배 300 Points ($3.00) 부족");
+    state.vipPoints -= 300;
   } else {
-    if (state.gem >= 150) state.gem -= 150; else if (state.gold >= 10000) state.gold -= 10000; else return showToast("비용 부족");
+    if (state.gem >= 150) state.gem -= 150; else if (state.gold >= 10000) state.gold -= 10000; else return showToast("비용 부족 (150 Gem / 10,000 G)");
   }
   const prev = computeGeneticPreview(sire, dam);
   const hStats = {};
@@ -2331,7 +2538,10 @@ function executeBreeding() {
   if (sire.breedCount >= 5) sire.status = "RETIRED";
   if (dam.breedCount >= 5) dam.status = "RETIRED";
   progressQuest("QW2", 1);
-  const a5 = state.achievements.find(a => a.id === "A5"); if (a5 && a5.cur < a5.max) a5.cur++;
+  if (state.platform !== "vip") {
+    const a5 = state.achievements.find(a => a.id === "A5");
+    if (a5 && a5.cur < a5.max) a5.cur++;
+  }
 
   // 3D Courtship Dance + Spawn 3D Heritage Egg in center!
   ThreeStage.triggerQuirk(sire.uid, "BREED_COURTSHIP_DANCE", 2600);
@@ -2384,20 +2594,23 @@ function recruitMaster(i) {
 function renderHUD() {
   document.getElementById("val-gold").innerText = state.gold.toLocaleString();
   document.getElementById("val-gem").innerText = state.gem.toLocaleString();
-  document.getElementById("val-vip").innerText = state.vipCredit.toLocaleString();
   document.getElementById("val-feed").innerText = state.feed;
+  document.getElementById("val-vip-points").innerText = state.vipPoints.toLocaleString() + " P";
+  document.getElementById("val-vip-points-usd").innerText = `($${(state.vipPoints / 100).toFixed(2)})`;
+  document.getElementById("val-vip-cashable").innerText = state.vipCashable.toLocaleString() + " P";
+  document.getElementById("val-vip-cashable-usd").innerText = `($${(state.vipCashable / 100).toFixed(2)})`;
 }
 function renderMap() {
   const isVip = state.platform === "vip";
   document.getElementById("map-roster-count").innerText = state.roosters.length;
   const items = [
-    ["① 알 유료 획득 (3D 가차 35종·10연 천장)", true, "모바일/VIP"],
-    ["② 유료 교배 (3D 구애 댄스·생애 5회)", true, isVip ? "VIP 크레딧 전용" : "Gold/Gem 지원"],
-    ["③ 유/무료 성장 (3D 알 깨기·8종 기구 훈련)", true, "유/무료 2트랙"],
-    ["④ 유/무료 회복 (마당 사료·3D 노천 온천 스파)", true, isVip ? "광고 제외" : "광고 포함"],
+    ["① 알 유료 획득 (3D 가차 35종·10연 천장)", true, isVip ? "100P/1,000P" : "100/1,000 Gem"],
+    ["② 유료 교배 (3D 구애 댄스·생애 5회)", true, isVip ? "300P (스킵 100P)" : "Gold/Gem 지원"],
+    ["③ 유/무료 성장 (3D 알 깨기·8종 기구 훈련)", true, isVip ? "일반 0P / 급속 50~100P" : "유/무료 2트랙"],
+    ["④ 유/무료 회복 (사료 일3회·3D 온천 스파)", true, isVip ? "사료 0P / 스파 100P" : "광고 포함"],
+    ["VIP 단일 포인트 · Cashable➔Points 내부 환전", isVip, isVip ? "1P = $0.01" : "VIP 전용"],
     ["출석/광고 3스탬프 무료 알 & 광고 3종", !isVip, "모바일 전용"],
-    ["유저 알 거래소 (8% / [큰손] 7%)", !isVip, "모바일 전용"],
-    ["퀘스트 9종, 업적 8종, 칭호 20종, 6단계 리그", !isVip, "모바일 전용"]
+    ["유저 알 거래소 (8% / [큰손] 7%) · 퀘스트/칭호", !isVip, "모바일 전용"]
   ];
   document.getElementById("map-platform-matrix").innerHTML = items.map(([l, ok, n]) => `
     <div style="display:flex; justify-content:space-between; padding:5px 7px; border-bottom:1px solid var(--border); font-size:0.76rem;">
@@ -2416,18 +2629,20 @@ function renderEggsTab() {
   const isVip = state.platform === "vip";
   document.getElementById("pity-badge").innerText = `전설 천장: ${state.pity} / 10`;
   document.getElementById("pity-bar").style.width = `${state.pity * 10}%`;
-  document.getElementById("cost-gacha1").innerText = isVip ? "VIP 300C" : "100 Gem";
-  document.getElementById("cost-gacha10").innerText = isVip ? "VIP 3,000C" : "1,000 Gem";
+  document.getElementById("cost-gacha1").innerText = isVip ? "100P ($1.00)" : "100 Gem";
+  document.getElementById("cost-gacha10").innerText = isVip ? "1,000P ($10.00)" : "1,000 Gem";
+  document.getElementById("cost-direct-t1").innerText = isVip ? "100P" : "3,000G";
+  document.getElementById("cost-direct-t2").innerText = isVip ? "300P" : "10,000G";
   document.getElementById("gacha-pool-desc").innerHTML = isVip
-    ? "<strong>VIP ① 유료 알 풀 (35종)</strong>: Superior 66.7% · Rare 26.7% · Legendary 6.6% (10연 천장)"
+    ? "<strong>VIP ① 유료 알 풀 (35종 · 2단계 추첨)</strong>: Superior 66.7% · Rare 26.7% · Legendary 6.6% (10연 전설 천장 / 직접구매 미포함)"
     : "<strong>모바일 가차</strong>: 유료 35종(10연 천장) + 3스탬프 무료 Natural 30종";
   document.getElementById("free-stamp-box").innerHTML = isVip
-    ? `<div class="vip-locked-panel"><strong>🚫 VIP 미반영 (출석/광고 무료 알)</strong></div>`
+    ? `<div class="vip-locked-panel"><strong>🚫 VIP 미반영 (출석/광고 무료 알 · 403 차단)</strong></div>`
     : `<div style="display:flex; gap:7px; flex-wrap:wrap; align-items:center;"><span style="font-size:0.78rem;">스탬프 <strong>${state.stamp}/3</strong></span>
        <button class="btn btn-sm btn-green" onclick="claimStamp(false)">📅 출석 +1</button>
        <button class="btn btn-sm btn-primary" onclick="claimStamp(true)">📺 광고 +1</button></div>`;
   document.getElementById("marketplace-box").innerHTML = isVip
-    ? `<div class="vip-locked-panel"><strong>🚫 VIP 미반영 (유저 간 알 거래소)</strong></div>`
+    ? `<div class="vip-locked-panel"><strong>🚫 VIP 미반영 (유저 간 알 거래소 · 403 차단)</strong></div>`
     : `<p style="font-size:0.76rem; color:var(--text-muted); margin-bottom:7px;">수수료: <strong>${state.equippedTitle==='T13'?'7% ([큰손])':'8%'}</strong></p>` +
       state.marketListings.map((m, i) => `<div style="display:flex; justify-content:space-between; align-items:center; padding:6px; border:1px solid var(--border); border-radius:7px; margin-bottom:5px; font-size:0.78rem;">
       <span>🥚 ${m.egg.name} (POT ${m.egg.pot})</span><button class="btn btn-sm btn-amber" onclick="buyMarketEgg(${i})">${m.price.toLocaleString()}G</button></div>`).join("");
@@ -2442,25 +2657,28 @@ function renderEggsTab() {
   renderEggEncyclopedia();
 }
 function renderEggEncyclopedia() {
+  const isVip = state.platform === "vip";
   const tier = document.getElementById("filter-egg-tier").value;
   const q = document.getElementById("search-egg-input").value.trim().toLowerCase();
-  const rows = MASTER_EGGS_65.filter(e => (tier==="ALL"||e.code===tier) && (!q||e.name.toLowerCase().includes(q)||e.id.toLowerCase().includes(q)));
-  document.getElementById("egg-encyclopedia-wrap").innerHTML = `<table><thead><tr><th>ID</th><th>이름</th><th>등급</th><th>POT</th><th>가중치</th></tr></thead><tbody>` +
+  const rows = MASTER_EGGS_65.filter(e => (!isVip || e.code !== "NAT") && (tier==="ALL"||e.code===tier) && (!q||e.name.toLowerCase().includes(q)||e.id.toLowerCase().includes(q)));
+  document.getElementById("egg-encyclopedia-wrap").innerHTML = `<table><thead><tr><th>ID</th><th>이름</th><th>등급</th><th>POT</th><th>추첨 확률/가중치</th></tr></thead><tbody>` +
     rows.map(e => `<tr><td><code>${e.id}</code></td><td>${e.name}</td><td>${e.tier}</td><td>${e.pot}</td><td>${e.weight}</td></tr>`).join("") + `</tbody></table>`;
 }
 function renderHatchTab() {
+  const isVip = state.platform === "vip";
   document.getElementById("slot-cnt").innerText = state.slotCount;
+  document.getElementById("cost-expand-slot").innerText = isVip ? "500P ($5.00)" : "300 Gem";
   document.getElementById("btn-expand-slot").disabled = state.slotCount >= 4;
   let html = "";
   for (let i = 0; i < 4; i++) {
-    if (i >= state.slotCount) { html += `<div style="border:1px dashed var(--border); border-radius:9px; padding:14px; text-align:center; opacity:0.6;">🔒 슬롯 ${i+1} (300 Gem)</div>`; continue; }
+    if (i >= state.slotCount) { html += `<div style="border:1px dashed var(--border); border-radius:9px; padding:14px; text-align:center; opacity:0.6;">🔒 슬롯 ${i+1} (${isVip?'500P':'300 Gem'})</div>`; continue; }
     const s = state.hatchSlots[i];
     if (!s) { html += `<div style="border:1px dashed var(--primary); border-radius:9px; padding:14px; text-align:center;">빈 슬롯 ${i+1}</div>`; continue; }
     const pct = Math.min(100, Math.round(((s.totalSec-s.remainSec)/Math.max(1,s.totalSec))*100));
     html += `<div style="border:1px solid ${state.selectedSlotIdx===i?'var(--amber)':'var(--border)'}; background:var(--bg-secondary); border-radius:9px; padding:10px; cursor:pointer;" onclick="state.selectedSlotIdx=${i}; ThreeStage.buildSceneForTab('tab-hatch');">
       <div style="display:flex; justify-content:space-between; font-weight:800; font-size:0.82rem;"><span>🥚 ${s.egg.name}</span><span class="badge ${s.remainSec<=0?'badge-green':'badge-amber'}">${s.remainSec<=0?'완료!':Math.ceil(s.remainSec)+'s'}</span></div>
       <div class="bar-track" style="margin:7px 0;"><div class="bar-fill" style="width:${pct}%; background:${s.remainSec<=0?'var(--green)':'var(--primary)'};"></div></div>
-      ${s.remainSec<=0?`<button class="btn btn-sm btn-green" style="width:100%;" onclick="event.stopPropagation(); claimHatchedEgg(${i})">🐣 부화 수령!</button>`:`<button class="btn btn-sm btn-amber" style="width:100%;" onclick="event.stopPropagation(); fastHatch(${i})">⚡ 0초 즉시 부화</button>`}
+      ${s.remainSec<=0?`<button class="btn btn-sm btn-green" style="width:100%;" onclick="event.stopPropagation(); claimHatchedEgg(${i})">🐣 부화 수령!</button>`:`<button class="btn btn-sm btn-amber" style="width:100%;" onclick="event.stopPropagation(); fastHatch(${i})">⚡ 0초 즉시 부화 (${isVip?'50P ($0.50)':'40 Gem'})</button>`}
     </div>`;
   }
   document.getElementById("hatch-slots-grid").innerHTML = html;
@@ -2484,8 +2702,8 @@ function renderTrainTab() {
       <div style="font-size:0.73rem; color:var(--amber); margin:3px 0;">${t.target}</div>
       <div style="font-size:0.7rem; color:var(--text-muted); margin-bottom:7px;">${t.desc}</div>
       <div style="display:flex; gap:5px;">
-        <button class="btn btn-sm btn-green" style="flex:1;" onclick="event.stopPropagation(); runTraining('${t.id}', false)">🕒 무료 3D 훈련</button>
-        <button class="btn btn-sm btn-amber" style="flex:1;" onclick="event.stopPropagation(); runTraining('${t.id}', true)">⚡ 유료 급속 (${isVip?t.vipC+'C':t.gem+'G'})</button>
+        <button class="btn btn-sm btn-green" style="flex:1;" onclick="event.stopPropagation(); runTraining('${t.id}', false)">🕒 ${isVip?'무료 훈련 (0P)':`일반 (${t.gold.toLocaleString()}G·사료${t.feedCost})`}</button>
+        <button class="btn btn-sm btn-amber" style="flex:1;" onclick="event.stopPropagation(); runTraining('${t.id}', true)">⚡ 급속 (${isVip?t.vipP+'P':t.gem+' Gem'})</button>
       </div>
     </div>`).join("");
 }
@@ -2514,7 +2732,7 @@ function renderCoopTab() {
   const r = state.roosters.find(x => x.uid === state.selectedRoosterId) || state.roosters[0]; if (!r) return;
   drawRadar(r);
   const p2 = calcPit2nd(r), isVip = state.platform === "vip";
-  document.getElementById("coop-derived-meta").innerHTML = `Max HP: <strong>${p2.HP}</strong> · 호흡정돈 쿨: <strong>${p2.recoverCd}s</strong> · 교배 <strong>${r.breedCount}/5</strong>`;
+  document.getElementById("coop-derived-meta").innerHTML = `Max HP: <strong>${p2.HP}</strong> · 호흡정돈 쿨: <strong>${p2.recoverCd}s</strong> · 교배 <strong>${r.breedCount}/5</strong> · 쓰다듬기 <strong>${r.petCountToday||0}/3</strong>`;
   document.getElementById("coop-status-bars").innerHTML = `
     <div style="font-size:0.78rem; margin-bottom:4px;">피로도: <strong>${r.fatigue}/100</strong></div>
     <div class="bar-track" style="margin-bottom:8px;"><div class="bar-fill" style="width:${r.fatigue}%; background:${r.fatigue>=90?'var(--rose)':r.fatigue>=70?'var(--amber)':'var(--green)'};"></div></div>
@@ -2525,30 +2743,36 @@ function renderCoopTab() {
     return `<button class="skill-chip rps-${s.type}" onclick="demoAndToggleSkill('${r.uid}','${s.id}')" style="${eq?'background:rgba(56,189,248,0.2); border-color:var(--primary);':''}">${eq?'✅':un?'⬜':'🎬'} ${s.name}</button>`;
   }).join("");
   document.getElementById("coop-recovery-box").innerHTML = `<div style="display:flex; flex-direction:column; gap:7px;">
-    <button class="btn btn-sm btn-green" onclick="toggleRest('${r.uid}')">${r.resting?'⏹️ 휴식 중지':'🛏️ 무료 닭장 휴식 (-10/h)'}</button>
-    <button class="btn btn-sm btn-primary" onclick="feedRooster('${r.uid}')">🌾 영양 사료 10개 던져주기 (-20)</button>
+    <button class="btn btn-sm btn-green" onclick="toggleRest('${r.uid}')">${r.resting?'⏹️ 휴식 중지':'🛏️ 무료 닭장 휴식 (-10/h · 0P)'}</button>
+    <button class="btn btn-sm btn-primary" onclick="feedRooster('${r.uid}')">🌾 영양 사료 (${r.feedCountToday||0}/3 · ${isVip?'0P 무료':'사료10개'} · 피로-20/컨+10)</button>
     ${isVip?`<div style="font-size:0.72rem; color:var(--rose);">🚫 광고 회복 제외 (VIP)</div>`:`<button class="btn btn-sm" onclick="adHealRooster('${r.uid}')">📺 광고 회복 (-20)</button>`}
-    <button class="btn btn-amber" onclick="usePremiumSpa('${r.uid}')">♨️ 3D 프리미엄 힐링 스파 (완충·완치 · ${isVip?'VIP 150C':'50 Gem'})</button></div>`;
+    <button class="btn btn-amber" onclick="usePremiumSpa('${r.uid}')">♨️ 3D 프리미엄 힐링 스파 (${isVip?'100P ($1.00)':'50 Gem / 5,000G'})</button></div>`;
   document.getElementById("coop-dispatch-box").innerHTML = `<div style="display:flex; flex-direction:column; gap:7px;">
-    <button class="btn btn-primary" onclick="simulateMatch('${r.uid}','derby')">🏇 더비 레이스 모의 출전 (+25 피로)</button>
-    <button class="btn btn-rose" onclick="simulateMatch('${r.uid}','pit')">🥊 럼블 핏 모의 출전 (+25 피로)</button></div>`;
+    <button class="btn btn-primary" onclick="simulateMatch('${r.uid}','derby')">🏇 더비 레이스 모의 출전 (${isVip?'베팅 100P ➔ 승리 Cashable +200P':'+25 피로'})</button>
+    <button class="btn btn-rose" onclick="simulateMatch('${r.uid}','pit')">🥊 럼블 핏 모의 출전 (${isVip?'베팅 100P ➔ 승리 Cashable +250P':'+25 피로'})</button></div>`;
 }
 function renderBreedingTab() {
   const sires = state.roosters.filter(r => r.gender === "ROOSTER"), dams = state.roosters.filter(r => r.gender === "HEN");
   const selS = document.getElementById("sel-sire"), selD = document.getElementById("sel-dam");
   const pS = selS.value, pD = selD.value;
-  selS.innerHTML = sires.map(r => `<option value="${r.uid}">${r.name} (POT ${r.POT}·${r.breedCount}/5)</option>`).join("") || `<option value="">없음</option>`;
-  selD.innerHTML = dams.map(r => `<option value="${r.uid}">${r.name} (POT ${r.POT}·${r.breedCount}/5)</option>`).join("") || `<option value="">없음</option>`;
+  selS.innerHTML = sires.map(r => `<option value="${r.uid}">${r.name} (POT ${r.POT}·${r.breedCount}/5·${STATUS_LABELS[r.status].text})</option>`).join("") || `<option value="">없음</option>`;
+  selD.innerHTML = dams.map(r => `<option value="${r.uid}">${r.name} (POT ${r.POT}·${r.breedCount}/5·${STATUS_LABELS[r.status].text})</option>`).join("") || `<option value="">없음</option>`;
   if (sires.some(r => r.uid === pS)) selS.value = pS;
   if (dams.some(r => r.uid === pD)) selD.value = pD;
   renderBreedingPreview();
 }
 function renderBreedingPreview() {
+  const isVip = state.platform === "vip";
   const s = state.roosters.find(r => r.uid === document.getElementById("sel-sire").value);
   const d = state.roosters.find(r => r.uid === document.getElementById("sel-dam").value);
   const btn = document.getElementById("btn-do-breed");
-  if (!s || !d) { btn.disabled = true; return; }
-  const err = s.breedCount>=5||d.breedCount>=5 ? "은퇴(5/5) 포함" : (s.breedCdSec>0||d.breedCdSec>0) ? "24h 쿨다운 중" : null;
+  const skipBtn = document.getElementById("btn-skip-breed-cd");
+  document.getElementById("cost-breed").innerText = isVip ? "300P ($3.00)" : "150 Gem / 10,000G";
+  document.getElementById("cost-skip-breed").innerText = isVip ? "100P ($1.00)" : "50 Gem";
+  if (!s || !d) { btn.disabled = true; skipBtn.style.display = "none"; return; }
+  const hasCd = (s.breedCdSec > 0 || d.breedCdSec > 0);
+  skipBtn.style.display = hasCd ? "inline-flex" : "none";
+  const err = s.breedCount>=5||d.breedCount>=5 ? "은퇴(5/5) 포함" : (s.status!=="IDLE"||d.status!=="IDLE") ? "부모 모두 IDLE(대기) 상태 필요" : hasCd ? "24h 쿨다운 중" : null;
   document.getElementById("breed-validation-box").innerHTML = err ? `<span class="badge badge-rose">⚠️ ${err}</span>` : `<span class="badge badge-green">✅ 교배 가능</span>`;
   btn.disabled = !!err;
   const p = computeGeneticPreview(s, d);
@@ -2622,21 +2846,46 @@ setInterval(() => {
 
 // ==================== BOOTSTRAP ====================
 (function init() {
-  state.roosters = [
-    createRoosterInstance(MASTER_ROOSTERS_30[0], "PAID_T2", "ROOSTER", 1, ["F10","F14","F21","F23"]),
-    createRoosterInstance(MASTER_ROOSTERS_30[5], "PAID_T3", "HEN", 1, ["F12","F16","F21","F33","F34"]),
-    createRoosterInstance(MASTER_ROOSTERS_30[10], "PAID_T1", "ROOSTER", 1, ["F10","F22","F33"]),
-    createRoosterInstance({ ...MASTER_ROOSTERS_30[29], fatigue: 92, condition: 55 }, "PAID_T1", "HEN", 1, ["F12","F23"])
-  ];
-  state.roosters[3].status = "INJURED";
-  state.selectedRoosterId = state.roosters[0].uid;
+  const createInitialRoster = () => {
+    const arr = [
+      createRoosterInstance(MASTER_ROOSTERS_30[0], "PAID_T2", "ROOSTER", 1, ["F10","F14","F21","F23"]),
+      createRoosterInstance(MASTER_ROOSTERS_30[5], "PAID_T3", "HEN", 1, ["F12","F16","F21","F33","F34"]),
+      createRoosterInstance(MASTER_ROOSTERS_30[10], "PAID_T1", "ROOSTER", 1, ["F10","F22","F33"]),
+      createRoosterInstance({ ...MASTER_ROOSTERS_30[29], fatigue: 92, condition: 55 }, "PAID_T1", "HEN", 1, ["F12","F23"])
+    ];
+    arr[3].status = "INJURED";
+    return arr;
+  };
 
-  state.eggs = [
-    { uid: nextUid("EGG"), ...MASTER_EGGS_65[0] },
-    { uid: nextUid("EGG"), ...MASTER_EGGS_65[30] },
-    { uid: nextUid("EGG"), ...MASTER_EGGS_65[60] }
-  ];
-  state.hatchSlots[0] = { egg: { uid: nextUid("H"), ...MASTER_EGGS_65[31] }, remainSec: 1200, totalSec: 3600 };
+  const mobileRoosters = createInitialRoster();
+  dbProfiles.mobile = {
+    gold: 50000, gem: 2500, vipPoints: 0, vipCashable: 0, feed: 30, pity: 0, stamp: 1, slotCount: 2,
+    eggs: [
+      { uid: nextUid("EGG"), ...MASTER_EGGS_65[0] },
+      { uid: nextUid("EGG"), ...MASTER_EGGS_65[30] },
+      { uid: nextUid("EGG"), ...MASTER_EGGS_65[60] }
+    ],
+    hatchSlots: [{ egg: { uid: nextUid("H"), ...MASTER_EGGS_65[31] }, remainSec: 1200, totalSec: 3600 }, null, null, null],
+    selectedSlotIdx: 0,
+    roosters: mobileRoosters,
+    selectedRoosterId: mobileRoosters[0].uid
+  };
+
+  const vipRoosters = createInitialRoster();
+  dbProfiles.vip = {
+    gold: 0, gem: 0, vipPoints: 5000, vipCashable: 2500, feed: 0, pity: 0, stamp: 0, slotCount: 2,
+    eggs: [
+      { uid: nextUid("EGG"), ...MASTER_EGGS_65[30] },
+      { uid: nextUid("EGG"), ...MASTER_EGGS_65[50] },
+      { uid: nextUid("EGG"), ...MASTER_EGGS_65[60] }
+    ],
+    hatchSlots: [{ egg: { uid: nextUid("H"), ...MASTER_EGGS_65[31] }, remainSec: 1200, totalSec: 3600 }, null, null, null],
+    selectedSlotIdx: 0,
+    roosters: vipRoosters,
+    selectedRoosterId: vipRoosters[0].uid
+  };
+
+  restoreProfile(dbProfiles.mobile);
 
   state.marketListings = [
     { lid:"M1", seller:"FarmerKim", egg: MASTER_EGGS_65[35], price: 3200 },

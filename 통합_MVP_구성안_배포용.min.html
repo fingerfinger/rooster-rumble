@@ -1,11 +1,11 @@
-<!DOCTYPE html><html lang="ko" data-theme="dark"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>ROOSTER RUMBLE : 통합 MVP 세부 기획 구성안 (v1.5.0)</title><link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" /><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css"><script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js"></script><script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/contrib/auto-render.min.js"
-    onload="renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}]});"></script><style>:root{--bg-primary:#0f172a;--bg-secondary:#1e293b;--bg-card:#1e293b;--bg-accent:#334155;--text-main:#f8fafc;--text-heading:#ffffff;--text-body:#cbd5e1;--text-muted:#94a3b8;--text-dim:#64748b;--primary:#38bdf8;--primary-hover:#0ea5e9;--primary-tint:rgba(56,189,248,0.15);--accent-green:#34d399;--accent-amber:#fbbf24;--accent-rose:#f43f5e;--border:#334155;--code-bg:#090d16;--code-text:#38bdf8;--inline-code-bg:rgba(51,65,85,0.5);--table-th-bg:rgba(15,23,42,0.7);--table-hover:rgba(51,65,85,0.4);--formula-bg:rgba(30,41,59,0.7);--formula-desc-bg:rgba(15,23,42,0.5);--sidebar-header-bg:rgba(15,23,42,0.6);--modal-overlay:rgba(0,0,0,0.75);--sidebar-width:320px}[data-theme="light"]{--bg-primary:#f8fafc;--bg-secondary:#ffffff;--bg-card:#ffffff;--bg-accent:#f1f5f9;--text-main:#0f172a;--text-heading:#0f172a;--text-body:#334155;--text-muted:#64748b;--text-dim:#94a3b8;--primary:#0284c7;--primary-hover:#0369a1;--primary-tint:rgba(2,132,199,0.1);--accent-green:#059669;--accent-amber:#d97706;--accent-rose:#e11d48;--border:#e2e8f0;--code-bg:#f8fafc;--code-text:#0369a1;--inline-code-bg:#e2e8f0;--table-th-bg:#f1f5f9;--table-hover:#f8fafc;--formula-bg:#ffffff;--formula-desc-bg:#f8fafc;--sidebar-header-bg:#f8fafc;--modal-overlay:rgba(15,23,42,0.4)}*{box-sizing:border-box;margin:0;padding:0}body{font-family:"Pretendard",-apple-system,BlinkMacSystemFont,system-ui,Roboto,sans-serif;background-color:var(--bg-primary);color:var(--text-main);line-height:1.65;display:flex;min-height:100vh;transition:background-color 0.2s ease,color 0.2s ease}aside.sidebar{position:fixed;top:0;left:0;width:var(--sidebar-width);height:100vh;background-color:var(--bg-secondary);border-right:1px solid var(--border);display:flex;flex-direction:column;z-index:100;transition:background-color 0.2s ease,border-color 0.2s ease}.sidebar-header{padding:16px 20px;border-bottom:1px solid var(--border);background-color:var(--sidebar-header-bg);display:flex;align-items:center;justify-content:space-between}.sidebar-title h2{font-size:1.05rem;font-weight:800;color:var(--primary);border:none;padding:0;margin:0;display:flex;align-items:center;gap:6px}.sidebar-title p{font-size:0.75rem;color:var(--text-muted);margin:2px 0 0 0}.theme-toggle-btn{background:var(--bg-accent);border:1px solid var(--border);color:var(--text-main);padding:6px 10px;border-radius:6px;cursor:pointer;font-size:0.8rem;font-weight:600;display:flex;align-items:center;gap:5px;transition:all 0.15s ease}.theme-toggle-btn:hover{background:var(--primary-tint);border-color:var(--primary);color:var(--primary)}.sidebar-toolbar{padding:10px 16px;border-bottom:1px solid var(--border);display:flex;flex-direction:column;gap:8px}.sidebar-search input{width:100%;padding:7px 10px;background-color:var(--bg-primary);border:1px solid var(--border);border-radius:6px;color:var(--text-main);font-size:0.82rem;outline:none;transition:border-color 0.15s}.sidebar-search input:focus{border-color:var(--primary)}.sidebar-actions{display:flex;justify-content:space-between;gap:6px}.action-btn{flex:1;padding:4px 8px;background:var(--bg-primary);border:1px solid var(--border);border-radius:4px;color:var(--text-muted);font-size:0.72rem;font-weight:600;cursor:pointer;text-align:center;transition:all 0.15s}.action-btn:hover{color:var(--text-main);border-color:var(--primary);background:var(--bg-accent)}nav.toc-nav{flex:1;overflow-y:auto;padding:12px 10px}.toc-nav ul{list-style:none;padding-left:0;margin:0}.toc-group{margin-bottom:4px;border-radius:6px}.toc-group-header{display:flex;align-items:center;justify-content:space-between;border-radius:6px;transition:background-color 0.15s}.toc-group-header:hover{background-color:var(--bg-accent)}.toc-group-header a.nav-h1{flex:1;display:block;padding:7px 10px;color:var(--text-main);text-decoration:none;font-size:0.84rem;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.toc-toggle-icon{padding:6px 10px;cursor:pointer;color:var(--text-dim);display:flex;align-items:center;justify-content:center;font-size:0.7rem;user-select:none;transition:transform 0.2s ease,color 0.15s}.toc-toggle-icon:hover{color:var(--primary)}.toc-group.open .toc-toggle-icon{transform:rotate(90deg)}.toc-subgroup{display:none;padding-left:10px;margin-top:2px;margin-bottom:4px;border-left:2px solid var(--border);margin-left:12px}.toc-group.open .toc-subgroup{display:block}.toc-subgroup a{display:block;padding:5px 8px;color:var(--text-muted);text-decoration:none;font-size:0.8rem;border-radius:4px;transition:all 0.15s ease;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.toc-subgroup a:hover{color:var(--text-main);background-color:var(--bg-accent)}.toc-subgroup a.nav-h3{padding-left:16px;font-size:0.76rem;color:var(--text-dim)}.toc-nav a.active{color:var(--primary) !important;background-color:var(--primary-tint);font-weight:700}main.content{margin-left:var(--sidebar-width);flex:1;padding:36px 48px;max-width:1200px}header.doc-header{margin-bottom:36px;padding-bottom:20px;border-bottom:1px solid var(--border)}header.doc-header h1{font-size:2.1rem;font-weight:800;color:var(--text-heading);margin-bottom:0;letter-spacing:-0.02em}section{margin-bottom:52px;scroll-margin-top:30px}h2{font-size:1.45rem;font-weight:800;color:var(--text-heading);border-bottom:2px solid var(--primary);padding-bottom:8px;margin-bottom:22px;display:flex;align-items:center;gap:10px}h3{font-size:1.18rem;font-weight:700;color:var(--primary);margin:26px 0 14px 0;scroll-margin-top:30px}h4{font-size:1.0rem;font-weight:700;color:var(--accent-amber);margin:18px 0 10px 0;scroll-margin-top:30px}h5{font-size:0.93rem;font-weight:700;color:var(--text-main);margin:14px 0 6px 0;scroll-margin-top:30px}p,ul,ol{margin-bottom:12px;color:var(--text-body);font-size:0.92rem}ul,ol{padding-left:22px}li{margin-bottom:5px}.table-container{width:100%;overflow-x:auto;margin:16px 0 22px 0;background-color:var(--bg-card);border:1px solid var(--border);border-radius:8px;box-shadow:0 1px 3px rgba(0,0,0,0.05)}table{width:100%;border-collapse:collapse;font-size:0.87rem;text-align:left}th,td{padding:9px 12px;border-bottom:1px solid var(--border)}th{background-color:var(--table-th-bg);color:var(--primary);font-weight:700;white-space:nowrap}tr:last-child td{border-bottom:none}tr:hover td{background-color:var(--table-hover)}.text-center{text-align:center}.text-right{text-align:right}pre{background-color:var(--code-bg);border:1px solid var(--border);border-radius:8px;padding:14px 16px;overflow-x:auto;font-family:"Consolas","Courier New",monospace;font-size:0.84rem;color:var(--code-text);line-height:1.5;margin:14px 0}code{font-family:"Consolas",monospace;background-color:var(--inline-code-bg);padding:2px 5px;border-radius:4px;color:var(--code-text);font-size:0.88em}pre code{background-color:transparent;padding:0}.formula-card{background-color:var(--formula-bg);border:1px solid var(--border);border-left:4px solid var(--primary);border-radius:6px;padding:14px 18px;margin:14px 0 18px 0;box-shadow:0 1px 3px rgba(0,0,0,0.05)}.formula-title{font-size:0.93rem;font-weight:700;color:var(--text-heading);margin-bottom:6px}.formula-body{padding:8px 0;text-align:center;overflow-x:auto}.formula-desc{background-color:var(--formula-desc-bg);border:1px solid var(--border);border-radius:6px;padding:9px 12px;margin-top:8px;font-size:0.84rem}.formula-desc-item{margin-bottom:4px}.formula-desc-item:last-child{margin-bottom:0}.tag{font-weight:700;color:var(--accent-amber)}.tag.example{color:var(--accent-green)}.csv-top-bar{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;flex-wrap:wrap;gap:8px}.csv-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:12px;margin:14px 0 28px 0}.csv-card{background-color:var(--bg-card);border:1px solid var(--border);border-radius:8px;padding:14px 16px;display:flex;flex-direction:column;justify-content:space-between;gap:12px;transition:all 0.15s ease;box-shadow:0 1px 3px rgba(0,0,0,0.05)}.csv-card:hover{border-color:var(--primary);box-shadow:0 4px 12px rgba(0,0,0,0.08);transform:translateY(-2px)}.csv-card-header{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}.csv-card-title{font-size:0.9rem;font-weight:700;color:var(--text-heading)}.csv-card-sub{font-size:0.75rem;color:var(--text-muted);margin-top:3px}.csv-badge{font-size:0.7rem;padding:2px 6px;border-radius:4px;background-color:var(--primary-tint);color:var(--primary);font-weight:700;white-space:nowrap}.csv-card-actions{display:flex;gap:6px}.btn-csv{flex:1;padding:6px 10px;border-radius:5px;font-size:0.78rem;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:4px;transition:all 0.15s ease;border:1px solid var(--border);background:var(--bg-accent);color:var(--text-main);text-decoration:none}.btn-csv.primary{background:var(--primary);color:#0f172a;border-color:var(--primary)}.btn-csv.primary:hover{background:var(--primary-hover)}.btn-csv:hover:not(.primary){border-color:var(--primary);color:var(--primary)}.modal-overlay{display:none;position:fixed;top:0;left:0;width:100vw;height:100vh;background-color:var(--modal-overlay);z-index:1000;align-items:center;justify-content:center;padding:20px;backdrop-filter:blur(4px)}.modal-overlay.active{display:flex}.modal-container{background-color:var(--bg-card);border:1px solid var(--border);border-radius:10px;width:100%;max-width:1000px;max-height:85vh;display:flex;flex-direction:column;box-shadow:0 20px 25px -5px rgba(0,0,0,0.3),0 8px 10px -6px rgba(0,0,0,0.3);overflow:hidden}.modal-header{padding:16px 20px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;background-color:var(--sidebar-header-bg)}.modal-title{font-size:1.05rem;font-weight:700;color:var(--text-heading);display:flex;align-items:center;gap:8px}.modal-close-btn{background:transparent;border:none;color:var(--text-muted);font-size:1.3rem;cursor:pointer;padding:2px 8px;border-radius:4px}.modal-close-btn:hover{color:var(--text-main);background-color:var(--bg-accent)}.modal-toolbar{padding:10px 20px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;gap:12px;background-color:var(--bg-primary)}.modal-toolbar input{flex:1;padding:6px 10px;background-color:var(--bg-card);border:1px solid var(--border);border-radius:6px;color:var(--text-main);font-size:0.82rem;outline:none}.modal-body{flex:1;overflow:auto;padding:16px 20px}.modal-footer{padding:12px 20px;border-top:1px solid var(--border);display:flex;justify-content:flex-end;gap:8px;background-color:var(--sidebar-header-bg)}.toast{position:fixed;bottom:24px;right:24px;background-color:var(--bg-secondary);border:1px solid var(--primary);color:var(--text-main);padding:10px 18px;border-radius:8px;box-shadow:0 10px 15px -3px rgba(0,0,0,0.2);font-size:0.85rem;font-weight:600;display:flex;align-items:center;gap:8px;z-index:2000;opacity:0;transform:translateY(20px);transition:opacity 0.25s,transform 0.25s;pointer-events:none}.toast.show{opacity:1;transform:translateY(0)}.inline-csv-action{display:inline-flex;align-items:center;gap:6px;margin-left:8px}.btn-inline-csv{padding:2px 8px;border-radius:4px;font-size:0.72rem;font-weight:600;background:var(--bg-accent);border:1px solid var(--border);color:var(--text-main);cursor:pointer;text-decoration:none;transition:all 0.15s}.btn-inline-csv:hover{border-color:var(--primary);color:var(--primary)}::-webkit-scrollbar{width:7px;height:7px}::-webkit-scrollbar-track{background:var(--bg-primary)}::-webkit-scrollbar-thumb{background:var(--border);border-radius:4px}::-webkit-scrollbar-thumb:hover{background:var(--text-dim)}.state-diagram-box{background-color:var(--bg-card);border:1px solid var(--border);border-radius:10px;padding:20px;margin:16px 0 24px 0;box-shadow:0 2px 4px rgba(0,0,0,0.05)}.state-svg-wrapper{width:100%;overflow-x:auto;background-color:var(--bg-primary);border:1px solid var(--border);border-radius:8px;padding:16px 12px;margin-bottom:14px}.state-svg-wrapper svg{display:block;width:100%;min-width:860px;height:auto}.state-summary-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}.state-summary-card{background-color:var(--bg-primary);border:1px solid var(--border);border-radius:6px;padding:10px 12px;display:flex;flex-direction:column;gap:4px}.state-summary-title{font-size:0.82rem;font-weight:700;color:var(--text-heading);display:flex;align-items:center;gap:5px}.state-summary-desc{font-size:0.76rem;color:var(--text-muted);line-height:1.4}.compare-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(360px,1fr));gap:16px;margin:16px 0 24px 0}.compare-card{background-color:var(--bg-card);border:1px solid var(--border);border-radius:10px;padding:18px;box-shadow:0 2px 4px rgba(0,0,0,0.05)}.compare-card-title{font-size:1.0rem;font-weight:700;color:var(--text-heading);display:flex;align-items:center;gap:8px;margin-bottom:14px;padding-bottom:10px;border-bottom:1px solid var(--border)}.compare-item-box{background-color:var(--bg-primary);border:1px solid var(--border);border-radius:6px;padding:10px 12px;margin-bottom:8px}.compare-item-box:last-child{margin-bottom:0}.compare-item-title{font-size:0.82rem;font-weight:700;color:var(--primary);margin-bottom:3px}.compare-item-desc{font-size:0.8rem;color:var(--text-body);margin:0;line-height:1.45}.db-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:16px;margin:16px 0 24px 0}.db-card{background-color:var(--bg-card);border:1px solid var(--border);border-radius:8px;padding:16px}.db-card-title{font-size:0.92rem;font-weight:700;color:var(--text-heading);margin-bottom:12px;display:flex;align-items:center;gap:6px}.db-table-list{display:flex;flex-direction:column;gap:8px}.db-table-item{background-color:var(--bg-primary);border:1px solid var(--border);border-radius:6px;padding:8px 12px;display:flex;align-items:center;justify-content:space-between;gap:10px}.db-table-name{font-family:"Consolas",monospace;font-size:0.8rem;font-weight:700;color:var(--primary)}.db-table-desc{font-size:0.78rem;color:var(--text-muted);white-space:nowrap}.mockup-frame{background-color:var(--bg-card);border:1px solid var(--border);border-radius:12px;max-width:580px;margin:18px 0 24px 0;overflow:hidden;box-shadow:0 4px 6px -1px rgba(0,0,0,0.08)}.mockup-hud{background-color:var(--sidebar-header-bg);border-bottom:1px solid var(--border);padding:10px 16px;display:flex;align-items:center;justify-content:space-between;font-size:0.78rem;font-weight:700;color:var(--text-muted)}.mockup-hud-user{display:flex;align-items:center;gap:6px;color:var(--text-heading)}.mockup-hud-assets{display:flex;align-items:center;gap:10px}.mockup-viewport{background:linear-gradient(180deg,var(--bg-primary) 0%,var(--bg-secondary) 100%);padding:44px 20px;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px}.mockup-viewport-title{font-size:1.05rem;font-weight:800;color:var(--text-heading)}.mockup-viewport-sub{font-size:0.8rem;color:var(--text-muted)}.mockup-nav{background-color:var(--bg-secondary);border-top:1px solid var(--border);display:grid;grid-template-columns:repeat(5,1fr);padding:10px 0}.mockup-nav-item{text-align:center;font-size:0.75rem;font-weight:700;color:var(--text-muted);display:flex;flex-direction:column;align-items:center;gap:3px}.mockup-nav-item.active{color:var(--primary)}@media (max-width:900px){aside.sidebar{display:none}main.content{margin-left:0;padding:20px}}</style><script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script><script>document.addEventListener("DOMContentLoaded",function(){if(window.mermaid){const isLight=localStorage.getItem("rr_theme")==="light"||document.documentElement.getAttribute("data-theme")==="light";mermaid.initialize({startOnLoad:true,theme:isLight?"default":"dark",securityLevel:"loose"});}});</script></head><body><aside class="sidebar"><div class="sidebar-header"><div class="sidebar-title"><h2>🐓 ROOSTER RUMBLE</h2><p>통합 MVP 실무 기획 명세서 (v1.5.0)</p></div><button id="theme-toggle" class="theme-toggle-btn" onclick="toggleTheme()" title="화이트/다크 테마 전환"><span id="theme-icon">☀️</span><span id="theme-text">화이트</span></button></div><div class="sidebar-toolbar"><div class="sidebar-search"><input type="text" id="toc-filter" placeholder="목차 실시간 필터 검색..." onkeyup="filterTOC()"></div><div class="sidebar-actions"><button class="action-btn" onclick="expandAllTOC()">전체 펼치기</button><button class="action-btn" onclick="collapseAllTOC()">전체 접기</button></div></div><nav class="toc-nav"><ul id="toc-list"><li class="toc-group open" id="group-sec-1"><div class="toc-group-header"><a href="#sec-1" class="nav-h1" onclick="toggleGroupManual('group-sec-1')">1. 게임 개요 및 핵심 BM (Game Overview &amp; Core Loop)</a><span class="toc-toggle-icon" onclick="toggleGroupManual('group-sec-1')">▶</span></div><ul class="toc-subgroup"><li><a href="#11-프로젝트-핵심-요약-and-5대-수익화bm-모델" class="nav-h2">1.1 프로젝트 핵심 요약 &amp; 5대 수익화(BM) 모델</a></li><li><a href="#12-게임-컨셉-3대-모드-및-핵심-플레이-루프" class="nav-h2">1.2 게임 컨셉, 3대 모드 및 핵심 플레이 루프</a></li><li><a href="#13-모바일-버전-vs-온라인-버전-기능-및-서비스-전략-비교" class="nav-h2">1.3 모바일 버전 vs 온라인 버전 기능 및 서비스 전략 비교</a></li></ul></li>
+<!DOCTYPE html><html lang="ko" data-theme="dark"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>ROOSTER RUMBLE : 통합 MVP 세부 기획 구성안 (v1.6.0)</title><link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" /><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css"><script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js"></script><script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/contrib/auto-render.min.js"
+    onload="renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}]});"></script><style>:root{--bg-primary:#0f172a;--bg-secondary:#1e293b;--bg-card:#1e293b;--bg-accent:#334155;--text-main:#f8fafc;--text-heading:#ffffff;--text-body:#cbd5e1;--text-muted:#94a3b8;--text-dim:#64748b;--primary:#38bdf8;--primary-hover:#0ea5e9;--primary-tint:rgba(56,189,248,0.15);--accent-green:#34d399;--accent-amber:#fbbf24;--accent-rose:#f43f5e;--border:#334155;--code-bg:#090d16;--code-text:#38bdf8;--inline-code-bg:rgba(51,65,85,0.5);--table-th-bg:rgba(15,23,42,0.7);--table-hover:rgba(51,65,85,0.4);--formula-bg:rgba(30,41,59,0.7);--formula-desc-bg:rgba(15,23,42,0.5);--sidebar-header-bg:rgba(15,23,42,0.6);--modal-overlay:rgba(0,0,0,0.75);--sidebar-width:320px}[data-theme="light"]{--bg-primary:#f8fafc;--bg-secondary:#ffffff;--bg-card:#ffffff;--bg-accent:#f1f5f9;--text-main:#0f172a;--text-heading:#0f172a;--text-body:#334155;--text-muted:#64748b;--text-dim:#94a3b8;--primary:#0284c7;--primary-hover:#0369a1;--primary-tint:rgba(2,132,199,0.1);--accent-green:#059669;--accent-amber:#d97706;--accent-rose:#e11d48;--border:#e2e8f0;--code-bg:#f8fafc;--code-text:#0369a1;--inline-code-bg:#e2e8f0;--table-th-bg:#f1f5f9;--table-hover:#f8fafc;--formula-bg:#ffffff;--formula-desc-bg:#f8fafc;--sidebar-header-bg:#f8fafc;--modal-overlay:rgba(15,23,42,0.4)}*{box-sizing:border-box;margin:0;padding:0}body{font-family:"Pretendard",-apple-system,BlinkMacSystemFont,system-ui,Roboto,sans-serif;background-color:var(--bg-primary);color:var(--text-main);line-height:1.65;display:flex;min-height:100vh;transition:background-color 0.2s ease,color 0.2s ease}aside.sidebar{position:fixed;top:0;left:0;width:var(--sidebar-width);height:100vh;background-color:var(--bg-secondary);border-right:1px solid var(--border);display:flex;flex-direction:column;z-index:100;transition:background-color 0.2s ease,border-color 0.2s ease}.sidebar-header{padding:16px 20px;border-bottom:1px solid var(--border);background-color:var(--sidebar-header-bg);display:flex;align-items:center;justify-content:space-between}.sidebar-title h2{font-size:1.05rem;font-weight:800;color:var(--primary);border:none;padding:0;margin:0;display:flex;align-items:center;gap:6px}.sidebar-title p{font-size:0.75rem;color:var(--text-muted);margin:2px 0 0 0}.theme-toggle-btn{background:var(--bg-accent);border:1px solid var(--border);color:var(--text-main);padding:6px 10px;border-radius:6px;cursor:pointer;font-size:0.8rem;font-weight:600;display:flex;align-items:center;gap:5px;transition:all 0.15s ease}.theme-toggle-btn:hover{background:var(--primary-tint);border-color:var(--primary);color:var(--primary)}.sidebar-toolbar{padding:10px 16px;border-bottom:1px solid var(--border);display:flex;flex-direction:column;gap:8px}.sidebar-search input{width:100%;padding:7px 10px;background-color:var(--bg-primary);border:1px solid var(--border);border-radius:6px;color:var(--text-main);font-size:0.82rem;outline:none;transition:border-color 0.15s}.sidebar-search input:focus{border-color:var(--primary)}.sidebar-actions{display:flex;justify-content:space-between;gap:6px}.action-btn{flex:1;padding:4px 8px;background:var(--bg-primary);border:1px solid var(--border);border-radius:4px;color:var(--text-muted);font-size:0.72rem;font-weight:600;cursor:pointer;text-align:center;transition:all 0.15s}.action-btn:hover{color:var(--text-main);border-color:var(--primary);background:var(--bg-accent)}nav.toc-nav{flex:1;overflow-y:auto;padding:12px 10px}.toc-nav ul{list-style:none;padding-left:0;margin:0}.toc-group{margin-bottom:4px;border-radius:6px}.toc-group-header{display:flex;align-items:center;justify-content:space-between;border-radius:6px;transition:background-color 0.15s}.toc-group-header:hover{background-color:var(--bg-accent)}.toc-group-header a.nav-h1{flex:1;display:block;padding:7px 10px;color:var(--text-main);text-decoration:none;font-size:0.84rem;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.toc-toggle-icon{padding:6px 10px;cursor:pointer;color:var(--text-dim);display:flex;align-items:center;justify-content:center;font-size:0.7rem;user-select:none;transition:transform 0.2s ease,color 0.15s}.toc-toggle-icon:hover{color:var(--primary)}.toc-group.open .toc-toggle-icon{transform:rotate(90deg)}.toc-subgroup{display:none;padding-left:10px;margin-top:2px;margin-bottom:4px;border-left:2px solid var(--border);margin-left:12px}.toc-group.open .toc-subgroup{display:block}.toc-subgroup a{display:block;padding:5px 8px;color:var(--text-muted);text-decoration:none;font-size:0.8rem;border-radius:4px;transition:all 0.15s ease;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.toc-subgroup a:hover{color:var(--text-main);background-color:var(--bg-accent)}.toc-subgroup a.nav-h3{padding-left:16px;font-size:0.76rem;color:var(--text-dim)}.toc-nav a.active{color:var(--primary) !important;background-color:var(--primary-tint);font-weight:700}main.content{margin-left:var(--sidebar-width);flex:1;padding:36px 48px;max-width:1200px}header.doc-header{margin-bottom:36px;padding-bottom:20px;border-bottom:1px solid var(--border)}header.doc-header h1{font-size:2.1rem;font-weight:800;color:var(--text-heading);margin-bottom:0;letter-spacing:-0.02em}section{margin-bottom:52px;scroll-margin-top:30px}h2{font-size:1.45rem;font-weight:800;color:var(--text-heading);border-bottom:2px solid var(--primary);padding-bottom:8px;margin-bottom:22px;display:flex;align-items:center;gap:10px}h3{font-size:1.18rem;font-weight:700;color:var(--primary);margin:26px 0 14px 0;scroll-margin-top:30px}h4{font-size:1.0rem;font-weight:700;color:var(--accent-amber);margin:18px 0 10px 0;scroll-margin-top:30px}h5{font-size:0.93rem;font-weight:700;color:var(--text-main);margin:14px 0 6px 0;scroll-margin-top:30px}p,ul,ol{margin-bottom:12px;color:var(--text-body);font-size:0.92rem}ul,ol{padding-left:22px}li{margin-bottom:5px}.table-container{width:100%;overflow-x:auto;margin:16px 0 22px 0;background-color:var(--bg-card);border:1px solid var(--border);border-radius:8px;box-shadow:0 1px 3px rgba(0,0,0,0.05)}table{width:100%;border-collapse:collapse;font-size:0.87rem;text-align:left}th,td{padding:9px 12px;border-bottom:1px solid var(--border)}th{background-color:var(--table-th-bg);color:var(--primary);font-weight:700;white-space:nowrap}tr:last-child td{border-bottom:none}tr:hover td{background-color:var(--table-hover)}.text-center{text-align:center}.text-right{text-align:right}pre{background-color:var(--code-bg);border:1px solid var(--border);border-radius:8px;padding:14px 16px;overflow-x:auto;font-family:"Consolas","Courier New",monospace;font-size:0.84rem;color:var(--code-text);line-height:1.5;margin:14px 0}code{font-family:"Consolas",monospace;background-color:var(--inline-code-bg);padding:2px 5px;border-radius:4px;color:var(--code-text);font-size:0.88em}pre code{background-color:transparent;padding:0}.formula-card{background-color:var(--formula-bg);border:1px solid var(--border);border-left:4px solid var(--primary);border-radius:6px;padding:14px 18px;margin:14px 0 18px 0;box-shadow:0 1px 3px rgba(0,0,0,0.05)}.formula-title{font-size:0.93rem;font-weight:700;color:var(--text-heading);margin-bottom:6px}.formula-body{padding:8px 0;text-align:center;overflow-x:auto}.formula-desc{background-color:var(--formula-desc-bg);border:1px solid var(--border);border-radius:6px;padding:9px 12px;margin-top:8px;font-size:0.84rem}.formula-desc-item{margin-bottom:4px}.formula-desc-item:last-child{margin-bottom:0}.tag{font-weight:700;color:var(--accent-amber)}.tag.example{color:var(--accent-green)}.csv-top-bar{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;flex-wrap:wrap;gap:8px}.csv-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:12px;margin:14px 0 28px 0}.csv-card{background-color:var(--bg-card);border:1px solid var(--border);border-radius:8px;padding:14px 16px;display:flex;flex-direction:column;justify-content:space-between;gap:12px;transition:all 0.15s ease;box-shadow:0 1px 3px rgba(0,0,0,0.05)}.csv-card:hover{border-color:var(--primary);box-shadow:0 4px 12px rgba(0,0,0,0.08);transform:translateY(-2px)}.csv-card-header{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}.csv-card-title{font-size:0.9rem;font-weight:700;color:var(--text-heading)}.csv-card-sub{font-size:0.75rem;color:var(--text-muted);margin-top:3px}.csv-badge{font-size:0.7rem;padding:2px 6px;border-radius:4px;background-color:var(--primary-tint);color:var(--primary);font-weight:700;white-space:nowrap}.csv-card-actions{display:flex;gap:6px}.btn-csv{flex:1;padding:6px 10px;border-radius:5px;font-size:0.78rem;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:4px;transition:all 0.15s ease;border:1px solid var(--border);background:var(--bg-accent);color:var(--text-main);text-decoration:none}.btn-csv.primary{background:var(--primary);color:#0f172a;border-color:var(--primary)}.btn-csv.primary:hover{background:var(--primary-hover)}.btn-csv:hover:not(.primary){border-color:var(--primary);color:var(--primary)}.modal-overlay{display:none;position:fixed;top:0;left:0;width:100vw;height:100vh;background-color:var(--modal-overlay);z-index:1000;align-items:center;justify-content:center;padding:20px;backdrop-filter:blur(4px)}.modal-overlay.active{display:flex}.modal-container{background-color:var(--bg-card);border:1px solid var(--border);border-radius:10px;width:100%;max-width:1000px;max-height:85vh;display:flex;flex-direction:column;box-shadow:0 20px 25px -5px rgba(0,0,0,0.3),0 8px 10px -6px rgba(0,0,0,0.3);overflow:hidden}.modal-header{padding:16px 20px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;background-color:var(--sidebar-header-bg)}.modal-title{font-size:1.05rem;font-weight:700;color:var(--text-heading);display:flex;align-items:center;gap:8px}.modal-close-btn{background:transparent;border:none;color:var(--text-muted);font-size:1.3rem;cursor:pointer;padding:2px 8px;border-radius:4px}.modal-close-btn:hover{color:var(--text-main);background-color:var(--bg-accent)}.modal-toolbar{padding:10px 20px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;gap:12px;background-color:var(--bg-primary)}.modal-toolbar input{flex:1;padding:6px 10px;background-color:var(--bg-card);border:1px solid var(--border);border-radius:6px;color:var(--text-main);font-size:0.82rem;outline:none}.modal-body{flex:1;overflow:auto;padding:16px 20px}.modal-footer{padding:12px 20px;border-top:1px solid var(--border);display:flex;justify-content:flex-end;gap:8px;background-color:var(--sidebar-header-bg)}.toast{position:fixed;bottom:24px;right:24px;background-color:var(--bg-secondary);border:1px solid var(--primary);color:var(--text-main);padding:10px 18px;border-radius:8px;box-shadow:0 10px 15px -3px rgba(0,0,0,0.2);font-size:0.85rem;font-weight:600;display:flex;align-items:center;gap:8px;z-index:2000;opacity:0;transform:translateY(20px);transition:opacity 0.25s,transform 0.25s;pointer-events:none}.toast.show{opacity:1;transform:translateY(0)}.inline-csv-action{display:inline-flex;align-items:center;gap:6px;margin-left:8px}.btn-inline-csv{padding:2px 8px;border-radius:4px;font-size:0.72rem;font-weight:600;background:var(--bg-accent);border:1px solid var(--border);color:var(--text-main);cursor:pointer;text-decoration:none;transition:all 0.15s}.btn-inline-csv:hover{border-color:var(--primary);color:var(--primary)}::-webkit-scrollbar{width:7px;height:7px}::-webkit-scrollbar-track{background:var(--bg-primary)}::-webkit-scrollbar-thumb{background:var(--border);border-radius:4px}::-webkit-scrollbar-thumb:hover{background:var(--text-dim)}.state-diagram-box{background-color:var(--bg-card);border:1px solid var(--border);border-radius:10px;padding:20px;margin:16px 0 24px 0;box-shadow:0 2px 4px rgba(0,0,0,0.05)}.state-svg-wrapper{width:100%;overflow-x:auto;background-color:var(--bg-primary);border:1px solid var(--border);border-radius:8px;padding:16px 12px;margin-bottom:14px}.state-svg-wrapper svg{display:block;width:100%;min-width:860px;height:auto}.state-summary-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}.state-summary-card{background-color:var(--bg-primary);border:1px solid var(--border);border-radius:6px;padding:10px 12px;display:flex;flex-direction:column;gap:4px}.state-summary-title{font-size:0.82rem;font-weight:700;color:var(--text-heading);display:flex;align-items:center;gap:5px}.state-summary-desc{font-size:0.76rem;color:var(--text-muted);line-height:1.4}.compare-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(360px,1fr));gap:16px;margin:16px 0 24px 0}.compare-card{background-color:var(--bg-card);border:1px solid var(--border);border-radius:10px;padding:18px;box-shadow:0 2px 4px rgba(0,0,0,0.05)}.compare-card-title{font-size:1.0rem;font-weight:700;color:var(--text-heading);display:flex;align-items:center;gap:8px;margin-bottom:14px;padding-bottom:10px;border-bottom:1px solid var(--border)}.compare-item-box{background-color:var(--bg-primary);border:1px solid var(--border);border-radius:6px;padding:10px 12px;margin-bottom:8px}.compare-item-box:last-child{margin-bottom:0}.compare-item-title{font-size:0.82rem;font-weight:700;color:var(--primary);margin-bottom:3px}.compare-item-desc{font-size:0.8rem;color:var(--text-body);margin:0;line-height:1.45}.db-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:16px;margin:16px 0 24px 0}.db-card{background-color:var(--bg-card);border:1px solid var(--border);border-radius:8px;padding:16px}.db-card-title{font-size:0.92rem;font-weight:700;color:var(--text-heading);margin-bottom:12px;display:flex;align-items:center;gap:6px}.db-table-list{display:flex;flex-direction:column;gap:8px}.db-table-item{background-color:var(--bg-primary);border:1px solid var(--border);border-radius:6px;padding:8px 12px;display:flex;align-items:center;justify-content:space-between;gap:10px}.db-table-name{font-family:"Consolas",monospace;font-size:0.8rem;font-weight:700;color:var(--primary)}.db-table-desc{font-size:0.78rem;color:var(--text-muted);white-space:nowrap}.mockup-frame{background-color:var(--bg-card);border:1px solid var(--border);border-radius:12px;max-width:580px;margin:18px 0 24px 0;overflow:hidden;box-shadow:0 4px 6px -1px rgba(0,0,0,0.08)}.mockup-hud{background-color:var(--sidebar-header-bg);border-bottom:1px solid var(--border);padding:10px 16px;display:flex;align-items:center;justify-content:space-between;font-size:0.78rem;font-weight:700;color:var(--text-muted)}.mockup-hud-user{display:flex;align-items:center;gap:6px;color:var(--text-heading)}.mockup-hud-assets{display:flex;align-items:center;gap:10px}.mockup-viewport{background:linear-gradient(180deg,var(--bg-primary) 0%,var(--bg-secondary) 100%);padding:44px 20px;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px}.mockup-viewport-title{font-size:1.05rem;font-weight:800;color:var(--text-heading)}.mockup-viewport-sub{font-size:0.8rem;color:var(--text-muted)}.mockup-nav{background-color:var(--bg-secondary);border-top:1px solid var(--border);display:grid;grid-template-columns:repeat(5,1fr);padding:10px 0}.mockup-nav-item{text-align:center;font-size:0.75rem;font-weight:700;color:var(--text-muted);display:flex;flex-direction:column;align-items:center;gap:3px}.mockup-nav-item.active{color:var(--primary)}@media (max-width:900px){aside.sidebar{display:none}main.content{margin-left:0;padding:20px}}</style><script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script><script>document.addEventListener("DOMContentLoaded",function(){if(window.mermaid){const isLight=localStorage.getItem("rr_theme")==="light"||document.documentElement.getAttribute("data-theme")==="light";mermaid.initialize({startOnLoad:true,theme:isLight?"default":"dark",securityLevel:"loose"});}});</script></head><body><aside class="sidebar"><div class="sidebar-header"><div class="sidebar-title"><h2>🐓 ROOSTER RUMBLE</h2><p>통합 MVP 실무 기획 명세서 (v1.6.0)</p></div><button id="theme-toggle" class="theme-toggle-btn" onclick="toggleTheme()" title="화이트/다크 테마 전환"><span id="theme-icon">☀️</span><span id="theme-text">화이트</span></button></div><div class="sidebar-toolbar"><div class="sidebar-search"><input type="text" id="toc-filter" placeholder="목차 실시간 필터 검색..." onkeyup="filterTOC()"></div><div class="sidebar-actions"><button class="action-btn" onclick="expandAllTOC()">전체 펼치기</button><button class="action-btn" onclick="collapseAllTOC()">전체 접기</button></div></div><nav class="toc-nav"><ul id="toc-list"><li class="toc-group open" id="group-sec-1"><div class="toc-group-header"><a href="#sec-1" class="nav-h1" onclick="toggleGroupManual('group-sec-1')">1. 게임 개요 및 핵심 BM (Game Overview &amp; Core Loop)</a><span class="toc-toggle-icon" onclick="toggleGroupManual('group-sec-1')">▶</span></div><ul class="toc-subgroup"><li><a href="#11-프로젝트-핵심-요약-and-5대-수익화bm-모델" class="nav-h2">1.1 프로젝트 핵심 요약 &amp; 5대 수익화(BM) 모델</a></li><li><a href="#12-게임-컨셉-3대-모드-및-핵심-플레이-루프" class="nav-h2">1.2 게임 컨셉, 3대 모드 및 핵심 플레이 루프</a></li><li><a href="#13-모바일-버전-vs-온라인-버전-기능-및-서비스-전략-비교" class="nav-h2">1.3 모바일 버전 vs 온라인 버전 기능 및 서비스 전략 비교</a></li></ul></li>
 <li class="toc-group open" id="group-sec-2"><div class="toc-group-header"><a href="#sec-2" class="nav-h1" onclick="toggleGroupManual('group-sec-2')">2. [육성 모드] 럼블 팜 (Rumble Farm)</a><span class="toc-toggle-icon" onclick="toggleGroupManual('group-sec-2')">▶</span></div><ul class="toc-subgroup"><li><a href="#21-알-획득-방법-가차-65종-유저-거래소-출석광고-무료-수급" class="nav-h2">2.1 알 획득 방법 (가차 65종, 유저 거래소, 출석/광고 무료 수급)</a></li><li><a href="#22-알-부화-시스템-등급별-시간-터치-미니게임-1차-기본-스탯-초기-생성-분배식" class="nav-h2">2.2 알 부화 시스템 (등급별 시간, 터치 미니게임, 1차 기본 스탯 초기 생성 분배식)</a></li><li><a href="#23-닭-캐릭터-10대-상태-머신-및-피로도부상회복-규칙" class="nav-h2">2.3 닭 캐릭터 10대 상태 머신 및 피로도/부상/회복 규칙</a></li><li><a href="#24-훈련-시스템-종목별-소모대기시간-능력치-상승-및-2차-파생-연동-프로세스" class="nav-h2">2.4 훈련 시스템 (종목별 소모/대기시간, 능력치 상승 및 2차 파생 연동 프로세스)</a></li><li><a href="#25-2세대-교배-시스템-능력치잠재력-유전-공식-패시브외형-유전-인계-생애-5회-제약" class="nav-h2">2.5 2세대 교배 시스템 (능력치/잠재력 유전 공식, 패시브/외형 유전 인계, 생애 5회 제약)</a></li><li><a href="#26-칭호title-시스템-4대-등급-장착-효과-및-20종-마스터-명세" class="nav-h2">2.6 칭호(Title) 시스템 (4대 등급, 장착 효과 및 20종 마스터 명세)</a></li><li><a href="#27-일일주간-퀘스트-및-영구-누적-업적-시스템" class="nav-h2">2.7 일일/주간 퀘스트 및 영구 누적 업적 시스템</a></li></ul></li>
 <li class="toc-group open" id="group-sec-3"><div class="toc-group-header"><a href="#sec-3" class="nav-h1" onclick="toggleGroupManual('group-sec-3')">3. [경주 모드] 더비 레이스 (Derby Race)</a><span class="toc-toggle-icon" onclick="toggleGroupManual('group-sec-3')">▶</span></div><ul class="toc-subgroup"><li><a href="#31-24시간-경기-스케줄72회-및-6두-자동-매칭게이트-배정-알고리즘" class="nav-h2">3.1 24시간 경기 스케줄(72회) 및 6두 자동 매칭/게이트 배정 알고리즘</a></li><li><a href="#32-주행-스타일-6종-명세-주요-능력치-및-컨디션-5등급-연동-규칙" class="nav-h2">3.2 주행 스타일 6종 명세, 주요 능력치 및 컨디션 5등급 연동 규칙</a></li><li><a href="#33-온라인-전용-승자-베팅-종목-배당금-계산-규칙-및-베팅-uiux-조작-명세" class="nav-h2">3.3 [온라인 전용] 승자 베팅 종목, 배당금 계산 규칙 및 베팅 UI/UX 조작 명세</a></li><li><a href="#34-모바일-전용-경주-6단계-리그-승점rp-산정-승강급-룰-및-주간-랭킹-보상-체계" class="nav-h2">3.4 [모바일 전용] 경주 6단계 리그, 승점(RP) 산정, 승강급 룰 및 주간 랭킹 보상 체계</a></li><li><a href="#35-경주-결과-연산-공식-서버-상태-머신-및-클라이언트-시각-보간-명세" class="nav-h2">3.5 경주 결과 연산 공식, 서버 상태 머신 및 클라이언트 시각 보간 명세</a></li><li><a href="#36-더비-레이스-3d-모델모션카메라환경-변수-및-피니쉬-3단계-상용화-연출-규격" class="nav-h2">3.6 더비 레이스 3D 모델·모션·카메라·환경 변수 및 피니쉬 3단계 상용화 연출 규격</a></li></ul></li>
 <li class="toc-group open" id="group-sec-4"><div class="toc-group-header"><a href="#sec-4" class="nav-h1" onclick="toggleGroupManual('group-sec-4')">4. [격투 모드] 럼블 핏 (Rumble Pit)</a><span class="toc-toggle-icon" onclick="toggleGroupManual('group-sec-4')">▶</span></div><ul class="toc-subgroup"><li><a href="#41-24시간-대진표48회-및-1v1-자동-매칭코너-배정-알고리즘" class="nav-h2">4.1 24시간 대진표(48회) 및 1v1 자동 매칭/코너 배정 알고리즘</a></li><li><a href="#42-1대1-아레나-전투-기술-체계-4대-가위바위보-상성-및-실시간-비非-턴제-격돌clash-메커니즘" class="nav-h2">4.2 1대1 아레나 전투 기술 체계, 4대 가위바위보 상성 및 실시간 비(非) 턴제 격돌(Clash) 메커니즘</a></li><li><a href="#43-투지-버티기-확률-바닥-다운넉다운-vs-즉시-ko-판정-및-예외-처리" class="nav-h2">4.3 투지 버티기 확률, 바닥 다운(넉다운 vs 즉시 KO) 판정 및 예외 처리</a></li><li><a href="#44-온라인-전용-실시간-라이브-베팅-및-배당-변동-규칙-라이브-uxui-조작-명세" class="nav-h2">4.4 [온라인 전용] 실시간 라이브 베팅 및 배당 변동 규칙, 라이브 UX/UI 조작 명세</a></li><li><a href="#45-출전-파이트-머니-지급-및-베팅-수수료-정산-단일-연속-함수-모델" class="nav-h2">4.5 출전 파이트 머니 지급 및 베팅 수수료 정산 (단일 연속 함수 모델)</a></li><li><a href="#46-실전-1v1-격투-시뮬레이션-종합-예시-시나리오-match-walkthrough-scenario" class="nav-h2">4.6 실전 1v1 격투 시뮬레이션 종합 예시 시나리오 (Match Walkthrough Scenario)</a></li></ul></li>
 <li class="toc-group open" id="group-sec-5"><div class="toc-group-header"><a href="#sec-5" class="nav-h1" onclick="toggleGroupManual('group-sec-5')">5. 데이터 구조, DB 스키마 및 통신 API 규격</a><span class="toc-toggle-icon" onclick="toggleGroupManual('group-sec-5')">▶</span></div><ul class="toc-subgroup"><li><a href="#51-모드별-선수-능력치-구조-정의-및-1차-2차-파생-스탯-산출-공식" class="nav-h2">5.1 모드별 선수 능력치 구조 정의 및 1차 ➔ 2차 파생 스탯 산출 공식</a></li><li><a href="#52-선수-마스터-데이터-3개-모드육성-경주-격투-전용-선수-데이터-세트" class="nav-h2">5.2 [선수 마스터 데이터] 3개 모드(육성 / 경주 / 격투) 전용 선수 데이터 세트</a></li><li><a href="#53-모바일-db-7종-vs-온라인-db-5종-총-12대-테이블-논리-데이터-모델-명세" class="nav-h2">5.3 모바일 DB 7종 vs 온라인 DB 5종 (총 12대 테이블) 논리 데이터 모델 명세</a></li><li><a href="#54-클라이언트-서버-통신-rest-api-17종-및-실시간-websocket-이벤트-명세" class="nav-h2">5.4 클라이언트-서버 통신 REST API 17종 및 실시간 WebSocket 이벤트 명세</a></li></ul></li>
 <li class="toc-group open" id="group-sec-6"><div class="toc-group-header"><a href="#sec-6" class="nav-h1" onclick="toggleGroupManual('group-sec-6')">6. 화면 레이아웃 및 오류 처리</a><span class="toc-toggle-icon" onclick="toggleGroupManual('group-sec-6')">▶</span></div><ul class="toc-subgroup"><li><a href="#61-메인-화면-구성-로비-탭-네비게이션-및-베팅-슬립-계층-구조" class="nav-h2">6.1 메인 화면 구성, 로비 탭 네비게이션 및 베팅 슬립 계층 구조</a></li><li><a href="#62-팅김-잔액-부족-베팅-락-등-6대-예외-및-오류-처리-방법" class="nav-h2">6.2 팅김, 잔액 부족, 베팅 락 등 6대 예외 및 오류 처리 방법</a></li><li><a href="#63-전-모드-구성-요소비주얼-에셋-포함-확정-볼륨fix-기준선-요약표" class="nav-h2">6.3 전 모드 구성 요소(비주얼 에셋 포함) 확정 볼륨(Fix) 기준선 요약표</a></li></ul></li>
-<li class="toc-group open" id="group-sec-7"><div class="toc-group-header"><a href="#sec-7" class="nav-h1" onclick="toggleGroupManual('group-sec-7')">7. 사운드 및 연출 규격 (SFX / BGM)</a><span class="toc-toggle-icon" onclick="toggleGroupManual('group-sec-7')">▶</span></div><ul class="toc-subgroup"><li><a href="#71-사운드-시스템-연출-원칙-및-버스-아키텍처" class="nav-h2">7.1 사운드 시스템 연출 원칙 및 버스 아키텍처</a></li><li><a href="#72-배경음악-bgm-8종-연출-명세표" class="nav-h2">7.2 배경음악 (BGM) 8종 연출 명세표</a></li><li><a href="#73-공통-ui-and-재화-효과음-sfx-ui-12종-명세표" class="nav-h2">7.3 공통 UI &amp; 재화 효과음 (SFX-UI) 12종 명세표</a></li><li><a href="#74-육성-모드-럼블-팜-전용-효과음-sfx-farm-10종-명세표" class="nav-h2">7.4 [육성 모드] 럼블 팜 전용 효과음 (SFX-Farm) 10종 명세표</a></li><li><a href="#75-경주-모드-더비-레이스-전용-효과음-sfx-derby-10종-명세표" class="nav-h2">7.5 [경주 모드] 더비 레이스 전용 효과음 (SFX-Derby) 10종 명세표</a></li><li><a href="#76-격투-모드-럼블-핏-전용-효과음-sfx-pit-16종-명세표" class="nav-h2">7.6 [격투 모드] 럼블 핏 전용 효과음 (SFX-Pit) 16종 명세표</a></li><li><a href="#77-클라이언트-사운드-이벤트-매핑-및-우선순위-테이블" class="nav-h2">7.7 클라이언트 사운드 이벤트 매핑 및 우선순위 테이블</a></li><li><a href="#78-상황-반응형-아나운서-보이스-및-격투-라운드-콜-보이스-연출-규격" class="nav-h2">7.8 상황 반응형 아나운서 보이스 및 격투 라운드 콜 보이스 연출 규격</a></li></ul></li></ul></nav></aside><main class="content"><header class="doc-header"><div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px;"><h1>🐓 ROOSTER RUMBLE: 통합 MVP 세부 기획 구성안</h1><span style="display: inline-block; padding: 4px 12px; font-size: 0.85rem; font-weight: 700; color: var(--primary); background: var(--primary-tint); border: 1px solid var(--primary); border-radius: 6px;">문서 버전: v1.5.0</span></div></header>
+<li class="toc-group open" id="group-sec-7"><div class="toc-group-header"><a href="#sec-7" class="nav-h1" onclick="toggleGroupManual('group-sec-7')">7. 사운드 및 연출 규격 (SFX / BGM)</a><span class="toc-toggle-icon" onclick="toggleGroupManual('group-sec-7')">▶</span></div><ul class="toc-subgroup"><li><a href="#71-사운드-시스템-연출-원칙-및-버스-아키텍처" class="nav-h2">7.1 사운드 시스템 연출 원칙 및 버스 아키텍처</a></li><li><a href="#72-배경음악-bgm-8종-연출-명세표" class="nav-h2">7.2 배경음악 (BGM) 8종 연출 명세표</a></li><li><a href="#73-공통-ui-and-재화-효과음-sfx-ui-12종-명세표" class="nav-h2">7.3 공통 UI &amp; 재화 효과음 (SFX-UI) 12종 명세표</a></li><li><a href="#74-육성-모드-럼블-팜-전용-효과음-sfx-farm-10종-명세표" class="nav-h2">7.4 [육성 모드] 럼블 팜 전용 효과음 (SFX-Farm) 10종 명세표</a></li><li><a href="#75-경주-모드-더비-레이스-전용-효과음-sfx-derby-10종-명세표" class="nav-h2">7.5 [경주 모드] 더비 레이스 전용 효과음 (SFX-Derby) 10종 명세표</a></li><li><a href="#76-격투-모드-럼블-핏-전용-효과음-sfx-pit-16종-명세표" class="nav-h2">7.6 [격투 모드] 럼블 핏 전용 효과음 (SFX-Pit) 16종 명세표</a></li><li><a href="#77-클라이언트-사운드-이벤트-매핑-및-우선순위-테이블" class="nav-h2">7.7 클라이언트 사운드 이벤트 매핑 및 우선순위 테이블</a></li><li><a href="#78-상황-반응형-아나운서-보이스-및-격투-라운드-콜-보이스-연출-규격" class="nav-h2">7.8 상황 반응형 아나운서 보이스 및 격투 라운드 콜 보이스 연출 규격</a></li></ul></li></ul></nav></aside><main class="content"><header class="doc-header"><div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px;"><h1>🐓 ROOSTER RUMBLE: 통합 MVP 세부 기획 구성안</h1><span style="display: inline-block; padding: 4px 12px; font-size: 0.85rem; font-weight: 700; color: var(--primary); background: var(--primary-tint); border: 1px solid var(--primary); border-radius: 6px;">문서 버전: v1.6.0</span></div></header>
 <!-- 문서 개정 이력 -->
 <section id="sec-revision" style="margin-bottom: 28px;">
 <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; flex-wrap: wrap; gap: 6px;">
@@ -20,6 +20,7 @@
 <tr><td style="text-align: center;"><strong>v1.3.0</strong></td><td style="text-align: center;">2026-10-16</td><td><strong>[경주·격투 상용화 개선 요소, 3D 에셋 볼륨 기준선 및 전 모드 수치 정합화]</strong><br>1. 수치 정합: 알 거래소 수수료 8%, 경기 출전 피로도 +25, 8종 훈련, 미국 VIP 라운지 분리<br>2. 3.6절 신설: 주행 6종 3D 베이스 메쉬 분기, 게이트 번호 인디케이터, 속도감 +30%, 피니쉬 3단계, 카메라 워킹 3종, 환경 변수 3종<br>3. 4장·6장·7장: 5종 격투 체형 및 텍스처 300종 로드맵, 크리티컬 렌즈 혈흔(0.8초), BGM 8종 완비, 상황 반응형 아나운서 보이스(25종+)</td><td>• <a href="#36-더비-레이스-3d-모델모션카메라환경-변수-및-피니쉬-3단계-상용화-연출-규격" style="color: var(--primary); text-decoration: underline; font-weight: 600;">3.6절 경주 상용화 연출</a><br>• <a href="#63-전-모드-구성-요소비주얼-에셋-포함-확정-볼륨fix-기준선-요약표" style="color: var(--primary); text-decoration: underline; font-weight: 600;">6.3절 확정 볼륨 요약표</a><br>• <a href="#78-상황-반응형-아나운서-보이스-및-격투-라운드-콜-보이스-연출-규격" style="color: var(--primary); text-decoration: underline; font-weight: 600;">7.8절 아나운서 및 콜 보이스</a></td></tr>
 <tr><td style="text-align: center;"><strong>v1.4.0</strong></td><td style="text-align: center;">2026-11-10</td><td><strong>[격투 특수 액션 2종·4대 상성 및 다운/KO 분리, 단일 리그 외형 파츠 최적화, 4대 CSV 파이프라인 및 아나운서 연결 대사표 완비]</strong><br>1. <strong>격투 다운/KO 분리 및 신규 액션 2종 반영</strong>: 피격 넉다운(15번 다운 ➔ 2초 후 기상 재대치) vs 체력 0 다운(13번 다운 ➔ 즉시 KO) 분리, <code>[특공] 머리 잡아 바닥 찍기 (F33)</code> 및 <code>[특방] 머리 풀고 반격하기 (F34)</code> 추가, 4대 순환 상성(타격➔가드➔잡기➔반격) 확립<br>2. <strong>3D 캐릭터 모델링 최적화</strong>: 리깅 결함(날개 찢김) 방지를 위한 '단일 기본 리그 + 3단계 외형 파츠(볏/깃털/발톱)' 일원화<br>3. <strong>데이터 주도형 4대 연출 CSV 파이프라인 공식화</strong>: <code>cue_table_v6.csv</code>, <code>camera_frames_v3.csv</code>, <code>shake_presets_v3.csv</code>, <code>fx_names_v5.csv</code> 연동<br>4. <strong>더비 레이스 AI 아나운서 연결 호흡(Connect & Split) 파이프라인</strong> 및 영문 마스터 스크립트 수록</td><td>• <a href="#36-더비-레이스-3d-모델모션카메라환경-변수-및-피니쉬-3단계-상용화-연출-규격" style="color: var(--primary); text-decoration: underline; font-weight: 600;">3.6절 경주 연출 및 CSV 규격</a><br>• <a href="#42-1대1-아레나-전투-기술-체계-4대-가위바위보-상성-및-실시간-비非-턴제-격돌clash-메커니즘" style="color: var(--primary); text-decoration: underline; font-weight: 600;">4.2절 특수 액션·4대 상성</a><br>• <a href="#43-투지-버티기-확률-바닥-다운넉다운-vs-즉시-ko-판정-및-예외-처리" style="color: var(--primary); text-decoration: underline; font-weight: 600;">4.3절 다운/즉시 KO 분리</a><br>• <a href="#63-전-모드-구성-요소비주얼-에셋-포함-확정-볼륨fix-기준선-요약표" style="color: var(--primary); text-decoration: underline; font-weight: 600;">6.3절 확정 볼륨 요약표</a><br>• <a href="#78-상황-반응형-아나운서-보이스-및-격투-라운드-콜-보이스-연출-규격" style="color: var(--primary); text-decoration: underline; font-weight: 600;">7.8절 아나운서 연결 대사표</a></td></tr>
 <tr><td style="text-align: center;"><strong>v1.5.0</strong></td><td style="text-align: center;">2026-11-24</td><td><strong>[미국 VIP 라운지 럼블 팜 4대 기능 반영 및 전 문서 단일 기준선 동기화]</strong><br>1. <strong>VIP 라운지 럼블 팜 4대 기능 반영(1장·2장·5장·6장)</strong>: 알 유료 획득(유료 35종/10연 천장), 유료 교배, 유/무료 성장, 유/무료 회복 탑재 및 모바일 전용 항목(무료 알/광고/거래소/퀘스트·업적·칭호·리그) 분리<br>2. <strong>단일 수치 기준선 통합</strong>: 알 거래소 수수료 8%(<code>[큰손]</code> 7%), 알 65종 4등급 가중치(70%/20%/8%/2%), 8종 훈련·2차 스탯, 9대 전투 기술(<code>F33/F34</code>)·다운/KO 분리 완전 반영<br>3. <strong>3대 독립 DB 및 팜 API 동기화</strong>: <code>VIP Lounge Local DB</code> 100% 독립 분리, 팜 DB 테이블 4종 및 <code>/api/v1/farm/*</code>·<code>farm:*</code>·SFX-Farm 10종/BGM 3곡 정합</td><td>• <a href="#13-모바일-버전-vs-온라인-버전-기능-및-서비스-전략-비교" style="color: var(--primary); text-decoration: underline; font-weight: 600;">1.3절 VIP 4대 범위</a><br>• <a href="#sec-2" style="color: var(--primary); text-decoration: underline; font-weight: 600;">2장 럼블 팜 전면</a><br>• <a href="#sec-5" style="color: var(--primary); text-decoration: underline; font-weight: 600;">5장 DB·API·수식</a></td></tr>
+<tr><td style="text-align: center;"><strong>v1.6.0</strong></td><td style="text-align: center;">2026-12-01</td><td><strong>[VIP 라운지 단일 게임 포인트(<code>Points</code>/<code>Cashable</code>)·내부 환전 및 럼블 팜 3D·표준 단가 동기화]</strong><br>1. <strong>VIP 단일 재화 규격 확정 (§1.1, §1.3, §5.4, §6.1)</strong>: 미국 센트 단위(<code>1 Point = $0.01</code>) 단일 게임 포인트 도입(<code>Points</code> 충전·베팅·구매 전용 / <code>Cashable</code> 베팅 적중 수익·출금 전용), 전 모드 상단 HUD 내 <strong><code>Cashable ➔ Points</code> 단방향 내부 환전</strong> 필수 탑재 및 모바일 전용 재화(<code>Gold/Gem/사료</code>) VIP 제외<br>2. <strong>VIP 럼블 팜 4대 표준 단가·0원 무료 정책 (§1.3, §2.1~2.5)</strong>: 가차(<code>100P/1,000P</code>), 즉시부화(<code>50P</code>), 슬롯확장(<code>500P</code>), 급속훈련(<code>50~100P</code>), 스파(<code>100P</code>), 교배(<code>300P</code>)·해제(<code>100P</code>) 확정 및 VIP 일반 훈련·영양 사료(일 3회) 재화 소모 0원 처리<br>3. <strong>보안·공정성 규격 보강</strong>: 베팅 수익만 <code>Cashable</code> 적립, CSV 2단계 티어 추첨(<code>20:8:2</code> ➔ 균등), 스파 만땅 중복결제 차단, 제외 기능 <code>403</code> 차단 및 럼블 팜 <code>v1.7.0</code> 연동</td><td>• <a href="#13-모바일-버전-vs-온라인-버전-기능-및-서비스-전략-비교" style="color: var(--primary); text-decoration: underline; font-weight: 600;">1.3절 Points/Cashable</a><br>• <a href="#21-알-획득-방법-가차-65종-유저-거래소-출석광고-무료-수급" style="color: var(--primary); text-decoration: underline; font-weight: 600;">2.1~2.5절 VIP 단가</a><br>• <a href="#54-클라이언트-서버-통신-rest-api-17종-및-실시간-websocket-이벤트-명세" style="color: var(--primary); text-decoration: underline; font-weight: 600;">5.4절 내부 환전 API</a></td></tr>
 </tbody>
 </table></div>
 </section>
@@ -35,7 +36,7 @@
 <li><strong>플랫폼별 특징</strong>:</li>
 <li><strong>모바일 앱</strong>: 육성 풀버전 플레이, 알 거래소(8%), 퀘스트/업적/칭호 20종, 6단계 리그 경주 출전, 보상형 광고 3종 위주 구성</li>
 <li><strong>온라인 웹</strong>: 실시간 경기 관람, 승자 예측 베팅(사전/실시간 라이브), 배당금 및 수수료 정산 위주 구성</li>
-<li><strong>미국 오프라인 VIP 라운지</strong>: 매장 대형 전광판(16:9) 실시간 경기 관전, 좌석 개인 태블릿 베팅 및 <strong>럼블 팜 4대 육성 기능(알 유료 획득, 유료 교배, 유/무료 성장, 유/무료 회복)</strong> 동시 제공, 현장 키오스크 크레딧 충전/정산 전용 독립 구성</li>
+<li><strong>미국 오프라인 VIP 라운지</strong>: 매장 대형 전광판(16:9) 실시간 경기 관전, 좌석 개인 태블릿 베팅 및 <strong>럼블 팜 4대 육성 기능(알 유료 획득, 유료 교배, 유/무료 성장, 유/무료 회복)</strong> 동시 제공, <strong>미국 센트 단위(<code>1P=$0.01</code>) 단일 포인트(<code>Points</code> 결제·베팅 / <code>Cashable</code> 베팅 수익·출금) 및 전 모드 내부 환전(<code>Cashable ➔ Points</code>)</strong> 전용 독립 구성</li>
 </ul>
 <h4>■ 5대 수익 모델 (BM) 요약표</h4>
 <div class="table-container"><table>
@@ -53,14 +54,14 @@
 <td style="text-align: left;"><strong>① 유료 알 뽑기</strong></td>
 <td style="text-align: center;">모바일 / 온라인 / VIP</td>
 <td style="text-align: left;">높은 잠재력(46~100) 유료 알 35종 뽑기</td>
-<td style="text-align: left;">30~300 Gem 또는 VIP 크레딧 유료 결제 (10연속 뽑기 시 전설 알 확정)</td>
+<td style="text-align: left;">모바일 <code>30~300 Gem</code> · <strong>VIP <code>100P($1)</code> / 10연 <code>1,000P($10)</code></strong>(<code>Points</code> 전용, 전설 천장 확정)</td>
 <td style="text-align: center;">유료 상품</td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong>② 유료 스파 · 유료 성장/교배</strong></td>
 <td style="text-align: center;">모바일 / 온라인 / VIP</td>
 <td style="text-align: left;">즉시 부화(0초), 급속 훈련, 유료 2세대 교배, 프리미엄 스파 완충/완치</td>
-<td style="text-align: left;">Gem / 5,000 Gold / VIP 크레딧 소모</td>
+<td style="text-align: left;">모바일 <code>Gem/Gold</code> · <strong>VIP <code>Points</code> 전용</strong>(부화 <code>50P</code>, 훈련 <code>50~100P</code>, 스파 <code>100P</code>, 교배 <code>300P</code>)</td>
 <td style="text-align: center;">유료 육성/케어</td>
 </tr>
 <tr>
@@ -74,7 +75,7 @@
 <td style="text-align: left;"><strong>④ 베팅 수수료</strong></td>
 <td style="text-align: center;">온라인 / VIP 전용</td>
 <td style="text-align: left;">경주 및 격투 경기 승자 예측 베팅</td>
-<td style="text-align: left;">배당금 정산 시 <strong>8% ~ 10%</strong> 수수료 차감 (격투 8%, 경주 10%)</td>
+<td style="text-align: left;">배당금 정산 시 <strong>8% ~ 10%</strong> 수수료 차감 (격투 8%, 경주 10%; VIP 적중금 <code>Cashable</code> 지급)</td>
 <td style="text-align: center;">베팅 수수료</td>
 </tr>
 <tr>
@@ -88,8 +89,12 @@
 </table></div>
 <h4>■ 게임 내 재화 획득 및 소모 구조</h4>
 <ul>
-<li><strong>재화 획득 (유입)</strong>: 출석 및 광고 보상(모바일), 경기 우승 상금(Gold), 격투 대전료(Credit), VIP 키오스크 크레딧 충전</li>
-<li><strong>재화 소모 (유출)</strong>: 유료 알 뽑기(30~300 Gem/크레딧), 유료 즉시 부화·급속 훈련, 유료 교배(VIP 크레딧 또는 토큰+5,000 Gold), 일반 훈련(1,000~1,500 Gold + 사료), 스파 이용료(50 Gem / 5,000 Gold / VIP 크레딧), 베팅 및 거래 수수료(8~10%)</li>
+<li><strong>모바일/온라인 재화 획득·소모</strong>: 출석/광고·우승 상금(Gold)·대전료 유입 ➔ 유료 알(<code>30~300 Gem</code>), 스파(<code>50 Gem / 5,000 Gold</code>), 훈련(사료+Gold), 교배 소모</li>
+<li><strong>VIP 라운지 단일 포인트 체계 (<code>1 Point = $0.01</code>, 미국 센트 단위)</strong>:<ul>
+<li><strong><code>Points</code> (충전·전환 포인트)</strong>: 현장 키오스크 충전 또는 <strong>내부 환전(<code>Cashable ➔ Points</code>, 1:1 단방향)</strong>으로만 유입. 경주·격투 베팅 및 농장 4대 유료 결제(<code>100P~1,000P</code>) 전용(출금 불가)</li>
+<li><strong><code>Cashable</code> (출금 가능 포인트)</strong>: 오직 경주·격투 베팅 적중 정산금만 적립되며 키오스크 출금 가능한 유일한 포인트(직접 베팅·구매 불가, 역방향 <code>Points ➔ Cashable</code> 서버 원천 차단)</li>
+<li><strong>VIP 무료 기능 0원 처리</strong>: 일반 8종 훈련 및 영양 사료 급여(일 3회)는 <code>Gold/사료</code> 재화 없이 무료 진행 (<code>Gold/Gem/사료</code> VIP 제외)</li>
+</ul></li>
 <li><strong>파산 방지 지원</strong>: 보유 골드가 100 Gold 미만으로 떨어질 경우 광고 시청 무료 충전(1,000 Gold) 제공 (모바일 전용)</li>
 </ul>
 <h3 id="12-게임-컨셉-3대-모드-및-핵심-플레이-루프">1.2 게임 컨셉, 3대 모드 및 핵심 플레이 루프</h3>
@@ -121,13 +126,13 @@
 <td style="text-align: left;"><strong>계정 및 자산</strong></td>
 <td style="text-align: left;">모바일 유저 계정, Gold, Gem, 사료, 알 캡슐</td>
 <td style="text-align: left;">온라인 유저 계정, 베팅 코인, 파이트 머니 정산금</td>
-<td style="text-align: left;">매장 전용 로컬 멤버십 카드/QR 계정, VIP 라운지 전용 크레딧(Credit), Gold, 사료</td>
+<td style="text-align: left;">매장 전용 로컬 멤버십 카드/QR 계정, <strong>단일 센트 포인트(<code>1P=$0.01</code>: <code>Points</code>[충전·베팅·구매] / <code>Cashable</code>[베팅수익·출금] + 전 모드 내부 환전)</strong> (<code>Gold/Gem/사료</code> 제외)</td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong>육성 및 케어</strong></td>
 <td style="text-align: left;">3스탬프 무료 알 + 유료 가차 35종, 부화·훈련·교배·스파·퀘스트/업적/칭호 풀지원</td>
 <td style="text-align: left;">무료 닭장 휴식 vs 유료 프리미엄 스파 온천 케어</td>
-<td style="text-align: left;"><strong>럼블 팜 4대 기능 동시 제공</strong>: ① <strong>알 유료 획득</strong>(유료 35종 가차), ② <strong>유료 교배</strong>(크레딧 2세대 교배), ③ <strong>유/무료 성장</strong>(대기·미니게임·일반 훈련 vs 0초 즉시 부화·급속 훈련), ④ <strong>유/무료 회복</strong>(닭장·사료 vs 프리미엄 스파)</td>
+<td style="text-align: left;"><strong>럼블 팜 4대 기능 동시 제공</strong>: ① <strong>알 유료 획득</strong>(<code>100P/1,000P</code> 35종 가차), ② <strong>유료 교배</strong>(<code>300P</code>+해제 <code>100P</code>), ③ <strong>유/무료 성장</strong>(일반 대기·미니게임·일반 훈련 <code>0P</code> vs 즉시부화 <code>50P</code>·급속훈련 <code>50~100P</code>·슬롯 <code>500P</code>), ④ <strong>유/무료 회복</strong>(닭장·사료 일 3회 <code>0P</code> vs 스파 <code>100P</code>)</td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong>경기 시스템</strong></td>
@@ -139,13 +144,13 @@
 <td style="text-align: left;"><strong>베팅 시스템</strong></td>
 <td style="text-align: left;">미지원 (순수 경기 출전 및 리그 상금 수령)</td>
 <td style="text-align: left;">6두 승자 예측(단승/복승) 및 1v1 실시간 라이브 베팅</td>
-<td style="text-align: left;">좌석 가로형(Landscape) 태블릿 원터치 베팅 및 현장 키오스크 바우처 정산</td>
+<td style="text-align: left;">좌석 가로형(Landscape) 태블릿 <strong><code>Points</code> 베팅 ➔ <code>Cashable</code> 적중 정산 ➔ <code>Cashable ➔ Points</code> 내부 환전</strong> 및 현장 키오스크 출금</td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong>수익 모델 (BM)</strong></td>
 <td style="text-align: left;">유료 알 뽑기, 유료 스파·성장, 거래소(8%), 보상형 광고 3종</td>
 <td style="text-align: left;">경기 베팅 수수료(8~10%), 유료 스파 이용료</td>
-<td style="text-align: left;">현장 크레딧 충전, <strong>알 유료 획득(35종)·유료 교배·유료 성장(즉시부화/급속훈련)·유료 회복(스파)</strong>, 현장 베팅 수수료(8~10%)</td>
+<td style="text-align: left;">현장 <code>Points</code> 충전, <strong>알 유료 획득(<code>100P</code>)·유료 교배(<code>300P</code>)·유료 성장(<code>50~500P</code>)·유료 회복(<code>100P</code>)</strong>, 현장 베팅 수수료(8~10%)</td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong>알/선수 거래</strong></td>
@@ -157,7 +162,7 @@
 <td style="text-align: left;"><strong>메타 / 광고</strong></td>
 <td style="text-align: left;">일일 5·주간 4 퀘스트, 영구 업적 8종, 칭호 20종, 광고 3종 지원</td>
 <td style="text-align: left;">미지원</td>
-<td style="text-align: left;"><strong>미지원</strong> (무료 3스탬프 알, 보상형 광고 3종, 퀘스트·업적·칭호, 모바일 6단계 리그 전면 제외)</td>
+<td style="text-align: left;"><strong>미지원</strong> (<code>Gold/Gem/사료</code>, 무료 3스탬프 알, 광고 3종, 퀘스트·업적·칭호, 모바일 6단계 리그 전면 제외)</td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong>데이터베이스</strong></td>
@@ -169,14 +174,18 @@
 </table></div>
 <h4>■ 미국 오프라인 VIP 라운지(Offline VIP Lounge) 전용 운영 원칙</h4>
 <ul>
-<li><strong>온·오프라인 계정 및 재화 100% 분리 원칙</strong>: 미국 현지 법규 준수 및 아케이드 엔터테인먼트 매장 운영 최적화를 위해 온라인/모바일 계정·재화·선수와 오프라인 VIP 라운지 로컬 계정·크레딧·선수는 상호 이전이나 연동 없이 100% 독립 분리 운영</li>
+<li><strong>온·오프라인 계정 및 재화 100% 분리 원칙</strong>: 미국 현지 법규 준수 및 아케이드 엔터테인먼트 매장 운영 최적화를 위해 온라인/모바일 계정·재화·선수와 오프라인 VIP 라운지 로컬 계정·포인트(<code>Points</code>/<code>Cashable</code>)·선수는 상호 이전이나 연동 없이 100% 독립 분리 운영</li>
+<li><strong>단일 게임 포인트(<code>Points</code>/<code>Cashable</code>) 및 전 모드 내부 환전 원칙</strong>:<ul>
+<li>미국 센트 단위(<code>1 Point = $0.01</code>, <code>100P = $1.00</code>) 기준 <strong><code>Points</code></strong>(키오스크 충전·내부환전 유입 / 베팅·구매 전용, 출금 불가)와 <strong><code>Cashable</code></strong>(베팅 적중 수익 전용 / 키오스크 출금 전용, 직접 결제 불가) 이중 지갑 구조 운용 (<code>Gold/Gem/사료</code> 전면 제외)</li>
+<li><strong>내부 환전 시스템 (<code>Cashable ➔ Points</code>)</strong>: 경주·격투·농장 <strong>전 게임 모드 상단 HUD</strong>에 상시 탑재되어 1:1 센트 단방향 전환 제공 (역방향 <code>Points ➔ Cashable</code> 서버 원천 차단; 마주 출전 보상은 비출금 <code>Points</code> 귀속 또는 미지급)</li>
+</ul></li>
 <li><strong>VIP 라운지 럼블 팜 4대 서비스 범위 한정 원칙</strong>:</li>
-<li><strong>반영 항목 (4대 기능)</strong>: ① <strong>알 유료 획득</strong>(유료 알 35종 가차/10연 천장), ② <strong>유료 교배</strong>(VIP 크레딧 전용 2세대 교배), ③ <strong>유/무료 성장</strong>(무료 일반 대기·10초 미니게임·일반 8종 훈련 vs 유료 0초 즉시 부화·급속 훈련), ④ <strong>유/무료 회복</strong>(무료 닭장 휴식·영양 사료 급여 vs 유료 프리미엄 스파 완충/완치)</li>
-<li><strong>미반영 항목 (모바일 전용)</strong>: 출석/광고 3스탬프 무료 알, 보상형 광고 3종, 유저 알 거래소(8%) 및 현장 경매/분양, 일일 5·주간 4 퀘스트, 영구 업적 8종, 칭호 20종, 모바일 6단계 리그</li>
+<li><strong>반영 항목 (4대 기능)</strong>: ① <strong>알 유료 획득</strong>(<code>100P</code> / 10연 <code>1,000P</code>, 직구 <code>100P/300P</code>), ② <strong>유료 교배</strong>(<code>300P</code> + 쿨다운 해제 <code>100P</code>), ③ <strong>유/무료 성장</strong>(일반 대기·미니게임·일반 8종 훈련 <code>0P</code> vs 즉시부화 <code>50P</code>·급속훈련 <code>50~100P</code>·슬롯확장 <code>500P</code>), ④ <strong>유/무료 회복</strong>(닭장 <code>-10/h</code>·영양 사료 일 3회 <code>0P</code> vs 프리미엄 스파 <code>100P</code>, 만땅 중복결제 차단)</li>
+<li><strong>미반영 항목 (모바일 전용)</strong>: <code>Gold/Gem/사료</code>, 출석/광고 3스탬프 무료 알, 보상형 광고 3종, 유저 알 거래소(8%) 및 경매/분양, 일일 5·주간 4 퀘스트, 영구 업적 8종, 칭호 20종, 모바일 6단계 리그 (<code>API 403</code> 원천 차단)</li>
 <li><strong>3대 하드웨어 디스플레이 분기 체계</strong>:</li>
 <li><strong>매장 대형 전광판 (16:9 Wall Screen, 2화면)</strong>: 6두 경주 및 1v1 격투 라이브 중계 뷰포트 + 실시간 배당률/우승자 전광판 전용 화면</li>
-<li><strong>좌석 개인용 태블릿 (Landscape Tablet, 4화면)</strong>: 럼블 팜 4대 기능(유료 알 가차·유/무료 부화 및 훈련·유/무료 회복·유료 교배) + 퀵 베팅 슬립 통합 가로 UI 화면</li>
-<li><strong>현장 입출금 키오스크 (Touch Kiosk, 2화면)</strong>: 멤버십 QR 로그인, 크레딧 충전 및 정산 영수증/바우처 티켓 발권 전용 화면</li>
+<li><strong>좌석 개인용 태블릿 (Landscape Tablet, 4화면)</strong>: 럼블 팜 4대 기능 + 퀵 베팅 슬립 + <strong><code>Points</code>/<code>Cashable</code> 내부 환전 HUD</strong> 통합 가로 UI 화면</li>
+<li><strong>현장 입출금 키오스크 (Touch Kiosk, 2화면)</strong>: 멤버십 QR 로그인, <code>Points</code> 충전 및 <code>Cashable</code> 출금 정산 영수증/바우처 티켓 발권 전용 화면</li>
 </ul>
 <hr />
 </section>
@@ -259,7 +268,7 @@
 <td style="text-align: center;">20종 (<code>EGG-PAID1-001~020</code>)</td>
 <td style="text-align: center;"><strong>20.0%</strong></td>
 <td style="text-align: center;"><strong>66.7%</strong></td>
-<td style="text-align: left;">30 Gem / 3,000 Gold <em>(VIP 크레딧)</em></td>
+<td style="text-align: left;">모바일 <code>30 Gem / 3,000G</code> · <strong>VIP <code>100P($1)</code></strong></td>
 <td style="text-align: center;">1시간 (3,600초)</td>
 <td style="text-align: center;">46 ~ 60</td>
 </tr>
@@ -268,7 +277,7 @@
 <td style="text-align: center;">10종 (<code>EGG-PAID2-001~010</code>)</td>
 <td style="text-align: center;"><strong>8.0%</strong></td>
 <td style="text-align: center;"><strong>26.7%</strong></td>
-<td style="text-align: left;">100 Gem / 10,000 Gold <em>(VIP 크레딧)</em></td>
+<td style="text-align: left;">모바일 <code>100 Gem / 10,000G</code> · <strong>VIP 가차 <code>100P</code> / 직구 <code>300P</code></strong></td>
 <td style="text-align: center;">4시간 (14,400초)</td>
 <td style="text-align: center;">61 ~ 80</td>
 </tr>
@@ -277,14 +286,14 @@
 <td style="text-align: center;">5종 (<code>EGG-PAID3-001~005</code>)</td>
 <td style="text-align: center;"><strong>2.0%</strong></td>
 <td style="text-align: center;"><strong>6.6%</strong></td>
-<td style="text-align: left;">300 Gem <em>(VIP 크레딧, 10연 천장 확정)</em></td>
+<td style="text-align: left;">모바일 <code>300 Gem</code> · <strong>VIP 가차 <code>100P</code> (10연 <code>1,000P</code> 천장)</strong></td>
 <td style="text-align: center;">12시간 (43,200초)</td>
 <td style="text-align: center;">81 ~ 100</td>
 </tr>
 </tbody>
 </table></div>
 <ul>
-<li><strong>가차 천장 (Pity System)</strong>: 유료 뽑기 10회차 도달 시 유료 3단계(전설 알) 1개 확정 지급 (모바일·VIP 공통)</li>
+<li><strong>가차 천장 (Pity System)</strong>: 유료 가차 뽑기 10회차 도달 시 유료 3단계(전설 알) 1개 확정 지급 (모바일·VIP 공통, 직접구매는 천장 미포함; 서버 RNG는 <strong>CSV 2단계 티어 추첨 <code>20:8:2 ➔ 티어 내 균등</code></strong> 준수)</li>
 <li><strong>신규 알 추가 규칙</strong>: 신규 알 추가 시 <code>EGG-[TIER_CODE]-[INDEX:03d]</code> 식별 체계 기반 확장 지원</li>
 </ul>
 <h4>2.1.4 연동 마스터 데이터 및 CSV 파일</h4>
@@ -318,7 +327,7 @@
 <td style="text-align: center;"><strong>교배 혈통 (Heritage)</strong></td>
 <td style="text-align: left;">2세대 유전 교배 <em>(VIP 유료 교배 전용)</em></td>
 <td style="text-align: center;">교배 조합</td>
-<td style="text-align: center;">VIP 유료 크레딧 / 토큰+5,000G</td>
+<td style="text-align: center;">모바일 토큰+5,000G / <strong>VIP <code>300P</code></strong></td>
 <td style="text-align: center;">2시간 (7,200초)</td>
 <td style="text-align: center;">부모 상한 +5%</td>
 </tr>
@@ -326,7 +335,7 @@
 <td style="text-align: center;"><strong>유료 1단계 (Superior)</strong></td>
 <td style="text-align: left;">유료 가차 뽑기 (모바일·VIP)</td>
 <td style="text-align: center;">20종 (<code>EGG-PAID1-001~020</code>)</td>
-<td style="text-align: center;">30 Gem / 3,000G <em>(VIP 크레딧)</em></td>
+<td style="text-align: center;">모바일 <code>30 Gem / 3,000G</code> / <strong>VIP <code>100P</code></strong></td>
 <td style="text-align: center;">1시간 (3,600초)</td>
 <td style="text-align: center;">46 ~ 60</td>
 </tr>
@@ -334,7 +343,7 @@
 <td style="text-align: center;"><strong>유료 2단계 (Rare)</strong></td>
 <td style="text-align: left;">유료 가차 뽑기 (모바일·VIP)</td>
 <td style="text-align: center;">10종 (<code>EGG-PAID2-001~010</code>)</td>
-<td style="text-align: center;">100 Gem / 10,000G <em>(VIP 크레딧)</em></td>
+<td style="text-align: center;">모바일 <code>100 Gem / 10,000G</code> / <strong>VIP 가차 <code>100P</code>·직구 <code>300P</code></strong></td>
 <td style="text-align: center;">4시간 (14,400초)</td>
 <td style="text-align: center;">61 ~ 80</td>
 </tr>
@@ -342,15 +351,15 @@
 <td style="text-align: center;"><strong>유료 3단계 (Legendary)</strong></td>
 <td style="text-align: left;">유료 가차 천장 (모바일·VIP)</td>
 <td style="text-align: center;">5종 (<code>EGG-PAID3-001~005</code>)</td>
-<td style="text-align: center;">300 Gem <em>(VIP 크레딧, 10연 천장)</em></td>
+<td style="text-align: center;">모바일 <code>300 Gem</code> / <strong>VIP 가차 <code>100P</code>(10연 천장)</strong></td>
 <td style="text-align: center;">12시간 (43,200초)</td>
 <td style="text-align: center;">81 ~ 100</td>
 </tr>
 </tbody>
 </table></div>
 <ul>
-<li><strong>알 가차 65종 마스터 데이터 CSV</strong>: <a href="06_egg_gacha_master_list_65.csv">06_egg_gacha_master_list_65.csv</a></li>
-<li><strong>유/무료 부화 성장 트랙 (모바일·VIP 공통)</strong>: 인큐베이터(2~4슬롯) 안치 후 <strong>무료 대기 + 10초 터치 미니게임 가속</strong> 또는 <strong>유료 즉시 부화(Gem/VIP 크레딧 소모 시 0초 완료)</strong> 선택 지원</li>
+<li><strong>알 가차 65종 마스터 데이터 CSV</strong>: <a href="data/06_egg_gacha_master_list_65.csv">06_egg_gacha_master_list_65.csv</a></li>
+<li><strong>유/무료 부화 성장 트랙 (모바일·VIP 공통)</strong>: 인큐베이터(2~4슬롯, 확장 모바일 <code>300 Gem</code> / <strong>VIP <code>500P</code></strong>) 안치 후 <strong>무료 대기 + 10초 터치 미니게임 가속</strong> 또는 <strong>유료 즉시 부화(모바일 <code>Gem</code> / VIP <code>50P</code> 소모 시 0초 완료)</strong> 선택 지원</li>
 </ul>
 <h4>■ 알 터치 미니게임 (Egg Tapping Minigame) 기획 규칙</h4>
 <ul>
@@ -540,7 +549,7 @@
 <tr>
 <td style="text-align: center;"><strong>일반 닭장 휴식</strong></td>
 <td style="text-align: center;"><strong>무료</strong> <em>(공통·VIP)</em></td>
-<td style="text-align: center;">무료</td>
+<td style="text-align: center;">무료 (<code>0P</code>)</td>
 <td style="text-align: center;">시간당 <code>-10</code> 자연 감소</td>
 <td style="text-align: center;">'보통' (50~70) 상태 유지</td>
 <td style="text-align: center;">불가 (부상 유지)</td>
@@ -548,9 +557,9 @@
 <tr>
 <td style="text-align: center;"><strong>영양 사료 급여</strong></td>
 <td style="text-align: center;"><strong>무료</strong> <em>(모바일·VIP)</em></td>
-<td style="text-align: center;">사료(Feed) 10개 소모</td>
+<td style="text-align: center;">모바일 사료 10개 / <strong>VIP 무료(0P, 일 3회)</strong></td>
 <td style="text-align: center;">즉시 <code>-20</code> 회복 (일일 최대 3회)</td>
-<td style="text-align: center;">'좋음' (70~85) 소폭 상승</td>
+<td style="text-align: center;">컨디션 <code>+10</code>('좋음' 70~85) 상승</td>
 <td style="text-align: center;">불가 (부상 유지)</td>
 </tr>
 <tr>
@@ -564,25 +573,25 @@
 <tr>
 <td style="text-align: center;"><strong>프리미엄 스파</strong></td>
 <td style="text-align: center;"><strong>유료</strong> <em>(공통·VIP)</em></td>
-<td style="text-align: center;">50 Gem / 5,000 Gold <em>(VIP 크레딧)</em></td>
+<td style="text-align: center;">모바일 <code>50 Gem / 5,000G</code> · <strong>VIP <code>100P($1)</code></strong></td>
 <td style="text-align: center;">입욕 즉시 <code>0</code> 완충</td>
 <td style="text-align: center;">24시간 동안 '최상' (100) 고정</td>
-<td style="text-align: center;">즉시 치유 (정상 전환)</td>
+<td style="text-align: center;">즉시 치유 (만땅 중복결제 차단)</td>
 </tr>
 </tbody>
 </table></div>
 <h3 id="24-훈련-시스템-종목별-소모대기시간-능력치-상승-및-2차-파생-연동-프로세스">2.4 훈련 시스템 (종목별 소모/대기시간, 능력치 상승 및 2차 파생 연동 프로세스)</h3>
 <h4>■ 훈련 종목별 소모 재화, 대기시간 및 스탯 상승 수치 테이블 (총 8종 — 유/무료 성장)</h4>
 <ul>
-<li><strong>유/무료 성장 선택 (모바일·VIP 라운지 공통)</strong>: 무료 일반 훈련(사료+골드 소모 및 15~30분 대기) 또는 유료 급속 부스트 훈련(Gem/VIP 크레딧 추가 결제 시 <strong>0초 즉시 완료 + 성장 보너스 <code>+2</code> 추가</strong>) 선택 지원</li>
+<li><strong>유/무료 성장 선택 (모바일·VIP 라운지 공통)</strong>: 무료 일반 훈련(모바일 사료+골드, <strong>VIP 재화 소모 <code>0원</code> 무료</strong> 및 15~30분 대기) 또는 유료 급속 부스트 훈련(모바일 <code>Gem</code> / <strong>VIP <code>50P·75P·100P</code></strong> 추가 결제 시 <strong>0초 즉시 완료 + 성장 보너스 <code>+2</code> 추가</strong>) 선택 지원</li>
 </ul>
 <div class="table-container"><table>
 <thead>
 <tr>
 <th style="text-align: center;">훈련 종목명</th>
 <th style="text-align: center;">타깃 모드</th>
-<th style="text-align: center;">소모 사료 (Feed)</th>
-<th style="text-align: center;">소모 골드</th>
+<th style="text-align: center;">모바일 소모 (사료/골드)</th>
+<th style="text-align: center;">VIP 일반 / 급속(<code>Points</code>)</th>
 <th style="text-align: center;">무료 훈련 시간 (유료 0초)</th>
 <th style="text-align: left;">1차/2차 스탯 상승량 및 특화 효과</th>
 </tr>
@@ -591,64 +600,64 @@
 <tr>
 <td style="text-align: center;"><strong>고속 트랙 주행</strong></td>
 <td style="text-align: center;">Derby Race</td>
-<td style="text-align: center;">사료 10개</td>
-<td style="text-align: center;">1,000 Gold</td>
+<td style="text-align: center;">사료 10개 / 1,000G</td>
+<td style="text-align: center;"><strong>무료(0P)</strong> / 급속 <strong><code>50P</code></strong></td>
 <td style="text-align: center;">15분 <em>(유료 0초 +2)</em></td>
 <td style="text-align: left;">DEX(민첩) / 최고속도 <code>+3 ~ +5</code></td>
 </tr>
 <tr>
 <td style="text-align: center;"><strong>타이어 튀기기</strong></td>
 <td style="text-align: center;">Derby Race</td>
-<td style="text-align: center;">사료 10개</td>
-<td style="text-align: center;">1,000 Gold</td>
+<td style="text-align: center;">사료 10개 / 1,000G</td>
+<td style="text-align: center;"><strong>무료(0P)</strong> / 급속 <strong><code>50P</code></strong></td>
 <td style="text-align: center;">15분 <em>(유료 0초 +2)</em></td>
 <td style="text-align: left;">DEX(민첩)·LCK(행운) / 출발 가속도 <code>+3 ~ +5</code></td>
 </tr>
 <tr>
 <td style="text-align: center;"><strong>모래언덕 오르기</strong></td>
 <td style="text-align: center;">Derby Race</td>
-<td style="text-align: center;">사료 12개</td>
-<td style="text-align: center;">1,200 Gold</td>
+<td style="text-align: center;">사료 12개 / 1,200G</td>
+<td style="text-align: center;"><strong>무료(0P)</strong> / 급속 <strong><code>75P</code></strong></td>
 <td style="text-align: center;">20분 <em>(유료 0초 +2)</em></td>
 <td style="text-align: left;">VIT(활력)·MEN(정신력) / 지구력·근성 <code>+3 ~ +5</code></td>
 </tr>
 <tr>
 <td style="text-align: center;"><strong>통나무 타격하기</strong></td>
 <td style="text-align: center;">Rumble Pit</td>
-<td style="text-align: center;">사료 10개</td>
-<td style="text-align: center;">1,000 Gold</td>
+<td style="text-align: center;">사료 10개 / 1,000G</td>
+<td style="text-align: center;"><strong>무료(0P)</strong> / 급속 <strong><code>50P</code></strong></td>
 <td style="text-align: center;">15분 <em>(유료 0초 +2)</em></td>
 <td style="text-align: left;">STR(힘) / 공격력(POW) <code>+3 ~ +5</code></td>
 </tr>
 <tr>
 <td style="text-align: center;"><strong>과녁 정밀 타격</strong></td>
 <td style="text-align: center;">Rumble Pit</td>
-<td style="text-align: center;">사료 12개</td>
-<td style="text-align: center;">1,200 Gold</td>
+<td style="text-align: center;">사료 12개 / 1,200G</td>
+<td style="text-align: center;"><strong>무료(0P)</strong> / 급속 <strong><code>75P</code></strong></td>
 <td style="text-align: center;">20분 <em>(유료 0초 +2)</em></td>
 <td style="text-align: left;">DEX(민첩)·MEN(정신력) / 기술력(TEC) 및 치명타율 <code>+1% ~ +2%</code></td>
 </tr>
 <tr>
 <td style="text-align: center;"><strong>깃털 부풀려 버티기(방어) 수련</strong></td>
 <td style="text-align: center;">Rumble Pit</td>
-<td style="text-align: center;">사료 10개</td>
-<td style="text-align: center;">1,000 Gold</td>
+<td style="text-align: center;">사료 10개 / 1,000G</td>
+<td style="text-align: center;"><strong>무료(0P)</strong> / 급속 <strong><code>50P</code></strong></td>
 <td style="text-align: center;">15분 <em>(유료 0초 +2)</em></td>
 <td style="text-align: left;">DEX(민첩)·STR(힘) / 방어력(DEF) <code>+3 ~ +5</code></td>
 </tr>
 <tr>
 <td style="text-align: center;"><strong>외나무 밸런스 균형대</strong></td>
 <td style="text-align: center;">Rumble Pit</td>
-<td style="text-align: center;">사료 15개</td>
-<td style="text-align: center;">1,500 Gold</td>
+<td style="text-align: center;">사료 15개 / 1,500G</td>
+<td style="text-align: center;"><strong>무료(0P)</strong> / 급속 <strong><code>100P</code></strong></td>
 <td style="text-align: center;">30분 <em>(유료 0초 +2)</em></td>
 <td style="text-align: left;">MEN(정신력)·VIT(활력) / 투지(GRT) <code>+4 ~ +6</code></td>
 </tr>
 <tr>
 <td style="text-align: center;"><strong>진흙탕 극기 훈련</strong></td>
 <td style="text-align: center;">공통 피지컬</td>
-<td style="text-align: center;">사료 15개</td>
-<td style="text-align: center;">1,500 Gold</td>
+<td style="text-align: center;">사료 15개 / 1,500G</td>
+<td style="text-align: center;"><strong>무료(0P)</strong> / 급속 <strong><code>100P</code></strong></td>
 <td style="text-align: center;">30분 <em>(유료 0초 +2)</em></td>
 <td style="text-align: left;">VIT(활력) <code>+2</code> / LCK(행운) <code>+3</code> 복합 상승</td>
 </tr>
@@ -708,7 +717,7 @@
 </ul>
 <h4>■ 교배 비용 및 생애 주기 제약 조건 명세</h4>
 <ul>
-<li><strong>플랫폼별 교배 과금</strong>: 모바일(교배 토큰 1개 + 5,000 Gold 또는 유료 재화), <strong>VIP 라운지(유료 교배 전용 — VIP 크레딧/Gem 결제, 무료 토큰 제외)</strong></li>
+<li><strong>플랫폼별 교배 과금</strong>: 모바일(교배 토큰 1개 + 5,000 Gold 또는 <code>150 Gem</code>), <strong>VIP 라운지(유료 교배 전용 — <code>300 Points($3.00)</code> 결제 + 24h 쿨다운 즉시 해제 <code>100P($1.00)</code>, 양측 모두 <code>IDLE</code> 필수, 무료 토큰 제외)</strong></li>
 <li><strong>성별 종계 룰 (Gender Policy)</strong>: 부화 시 <strong>50%</strong> 확률로 암탉(<code>HEN</code>) 또는 수탉(<code>ROOSTER</code>) 성별 부여 (교배 시에는 반드시 <code>수탉 1두 + 암탉 1두</code> 1쌍 구성)</li>
 <li><strong>생애 최대 교배 횟수 상한 (Lifetime Breeding Limit)</strong>:</li>
 <li>닭 1두당 평생 최대 <strong>5회</strong>까지만 교배 가능 (<code>breeding_count &lt;= 5</code>)</li>
@@ -3885,7 +3894,14 @@ graph TD
 <td style="text-align: left;">유저 인증/로그인</td>
 <td style="text-align: left;"><code>POST /api/v1/auth/login</code></td>
 <td style="text-align: left;"><code>platform_type</code> (<code>MOBILE</code>/<code>WEB</code>/<code>VIP</code>), <code>auth_token</code></td>
-<td style="text-align: left;"><code>user_id</code>, <code>nickname</code>, <code>balances</code> (Gold/Gem/Feed/Credit)</td>
+<td style="text-align: left;"><code>user_id</code>, <code>nickname</code>, <code>balances</code> (<code>Gold/Gem/Feed</code> 또는 VIP <code>Points/Cashable</code>)</td>
+</tr>
+<tr>
+<td style="text-align: center;"><strong>1-A</strong></td>
+<td style="text-align: left;">VIP 내부 포인트 환전 <em>(전 모드)</em></td>
+<td style="text-align: left;"><code>POST /api/v1/vip/wallet/exchange</code></td>
+<td style="text-align: left;"><code>amount_cents</code> (<code>Cashable ➔ Points</code> 1:1 단방향, 역방향 400/403 차단)</td>
+<td style="text-align: left;"><code>updated_points</code>, <code>updated_cashable</code>, <code>tx_id</code></td>
 </tr>
 <tr>
 <td style="text-align: center;"><strong>2</strong></td>
@@ -3898,7 +3914,7 @@ graph TD
 <td style="text-align: center;"><strong>2-A</strong></td>
 <td style="text-align: left;">유료 알 가차 뽑기 <em>(공통·VIP)</em></td>
 <td style="text-align: left;"><code>POST /api/v1/farm/egg/gacha</code></td>
-<td style="text-align: left;"><code>tier</code> (<code>PAID1</code>/<code>PAID2</code>/<code>PAID3</code>), <code>count</code> (<code>1</code>/<code>10</code>), <code>pay_type</code></td>
+<td style="text-align: left;"><code>tier</code> (<code>PAID1</code>/<code>PAID2</code>/<code>PAID3</code>), <code>count</code> (<code>1</code>/<code>10</code>), <code>pay_type</code> (<code>GEM</code>/<code>POINTS</code>)</td>
 <td style="text-align: left;"><code>acquired_eggs[]</code>, <code>pity_count</code>, <code>remaining_balances</code></td>
 </tr>
 <tr>
@@ -3912,14 +3928,14 @@ graph TD
 <td style="text-align: center;"><strong>3</strong></td>
 <td style="text-align: left;">알 부화 실행 <em>(유/무료)</em></td>
 <td style="text-align: left;"><code>POST /api/v1/farm/incubator/hatch</code></td>
-<td style="text-align: left;"><code>egg_id</code>, <code>tap_grade</code> (<code>S/A/B/C</code>), <code>instant_paid</code> (<code>Boolean</code>)</td>
+<td style="text-align: left;"><code>egg_id</code>, <code>tap_grade</code> (<code>S/A/B/C</code>), <code>instant_paid</code> (<code>Boolean</code>, VIP <code>50P</code>)</td>
 <td style="text-align: left;"><code>rooster_id</code>, <code>potential</code>, <code>str</code>, <code>dex</code>, <code>vit</code>, <code>men</code>, <code>lck</code>, <code>gender</code></td>
 </tr>
 <tr>
 <td style="text-align: center;"><strong>4</strong></td>
 <td style="text-align: left;">훈련 개시 <em>(유/무료 성장)</em></td>
 <td style="text-align: left;"><code>POST /api/v1/farm/training/start</code></td>
-<td style="text-align: left;"><code>rooster_id</code>, <code>training_type_id</code>, <code>train_mode</code> (<code>FREE</code>/<code>PAID</code>)</td>
+<td style="text-align: left;"><code>rooster_id</code>, <code>training_type_id</code>, <code>train_mode</code> (<code>FREE</code>/<code>PAID</code>, VIP 무료 <code>0P</code>/급속 <code>50~100P</code>)</td>
 <td style="text-align: left;"><code>training_id</code>, <code>finish_at</code>, <code>remaining_balances</code></td>
 </tr>
 <tr>
@@ -3933,21 +3949,21 @@ graph TD
 <td style="text-align: center;"><strong>6</strong></td>
 <td style="text-align: left;">종계 2세대 교배 <em>(VIP 유료 전용)</em></td>
 <td style="text-align: left;"><code>POST /api/v1/farm/breeding/exec</code></td>
-<td style="text-align: left;"><code>sire_id</code> (수탉), <code>dam_id</code> (암탉), <code>pay_type</code> (<code>CREDIT</code>/<code>GEM</code>/<code>TOKEN</code>)</td>
+<td style="text-align: left;"><code>sire_id</code> (수탉), <code>dam_id</code> (암탉), <code>pay_type</code> (<code>POINTS</code>/<code>GEM</code>/<code>TOKEN</code>), VIP <code>300P</code></td>
 <td style="text-align: left;"><code>offspring_egg</code>, <code>inherited_stats</code>, <code>cooldown_until</code></td>
 </tr>
 <tr>
 <td style="text-align: center;"><strong>6-A</strong></td>
 <td style="text-align: left;">무료 회복 (닭장 휴식·영양 사료)</td>
 <td style="text-align: left;"><code>POST /api/v1/farm/care/rest</code><br><code>POST /api/v1/farm/care/feed</code></td>
-<td style="text-align: left;"><code>rooster_id</code></td>
+<td style="text-align: left;"><code>rooster_id</code> (VIP 사료 <code>0P</code>, 일 3회 무료)</td>
 <td style="text-align: left;"><code>fatigue_rate_per_hour</code> (<code>-10</code>) / <code>fatigue_reduced</code> (<code>-20</code>)</td>
 </tr>
 <tr>
 <td style="text-align: center;"><strong>7</strong></td>
 <td style="text-align: left;">프리미엄 스파 입욕 <em>(유료 회복)</em></td>
 <td style="text-align: left;"><code>POST /api/v1/farm/spa/enter</code></td>
-<td style="text-align: left;"><code>rooster_id</code>, <code>currency_type</code> (<code>CREDIT</code>/<code>GEM</code>/<code>GOLD</code>)</td>
+<td style="text-align: left;"><code>rooster_id</code>, <code>currency_type</code> (<code>POINTS</code>/<code>GEM</code>/<code>GOLD</code>, VIP <code>100P</code>)</td>
 <td style="text-align: left;"><code>result_state</code> ('IDLE'), <code>fatigue</code> (0), <code>is_injured</code> (false)</td>
 </tr>
 <tr>
@@ -4102,7 +4118,7 @@ graph TD
 <tr>
 <td style="text-align: left;"><strong>상단 영역 (HUD)</strong></td>
 <td style="text-align: left;">Top_HUD_Bar</td>
-<td style="text-align: left;">유저 프로필(닉네임/레벨), 보유 Gold, Gem, 사료(Feed) 잔액</td>
+<td style="text-align: left;">유저 프로필(닉네임/레벨), 모바일(<code>Gold/Gem/Feed</code>) 또는 <strong>VIP(<code>Points</code> &amp; <code>Cashable</code> 센트 잔액 + <code>[환전: Cashable ➔ Points]</code> 공통 버튼)</strong></td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong>메인 비주얼</strong></td>
@@ -4130,7 +4146,7 @@ graph TD
 <ul>
 <li><strong>상단 HUD 컴포넌트</strong>:</li>
 <li><code>Profile_Widget</code>: 닉네임, 유저 레벨, 대표 닭 썸네일 표출</li>
-<li><code>Currency_Widget</code>: Gold/Gem/Feed 수량 표출 (클릭 시 구매/충전 모달 연동)</li>
+<li><code>Currency_Widget</code>: 모바일 <code>Gold/Gem/Feed</code> 또는 <strong>VIP <code>Points</code>/<code>Cashable</code>(<code>$0.01</code>) + <code>[🔄 환전: Cashable ➔ Points]</code> 공통 모달</strong> 연동 (전 모드 상시 노출)</li>
 <li><strong>로비 경기 탭 컨트롤러 (Game Tab Controller)</strong>:</li>
 <li><code>Live (진행 중)</code>: 현재 실시간 진행 중인 경기 리스트 및 인플레이 라이브 중계 진입</li>
 <li><code>Upcoming (예정)</code>: 베팅 참여 가능한 예정 경기 목록 (첫 번째 경기 카드 퀵 베팅 슬립 기본 펼침)</li>
@@ -4179,7 +4195,7 @@ graph TD
 <li><strong>더비 레이스 경주 모드 (6화면)</strong>: 경주 스케줄/베팅 슬립 통합뷰, 인게임 3D 레이스 중계 뷰(카메라 2종 토글 + 상단 순위 바 + 미니맵), 결승 1초 슬로우 리플레이 뷰(<code>Skip</code> 포함), 배당률 표출창, 우승 세리머니 및 사진 판정 결과창, 모바일 6단계 리그/주간 랭킹창</li>
 <li><strong>럼블 핏 격투 모드 (6화면)</strong>: 격투 대진표/사전 베팅 뷰, 인게임 원형 아레나 3D 중계 뷰(좌우 HP 바 + 라운드/타이머), 라운드 간 15초 휴식 및 인플레이 라이브 퀵 베팅 바, 실시간 배당률 표시창, 7대 전투 기술/3연속기 슬롯 편집창, 즉시 KO / 판정 대전 결과 및 파이트 머니 정산 모달</li>
 <li><strong>럼블 팜 육성 모드 (14화면)</strong>: 메인 팜 2.5D 뷰포트(5대 공간: <code>부화 온실</code>, <code>개화 훈련장</code>, <code>선수 닭장 &amp; 힐링 스파</code>, <code>혈통 교배소</code>, <code>관리동 &amp; 파머스 마켓</code>), 인큐베이터 슬롯(2~4) 패널, 알 터치 부화 가속 미니게임 UI, 유료 알 가차 상점(35종/65종 도감), 8종 유/무료 훈련 지정창, 선수 프로필 방사형 육각 스탯 차트, 닭장·사료 무료 휴식창, 유료 프리미엄 스파 온천 케어창, 유료 2세대 종계 교배창 <em>(VIP 라운지 4대 기능 포함)</em> + 3스탬프 무료 알·유저 알 거래소(8%)·일일/주간 퀘스트·영구 업적·칭호 20종·리그 보상 우편함 <em>(모바일 전용)</em></li>
-<li><strong>미국 오프라인 VIP 라운지 전용 (8화면)</strong>: 매장 16:9 대형 스크린 관전 뷰 <strong>2화면</strong>(더비 중계 전광판, 피트 중계 전광판), 좌석 태블릿 가로 전용 UI <strong>4화면</strong>(경주·격투 실시간 베팅 슬립, 개인 관전/정산 + <strong>VIP 럼블 팜 4대 기능: ① 알 유료 획득, ② 유료 교배, ③ 유/무료 성장, ④ 유/무료 회복</strong> 통합 UI), 현장 터치 키오스크 결제/정산 UI <strong>2화면</strong>(현금/카드/VIP 멤버십 크레딧 충전 화면, 당첨 바코드 스캔 및 즉시 출금 화면)</li>
+<li><strong>미국 오프라인 VIP 라운지 전용 (8화면)</strong>: 매장 16:9 대형 스크린 관전 뷰 <strong>2화면</strong>(더비 중계 전광판, 피트 중계 전광판), 좌석 태블릿 가로 전용 UI <strong>4화면</strong>(경주·격투 실시간 베팅 슬립, 개인 관전/정산 + <strong>VIP 럼블 팜 4대 기능 + <code>Points</code>/<code>Cashable</code> 내부 환전 모달</strong> 통합 UI), 현장 터치 키오스크 결제/정산 UI <strong>2화면</strong>(현금/카드/VIP 멤버십 <code>Points</code> 충전 화면, <code>Cashable</code> 출금 바코드 스캔 및 즉시 출금 화면)</li>
 <li><strong>스토어/글로벌 공통 및 계정 (8화면)</strong>: 타이틀/로그인, 통합 메인 로비, 크레딧/보석 인앱결제(IAP) 상점, 환경 설정(카메라/사운드), 네트워크 재접속/오류 모달, IARC 연령등급 고지, 글로벌 개인정보처리방침 팝업, 서비스 이용약관 동의 모달</li>
 </ul>
 <h3 id="62-팅김-잔액-부족-베팅-락-등-6대-예외-및-오류-처리-방법">6.2 팅김, 잔액 부족, 베팅 락 등 6대 예외 및 오류 처리 방법</h3>

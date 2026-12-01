@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ROOSTER RUMBLE: 유저 동선 기반 진행 시나리오 및 마케팅 계획 (v1.9.0)</title>
+  <title>ROOSTER RUMBLE: 유저 동선 기반 진행 시나리오 및 마케팅 계획 (v2.0.0)</title>
   <link rel="stylesheet" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
   <script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js"></script>
   <style>
@@ -222,7 +222,7 @@
   <header>
     <div class="header-title">
       <h1>🐓 ROOSTER RUMBLE</h1>
-      <p>유저 동선 기반 진행 시나리오 및 마케팅 계획 · v1.9.0 (VIP 4대 팜 통합)</p>
+      <p>유저 동선 기반 진행 시나리오 및 마케팅 계획 · v2.0.0 (VIP 단일 포인트/4대 팜 통합)</p>
     </div>
     <button class="theme-toggle-btn" onclick="toggleTheme()">테마 전환 (Light/Dark)</button>
   </header>
@@ -246,7 +246,7 @@
 <tr>
 <td style="text-align: left;">🎯 <strong>1. 유저 유입 (신규 유치)</strong></td>
 <td style="text-align: left;">• 구글/애플 스토어 사전예약<br>• 틱톡/릴스 알 부화 숏폼 광고<br>• 스토어 검색 최적화</td>
-<td style="text-align: left;">• 현장 라운지 파티형 오픈 이벤트<br>• 멤버십 QR 등록 및 키오스크 크레딧 보너스<br>• 스포츠/아케이드 관전 커뮤니티 유치</td>
+<td style="text-align: left;">• 현장 라운지 파티형 오픈 이벤트<br>• 멤버십 QR 등록 및 키오스크 Points 보너스 (Cashable➔Points 1:1 내부 환전)<br>• 스포츠/아케이드 관전 커뮤니티 유치</td>
 </tr>
 <tr>
 <td style="text-align: left;">⚡ <strong>2. 초기 정착 (첫 경험)</strong></td>
@@ -303,23 +303,23 @@
   <div class="section-header"><h2>3. 미국 VIP 라운지 서비스 진행 시나리오 및 마케팅 계획</h2></div>
   <h3 style="font-size: 1.05rem; color: var(--cyan); margin: 18px 0 10px 0;">3.1 유저 진행 시나리오 (현장 방문 1회 ~ 단골 VIP)</h3>
 <ul>
-<li><strong>1단계 (라운지 입장 및 크레딧 충전)</strong>:</li>
-<li>현장 키오스크 QR 로그인 및 크레딧 충전 (<code>VIP Lounge Local DB</code> 독립 계정)</li>
+<li><strong>1단계 (라운지 입장 및 Points 충전)</strong>:</li>
+<li>현장 키오스크 QR 로그인 및 Points 충전 (1 Point = $0.01 · <code>VIP Lounge Local DB</code> 독립 계정)</li>
 <li>16:9 대형 전광판 24시간 경주(72회)·격투(48회) 중계 관람 및 태블릿 사전/라이브 베팅 참여</li>
 <li><strong>2단계 (VIP 럼블 팜 4대 기능: 알 유료 획득 &amp; 유/무료 성장)</strong>:</li>
 <li>좌석 태블릿 럼블 팜 탭 진입 ➔ <strong>① 알 유료 획득</strong>: 유료 알 35종(<code>Superior</code>/<code>Rare</code>/<code>Legendary</code>, 10연 천장) 구매</li>
-<li><strong>③ 유/무료 성장</strong>: 일반 대기+10초 터치 미니게임·일반 8종 훈련(무료) 또는 VIP 크레딧 결제 <strong>0초 즉시 부화·급속 훈련(유료)</strong> 선택 육성</li>
+<li><strong>③ 유/무료 성장</strong>: 일반 대기+10초 터치 미니게임·일반 8종 훈련(무료 0P) 또는 Points 결제 <strong>0초 즉시 부화(50P)·급속 훈련(50~100P)·슬롯 확장(500P)</strong> 선택 육성</li>
 <li><strong>3단계 (현장 출전 환류 &amp; 유/무료 회복 &amp; 유료 교배)</strong>:</li>
 <li>육성한 나만의 닭을 현장 더비 레이스·럼블 핏 경기에 출전시키고 전광판 관전 + 추가 베팅</li>
-<li>경기 후 피로도(+25)·부상(30%) 발생 시 <strong>④ 유/무료 회복</strong>(무료 닭장 휴식/영양 사료 또는 유료 프리미엄 스파 즉시 완치) 진행</li>
-<li>우수 성체 암수 2두 보유 시 <strong>② 유료 교배</strong>(VIP 크레딧 전용)로 고잠재력 2세대 <code>Heritage Egg</code> 생산</li>
+<li>경기 후 피로도(+25)·부상(30%) 발생 시 <strong>④ 유/무료 회복</strong>(무료 닭장 휴식/영양 사료 0P(일 3회 -20·컨디션+10) 또는 유료 프리미엄 스파 100P 즉시 완치) 진행</li>
+<li>우수 성체 암수 2두 보유 시 <strong>② 유료 교배</strong>(VIP 300 Points 전용 · 쿨다운 스킵 100P)로 고잠재력 2세대 <code>Heritage Egg</code> 생산</li>
 <li><em>(※ 무료 3스탬프 알, 광고 3종, 거래소·현장 경매/분양, 퀘스트·업적·칭호는 VIP 라운지 미제공)</em></li>
 <li><strong>4단계 (당첨 정산 및 VIP 토너먼트)</strong>:</li>
-<li>적중 배당금·파이트 머니 수령 후 키오스크 바우처 출금 및 라운지 전용 VIP 랭킹전 참여</li>
+<li>적중 배당금은 출금 전용 <code>Cashable</code>로 적립 ➔ 키오스크 바우처 출금 또는 게임 내 <code>Cashable ➔ Points</code> 1:1 환전으로 재투입</li>
 </ul>
 <h3 style="font-size: 1.05rem; color: var(--cyan); margin: 18px 0 10px 0;">3.2 전용 마케팅 집행 계획</h3>
 <ul>
-<li><strong>라운지 오픈 파티형 프로모션</strong>: 초기 방문객 대상 음료·웰컴 크레딧 제공 및 현장 우승자 상금 이벤트</li>
+<li><strong>라운지 오픈 파티형 프로모션</strong>: 초기 방문객 대상 음료·웰컴 Points 제공 및 현장 우승자 상금 이벤트</li>
 <li><strong>패스트트랙 육성+베팅 결합 홍보</strong>: 좌석 태블릿에서 직접 뽑아 즉시 키운 닭을 대형 전광판 경기에 내보내는 '마주 체험' 마케팅 집중</li>
 </ul>
 <h3 style="font-size: 1.05rem; color: var(--cyan); margin: 18px 0 10px 0;">3.3 3대 모드별 차별화 마케팅 실행 전략</h3>
@@ -393,22 +393,22 @@ gantt
 <tr>
 <td style="text-align: left;"><strong>① 알 유료 획득 (유료 알 35종 가차)</strong></td>
 <td style="text-align: left;">📱 모바일 / 🏆 VIP 라운지</td>
-<td style="text-align: left;">30~300 Gem 또는 VIP 크레딧 결제 (10연속 뽑기 시 전설 알 100% 천장 확정)</td>
+<td style="text-align: left;">모바일 30~300 Gem / VIP Points 100P·10연 1,000P·직접구매 100P/300P (10연속 뽑기 시 전설 알 100% 천장 확정)</td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong>② 유료 교배 (2세대 혈통 알)</strong></td>
 <td style="text-align: left;">📱 모바일 / 🏆 VIP 라운지</td>
-<td style="text-align: left;">VIP 라운지는 <strong>유료 크레딧 전용</strong> / 모바일은 토큰+5,000G 또는 유료 결제 (생애 5회 한도)</td>
+<td style="text-align: left;">VIP 라운지는 <strong>300 Points 유료 교배 전용 (+쿨다운 스킵 100P)</strong> / 모바일은 토큰+5,000G 또는 유료 결제 (생애 5회 한도)</td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong>③ 유료 성장 가속 (즉시 부화·급속 훈련)</strong></td>
 <td style="text-align: left;">📱 모바일 / 🏆 VIP 라운지</td>
-<td style="text-align: left;">무료 대기(미니게임·일반 훈련) 대비 VIP 크레딧/Gem 결제 시 <strong>0초 즉시 완료(+부스트 +2)</strong></td>
+<td style="text-align: left;">무료 대기(미니게임·일반 훈련 0P) 대비 VIP Points(즉시 부화 50P · 급속 50/75/100P) 결제 시 <strong>0초 즉시 완료(+부스트 +2)</strong></td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong>④ 유료 프리미엄 스파 회복</strong></td>
 <td style="text-align: left;">📱 모바일 / 🌐 웹 / 🏆 VIP 라운지</td>
-<td style="text-align: left;">무료 닭장·사료 외 50 Gem / 5,000G / VIP 크레딧 소모 시 피로 0 완충·부상 즉시 완치·24h 최상 100</td>
+<td style="text-align: left;">무료 닭장·사료(VIP 0P·일 3회) 외 50 Gem / 5,000G / VIP 100 Points 스파 소모 시 피로 0 완충·부상 즉시 완치·24h 최상 100</td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong>⑤ 베팅 수수료 (8% ~ 10%)</strong></td>

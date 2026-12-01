@@ -106,9 +106,10 @@ flowchart TD
 * **주요 표출 정보**:
   - `Profile_Widget`: 유저 닉네임, 레벨 뱃지(`Lv.28`), 대표 수탉 초상화 썸네일.
   - `Wallet_Widget`:
-    * 보유 **Gold**: 일반 재화 잔액 (`1,250,000 Gold`).
-    * 보유 **Gem**: 유료 재화 잔액 (`350 Gem`).
-    * 베팅 **Credit**: 현재 베팅 가능 잔액 (`5,400 Credit`) 및 즉시 충전(`+`) 버튼.
+    * 보유 **Gold**: 일반 재화 잔액 (`1,250,000 Gold`, 모바일/웹).
+    * 보유 **Gem**: 유료 재화 잔액 (`350 Gem`, 모바일/웹).
+    * 베팅 **Credit** / **VIP 단일 포인트 (`1P = $0.01`)**: 웹(`5,400 Credit`) 또는 **VIP 라운지(`Points` 베팅·구매 전용 / `Cashable` 적중 수익·출금 전용)** 표출.
+    * **내부 환전 버튼 (`[🔄 환전: Cashable ➔ Points]`, VIP 전 모드 공통)**: `Cashable` 잔액을 1:1 센트 비율로 `Points`로 즉시 전환하는 모달 호출 (`Points ➔ Cashable` 역방향 전환 원천 불가).
   - `Bankruptcy_Badge`: 보유 잔액이 최소 베팅액(100 Credit) 미만 시 적색 점멸 배지 표출.
   - `Quick_Action_Group`: 로비 BGM 온/오프 토글(`🎵`), 환경설정(`⚙️`), 헬프 안내(`❓`).
 

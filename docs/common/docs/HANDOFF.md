@@ -18,10 +18,10 @@
   - [`Rumble Pit 웹 로비 기본 구성 요소 정의.md`](Rumble%20Pit%20웹%20로비%20기본%20구성%20요소%20정의.md) (`v1.2.0`)
   - [`Rumble_Pit_데모_선수_동작_프롬프트.md`](Rumble_Pit_데모_선수_동작_프롬프트.md) (`v1.2.0`)
   - [`Rumble Pit 기획방향.md`](Rumble%20Pit%20기획방향.md) (`v1.2.0`)
-  - [`Rumble Farm MVP 구성안.md`](Rumble%20Farm%20MVP%20구성안.md) / [`Rumble_Farm_MVP_구성안.html`](Rumble_Farm_MVP_구성안.html) (`v1.2.0`)
-  - [`통합 MVP 구성안.md`](통합%20MVP%20구성안.md) / [`통합_MVP_구성안.html`](통합_MVP_구성안.html) (`v1.2.0`)
-  - [`통합_MVP_전체_게임_플로우차트.md`](통합_MVP_전체_게임_플로우차트.md) (`v1.2.0`)
-  - [`통합 기획방향.md`](통합%20기획방향.md) (`v1.2.0`)
+  - [`Rumble Farm MVP 구성안.md`](Rumble%20Farm%20MVP%20구성안.md) / [`Rumble_Farm_MVP_구성안.html`](Rumble_Farm_MVP_구성안.html) (`v1.7.0`)
+  - [`통합 MVP 구성안.md`](통합%20MVP%20구성안.md) / [`통합_MVP_구성안.html`](통합_MVP_구성안.html) (`v1.6.0`)
+  - [`통합_MVP_전체_게임_플로우차트.md`](통합_MVP_전체_게임_플로우차트.md) (`v1.6.0`)
+  - [`통합 기획방향.md`](통합%20기획방향.md) (`v1.6.0`)
 * **표준 파이프라인 및 도구**:
   - [`tools/pipeline.py`](tools/pipeline.py) - 동기화·HTML 수식 정제·4단계 검증·하위 버전 자동 백업 및 배포 마스터 도구
   - [`WORKFLOW_STANDARD.md`](WORKFLOW_STANDARD.md) - 프로젝트 표준 작업 지침서

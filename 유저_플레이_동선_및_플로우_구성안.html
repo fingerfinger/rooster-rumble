@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ROOSTER RUMBLE: 유저 플레이 동선 및 플로우 구성안 (v1.9.0)</title>
+  <title>ROOSTER RUMBLE: 유저 플레이 동선 및 플로우 구성안 (v2.0.0)</title>
   <link rel="stylesheet" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
   <script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js"></script>
   <style>
@@ -206,7 +206,7 @@
   <header>
     <div class="header-title">
       <h1>🐓 ROOSTER RUMBLE</h1>
-      <p>유저 플레이 동선 및 플로우 구성안 · v1.9.0 (모바일 풀버전 · 온라인 웹 · VIP 4대 팜)</p>
+      <p>유저 플레이 동선 및 플로우 구성안 · v2.0.0 (모바일 풀버전 · 온라인 웹 · VIP 단일 포인트/4대 팜)</p>
     </div>
     <button class="theme-toggle-btn" onclick="toggleTheme()">테마 전환 (Light/Dark)</button>
   </header>
@@ -254,7 +254,7 @@
 <td style="text-align: left;"><strong>수익 모델</strong></td>
 <td style="text-align: left;">유료 알 뽑기, 유료 성장/스파/교배, 거래소(8%), 광고 3종</td>
 <td style="text-align: left;">베팅 수수료 (8%~10%), 유료 스파</td>
-<td style="text-align: left;">현장 크레딧 충전, 알 유료 획득·유료 교배·유료 성장·유료 스파, 베팅 수수료(8%~10%)</td>
+<td style="text-align: left;">단일 포인트(Points/Cashable, 1P=$0.01) · Cashable➔Points 내부 환전, 알 유료 획득(100P)·교배(300P)·성장·스파(100P), 베팅 수수료(8%~10%)</td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong>계정 및 DB</strong></td>
@@ -322,7 +322,7 @@
 <tr>
 <td style="text-align: left;">🏆 <strong>[성향 D] VIP 라운지 현장 고객</strong></td>
 <td style="text-align: left;">미국 VIP 라운지 (태블릿 + 전광판)</td>
-<td style="text-align: left;">키오스크 크레딧 충전 ➔ <strong>알 유료 획득·유/무료 성장·유료 교배·유/무료 회복</strong> ➔ 현장 경주·격투 출전 및 실시간 베팅</td>
+<td style="text-align: left;">키오스크 Points 충전 / 내부 환전 ➔ <strong>알 유료 획득·유/무료 성장·유료 교배·유/무료 회복</strong> ➔ 현장 경주·격투 출전(Cashable 정산)</td>
 </tr>
 </tbody>
 </table>
@@ -366,21 +366,21 @@
 <ul>
 <li><strong>1단계 (현장 키오스크 충전 &amp; 태블릿 로그인)</strong>:</li>
 <li>라운지 QR/멤버십 로그인 (<code>VIP Lounge Local DB</code>, 온·오프라인 100% 독립)</li>
-<li>현장 키오스크에서 현금/카드/멤버십 크레딧 충전 ➔ 좌석 태블릿 16:9 가로 UI 접속</li>
+<li>현장 키오스크에서 Points 충전(1 Point = $0.01) ➔ 좌석 태블릿 16:9 가로 UI 접속 (당첨 시 Cashable 적립, 필요 시 Cashable ➔ Points 1:1 내부 환전)</li>
 <li><strong>2단계 (VIP 럼블 팜 4대 기능 + 경기 출전 동시 플레이)</strong>:</li>
 <li><strong>① 알 유료 획득</strong>: 유료 알 35종(<code>Superior</code>/<code>Rare</code>/<code>Legendary</code>) 가차 및 10연속 전설 천장 뽑기</li>
-<li><strong>③ 유/무료 성장</strong>: 무료 대기+10초 터치 미니게임·일반 8종 훈련 또는 VIP 크레딧 즉시 부화(0초)·급속 부스트 훈련 선택 실행</li>
+<li><strong>③ 유/무료 성장</strong>: 무료 대기+10초 터치 미니게임·일반 8종 훈련 또는 일반 훈련 0P(무료 대기) 또는 VIP Points 즉시 부화(50P)·급속 부스트 훈련(50~100P)·슬롯 확장(500P) 선택 실행</li>
 <li>16:9 대형 전광판 실시간 경주(72회)·격투(48회) 중계 관전 및 사전/인플레이 라이브 베팅</li>
 <li><strong>3단계 (경기 환류 케어 &amp; 유료 교배 세대 교체)</strong>:</li>
-<li>경기 출전 후 피로도(+25)·부상(30%) 발생 시 <strong>④ 유/무료 회복</strong>(무료 닭장 휴식/영양 사료 급여 또는 유료 프리미엄 스파 즉시 완충/완치) 선택</li>
-<li>우수 성체 암수 2두 보유 시 <strong>② 유료 교배</strong>(VIP 크레딧 전용) 실행 ➔ <code>Heritage Egg</code> 생산 및 유료 즉시 부화 연계</li>
+<li>경기 출전 후 피로도(+25)·부상(30%) 발생 시 <strong>④ 유/무료 회복</strong>(무료 닭장 휴식/영양 사료 0P 일 3회 -20·컨디션+10 또는 유료 프리미엄 스파 100P 즉시 완충/완치) 선택</li>
+<li>우수 성체 암수 2두 보유 시 <strong>② 유료 교배</strong>(VIP 300 Points 전용 + 24h 쿨다운 스킵 100P) 실행 ➔ <code>Heritage Egg</code> 생산 및 유료 즉시 부화 연계</li>
 <li><strong>4단계 (현장 배당 정산 및 바우처 출금)</strong>:</li>
 <li>적중 배당금 및 파이트 머니 수령 ➔ 현장 키오스크 바코드 스캔 정산 티켓 발권</li>
 <li><em>(※ 무료 3스탬프 알, 광고 3종, 유저 알 거래소·현장 경매/분양, 퀘스트·업적·칭호는 VIP 라운지 미제공)</em></li>
 </ul>
 <h3 style="font-size: 1.05rem; color: var(--cyan); margin: 18px 0 10px 0;">3.2 VIP 라운지 유저 세션 이동 경로</h3>
 <ul>
-<li><strong>🏆 VIP 라운지 통합 동선</strong>: <code>[키오스크 크레딧 충전] ➔ [태블릿 럼블 팜: 유료 알 획득 ➔ 유/무료 부화·훈련 ➔ 유/무료 회복 ➔ 유료 교배] ➔ [전광판 중계 관전 &amp; 태블릿 사전/라이브 베팅] ➔ [키오스크 정산 출금]</code></li>
+<li><strong>🏆 VIP 라운지 통합 동선</strong>: <code>[키오스크 Points 충전] ➔ [태블릿 럼블 팜(Points): 유료 알(100P) ➔ 유/무료 성장(0P/50~100P) ➔ 유/무료 회복(0P/100P) ➔ 유료 교배(300P)] ➔ [사전/라이브 베팅(Points) ➔ Cashable 당첨 · Cashable➔Points 1:1 내부 환전] ➔ [키오스크 Cashable 출금]</code></li>
 </ul>
 <hr />
 </div>
@@ -420,19 +420,19 @@ flowchart TD
 <div class="mermaid-container">
 <div class="mermaid">
 flowchart TD
-    VIP_KIOSK["💳 현장 키오스크 (QR 로그인 & 크레딧 충전)"] --> VIP_TABLET["🏆 좌석 가로 태블릿 메인 대시보드<br/>(로컬 독립 DB · 온/오프라인 100% 분리)"]
+    VIP_KIOSK["💳 현장 키오스크 (QR 로그인 & Points 충전 · 1P=$0.01)"] --> VIP_TABLET["🏆 좌석 가로 태블릿 메인 대시보드<br/>(로컬 독립 DB · 온/오프라인 100% 분리)"]
 
     VIP_TABLET --> VIP_FARM["🌾 VIP 럼블 팜 (4대 기능 한정)"]
     VIP_FARM --> VF1["① 알 유료 획득<br/>(유료 35종 가차 · 10연 천장)"]
-    VIP_FARM --> VF3["③ 유/무료 성장<br/>(일반 부화·미니게임·훈련 vs 0초 즉시)"]
-    VIP_FARM --> VF4["④ 유/무료 회복<br/>(닭장·사료 vs 유료 프리미엄 스파)"]
-    VIP_FARM --> VF2["② 유료 교배<br/>(VIP 크레딧 전용 2세대 교배)"]
+    VIP_FARM --> VF3["③ 유/무료 성장<br/>(일반 훈련 0P vs 즉시부화 50P·급속 50~100P)"]
+    VIP_FARM --> VF4["④ 유/무료 회복<br/>(닭장·사료 0P 일3회 vs 스파 100P)"]
+    VIP_FARM --> VF2["② 유료 교배<br/>(VIP 300P 전용 · 쿨다운 스킵 100P)"]
     VIP_FARM -.->|미반영 제외| VF_EXCL["[제외] 무료알/광고/거래소/퀘스트·칭호·업적"]
 
     VIP_TABLET --> VIP_BET["🎲 경주(72회) · 격투(48회) 실시간 베팅 슬립"]
     VIP_FARM -->|육성 선수 출전| VIP_SCREEN["📺 매장 16:9 대형 전광판 라이브 중계"]
     VIP_BET --> VIP_SCREEN
-    VIP_SCREEN --> VIP_PAYOUT["💰 수수료(8~10%) 정산 & 키오스크 바우처 출금"]
+    VIP_SCREEN --> VIP_PAYOUT["💵 Cashable 당첨 적립 (Cashable➔Points 1:1 환전 · 키오스크 출금)"]
 </div>
 </div>
 </div>

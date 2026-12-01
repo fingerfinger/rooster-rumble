@@ -1,8 +1,8 @@
 # 🐓 ROOSTER RUMBLE: 통합 MVP 전체 게임 플로우 차트
 
-* **문서 버전**: `v1.5.0`
-* **최종 개정일**: 2026-11-24
-* **기준 명세**: [[통합 MVP 구성안.md]] (`v1.5.0`)
+* **문서 버전**: `v1.6.0`
+* **최종 개정일**: 2026-12-01
+* **기준 명세**: [[통합 MVP 구성안.md]] (`v1.6.0`)
 * **웹 뷰어**: [통합_MVP_전체_게임_플로우차트.html](통합_MVP_전체_게임_플로우차트.html)
 
 ---
@@ -14,6 +14,7 @@
 | **v1.0.0** | 2026-08-31 | 통합 MVP 6대 섹션(온보딩/부화/육성/더비/럼블핏/메타경제) 마스터 플로우차트 최초 작성 | [[#📑 전체 게임 플로우 목차 (Table of Contents)\|전체 플로우 목차]] |
 | **v1.2.0** | 2026-10-08 | **[럼블 핏 v1.2.0 정합성 동기화]** 기준 명세 `v1.2.0` 통일, 1대1 원형 아레나, 실시간 액션 타임라인, 조류형 6대 이동+7대 전투 기술, 짧은 스탠딩 그로기 및 바닥 다운 즉시 KO 플로우 반영 | [[#🗺️ 마스터 플로우 차트 (Mermaid)\|마스터 플로우 차트]] |
 | **v1.5.0** | 2026-11-24 | **[VIP 라운지 럼블 팜 4대 기능 통합 및 v1.5.0 기준선 동기화]**<br>1. **VIP 라운지 태블릿 분기 및 럼블 팜 허용 4대 기능(알 유료 획득, 유료 교배, 유/무료 성장, 유/무료 회복) 플로우 추가** (무료 알/광고/거래소/퀘스트·칭호·업적 제외 명시)<br>2. **단일 기준선 동기화**: 알 가차 65종 CSV 가중치(`70/20/8/2%`), 교배 상한(`자식 POT`), 외형 유전(`40/40/20%`), 격투 9대 기술(기본 7대 + 특수 2종 `F33/F34`)·4대 상성·일반 넉다운 vs 즉시 KO 분리 반영 및 깨진 위키링크 교정 | [[#📑 전체 게임 플로우 목차 (Table of Contents)\|전체 플로우 목차]] |
+| **v1.6.0** | 2026-12-01 | **[VIP 라운지 단일 게임 포인트(`Points`/`Cashable`)·내부 환전 및 표준 단가 동기화]**<br>VIP 라운지 센트 단위(`1P=$0.01`) 단일 포인트(`Points` 충전·베팅·구매 / `Cashable` 베팅 적중·출금 / 전 모드 `Cashable ➔ Points` 단방향 내부 환전), 4대 기능 표준 단가 및 무료 훈련·영양 사료 0원 플로우 반영 | [[#📑 전체 게임 플로우 목차 (Table of Contents)\|전체 플로우 목차]] |
 
 ---
 
@@ -23,7 +24,7 @@
 - **1.1** 유저 인증 및 로그인 (API-1: `POST /api/v1/auth/login`)
 - **1.2** [모바일] 튜토리얼 진행 & 기본 보상 (기본 닭 1두 + 1,000G + 50 사료) ➔ 모바일 메인 로비
 - **1.3** [온라인 웹] 지갑/계정 연동 & 웹 로비 (10,000 Credit 지급 + 실시간 중계/베팅 슬립)
-- **1.4** [VIP 라운지] 현장 QR/멤버십 로그인 & 좌석 태블릿 (로컬 독립 DB, 경주·격투 + 럼블 팜 4대 기능 동시 서비스)
+- **1.4** [VIP 라운지] 현장 QR/멤버십 로그인 & 좌석 태블릿 (로컬 독립 DB, `Points` 충전·베팅·구매 / `Cashable` 적중·출금 / 전 모드 `Cashable ➔ Points` 내부 환전 + 럼블 팜 4대 기능)
 - 🔗 **세부 기획서 링크**: [[통합 MVP 구성안.md#1.3 모바일 버전 vs 온라인 버전 기능 및 서비스 전략 비교|§1.3 모바일 vs 온라인 vs VIP 비교표]]
 
 ### [2. 【2】 럼블 팜: 알 획득 및 부화 시스템 (Egg & Hatching)](#2-럼블-팜-알-획득-및-부화-시스템-egg--hatching)
@@ -87,7 +88,7 @@ flowchart TD
 
         CHK_PLATFORM -->|🌐 온라인 웹| WEB_INIT["웹 로비 진입 & 크레딧 지급<br/>- 10,000 베팅 Credit 부여<br/>- 실시간 경기 중계 & 베팅 슬립"]
 
-        CHK_PLATFORM -->|🏆 VIP 라운지| VIP_INIT["VIP 태블릿 로비 진입 (로컬 독립 DB)<br/>- 키오스크 크레딧 충전 연동<br/>- 럼블 팜 4대 기능 + 경주/격투 동시 서비스"]
+        CHK_PLATFORM -->|🏆 VIP 라운지| VIP_INIT["VIP 태블릿 로비 진입 (로컬 독립 DB)<br/>- 키오스크 Points 충전 & Cashable 출금 분리<br/>- 전 모드 내부 환전 (Cashable ➔ Points 1:1)<br/>- 럼블 팜 4대 기능 + 경주/격투 동시 서비스"]
     end
 
     %% =========================================================================
@@ -95,14 +96,14 @@ flowchart TD
     %% =========================================================================
     subgraph SEC_FARM_EGG ["【2】 럼블 팜: 알 획득 및 부화 시스템 (Egg & Hatching)"]
         MOB_LOBBY --> ACQUIRE_PATH{"알 획득 경로 선택"}
-        VIP_INIT -->|"VIP 허용 ①: 알 유료 획득 전용"| EGG_GACHA
+        VIP_INIT -->|"VIP 허용 ①: 알 유료 획득 (Points 전용)"| EGG_GACHA
         
         ACQUIRE_PATH -->|모바일 전용: 출석/광고| EGG_STAMP["단일 통합 3스탬프 적립<br/>- 일일 출석 시 +1 적립<br/>- 광고 시청 시 +1 (일 2회)"]
         EGG_STAMP --> CHK_STAMP{"3스탬프 달성?"}
         CHK_STAMP -->|YES| EGG_NATURAL["무료 일반 알 (Natural 30종) 획득<br/>- 잠재력: 30~45 / 부화 10분 (70%)"]
         CHK_STAMP -->|NO| MOB_LOBBY
 
-        ACQUIRE_PATH -->|공통/VIP: 유료 가차| EGG_GACHA["유료 알 가차 35종 (CSV 20%/8%/2%)<br/>- Superior (30 Gem, POT 46~60)<br/>- Rare (100 Gem, POT 61~80)<br/>- Legendary (300 Gem / 10연 천장)"]
+        ACQUIRE_PATH -->|공통/VIP: 유료 가차| EGG_GACHA["유료 알 가차 35종 (CSV 2단계 추첨 20:8:2)<br/>- VIP: 100P($1) / 10연 1,000P($10) 전설 천장<br/>- 모바일: 30~300 Gem / 10연 천장"]
         ACQUIRE_PATH -->|모바일 전용: 유저 거래소| EGG_MARKET["API-유저 거래소 (t_market_trade)<br/>- Gold 매매 체결 (8% 수수료)"]
         
         EGG_NATURAL --> EGG_INV["인벤토리 보관<br/>[상태: EGG_WAITING]"]
@@ -111,7 +112,7 @@ flowchart TD
         
         EGG_INV --> INCUBATE["부화 온실 슬롯 안치 [INCUBATING]<br/>(2~4슬롯 / 유·무료 성장 선택)"]
         INCUBATE -->|무료 성장| MINI_GAME["10초 터치 미니게임 (잔여 50%)<br/>- S:-20% / A:-12% / B:-5% / C:0%"]
-        INCUBATE -->|유료 성장| INSTANT_HATCH["유료 즉시 부화 (0초 완료)<br/>- Gem 또는 VIP 크레딧 소모"]
+        INCUBATE -->|유료 성장| INSTANT_HATCH["유료 즉시 부화 (0초 완료)<br/>- VIP 50P($0.50) / 모바일 Gem"]
         MINI_GAME --> HATCH_EXEC["부화 완료 & 스탯 연산<br/>(POST /farm/incubator/hatch)<br/>[상태: HATCHED]"]
         INSTANT_HATCH --> HATCH_EXEC
         
@@ -126,12 +127,12 @@ flowchart TD
         ROOSTER_REG --> ROOSTER_ROSTER["보유 닭 선수단 (t_rooster_farm) [IDLE]"]
         ROOSTER_ROSTER --> ACT_CHOICE{"활동 선택"}
         
-        ACT_CHOICE -->|"유/무료 성장: 훈련"| TRAIN_START["8종 훈련 선택 (경주3 / 격투4 / 공통1)<br/>(POST /farm/training/start)<br/>- 무료 대기(15~30분) vs 유료 급속(0초+2)"]
+        ACT_CHOICE -->|"유/무료 성장: 훈련"| TRAIN_START["8종 훈련 선택 (경주3 / 격투4 / 공통1)<br/>(POST /farm/training/start)<br/>- 무료(VIP 0P·대기) vs 유료 급속(VIP 50~100P·0초+2)"]
         TRAIN_START --> TRAIN_CLAIM["훈련 결과 수령 (POST /training/claim)<br/>- 1차 스탯 상승 (POT 상한 제어)<br/>- 2차 경주/격투 스탯 & 9대 기술 개화<br/>- 피로도 +15 누적"]
         TRAIN_CLAIM --> STATE_CHECK
         
-        ACT_CHOICE -->|"VIP 허용 ②: 유료 교배"| BREED_CHECK{"교배 조건 검증<br/>- 수탉 1두 + 암탉 1두 1쌍<br/>- 각 닭 breeding_count < 5회<br/>- 부상/쿨다운 없음"}
-        BREED_CHECK -->|충족| BREED_EXEC["종계 2세대 유료 교배 실행<br/>(POST /farm/breeding/exec)<br/>- VIP: 유료 크레딧 전용 / 모바일: 토큰+5,000G<br/>[상태: BREEDING_LOCKED]"]
+        ACT_CHOICE -->|"VIP 허용 ②: 유료 교배 (300P)"| BREED_CHECK{"교배 조건 검증<br/>- 수탉 1두 + 암탉 1두 (양측 IDLE)<br/>- 각 닭 breeding_count < 5회<br/>- 부상/쿨다운 없음 (해제 100P)"}
+        BREED_CHECK -->|충족| BREED_EXEC["종계 2세대 유료 교배 실행<br/>(POST /farm/breeding/exec)<br/>- VIP: 300 Points 전용 / 모바일: 토큰+5,000G<br/>[상태: BREEDING_LOCKED]"]
         BREED_EXEC --> BREED_GEN["2세대 단일 유전 공식 연산<br/>- 기본스탯 = Clamp(부모합90% + 난수(-5,+10), 10, 자식 POT)<br/>- 잠재력 = Clamp(Round(Max*1.05), 30, 100)<br/>- 외형·스타일 40/40/20% · 기술 50%/변이 15%"]
         BREED_GEN --> HERITAGE_EGG["교배 혈통 알 (Heritage Egg) 생성"]
         HERITAGE_EGG --> EGG_INV
@@ -147,12 +148,12 @@ flowchart TD
         INJURY_ROLL -->|생존| STATE_FATIGUE
         
         STATE_FATIGUE --> CARE_CHOICE{"유/무료 회복 선택"}
-        CARE_CHOICE -->|"무료 회복 (공통/VIP)"| COOP_REST["일반 닭장 휴식(-10/h) / 영양 사료(-20)"]
+        CARE_CHOICE -->|"무료 회복 (공통/VIP)"| COOP_REST["일반 닭장(-10/h) / 영양 사료(-20, VIP 0P·일3회)"]
         COOP_REST --> ROOSTER_ROSTER
         CARE_CHOICE -->|"모바일 전용: 광고"| AD_REST["피로도 광고 (-20 즉시 회복, 일3회)"]
         AD_REST --> ROOSTER_ROSTER
         CARE_CHOICE -->|"유료 회복 (공통/VIP)"| SPA_EXEC
-        STATE_INJURY --> SPA_EXEC["유료 프리미엄 스파 입욕 (POST /spa/enter)<br/>- VIP 크레딧 / 50 Gem / 5,000 Gold<br/>[상태: RESTING]"]
+        STATE_INJURY --> SPA_EXEC["유료 프리미엄 스파 입욕 (POST /spa/enter)<br/>- VIP 100P($1) / 모바일 50 Gem · 5,000G<br/>[상태: RESTING]"]
         SPA_EXEC --> SPA_DONE["스파 완료 케어 즉시 적용<br/>- 피로도 0 완충 & 부상 즉시 완치<br/>- 24시간 '최상(100)' 컨디션 부여 [IDLE 복귀]"]
         SPA_DONE --> ROOSTER_ROSTER
     end
@@ -180,8 +181,9 @@ flowchart TD
         DERBY_PHYSICS --> DERBY_WS["실시간 텔레메트리 브로드캐스트<br/>(WebSocket 'derby:telemetry' 초당 10회)<br/>- 130m 트랙 3D 시각 보간"]
         DERBY_WS --> DERBY_PAYOUT["배당금 정산 트랜잭션 [PayoutCommitted]<br/>- 수수료 10% 차감, 1.01~99.00배 Clamp<br/>- 멱등성 키 'payout:raceId:userId' 기록"]
         DERBY_PAYOUT --> DERBY_PUB["결과 공개 & 선수 피로도(+25) 환류"]
-        DERBY_PUB --> DERBY_CLAIM_UI["유저 배당금 수령 / 키오스크 정산"]
+        DERBY_PUB --> DERBY_CLAIM_UI["배당금 정산 / VIP Cashable 입금<br/>(출금 또는 Cashable ➔ Points 내부 환전)"]
         DERBY_CLAIM_UI --> WEB_INIT
+        DERBY_CLAIM_UI --> VIP_INIT
     end
 
     %% =========================================================================
@@ -225,9 +227,10 @@ flowchart TD
         KO_DOWN --> PIT_FINAL_RES
 
         PIT_FINAL_RES --> PIT_PAYOUT_FIGHTER["출전 선수 파이트 머니 정산<br/>- 기본료 80% + 승리상금 70% (총 150%)<br/>- 피로도 +25 누적 & 30분 쿨다운"]
-        PIT_FINAL_RES --> PIT_PAYOUT_BET["온라인/VIP 베팅 배당금 정산<br/>- 플랫폼 수수료 8% 차감 (1.01~50.00배)"]
+        PIT_FINAL_RES --> PIT_PAYOUT_BET["온라인/VIP 베팅 배당금 정산 (수수료 8%)<br/>- VIP 적중 수익만 Cashable 적립 ➔ 출금/내부환전"]
         PIT_PAYOUT_FIGHTER --> STATE_CHECK
         PIT_PAYOUT_BET --> WEB_INIT
+        PIT_PAYOUT_BET --> VIP_INIT
     end
 
     %% =========================================================================
