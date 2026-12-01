@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>ROOSTER RUMBLE : 럼블 팜 3D 인터랙티브 프로토타입 (v1.6.0)</title>
+<title>ROOSTER RUMBLE : 럼블 팜 3D 인터랙티브 프로토타입 (v1.7.0)</title>
 <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
 <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
 <style>
@@ -310,7 +310,7 @@ th { background: var(--bg-secondary); color: var(--primary); position: sticky; t
   <div class="brand-box">
     <div class="brand-logo">🐓</div>
     <div>
-      <div class="brand-title">ROOSTER RUMBLE · 럼블 팜 3D (v1.6.0 프로토타입)</div>
+      <div class="brand-title">ROOSTER RUMBLE · 럼블 팜 3D (v1.7.0 프로토타입)</div>
       <div class="brand-sub" id="hud-db-badge">연결 DB: Mobile App DB (독립) · 실시간 3D 교감 스테이지 · 알 65종 &amp; 30두 탑재</div>
     </div>
   </div>
@@ -776,28 +776,45 @@ const state = {
 let uidCounter = 100;
 function nextUid(p) { return p + "-" + (++uidCounter); }
 
-// ==================== STAT DERIVATION ====================
+// ==================== STAT DERIVATION (WITH STYLE BIAS) ====================
+const RACE_STYLE_BIAS = {
+  "도주": { SPD: 3, STA: 8, STM: -4, FOC: 0, TMP: -2, GUT: 0 },
+  "추입": { SPD: 0, STA: -5, STM: 4, FOC: 0, TMP: 0, GUT: 8 },
+  "선행": { SPD: 2, STA: 5, STM: 0, FOC: 0, TMP: 0, GUT: 5 },
+  "자재": { SPD: 2, STA: 0, STM: 6, FOC: 4, TMP: 0, GUT: 0 },
+  "선입": { SPD: 4, STA: 4, STM: 0, FOC: 2, TMP: 0, GUT: 0 },
+  "변칙": { SPD: 2, STA: 3, STM: 0, FOC: 0, TMP: 8, GUT: -3 }
+};
+const FIGHT_STYLE_BIAS = {
+  "인파이터": { POW: 5, DEF: -4, HP: 0, REC: 0, TEC: 0, GRT: 0 },
+  "아웃파이터": { POW: -3, DEF: 0, HP: 0, REC: 3, TEC: 3, GRT: 0 },
+  "브롤러": { POW: 8, DEF: 5, HP: 0, REC: 0, TEC: -3, GRT: 0 },
+  "테크니션": { POW: 0, DEF: -3, HP: 0, REC: 0, TEC: 8, GRT: 0 },
+  "밸런서": { POW: 0, DEF: 0, HP: 0, REC: 0, TEC: 0, GRT: 0 }
+};
 function calcDerby2nd(r) {
   const { STR, DEX, VIT, MEN, LCK, POT } = r;
+  const b = RACE_STYLE_BIAS[r.raceStyle] || { SPD:0, STA:0, STM:0, FOC:0, TMP:0, GUT:0 };
   return {
-    SPD: Math.round(DEX * 0.5 + STR * 0.3 + POT * 0.2),
-    STA: Math.round(DEX * 0.7 + LCK * 0.2 + POT * 0.1),
-    STM: Math.round(VIT * 0.6 + MEN * 0.2 + POT * 0.2),
-    FOC: Math.round(MEN * 0.5 + DEX * 0.3 + POT * 0.2),
-    TMP: Math.round(LCK * 0.6 + MEN * 0.2 + STR * 0.2),
-    GUT: Math.round(MEN * 0.5 + VIT * 0.3 + POT * 0.2)
+    SPD: Math.round(DEX * 0.5 + STR * 0.3 + POT * 0.2) + b.SPD,
+    STA: Math.round(DEX * 0.7 + LCK * 0.2 + POT * 0.1) + b.STA,
+    STM: Math.round(VIT * 0.6 + MEN * 0.2 + POT * 0.2) + b.STM,
+    FOC: Math.round(MEN * 0.5 + DEX * 0.3 + POT * 0.2) + b.FOC,
+    TMP: Math.round(LCK * 0.6 + MEN * 0.2 + STR * 0.2) + b.TMP,
+    GUT: Math.round(MEN * 0.5 + VIT * 0.3 + POT * 0.2) + b.GUT
   };
 }
 function calcPit2nd(r) {
   const { STR, DEX, VIT, MEN, LCK, POT } = r;
-  const TEC = Math.round(DEX * 0.4 + MEN * 0.3 + POT * 0.3);
+  const b = FIGHT_STYLE_BIAS[r.fightStyle] || { POW:0, DEF:0, HP:0, REC:0, TEC:0, GRT:0 };
+  const TEC = Math.round(DEX * 0.4 + MEN * 0.3 + POT * 0.3) + b.TEC;
   return {
-    POW: Math.round(STR * 0.6 + DEX * 0.2 + POT * 0.2),
-    DEF: Math.round(DEX * 0.5 + STR * 0.3 + POT * 0.2),
-    HP: Math.round(VIT * 10 + STR * 2 + POT * 2),
-    REC: Math.round(VIT * 0.5 + MEN * 0.3 + POT * 0.2),
+    POW: Math.round(STR * 0.6 + DEX * 0.2 + POT * 0.2) + b.POW,
+    DEF: Math.round(DEX * 0.5 + STR * 0.3 + POT * 0.2) + b.DEF,
+    HP: Math.round(VIT * 10 + STR * 2 + POT * 2) + b.HP,
+    REC: Math.round(VIT * 0.5 + MEN * 0.3 + POT * 0.2) + b.REC,
     TEC,
-    GRT: Math.round(MEN * 0.6 + VIT * 0.2 + POT * 0.2),
+    GRT: Math.round(MEN * 0.6 + VIT * 0.2 + POT * 0.2) + b.GRT,
     recoverCd: Math.max(1.5 - (TEC / 100) * 0.5, 1.0).toFixed(2)
   };
 }

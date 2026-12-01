@@ -736,6 +736,7 @@ stateDiagram-v2
 <ul>
 <li><strong>[연산식 설명]</strong>: 타고난 잠재력 상한선을 초과하여 성장 불가 (잠재력 상한 돌파는 2세대 교배로만 가능)</li>
 <li><strong>[계산 예시]</strong>: 현재 <code>DEX 60</code>, 상승 <code>+6</code>, 잠재력 <code>POT 64</code> 기준: $60 + 6 = 66$이나 상한선 제어로 <code>+4</code>만 적용되어 최종 <strong><code>64</code></strong> 확정</li>
+<li><strong>[알파 마스터 로스터 30두 예외 규격]</strong>: <a href="data/03_roosters_base_stats_1st.csv">03_roosters_base_stats_1st.csv</a> 초기 30두(총합 335 균형 세팅, 일부 1차 스탯이 <code>POT</code> 초과)에 대해서는 <code>상한 = max(POT, 현재 스탯)</code> 안전 가드를 적용해 기존 스탯 역전 하락 방지</li>
 </ul>
 <h3 id="52-훈련-스탯-상승의-경주-2차-파생-스탯-연동-공식">5.2 훈련 스탯 상승의 경주 2차 파생 스탯 연동 공식</h3>
 <ul>

@@ -299,7 +299,7 @@
 <h4>2.1.4 연동 마스터 데이터 및 CSV 파일</h4>
 <ul>
 <li><strong>마스터 데이터 명세표</strong>: [[통합 MVP 마스터 데이터 테이블.md#4. [알 가차 모드] 획득 가능 알 65종 마스터 데이터 명세표|4. [알 가차 모드] 획득 가능 알 65종 마스터 데이터 명세표]]</li>
-<li><strong>알 가차 65종 마스터 데이터 CSV</strong>: <a href="06_egg_gacha_master_list_65.csv">06_egg_gacha_master_list_65.csv</a></li>
+<li><strong>알 가차 65종 마스터 데이터 CSV</strong>: <a href="data/06_egg_gacha_master_list_65.csv">06_egg_gacha_master_list_65.csv</a></li>
 </ul>
 <h3 id="22-알-부화-시스템-등급별-시간-터치-미니게임-1차-기본-스탯-초기-생성-분배식">2.2 알 부화 시스템 (등급별 시간, 터치 미니게임, 1차 기본 스탯 초기 생성 분배식)</h3>
 <h4>■ 알 등급별 획득 확률, 가격 및 부화 타이머 수치 테이블</h4>
@@ -681,11 +681,12 @@
 <ul>
 <li><strong>[연산식 설명]</strong>: 현재 스탯에 상승 스탯을 합산하되, 선수의 타고난 잠재력 상한선을 초과하지 않도록 상한 고정 처리</li>
 <li><strong>[계산 예시]</strong>: 현재 속도 <code>60</code>, 상승 스탯 <code>+6</code>, 잠재력 상한 <code>64</code> 기준: $60 + 6 = 66$이나 상한선(<code>64</code>) 제어로 <strong><code>+4</code>만 상승</strong>하여 최종 <strong><code>64</code></strong> 확정 적용</li>
+<li><strong>[알파 마스터 로스터 30두 예외 규격]</strong>: <a href="data/03_roosters_base_stats_1st.csv">03_roosters_base_stats_1st.csv</a> 초기 30두(총합 335 균형 세팅, 일부 1차 스탯이 <code>POT</code> 초과)에 대해서는 <code>상한 = max(POT, 현재 스탯)</code> 안전 가드 적용</li>
 <li><strong>[컨디션 계수 기준]</strong>: 최상(<code>1.2</code>), 양호(<code>1.0</code>), 보통(<code>0.9</code>), 저조(<code>0.7</code>)</li>
 </ul>
 <h4>■ 훈련 완료 시 스탯 시스템 적용 및 2차 파생 연동 프로세스</h4>
 <ol>
-<li><strong>훈련 개시 (소모 및 잠금)</strong>: 사료/골드(또는 유료 크레딧/Gem) 차감, 선수 '훈련 중' 상태 전환 및 타이머 가동(유료 시 0초 완료)</li>
+<li><strong>훈련 개시 (소모 및 잠금)</strong>: 모바일 사료/골드(또는 <strong>VIP <code>50~100 Points</code></strong> / 모바일 <code>Gem</code>) 차감, 선수 '훈련 중' 상태 전환 및 타이머 가동(유료 시 0초 완료)</li>
 <li><strong>1차 피지컬 스탯 직접 합산</strong>: 훈련 완료 시 대상 1차 기본 스탯에 상승 스탯 합산 처리 (<code>현재 스탯 = 현재 스탯 + 상승 스탯</code>)</li>
 <li><strong>2차 파생 스탯 자동 재계산 (실시간 연동)</strong>: 1차 스탯 변경 감지 시 연동된 2차 모드 스탯 자동 재연산 (<code>§5.1.4</code> 공식 연동)</li>
 <li><strong>격투 9대 전투 기술 개화 및 슬롯 연동</strong>: 격투 타깃 훈련 누적 완수 시 미보유 <strong>9대 전투 기술(공격 4종·방어 3종·특수 액션 2종 <code>F33/F34</code>)</strong> 확률 개화 및 등급별 슬롯(일반 2개 ~ 전설 5개) 자유 장착 연동</li>
@@ -1168,7 +1169,7 @@
 <ul>
 <li><strong>명세 안내</strong>: 하루 24시간 20분 간격 총 72회 경주(R-20260905-01 ~ R-20260905-72) 전수 타임 스케줄 및 로스터 배치 데이터표는 문서 가독성 유지를 위해 별도 마스터 데이터 문서 분리 수록.</li>
 <li><strong>마스터 데이터 명세표</strong>: [[통합 MVP 마스터 데이터 테이블.md#1. [경주 모드] 하루치(72회) 경주 24시간 전체 타임 스케줄 명세표|1. [경주 모드] 하루치(72회) 경주 24시간 전체 타임 스케줄 명세표]]</li>
-<li><strong>연동 마스터 데이터 CSV</strong>: <a href="01_derby_race_daily_schedule_72.csv">01_derby_race_daily_schedule_72.csv</a></li>
+<li><strong>연동 마스터 데이터 CSV</strong>: <a href="data/01_derby_race_daily_schedule_72.csv">01_derby_race_daily_schedule_72.csv</a></li>
 </ul>
 <h3 id="32-주행-스타일-6종-명세-주요-능력치-및-컨디션-5등급-연동-규칙">3.2 주행 스타일 6종 명세, 주요 능력치 및 컨디션 5등급 연동 규칙</h3>
 <h4>■ 주행 스타일 6종 주요 능력치, 가중치 및 특성 명세표</h4>
@@ -1804,7 +1805,7 @@
 <ul>
 <li><strong>명세 안내</strong>: 하루 24시간 30분 간격 총 48회 원형 아레나 매치(F-20260905-01 ~ F-20260905-48) 전수 대진 조합 및 파이팅 스타일 배치 데이터표는 문서 가독성 유지를 위해 별도 마스터 데이터 문서 분리 수록.</li>
 <li><strong>마스터 데이터 명세표</strong>: [[통합 MVP 마스터 데이터 테이블.md#2. [격투 모드] 하루치(48회) 격투 24시간 전체 대진표 명세표|2. [격투 모드] 하루치(48회) 격투 24시간 전체 대진표 명세표]]</li>
-<li><strong>연동 마스터 데이터 CSV</strong>: <a href="02_rumble_pit_daily_matches_48.csv">02_rumble_pit_daily_matches_48.csv</a></li>
+<li><strong>연동 마스터 데이터 CSV</strong>: <a href="data/02_rumble_pit_daily_matches_48.csv">02_rumble_pit_daily_matches_48.csv</a></li>
 </ul>
 <h3 id="42-1대1-아레나-전투-기술-체계-4대-가위바위보-상성-및-실시간-비非-턴제-격돌clash-메커니즘">4.2 1대1 아레나 전투 기술 체계, 4대 가위바위보 상성 및 실시간 비(非) 턴제 격돌(Clash) 메커니즘</h3>
 <ul>
@@ -2897,19 +2898,19 @@ graph TD
 <ul>
 <li><strong>설명</strong>: 훈련 및 교배로 성장시키는 1차 기본 스탯 데이터 (30두 선수 전수).</li>
 <li><strong>마스터 데이터 명세표</strong>: [[통합 MVP 마스터 데이터 테이블.md#3.1 [육성 모드] 선수 기본 능력치 (1차 스탯) 데이터 세트|3.1 [육성 모드] 선수 기본 능력치 (1차 스탯) 데이터 세트]]</li>
-<li><strong>연동 마스터 데이터 CSV</strong>: <a href="03_roosters_base_stats_1st.csv">03_roosters_base_stats_1st.csv</a></li>
+<li><strong>연동 마스터 데이터 CSV</strong>: <a href="data/03_roosters_base_stats_1st.csv">03_roosters_base_stats_1st.csv</a></li>
 </ul>
 <h4>5.2.2 [경주 모드] 선수 경주 능력치 (Derby Race 스탯) 데이터 세트</h4>
 <ul>
 <li><strong>설명</strong>: 1차 육성 스탯(§5.2.1), 산출 수식(§5.1.4.2), 주행 스타일 보정값(§5.1.4.4) 적용 Derby Race 전용 경주 스탯 데이터 (30두 선수 전수).</li>
 <li><strong>마스터 데이터 명세표</strong>: [[통합 MVP 마스터 데이터 테이블.md#3.2 [경주 모드] 선수 경주 능력치 (Derby Race 스탯) 데이터 세트|3.2 [경주 모드] 선수 경주 능력치 (Derby Race 스탯) 데이터 세트]]</li>
-<li><strong>연동 마스터 데이터 CSV</strong>: <a href="04_roosters_derby_stats_2nd.csv">04_roosters_derby_stats_2nd.csv</a></li>
+<li><strong>연동 마스터 데이터 CSV</strong>: <a href="data/04_roosters_derby_stats_2nd.csv">04_roosters_derby_stats_2nd.csv</a></li>
 </ul>
 <h4>5.2.3 [격투 모드] 선수 격투 능력치 (Rumble Pit 스탯) 데이터 세트</h4>
 <ul>
 <li><strong>설명</strong>: 1차 육성 스탯(§5.2.1), 산출 수식(§5.1.4.3), 격투 스타일 보정값(§5.1.4.5) 적용 Rumble Pit 1v1 원형 아레나 격투전 전용 스탯 데이터 (30두 선수 전수).</li>
 <li><strong>마스터 데이터 명세표</strong>: [[통합 MVP 마스터 데이터 테이블.md#3.3 [격투 모드] 선수 격투 능력치 (Rumble Pit 스탯) 데이터 세트|3.3 [격투 모드] 선수 격투 능력치 (Rumble Pit 스탯) 데이터 세트]]</li>
-<li><strong>연동 마스터 데이터 CSV</strong>: <a href="05_roosters_pit_stats_2nd.csv">05_roosters_pit_stats_2nd.csv</a></li>
+<li><strong>연동 마스터 데이터 CSV</strong>: <a href="data/05_roosters_pit_stats_2nd.csv">05_roosters_pit_stats_2nd.csv</a></li>
 </ul>
 <hr />
 <h3 id="53-모바일-db-7종-vs-온라인-db-5종-총-12대-테이블-논리-데이터-모델-명세">5.3 모바일 DB 7종 vs 온라인 DB 5종 (총 12대 테이블) 논리 데이터 모델 명세</h3>
@@ -4193,7 +4194,7 @@ graph TD
 <h4>■ 플랫폼별 전체 UI 화면 구성 체계 (총 42개 화면)</h4>
 <ul>
 <li><strong>더비 레이스 경주 모드 (6화면)</strong>: 경주 스케줄/베팅 슬립 통합뷰, 인게임 3D 레이스 중계 뷰(카메라 2종 토글 + 상단 순위 바 + 미니맵), 결승 1초 슬로우 리플레이 뷰(<code>Skip</code> 포함), 배당률 표출창, 우승 세리머니 및 사진 판정 결과창, 모바일 6단계 리그/주간 랭킹창</li>
-<li><strong>럼블 핏 격투 모드 (6화면)</strong>: 격투 대진표/사전 베팅 뷰, 인게임 원형 아레나 3D 중계 뷰(좌우 HP 바 + 라운드/타이머), 라운드 간 15초 휴식 및 인플레이 라이브 퀵 베팅 바, 실시간 배당률 표시창, 7대 전투 기술/3연속기 슬롯 편집창, 즉시 KO / 판정 대전 결과 및 파이트 머니 정산 모달</li>
+<li><strong>럼블 핏 격투 모드 (6화면)</strong>: 격투 대진표/사전 베팅 뷰, 인게임 원형 아레나 3D 중계 뷰(좌우 HP 바 + 라운드/타이머), 라운드 간 15초 휴식 및 인플레이 라이브 퀵 베팅 바, 실시간 배당률 표시창, 9대 전투 기술(<code>F33/F34</code> 포함)/3연속기 슬롯 편집창, 일반 넉다운(<code>15번</code>) / 즉시 KO(<code>13번</code>) 판정 대전 결과 및 파이트 머니 정산 모달</li>
 <li><strong>럼블 팜 육성 모드 (14화면)</strong>: 메인 팜 2.5D 뷰포트(5대 공간: <code>부화 온실</code>, <code>개화 훈련장</code>, <code>선수 닭장 &amp; 힐링 스파</code>, <code>혈통 교배소</code>, <code>관리동 &amp; 파머스 마켓</code>), 인큐베이터 슬롯(2~4) 패널, 알 터치 부화 가속 미니게임 UI, 유료 알 가차 상점(35종/65종 도감), 8종 유/무료 훈련 지정창, 선수 프로필 방사형 육각 스탯 차트, 닭장·사료 무료 휴식창, 유료 프리미엄 스파 온천 케어창, 유료 2세대 종계 교배창 <em>(VIP 라운지 4대 기능 포함)</em> + 3스탬프 무료 알·유저 알 거래소(8%)·일일/주간 퀘스트·영구 업적·칭호 20종·리그 보상 우편함 <em>(모바일 전용)</em></li>
 <li><strong>미국 오프라인 VIP 라운지 전용 (8화면)</strong>: 매장 16:9 대형 스크린 관전 뷰 <strong>2화면</strong>(더비 중계 전광판, 피트 중계 전광판), 좌석 태블릿 가로 전용 UI <strong>4화면</strong>(경주·격투 실시간 베팅 슬립, 개인 관전/정산 + <strong>VIP 럼블 팜 4대 기능 + <code>Points</code>/<code>Cashable</code> 내부 환전 모달</strong> 통합 UI), 현장 터치 키오스크 결제/정산 UI <strong>2화면</strong>(현금/카드/VIP 멤버십 <code>Points</code> 충전 화면, <code>Cashable</code> 출금 바코드 스캔 및 즉시 출금 화면)</li>
 <li><strong>스토어/글로벌 공통 및 계정 (8화면)</strong>: 타이틀/로그인, 통합 메인 로비, 크레딧/보석 인앱결제(IAP) 상점, 환경 설정(카메라/사운드), 네트워크 재접속/오류 모달, IARC 연령등급 고지, 글로벌 개인정보처리방침 팝업, 서비스 이용약관 동의 모달</li>

@@ -1287,11 +1287,11 @@
             </div>
           </div>
           <div class="match-card-actions">
-            <div style="font-size:0.82rem; color:#34d399; font-weight:700;">
-              🎉 베팅 적중! 당첨 배당금: 1,450 Gold
+            <div id="resultClaimTitle" style="font-size:0.82rem; color:#34d399; font-weight:700;">
+              🎉 베팅 적중! 당첨 배당금: 1,450 Cashable ($14.50)
             </div>
             <button class="btn-claim-now" id="btnClaimItem" onclick="claimSinglePayout(1450)">
-              배당금 1,450 Gold 즉시 수령
+              배당금 1,450 Cashable 즉시 수령
             </button>
           </div>
         </div>
@@ -1490,7 +1490,7 @@
 <div class="floating-claim-bar" id="floatingClaimBar">
   <span>🎉</span>
   <div>
-    <strong>미수령 배당금 1,450 Gold 발생!</strong>
+    <strong id="floatingClaimText">미수령 배당금 1,450 Cashable ($14.50) 발생!</strong>
     <span style="font-size:0.75rem; opacity:0.9;">(#041 매치 승리)</span>
   </div>
   <button class="btn-claim-now" onclick="claimSinglePayout(1450)">즉시 수령</button>
@@ -1771,6 +1771,13 @@
     document.getElementById('labelBetCurrency').textContent = isVip ? '베팅 금액 (Points · $0.01/P)' : '베팅 금액 (Credit)';
     document.getElementById('iconBetCurrency').textContent = isVip ? '💳' : '🎟️';
     document.getElementById('labelPayoutRule').textContent = isVip ? 'VIP Points 베팅 ➔ Cashable 당첨 ($100.00 상한)' : '상한 100,000 Credit 적용';
+
+    const rcTitle = document.getElementById('resultClaimTitle');
+    const rcBtn = document.getElementById('btnClaimItem');
+    const fcText = document.getElementById('floatingClaimText');
+    if (rcTitle) rcTitle.textContent = isVip ? '🎉 베팅 적중! 당첨 배당금: 1,450 Cashable ($14.50)' : '🎉 베팅 적중! 당첨 배당금: 1,450 Gold';
+    if (rcBtn && !rcBtn.disabled) rcBtn.textContent = isVip ? '배당금 1,450 Cashable 즉시 수령' : '배당금 1,450 Gold 즉시 수령';
+    if (fcText) fcText.textContent = isVip ? '미수령 배당금 1,450 Cashable ($14.50) 발생!' : '미수령 배당금 1,450 Gold 발생!';
 
     const exC = document.getElementById('exModalCashable');
     const exP = document.getElementById('exModalPoints');

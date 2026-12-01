@@ -149,7 +149,7 @@ flowchart TD
 * **컴포넌트 식별자**: `Bottom_Navigation_Bar`
 * **5대 고정 탭**: `🌾 농장` | `🏇 경주` | `🥊 격투 (현재 활성)` | `🏪 마켓` | `⚙️ 설정`
 * **플로팅 미수령 배당금 알림 바**:
-  - 종료 경기 중 미수령 배당금 존재 시 하단에 플로팅 바 노출 (`[미수령 배당금 1,450 Gold 발생] [즉시 수령]`).
+  - 종료 경기 중 미수령 배당금 존재 시 하단에 플로팅 바 노출 (`[미수령 배당금 1,450 Gold (VIP: 1,450 Cashable / $14.50) 발생] [즉시 수령]`).
   - 원클릭 수령 시 잔액 즉시 가산, 관중 환호 SFX 출력 및 Result 탭 카운트 갱신.
 
 ---
@@ -306,7 +306,7 @@ flowchart TD
 
 ### 9.1 UI 아이콘 및 뱃지 키 매핑
 * `ui_icon_pit_hud_profile`: 상단 유저 프로필 썸네일
-* `ui_icon_pit_wallet_credit`: 베팅 크레딧 지갑 아이콘
+* `ui_icon_pit_wallet_credit`: 베팅 잔액 아이콘 (웹 `Credit` / VIP `Points`·`Cashable` 지갑 아이콘)
 * `ui_badge_live_pulsing`: 라이브 진행 중 적색 펄스 뱃지
 * `ui_badge_replay`: 리플레이 녹화 경기 황색 뱃지
 * `ui_btn_watch_live`: 실시간 단독 중계 보기 버튼

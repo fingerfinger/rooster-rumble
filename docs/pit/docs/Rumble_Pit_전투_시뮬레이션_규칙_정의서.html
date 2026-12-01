@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ROOSTER RUMBLE: 격투 모드(Rumble Pit) 전투 시뮬레이션 규칙 정의서 (v1.2.0)</title>
+<title>ROOSTER RUMBLE: 격투 모드(Rumble Pit) 전투 시뮬레이션 규칙 정의서 (v1.3.0)</title>
 <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css">
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js"></script>
@@ -423,7 +423,7 @@ code {
   <div class="sidebar-header">
     <div class="sidebar-title">
       <h2>🥊 ROOSTER RUMBLE</h2>
-      <p>전투 시뮬레이션 규칙 정의서 (v1.2.0)</p>
+      <p>전투 시뮬레이션 규칙 정의서 (v1.3.0)</p>
     </div>
     <button id="theme-toggle" class="theme-toggle-btn" onclick="toggleTheme()" title="화이트/다크 테마 전환">
       <span id="theme-icon">☀️</span><span id="theme-text">화이트</span>
@@ -534,7 +534,7 @@ code {
   <header class="doc-header">
     <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px;">
       <h1>🥊 ROOSTER RUMBLE: 격투 모드(Rumble Pit) 전투 시뮬레이션 규칙 정의서</h1>
-      <span style="display: inline-block; padding: 5px 14px; font-size: 0.86rem; font-weight: 700; color: var(--primary); background: var(--primary-tint); border: 1px solid var(--primary); border-radius: 6px;">문서 버전: v1.2.0</span>
+      <span style="display: inline-block; padding: 5px 14px; font-size: 0.86rem; font-weight: 700; color: var(--primary); background: var(--primary-tint); border: 1px solid var(--primary); border-radius: 6px;">문서 버전: v1.3.0</span>
     </div>
     <div class="doc-meta-grid">
       <div class="doc-meta-card">
@@ -613,6 +613,19 @@ code {
               • <a href="#sec-6-1" style="color: var(--primary); font-weight: 600;">6.1절 그로기 조건 및 동작 묘사</a>
             </td>
           </tr>
+          <tr>
+            <td class="text-center"><strong>v1.3.0</strong></td>
+            <td class="text-center">2026-12-01</td>
+            <td>
+              <strong>[9대 전투 기술(특수 공격 F33·특수 방어 F34) 4대 상성 및 일반 넉다운/즉시 KO 분리 동기화]</strong><br>
+              1. 기존 7대 기본 기술에 특수 공격 <strong><code>F33 머리 잡아 바닥 찍기</code></strong> 및 특수 방어 <strong><code>F34 잡힌 머리 풀고 반격</code></strong>을 추가해 총 9대 전투 기술 및 4대 순환 상성 정립<br>
+              2. 일반 피격 다운(<code>15_Down_Land_30f</code>, 잔여 HP ≥ 20% 2.0초 넉다운 후 재대치)과 체력 0 즉시 KO(<code>13_Down_Land_60f</code>) 분리 명시
+            </td>
+            <td>
+              • <a href="#sec-1-1" style="color: var(--primary); font-weight: 600;">1.1절 9대 기술·4대 상성</a><br>
+              • <a href="#sec-6-3" style="color: var(--primary); font-weight: 600;">6.3절 다운/KO 분리</a>
+            </td>
+          </tr>
         </tbody>
       </table>
     </div>
@@ -636,9 +649,10 @@ code {
           <li>따라서 복서처럼 날개를 얼굴 앞에 모아 막는 커버링 가드, 허리를 흔드는 슬립 위빙, 한 발로 서서 차는 로우킥, 팽이처럼 도는 회전기 등 <strong>인간형 격투 모션을 전면 배제</strong>하고, <strong>목 뻗어 쪼기·슬라이딩 발톱 할퀴기·도약 발톱 찍기·광폭 날개/발버둥 난타·깃털 부풀려 버티기·납작 엎드리기·맞발톱 쳐내기·사이드 홉</strong> 등 실제 조류 생태와 골격에 부합하는 개연성 높은 모션으로 모든 공/방/이동을 구성함</li>
         </ul>
       </li>
-      <li><strong>기존 7대 기술 체계와의 결합</strong>:
+      <li><strong>9대 전투 기술 및 4대 상성 체계 확장</strong>:
         <ul>
-          <li>기존 정의된 <strong>7대 전투 기술(공격 4종 + 방어 3종)</strong>과 <strong>3연속기(Combo) 체계</strong>의 상성 틀을 유지하면서, 각 기술에 <strong>유효 사거리(근/중/원), 타격 부위(상/중/하단), 궤적 속성(직선/반원/전방위 광역), 가드 후 우선권(유불리)</strong> 및 <strong>비의인화 상세 동작 묘사</strong>를 부여함</li>
+          <li>기존 정의된 <strong>기본 7대 전투 기술(공격 4종 + 방어 3종)</strong>에 특수 공격 <strong><code>F33 머리 잡아 바닥 찍기(Head Pin &amp; Face Slam)</code></strong> 및 특수 방어 <strong><code>F34 잡힌 머리 풀고 반격(Head Break &amp; Claw Reversal)</code></strong>을 추가해 <strong>9대 전투 기술 및 4대 순환 상성(공격 ➔ 특수 공격 ➔ 방어 ➔ 특수 방어 ➔ 특수 공격)</strong> 구축</li>
+          <li>특수 공격 <code>F33</code> 성공 시 피격자 잔여 체력에 따라 <strong>[플로우 A] 브루탈 KO(<code>HP=0</code>, <code>13_Down_Land_60f</code>) / [플로우 B] 스탠딩 그로기(<code>0&lt;HP&lt;20%</code>, <code>F30</code>) / [플로우 C] 강제 넉다운 후 재대치(<code>HP≥20%</code>, <code>15_Down_Land_30f</code>)</strong> 3대 분기 적용</li>
         </ul>
       </li>
     </ul>
@@ -1326,10 +1340,11 @@ code {
           <li><strong>비의인화 동작 묘사</strong>: 바닥에 완전히 쓰러지지 않고(재기립 연출 없음), <strong>다리가 꺾여 가슴이 바닥에 닿기 직전 양 날개로 바닥을 강하게 한 번 짚어 퍼덕이며 두 다리에 힘을 주고 고개를 번쩍 들어 올리는 모션</strong>과 함께 체력 <code>1</code>을 남긴 채 마지막 역전 공방을 이어감</li>
         </ul>
       </li>
-      <li><strong>바닥 다운(<code>Knockdown</code>) = 즉시 경기 종료(<code>KO</code>) 확정 (<code>QA 09번 확정</code>)</strong>:
+      <li><strong>일반 넉다운 vs 바닥 다운(<code>Knockdown</code>) 즉시 경기 종료(<code>KO</code>) 분리 (<code>QA 09번 및 F33 분기 확정</code>)</strong>:
         <ul>
-          <li>투지 버티기가 발동하지 않거나 이미 소모된 상태에서 체력이 <code>0</code>에 도달하면, 그 순간 비로소 파이터가 <strong>바닥에 완전히 쓰러지는 다운(<code>Knockdown</code> - 날개와 목의 힘이 풀리며 바닥에 옆으로 쓰러져 다리를 뻗는 모션)</strong> 발생</li>
-          <li>파이터가 바닥에 다운되는 즉시 <strong>심판 카운트다운이나 재기립 시도 없이 그 자리에서 즉시 경기 종료(KO)</strong>가 선언되며, 곧바로 승리 닭의 날개 퍼덕임/포효 세리머니 및 결과/배당 정산 화면으로 전환됨</li>
+          <li>일반 피격 및 특수 공격(<code>F33</code>) 적중 후 피격자 <strong>잔여 체력이 20% 이상</strong>인 경우 <code>15_Down_Land_30f</code>(2.0초 넉다운 후 기상·링 중앙 재대치) 적용 (심판 카운트 없음)</li>
+          <li>반면 투지 버티기가 발동하지 않거나 이미 소모된 상태에서 체력이 <code>0</code>에 도달하면, 그 순간 파이터가 <strong>바닥에 완전히 쓰러지는 KO 다운(<code>13_Down_Land_60f</code> - 날개와 목의 힘이 풀리며 바닥에 옆으로 쓰러져 다리를 뻗는 모션)</strong> 발생</li>
+          <li>KO 다운 발생 즉시 <strong>심판 카운트다운이나 재기립 시도 없이 그 자리에서 즉시 경기 종료(KO)</strong>가 선언되며, 곧바로 승리 닭의 날개 퍼덕임/포효 세리머니 및 결과/배당 정산 화면으로 전환됨</li>
         </ul>
       </li>
     </ul>
