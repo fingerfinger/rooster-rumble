@@ -1,6 +1,6 @@
 # 🐓 ROOSTER RUMBLE: 통합 MVP 마스터 데이터 테이블 명세서
 
-* **현재 문서 버전**: `v1.3.1`
+* **현재 문서 버전**: `v1.3.2`
 * **마지막 개정일**: 2026-12-04
 * **문서 정체성**: 통합 MVP 경주 72회·격투 48회 일일 스케줄, 30두 선수 및 모드별 스타일 마스터(`08` 경주 3열 · `09` 격투 3열 · `07` 기획 참조), 알 가차 65종 마스터 데이터 명세서 *(시스템 직결 영문 소문자 CSV 9종 단일 진실 원천 동기화본)*
 
@@ -17,6 +17,7 @@
 | **v1.2.0** | 2026-12-04 | 모드별 스타일 마스터 분리 및 각 모드 섹션별 다운로드 배치 |
 | **v1.3.0** | 2026-12-04 | 기획 참조용 `07_style_master.csv` 복원, 모드별 시스템 스타일 `08`/`09` 3열(`style_no, style_id, style_name`) 정제 및 `*_style_no` 외래키 통일 |
 | **v1.3.1** | 2026-12-04 | **[섹션 구조 재배치]** 스타일 마스터를 일일 스케줄(§1·§2)에서 분리하여 `3. [선수 마스터 데이터]` 하위에 모드별 데이터 묶음으로 통합 배치 (`§3.2` 경주 08+04 / `§3.3` 격투 09+05 / `§3.4` 기획참조 07) |
+| **v1.3.2** | 2026-12-04 | **[경주 2차 스탯 CSV `overall` 컬럼 제거]** `04_roosters_derby_stats_2nd.csv`에서 `overall` 컬럼을 제거(11열 ➔ 10열)하고 상단 스키마 요약표 및 §3.2.2 경주 능력치 표 동기화 |
 
 ---
 
@@ -30,7 +31,7 @@
 | 02 | `02_rumble_pit_daily_matches_48.csv` | 격투 대진표 ([§2](#2-격투-모드-하루치48회-격투-24시간-전체-대진표-명세표)) | 48행 | `match_id, start_time, corner_a_no..style_no, corner_b_no..style_no, stat_diff, corner_a_total, corner_b_total, note` | <a href="data/02_rumble_pit_daily_matches_48.csv" download="02_rumble_pit_daily_matches_48.csv" style="display:inline-block;padding:4px 10px;border-radius:6px;background:#2563eb;color:#fff;text-decoration:none;font-weight:600;font-size:0.85em;">⬇️ 02 CSV 다운로드</a> |
 | 03 | `03_roosters_base_stats_1st.csv` | 육성 1차 스탯 ([§3.1](#31-육성-모드-선수-기본-능력치-1차-스탯-데이터-세트)) | 30행 | `rooster_no, rooster_id, rooster_name, race_style_no, fight_style_no, str, dex, vit, men, lck, pot, base_stat_total` | <a href="data/03_roosters_base_stats_1st.csv" download="03_roosters_base_stats_1st.csv" style="display:inline-block;padding:4px 10px;border-radius:6px;background:#2563eb;color:#fff;text-decoration:none;font-weight:600;font-size:0.85em;">⬇️ 03 CSV 다운로드</a> |
 | 08 | `08_derby_race_style_master.csv` | 경주 스타일 3열 ([§3.2.1](#321-경주-주행-스타일-마스터-6종-·-3열)) | 6행 | `style_no, style_id, style_name` | <a href="data/08_derby_race_style_master.csv" download="08_derby_race_style_master.csv" style="display:inline-block;padding:4px 10px;border-radius:6px;background:#2563eb;color:#fff;text-decoration:none;font-weight:600;font-size:0.85em;">⬇️ 08 경주스타일 다운로드</a> |
-| 04 | `04_roosters_derby_stats_2nd.csv` | 경주 2차 스탯 ([§3.2.2](#322-선수-경주-능력치-derby-race-2차-스탯-30두)) | 30행 | `rooster_no, rooster_id, rooster_name, race_style_no, overall, speed, start, stamina, focus, temper, guts` | <a href="data/04_roosters_derby_stats_2nd.csv" download="04_roosters_derby_stats_2nd.csv" style="display:inline-block;padding:4px 10px;border-radius:6px;background:#2563eb;color:#fff;text-decoration:none;font-weight:600;font-size:0.85em;">⬇️ 04 CSV 다운로드</a> |
+| 04 | `04_roosters_derby_stats_2nd.csv` | 경주 2차 스탯 ([§3.2.2](#322-선수-경주-능력치-derby-race-2차-스탯-30두)) | 30행 | `rooster_no, rooster_id, rooster_name, race_style_no, speed, start, stamina, focus, temper, guts` | <a href="data/04_roosters_derby_stats_2nd.csv" download="04_roosters_derby_stats_2nd.csv" style="display:inline-block;padding:4px 10px;border-radius:6px;background:#2563eb;color:#fff;text-decoration:none;font-weight:600;font-size:0.85em;">⬇️ 04 CSV 다운로드</a> |
 | 09 | `09_rumble_pit_style_master.csv` | 격투 스타일 3열 ([§3.3.1](#331-격투-스타일-마스터-5종-·-3열)) | 5행 | `style_no, style_id, style_name` | <a href="data/09_rumble_pit_style_master.csv" download="09_rumble_pit_style_master.csv" style="display:inline-block;padding:4px 10px;border-radius:6px;background:#2563eb;color:#fff;text-decoration:none;font-weight:600;font-size:0.85em;">⬇️ 09 격투스타일 다운로드</a> |
 | 05 | `05_roosters_pit_stats_2nd.csv` | 격투 2차 스탯 ([§3.3.2](#332-선수-격투-능력치-rumble-pit-2차-스탯-30두)) | 30행 | `rooster_no, rooster_id, rooster_name, fight_style_no, pow, def, max_hp, rec, tec, grt` | <a href="data/05_roosters_pit_stats_2nd.csv" download="05_roosters_pit_stats_2nd.csv" style="display:inline-block;padding:4px 10px;border-radius:6px;background:#2563eb;color:#fff;text-decoration:none;font-weight:600;font-size:0.85em;">⬇️ 05 CSV 다운로드</a> |
 | 07 | `07_style_master.csv` | 기획 참조 통합 ([§3.4](#34-기획-참조용-통합-스타일-마스터-가중치·bias-전체)) | 11행 | `mode, style_no, style_id, style_name, primary_stat_1/2, bias_1..6, weight_rule, noise_max_sec, note` | <a href="data/07_style_master.csv" download="07_style_master.csv" style="display:inline-block;padding:4px 10px;border-radius:6px;background:#2563eb;color:#fff;text-decoration:none;font-weight:600;font-size:0.85em;">⬇️ 07 기획참조 다운로드</a> |
@@ -252,38 +253,38 @@
 
 > 📥 **경주 선수 능력치 CSV 다운로드 (30행 · `race_style_no` 연결)**: <a href="data/04_roosters_derby_stats_2nd.csv" download="04_roosters_derby_stats_2nd.csv" style="display:inline-block;padding:4px 10px;border-radius:6px;background:#2563eb;color:#fff;text-decoration:none;font-weight:600;font-size:0.85em;">⬇️ 04 경주 능력치 CSV 다운로드</a>
 
-| `rooster_no` | `rooster_id` | `rooster_name` | `race_style_no` | `overall` | `speed` | `start` | `stamina` | `focus` | `temper` | `guts` |
-| :-: | :--- | :--- | :---: | :-: | :-: | :-: | :-: | :-: | :-: | :-: |
-| 1 | `blazing-wing` | Blazing Wing | 1 (도주) | 389 | 75 | 84 | 54 | 62 | 59 | 55 |
-| 2 | `thunder-strike` | Thunder Strike | 1 (도주) | 404 | 79 | 90 | 51 | 66 | 63 | 55 |
-| 3 | `rapid-road` | Rapid Road | 1 (도주) | 388 | 66 | 81 | 60 | 60 | 63 | 58 |
-| 4 | `wind-runner` | Wind Runner | 1 (도주) | 385 | 79 | 81 | 55 | 66 | 46 | 58 |
-| 5 | `feather-dash` | Feather Dash | 1 (도주) | 398 | 91 | 87 | 52 | 71 | 40 | 57 |
-| 6 | `night-hawk` | Night Hawk | 2 (추입) | 391 | 70 | 43 | 85 | 69 | 38 | 86 |
-| 7 | `shadow-feather` | Shadow Feather | 2 (추입) | 362 | 58 | 44 | 75 | 54 | 59 | 72 |
-| 8 | `silent-killer` | Silent Killer | 2 (추입) | 360 | 60 | 39 | 73 | 58 | 56 | 74 |
-| 9 | `iron-heel` | Iron Heel | 2 (추입) | 372 | 64 | 50 | 80 | 59 | 44 | 75 |
-| 10 | `last-spurter` | Last Spurter | 2 (추입) | 372 | 67 | 44 | 77 | 65 | 40 | 79 |
-| 11 | `red-bullet` | Red Bullet | 3 (선행) | 383 | 74 | 74 | 61 | 61 | 51 | 62 |
-| 12 | `speedy-phoenix` | Speedy Phoenix | 3 (선행) | 386 | 74 | 75 | 59 | 65 | 50 | 63 |
-| 13 | `aero-dash` | Aero Dash | 3 (선행) | 388 | 73 | 71 | 60 | 60 | 62 | 62 |
-| 14 | `golden-crest` | Golden Crest | 3 (선행) | 400 | 77 | 81 | 62 | 67 | 49 | 64 |
-| 15 | `sprint-master` | Sprint Master | 3 (선행) | 398 | 82 | 77 | 65 | 69 | 38 | 67 |
-| 16 | `iron-cluck` | Iron Cluck | 4 (자재) | 377 | 68 | 61 | 74 | 64 | 48 | 62 |
-| 17 | `goliath` | Goliath | 4 (자재) | 368 | 62 | 57 | 74 | 59 | 55 | 61 |
-| 18 | `endurance` | Endurance | 4 (자재) | 373 | 70 | 62 | 70 | 65 | 45 | 61 |
-| 19 | `stone-wall` | Stone Wall | 4 (자재) | 371 | 62 | 56 | 78 | 59 | 54 | 62 |
-| 20 | `marathoner` | Marathoner | 4 (자재) | 372 | 68 | 62 | 71 | 64 | 47 | 60 |
-| 21 | `sunny-cluck` | Sunny Cluck | 5 (선입) | 377 | 80 | 69 | 66 | 64 | 38 | 60 |
-| 22 | `even-keel` | Even Keel | 5 (선입) | 380 | 77 | 71 | 65 | 64 | 43 | 60 |
-| 23 | `blue-ribbon` | Blue Ribbon | 5 (선입) | 376 | 77 | 67 | 64 | 65 | 42 | 61 |
-| 24 | `stability` | Stability | 5 (선입) | 377 | 75 | 68 | 69 | 64 | 39 | 62 |
-| 25 | `perfect-balance` | Perfect Balance | 5 (선입) | 384 | 78 | 71 | 65 | 67 | 41 | 62 |
-| 26 | `mad-rooster` | Mad Rooster | 6 (변칙) | 379 | 68 | 63 | 57 | 62 | 72 | 57 |
-| 27 | `wild-card` | Wild Card | 6 (변칙) | 391 | 62 | 70 | 66 | 61 | 73 | 59 |
-| 28 | `russian-roulette` | Russian Roulette | 6 (변칙) | 379 | 69 | 62 | 53 | 60 | 81 | 54 |
-| 29 | `chaos` | Chaos | 6 (변칙) | 411 | 67 | 79 | 69 | 61 | 77 | 58 |
-| 30 | `dust-spur` | Dust Spur | 6 (변칙) | 398 | 60 | 70 | 65 | 64 | 78 | 61 |
+| `rooster_no` | `rooster_id` | `rooster_name` | `race_style_no` | `speed` | `start` | `stamina` | `focus` | `temper` | `guts` |
+| :-: | :--- | :--- | :---: | :-: | :-: | :-: | :-: | :-: | :-: |
+| 1 | `blazing-wing` | Blazing Wing | 1 (도주) | 75 | 84 | 54 | 62 | 59 | 55 |
+| 2 | `thunder-strike` | Thunder Strike | 1 (도주) | 79 | 90 | 51 | 66 | 63 | 55 |
+| 3 | `rapid-road` | Rapid Road | 1 (도주) | 66 | 81 | 60 | 60 | 63 | 58 |
+| 4 | `wind-runner` | Wind Runner | 1 (도주) | 79 | 81 | 55 | 66 | 46 | 58 |
+| 5 | `feather-dash` | Feather Dash | 1 (도주) | 91 | 87 | 52 | 71 | 40 | 57 |
+| 6 | `night-hawk` | Night Hawk | 2 (추입) | 70 | 43 | 85 | 69 | 38 | 86 |
+| 7 | `shadow-feather` | Shadow Feather | 2 (추입) | 58 | 44 | 75 | 54 | 59 | 72 |
+| 8 | `silent-killer` | Silent Killer | 2 (추입) | 60 | 39 | 73 | 58 | 56 | 74 |
+| 9 | `iron-heel` | Iron Heel | 2 (추입) | 64 | 50 | 80 | 59 | 44 | 75 |
+| 10 | `last-spurter` | Last Spurter | 2 (추입) | 67 | 44 | 77 | 65 | 40 | 79 |
+| 11 | `red-bullet` | Red Bullet | 3 (선행) | 74 | 74 | 61 | 61 | 51 | 62 |
+| 12 | `speedy-phoenix` | Speedy Phoenix | 3 (선행) | 74 | 75 | 59 | 65 | 50 | 63 |
+| 13 | `aero-dash` | Aero Dash | 3 (선행) | 73 | 71 | 60 | 60 | 62 | 62 |
+| 14 | `golden-crest` | Golden Crest | 3 (선행) | 77 | 81 | 62 | 67 | 49 | 64 |
+| 15 | `sprint-master` | Sprint Master | 3 (선행) | 82 | 77 | 65 | 69 | 38 | 67 |
+| 16 | `iron-cluck` | Iron Cluck | 4 (자재) | 68 | 61 | 74 | 64 | 48 | 62 |
+| 17 | `goliath` | Goliath | 4 (자재) | 62 | 57 | 74 | 59 | 55 | 61 |
+| 18 | `endurance` | Endurance | 4 (자재) | 70 | 62 | 70 | 65 | 45 | 61 |
+| 19 | `stone-wall` | Stone Wall | 4 (자재) | 62 | 56 | 78 | 59 | 54 | 62 |
+| 20 | `marathoner` | Marathoner | 4 (자재) | 68 | 62 | 71 | 64 | 47 | 60 |
+| 21 | `sunny-cluck` | Sunny Cluck | 5 (선입) | 80 | 69 | 66 | 64 | 38 | 60 |
+| 22 | `even-keel` | Even Keel | 5 (선입) | 77 | 71 | 65 | 64 | 43 | 60 |
+| 23 | `blue-ribbon` | Blue Ribbon | 5 (선입) | 77 | 67 | 64 | 65 | 42 | 61 |
+| 24 | `stability` | Stability | 5 (선입) | 75 | 68 | 69 | 64 | 39 | 62 |
+| 25 | `perfect-balance` | Perfect Balance | 5 (선입) | 78 | 71 | 65 | 67 | 41 | 62 |
+| 26 | `mad-rooster` | Mad Rooster | 6 (변칙) | 68 | 63 | 57 | 62 | 72 | 57 |
+| 27 | `wild-card` | Wild Card | 6 (변칙) | 62 | 70 | 66 | 61 | 73 | 59 |
+| 28 | `russian-roulette` | Russian Roulette | 6 (변칙) | 69 | 62 | 53 | 60 | 81 | 54 |
+| 29 | `chaos` | Chaos | 6 (변칙) | 67 | 79 | 69 | 61 | 77 | 58 |
+| 30 | `dust-spur` | Dust Spur | 6 (변칙) | 60 | 70 | 65 | 64 | 78 | 61 |
 
 ---
 
