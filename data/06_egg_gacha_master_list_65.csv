@@ -1,66 +1,66 @@
-﻿알 ID (Egg ID),알 이름 (Egg Name),알 등급 (Tier),등급 코드 (Tier Code),구매 가격 (Price),잠재력 범위 (Potential Cap),부화 시간초 (Hatch Sec),드롭 가중치 (Weight %),부화 특징 명세 (Note),VIP 가격 (VIP Points),개별 유효 확률 (Effective Prob %)
-EGG-NAT-001,시골 재래 알,무료 일반 (Natural),NAT,무료 (통합 3스템프: 출석/광고),30~45,600,70.0%,일반 피지컬 병아리 부화,VIP 제외,2.333% (무료풀)
-EGG-NAT-002,청계 알,무료 일반 (Natural),NAT,무료 (통합 3스템프: 출석/광고),30~45,600,70.0%,일반 피지컬 병아리 부화,VIP 제외,2.333% (무료풀)
-EGG-NAT-003,오계 알,무료 일반 (Natural),NAT,무료 (통합 3스템프: 출석/광고),30~45,600,70.0%,일반 피지컬 병아리 부화,VIP 제외,2.333% (무료풀)
-EGG-NAT-004,토종닭 알,무료 일반 (Natural),NAT,무료 (통합 3스템프: 출석/광고),30~45,600,70.0%,일반 피지컬 병아리 부화,VIP 제외,2.333% (무료풀)
-EGG-NAT-005,약계 알,무료 일반 (Natural),NAT,무료 (통합 3스템프: 출석/광고),30~45,600,70.0%,일반 피지컬 병아리 부화,VIP 제외,2.333% (무료풀)
-EGG-NAT-006,들판 알,무료 일반 (Natural),NAT,무료 (통합 3스템프: 출석/광고),30~45,600,70.0%,일반 피지컬 병아리 부화,VIP 제외,2.333% (무료풀)
-EGG-NAT-007,산기슭 알,무료 일반 (Natural),NAT,무료 (통합 3스템프: 출석/광고),30~45,600,70.0%,일반 피지컬 병아리 부화,VIP 제외,2.333% (무료풀)
-EGG-NAT-008,강변 알,무료 일반 (Natural),NAT,무료 (통합 3스템프: 출석/광고),30~45,600,70.0%,일반 피지컬 병아리 부화,VIP 제외,2.333% (무료풀)
-EGG-NAT-009,농장 알,무료 일반 (Natural),NAT,무료 (통합 3스템프: 출석/광고),30~45,600,70.0%,일반 피지컬 병아리 부화,VIP 제외,2.333% (무료풀)
-EGG-NAT-010,모이통 알,무료 일반 (Natural),NAT,무료 (통합 3스템프: 출석/광고),30~45,600,70.0%,일반 피지컬 병아리 부화,VIP 제외,2.333% (무료풀)
-EGG-NAT-011,황토 알,무료 일반 (Natural),NAT,무료 (통합 3스템프: 출석/광고),30~45,600,70.0%,일반 피지컬 병아리 부화,VIP 제외,2.333% (무료풀)
-EGG-NAT-012,짚풀 알,무료 일반 (Natural),NAT,무료 (통합 3스템프: 출석/광고),30~45,600,70.0%,일반 피지컬 병아리 부화,VIP 제외,2.333% (무료풀)
-EGG-NAT-013,햇살 알,무료 일반 (Natural),NAT,무료 (통합 3스템프: 출석/광고),30~45,600,70.0%,일반 피지컬 병아리 부화,VIP 제외,2.333% (무료풀)
-EGG-NAT-014,바람 알,무료 일반 (Natural),NAT,무료 (통합 3스템프: 출석/광고),30~45,600,70.0%,일반 피지컬 병아리 부화,VIP 제외,2.333% (무료풀)
-EGG-NAT-015,이슬 알,무료 일반 (Natural),NAT,무료 (통합 3스템프: 출석/광고),30~45,600,70.0%,일반 피지컬 병아리 부화,VIP 제외,2.333% (무료풀)
-EGG-NAT-016,돌담 알,무료 일반 (Natural),NAT,무료 (통합 3스템프: 출석/광고),30~45,600,70.0%,일반 피지컬 병아리 부화,VIP 제외,2.333% (무료풀)
-EGG-NAT-017,개울 알,무료 일반 (Natural),NAT,무료 (통합 3스템프: 출석/광고),30~45,600,70.0%,일반 피지컬 병아리 부화,VIP 제외,2.333% (무료풀)
-EGG-NAT-018,가을 알,무료 일반 (Natural),NAT,무료 (통합 3스템프: 출석/광고),30~45,600,70.0%,일반 피지컬 병아리 부화,VIP 제외,2.333% (무료풀)
-EGG-NAT-019,보리 알,무료 일반 (Natural),NAT,무료 (통합 3스템프: 출석/광고),30~45,600,70.0%,일반 피지컬 병아리 부화,VIP 제외,2.333% (무료풀)
-EGG-NAT-020,벼이삭 알,무료 일반 (Natural),NAT,무료 (통합 3스템프: 출석/광고),30~45,600,70.0%,일반 피지컬 병아리 부화,VIP 제외,2.333% (무료풀)
-EGG-NAT-021,새벽 알,무료 일반 (Natural),NAT,무료 (통합 3스템프: 출석/광고),30~45,600,70.0%,일반 피지컬 병아리 부화,VIP 제외,2.333% (무료풀)
-EGG-NAT-022,노을 알,무료 일반 (Natural),NAT,무료 (통합 3스템프: 출석/광고),30~45,600,70.0%,일반 피지컬 병아리 부화,VIP 제외,2.333% (무료풀)
-EGG-NAT-023,구름 알,무료 일반 (Natural),NAT,무료 (통합 3스템프: 출석/광고),30~45,600,70.0%,일반 피지컬 병아리 부화,VIP 제외,2.333% (무료풀)
-EGG-NAT-024,단풍 알,무료 일반 (Natural),NAT,무료 (통합 3스템프: 출석/광고),30~45,600,70.0%,일반 피지컬 병아리 부화,VIP 제외,2.333% (무료풀)
-EGG-NAT-025,솔방울 알,무료 일반 (Natural),NAT,무료 (통합 3스템프: 출석/광고),30~45,600,70.0%,일반 피지컬 병아리 부화,VIP 제외,2.333% (무료풀)
-EGG-NAT-026,풀잎 알,무료 일반 (Natural),NAT,무료 (통합 3스템프: 출석/광고),30~45,600,70.0%,일반 피지컬 병아리 부화,VIP 제외,2.333% (무료풀)
-EGG-NAT-027,도토리 알,무료 일반 (Natural),NAT,무료 (통합 3스템프: 출석/광고),30~45,600,70.0%,일반 피지컬 병아리 부화,VIP 제외,2.333% (무료풀)
-EGG-NAT-028,샘물 알,무료 일반 (Natural),NAT,무료 (통합 3스템프: 출석/광고),30~45,600,70.0%,일반 피지컬 병아리 부화,VIP 제외,2.333% (무료풀)
-EGG-NAT-029,언덕 알,무료 일반 (Natural),NAT,무료 (통합 3스템프: 출석/광고),30~45,600,70.0%,일반 피지컬 병아리 부화,VIP 제외,2.333% (무료풀)
-EGG-NAT-030,평야 알,무료 일반 (Natural),NAT,무료 (통합 3스템프: 출석/광고),30~45,600,70.0%,일반 피지컬 병아리 부화,VIP 제외,2.333% (무료풀)
-EGG-PAID1-001,강철 깃털 알,유료 1단계 (Superior),PAID_T1,"30 Gem / 3,000 Gold",46~60,3600,20.0%,상급 파이팅 병아리 부화,100P (가차·직구),3.333% (유료풀)
-EGG-PAID1-002,바람 발차기 알,유료 1단계 (Superior),PAID_T1,"30 Gem / 3,000 Gold",46~60,3600,20.0%,상급 파이팅 병아리 부화,100P (가차·직구),3.333% (유료풀)
-EGG-PAID1-003,붉은 벼슬 알,유료 1단계 (Superior),PAID_T1,"30 Gem / 3,000 Gold",46~60,3600,20.0%,상급 파이팅 병아리 부화,100P (가차·직구),3.333% (유료풀)
-EGG-PAID1-004,투지 불꽃 알,유료 1단계 (Superior),PAID_T1,"30 Gem / 3,000 Gold",46~60,3600,20.0%,상급 파이팅 병아리 부화,100P (가차·직구),3.333% (유료풀)
-EGG-PAID1-005,맹수 발톱 알,유료 1단계 (Superior),PAID_T1,"30 Gem / 3,000 Gold",46~60,3600,20.0%,상급 파이팅 병아리 부화,100P (가차·직구),3.333% (유료풀)
-EGG-PAID1-006,달빛 주행 알,유료 1단계 (Superior),PAID_T1,"30 Gem / 3,000 Gold",46~60,3600,20.0%,상급 파이팅 병아리 부화,100P (가차·직구),3.333% (유료풀)
-EGG-PAID1-007,태양 태엽 알,유료 1단계 (Superior),PAID_T1,"30 Gem / 3,000 Gold",46~60,3600,20.0%,상급 파이팅 병아리 부화,100P (가차·직구),3.333% (유료풀)
-EGG-PAID1-008,암석 가슴 알,유료 1단계 (Superior),PAID_T1,"30 Gem / 3,000 Gold",46~60,3600,20.0%,상급 파이팅 병아리 부화,100P (가차·직구),3.333% (유료풀)
-EGG-PAID1-009,번개 눈빛 알,유료 1단계 (Superior),PAID_T1,"30 Gem / 3,000 Gold",46~60,3600,20.0%,상급 파이팅 병아리 부화,100P (가차·직구),3.333% (유료풀)
-EGG-PAID1-010,폭풍 부리 알,유료 1단계 (Superior),PAID_T1,"30 Gem / 3,000 Gold",46~60,3600,20.0%,상급 파이팅 병아리 부화,100P (가차·직구),3.333% (유료풀)
-EGG-PAID1-011,신풍 날개 알,유료 1단계 (Superior),PAID_T1,"30 Gem / 3,000 Gold",46~60,3600,20.0%,상급 파이팅 병아리 부화,100P (가차·직구),3.333% (유료풀)
-EGG-PAID1-012,용맹 수탉 알,유료 1단계 (Superior),PAID_T1,"30 Gem / 3,000 Gold",46~60,3600,20.0%,상급 파이팅 병아리 부화,100P (가차·직구),3.333% (유료풀)
-EGG-PAID1-013,쾌속 질주 알,유료 1단계 (Superior),PAID_T1,"30 Gem / 3,000 Gold",46~60,3600,20.0%,상급 파이팅 병아리 부화,100P (가차·직구),3.333% (유료풀)
-EGG-PAID1-014,칠흑 그림자 알,유료 1단계 (Superior),PAID_T1,"30 Gem / 3,000 Gold",46~60,3600,20.0%,상급 파이팅 병아리 부화,100P (가차·직구),3.333% (유료풀)
-EGG-PAID1-015,황금 깃털 알,유료 1단계 (Superior),PAID_T1,"30 Gem / 3,000 Gold",46~60,3600,20.0%,상급 파이팅 병아리 부화,100P (가차·직구),3.333% (유료풀)
-EGG-PAID1-016,은빛 스퍼 알,유료 1단계 (Superior),PAID_T1,"30 Gem / 3,000 Gold",46~60,3600,20.0%,상급 파이팅 병아리 부화,100P (가차·직구),3.333% (유료풀)
-EGG-PAID1-017,거친 인파이트 알,유료 1단계 (Superior),PAID_T1,"30 Gem / 3,000 Gold",46~60,3600,20.0%,상급 파이팅 병아리 부화,100P (가차·직구),3.333% (유료풀)
-EGG-PAID1-018,유연 아웃파이트 알,유료 1단계 (Superior),PAID_T1,"30 Gem / 3,000 Gold",46~60,3600,20.0%,상급 파이팅 병아리 부화,100P (가차·직구),3.333% (유료풀)
-EGG-PAID1-019,강력 브롤러 알,유료 1단계 (Superior),PAID_T1,"30 Gem / 3,000 Gold",46~60,3600,20.0%,상급 파이팅 병아리 부화,100P (가차·직구),3.333% (유료풀)
-EGG-PAID1-020,정밀 테크닉 알,유료 1단계 (Superior),PAID_T1,"30 Gem / 3,000 Gold",46~60,3600,20.0%,상급 파이팅 병아리 부화,100P (가차·직구),3.333% (유료풀)
-EGG-PAID2-001,화산 불꽃 전사 알,유료 2단계 (Rare),PAID_T2,"100 Gem / 10,000 Gold",61~80,14400,8.0%,희귀 혈통 패시브 병아리 부화,300P (직구) / 100P (가차),2.667% (유료풀)
-EGG-PAID2-002,극지 얼음 수호자 알,유료 2단계 (Rare),PAID_T2,"100 Gem / 10,000 Gold",61~80,14400,8.0%,희귀 혈통 패시브 병아리 부화,300P (직구) / 100P (가차),2.667% (유료풀)
-EGG-PAID2-003,질풍 대시 마스터 알,유료 2단계 (Rare),PAID_T2,"100 Gem / 10,000 Gold",61~80,14400,8.0%,희귀 혈통 패시브 병아리 부화,300P (직구) / 100P (가차),2.667% (유료풀)
-EGG-PAID2-004,아이언 월 방어자 알,유료 2단계 (Rare),PAID_T2,"100 Gem / 10,000 Gold",61~80,14400,8.0%,희귀 혈통 패시브 병아리 부화,300P (직구) / 100P (가차),2.667% (유료풀)
-EGG-PAID2-005,크리티컬 헌터 알,유료 2단계 (Rare),PAID_T2,"100 Gem / 10,000 Gold",61~80,14400,8.0%,희귀 혈통 패시브 병아리 부화,300P (직구) / 100P (가차),2.667% (유료풀)
-EGG-PAID2-006,하이퍼 밸런서 알,유료 2단계 (Rare),PAID_T2,"100 Gem / 10,000 Gold",61~80,14400,8.0%,희귀 혈통 패시브 병아리 부화,300P (직구) / 100P (가차),2.667% (유료풀)
-EGG-PAID2-007,쉐도우 닌자 알,유료 2단계 (Rare),PAID_T2,"100 Gem / 10,000 Gold",61~80,14400,8.0%,희귀 혈통 패시브 병아리 부화,300P (직구) / 100P (가차),2.667% (유료풀)
-EGG-PAID2-008,킹 크레스트 왕관 알,유료 2단계 (Rare),PAID_T2,"100 Gem / 10,000 Gold",61~80,14400,8.0%,희귀 혈통 패시브 병아리 부화,300P (직구) / 100P (가차),2.667% (유료풀)
-EGG-PAID2-009,스피드 피닉스 불새 알,유료 2단계 (Rare),PAID_T2,"100 Gem / 10,000 Gold",61~80,14400,8.0%,희귀 혈통 패시브 병아리 부화,300P (직구) / 100P (가차),2.667% (유료풀)
-EGG-PAID2-010,타이탄 골리앗 알,유료 2단계 (Rare),PAID_T2,"100 Gem / 10,000 Gold",61~80,14400,8.0%,희귀 혈통 패시브 병아리 부화,300P (직구) / 100P (가차),2.667% (유료풀)
-EGG-PAID3-001,드래곤 클럭 신화 알,유료 3단계 (Legendary),PAID_T3,300 Gem (가차 확정),81~100,43200,2.0%,전설 히든 변이 병아리 100% 확정,100P (가차·10연 천장),1.333% (유료풀)
-EGG-PAID3-002,신주 불사조 계승 알,유료 3단계 (Legendary),PAID_T3,300 Gem (가차 확정),81~100,43200,2.0%,전설 히든 변이 병아리 100% 확정,100P (가차·10연 천장),1.333% (유료풀)
-EGG-PAID3-003,천상 챔피언 왕좌 알,유료 3단계 (Legendary),PAID_T3,300 Gem (가차 확정),81~100,43200,2.0%,전설 히든 변이 병아리 100% 확정,100P (가차·10연 천장),1.333% (유료풀)
-EGG-PAID3-004,칠흑 마왕 루스터 알,유료 3단계 (Legendary),PAID_T3,300 Gem (가차 확정),81~100,43200,2.0%,전설 히든 변이 병아리 100% 확정,100P (가차·10연 천장),1.333% (유료풀)
-EGG-PAID3-005,제우스 썬더 볼트 알,유료 3단계 (Legendary),PAID_T3,300 Gem (가차 확정),81~100,43200,2.0%,전설 히든 변이 병아리 100% 확정,100P (가차·10연 천장),1.333% (유료풀)
+egg_id,egg_name,tier,tier_code,mobile_price_gem,mobile_price_gold,vip_available,vip_gacha_points,vip_direct_points,pot_min,pot_max,hatch_sec,tier_weight_pct,effective_prob_pct,pool_type,note
+EGG-NAT-001,Countryside Native Egg,Natural,NAT,0,0,false,0,0,30,45,600,70.0,2.333,FREE_3_STAMPS,Standard physical chick hatch
+EGG-NAT-002,Blue-Shelled Heritage Egg,Natural,NAT,0,0,false,0,0,30,45,600,70.0,2.333,FREE_3_STAMPS,Standard physical chick hatch
+EGG-NAT-003,Silkie Black-Bone Egg,Natural,NAT,0,0,false,0,0,30,45,600,70.0,2.333,FREE_3_STAMPS,Standard physical chick hatch
+EGG-NAT-004,Korean Native Farm Egg,Natural,NAT,0,0,false,0,0,30,45,600,70.0,2.333,FREE_3_STAMPS,Standard physical chick hatch
+EGG-NAT-005,Herbal Breed Egg,Natural,NAT,0,0,false,0,0,30,45,600,70.0,2.333,FREE_3_STAMPS,Standard physical chick hatch
+EGG-NAT-006,Open Meadow Egg,Natural,NAT,0,0,false,0,0,30,45,600,70.0,2.333,FREE_3_STAMPS,Standard physical chick hatch
+EGG-NAT-007,Foothill Pasture Egg,Natural,NAT,0,0,false,0,0,30,45,600,70.0,2.333,FREE_3_STAMPS,Standard physical chick hatch
+EGG-NAT-008,Riverside Nest Egg,Natural,NAT,0,0,false,0,0,30,45,600,70.0,2.333,FREE_3_STAMPS,Standard physical chick hatch
+EGG-NAT-009,Homestead Barn Egg,Natural,NAT,0,0,false,0,0,30,45,600,70.0,2.333,FREE_3_STAMPS,Standard physical chick hatch
+EGG-NAT-010,Feed Trough Egg,Natural,NAT,0,0,false,0,0,30,45,600,70.0,2.333,FREE_3_STAMPS,Standard physical chick hatch
+EGG-NAT-011,Red Clay Soil Egg,Natural,NAT,0,0,false,0,0,30,45,600,70.0,2.333,FREE_3_STAMPS,Standard physical chick hatch
+EGG-NAT-012,Straw Haystack Egg,Natural,NAT,0,0,false,0,0,30,45,600,70.0,2.333,FREE_3_STAMPS,Standard physical chick hatch
+EGG-NAT-013,Morning Sunlight Egg,Natural,NAT,0,0,false,0,0,30,45,600,70.0,2.333,FREE_3_STAMPS,Standard physical chick hatch
+EGG-NAT-014,Valley Breeze Egg,Natural,NAT,0,0,false,0,0,30,45,600,70.0,2.333,FREE_3_STAMPS,Standard physical chick hatch
+EGG-NAT-015,Dawn Dewdrop Egg,Natural,NAT,0,0,false,0,0,30,45,600,70.0,2.333,FREE_3_STAMPS,Standard physical chick hatch
+EGG-NAT-016,Stone Wall Coop Egg,Natural,NAT,0,0,false,0,0,30,45,600,70.0,2.333,FREE_3_STAMPS,Standard physical chick hatch
+EGG-NAT-017,Clear Brook Egg,Natural,NAT,0,0,false,0,0,30,45,600,70.0,2.333,FREE_3_STAMPS,Standard physical chick hatch
+EGG-NAT-018,Autumn Harvest Egg,Natural,NAT,0,0,false,0,0,30,45,600,70.0,2.333,FREE_3_STAMPS,Standard physical chick hatch
+EGG-NAT-019,Barley Field Egg,Natural,NAT,0,0,false,0,0,30,45,600,70.0,2.333,FREE_3_STAMPS,Standard physical chick hatch
+EGG-NAT-020,Golden Rice Ear Egg,Natural,NAT,0,0,false,0,0,30,45,600,70.0,2.333,FREE_3_STAMPS,Standard physical chick hatch
+EGG-NAT-021,Daybreak Roost Egg,Natural,NAT,0,0,false,0,0,30,45,600,70.0,2.333,FREE_3_STAMPS,Standard physical chick hatch
+EGG-NAT-022,Sunset Ridge Egg,Natural,NAT,0,0,false,0,0,30,45,600,70.0,2.333,FREE_3_STAMPS,Standard physical chick hatch
+EGG-NAT-023,Drifting Cloud Egg,Natural,NAT,0,0,false,0,0,30,45,600,70.0,2.333,FREE_3_STAMPS,Standard physical chick hatch
+EGG-NAT-024,Maple Leaf Egg,Natural,NAT,0,0,false,0,0,30,45,600,70.0,2.333,FREE_3_STAMPS,Standard physical chick hatch
+EGG-NAT-025,Pinecone Grove Egg,Natural,NAT,0,0,false,0,0,30,45,600,70.0,2.333,FREE_3_STAMPS,Standard physical chick hatch
+EGG-NAT-026,Green Pasture Egg,Natural,NAT,0,0,false,0,0,30,45,600,70.0,2.333,FREE_3_STAMPS,Standard physical chick hatch
+EGG-NAT-027,Oak Acorn Egg,Natural,NAT,0,0,false,0,0,30,45,600,70.0,2.333,FREE_3_STAMPS,Standard physical chick hatch
+EGG-NAT-028,Spring Water Egg,Natural,NAT,0,0,false,0,0,30,45,600,70.0,2.333,FREE_3_STAMPS,Standard physical chick hatch
+EGG-NAT-029,Rolling Hill Egg,Natural,NAT,0,0,false,0,0,30,45,600,70.0,2.333,FREE_3_STAMPS,Standard physical chick hatch
+EGG-NAT-030,Wide Plain Egg,Natural,NAT,0,0,false,0,0,30,45,600,70.0,2.333,FREE_3_STAMPS,Standard physical chick hatch
+EGG-PAID1-001,Steel Feather Egg,Superior,PAID_T1,30,3000,true,100,100,46,60,3600,20.0,3.333,PAID_GACHA,Superior fighting chick hatch
+EGG-PAID1-002,Wind Kick Egg,Superior,PAID_T1,30,3000,true,100,100,46,60,3600,20.0,3.333,PAID_GACHA,Superior fighting chick hatch
+EGG-PAID1-003,Crimson Comb Egg,Superior,PAID_T1,30,3000,true,100,100,46,60,3600,20.0,3.333,PAID_GACHA,Superior fighting chick hatch
+EGG-PAID1-004,Fighting Flame Egg,Superior,PAID_T1,30,3000,true,100,100,46,60,3600,20.0,3.333,PAID_GACHA,Superior fighting chick hatch
+EGG-PAID1-005,Beast Talon Egg,Superior,PAID_T1,30,3000,true,100,100,46,60,3600,20.0,3.333,PAID_GACHA,Superior fighting chick hatch
+EGG-PAID1-006,Moonlight Runner Egg,Superior,PAID_T1,30,3000,true,100,100,46,60,3600,20.0,3.333,PAID_GACHA,Superior fighting chick hatch
+EGG-PAID1-007,Solar Clockwork Egg,Superior,PAID_T1,30,3000,true,100,100,46,60,3600,20.0,3.333,PAID_GACHA,Superior fighting chick hatch
+EGG-PAID1-008,Granite Chest Egg,Superior,PAID_T1,30,3000,true,100,100,46,60,3600,20.0,3.333,PAID_GACHA,Superior fighting chick hatch
+EGG-PAID1-009,Lightning Gaze Egg,Superior,PAID_T1,30,3000,true,100,100,46,60,3600,20.0,3.333,PAID_GACHA,Superior fighting chick hatch
+EGG-PAID1-010,Storm Beak Egg,Superior,PAID_T1,30,3000,true,100,100,46,60,3600,20.0,3.333,PAID_GACHA,Superior fighting chick hatch
+EGG-PAID1-011,Gale Wing Egg,Superior,PAID_T1,30,3000,true,100,100,46,60,3600,20.0,3.333,PAID_GACHA,Superior fighting chick hatch
+EGG-PAID1-012,Valiant Rooster Egg,Superior,PAID_T1,30,3000,true,100,100,46,60,3600,20.0,3.333,PAID_GACHA,Superior fighting chick hatch
+EGG-PAID1-013,Rapid Sprint Egg,Superior,PAID_T1,30,3000,true,100,100,46,60,3600,20.0,3.333,PAID_GACHA,Superior fighting chick hatch
+EGG-PAID1-014,Jet-Black Shadow Egg,Superior,PAID_T1,30,3000,true,100,100,46,60,3600,20.0,3.333,PAID_GACHA,Superior fighting chick hatch
+EGG-PAID1-015,Golden Plumage Egg,Superior,PAID_T1,30,3000,true,100,100,46,60,3600,20.0,3.333,PAID_GACHA,Superior fighting chick hatch
+EGG-PAID1-016,Silver Spur Egg,Superior,PAID_T1,30,3000,true,100,100,46,60,3600,20.0,3.333,PAID_GACHA,Superior fighting chick hatch
+EGG-PAID1-017,Fierce Infight Egg,Superior,PAID_T1,30,3000,true,100,100,46,60,3600,20.0,3.333,PAID_GACHA,Superior fighting chick hatch
+EGG-PAID1-018,Agile Outfight Egg,Superior,PAID_T1,30,3000,true,100,100,46,60,3600,20.0,3.333,PAID_GACHA,Superior fighting chick hatch
+EGG-PAID1-019,Mighty Brawler Egg,Superior,PAID_T1,30,3000,true,100,100,46,60,3600,20.0,3.333,PAID_GACHA,Superior fighting chick hatch
+EGG-PAID1-020,Precision Tech Egg,Superior,PAID_T1,30,3000,true,100,100,46,60,3600,20.0,3.333,PAID_GACHA,Superior fighting chick hatch
+EGG-PAID2-001,Volcanic Flame Warrior Egg,Rare,PAID_T2,100,10000,true,100,300,61,80,14400,8.0,2.667,PAID_GACHA,Rare bloodline passive chick hatch
+EGG-PAID2-002,Polar Ice Guardian Egg,Rare,PAID_T2,100,10000,true,100,300,61,80,14400,8.0,2.667,PAID_GACHA,Rare bloodline passive chick hatch
+EGG-PAID2-003,Gale Dash Master Egg,Rare,PAID_T2,100,10000,true,100,300,61,80,14400,8.0,2.667,PAID_GACHA,Rare bloodline passive chick hatch
+EGG-PAID2-004,Iron Wall Defender Egg,Rare,PAID_T2,100,10000,true,100,300,61,80,14400,8.0,2.667,PAID_GACHA,Rare bloodline passive chick hatch
+EGG-PAID2-005,Critical Hunter Egg,Rare,PAID_T2,100,10000,true,100,300,61,80,14400,8.0,2.667,PAID_GACHA,Rare bloodline passive chick hatch
+EGG-PAID2-006,Hyper Balancer Egg,Rare,PAID_T2,100,10000,true,100,300,61,80,14400,8.0,2.667,PAID_GACHA,Rare bloodline passive chick hatch
+EGG-PAID2-007,Shadow Ninja Egg,Rare,PAID_T2,100,10000,true,100,300,61,80,14400,8.0,2.667,PAID_GACHA,Rare bloodline passive chick hatch
+EGG-PAID2-008,King Crest Crown Egg,Rare,PAID_T2,100,10000,true,100,300,61,80,14400,8.0,2.667,PAID_GACHA,Rare bloodline passive chick hatch
+EGG-PAID2-009,Speed Phoenix Firebird Egg,Rare,PAID_T2,100,10000,true,100,300,61,80,14400,8.0,2.667,PAID_GACHA,Rare bloodline passive chick hatch
+EGG-PAID2-010,Titan Goliath Egg,Rare,PAID_T2,100,10000,true,100,300,61,80,14400,8.0,2.667,PAID_GACHA,Rare bloodline passive chick hatch
+EGG-PAID3-001,Dragon Cluck Mythic Egg,Legendary,PAID_T3,300,0,true,100,0,81,100,43200,2.0,1.333,PAID_GACHA_10PITY,Legendary hidden mutation chick guaranteed
+EGG-PAID3-002,Divine Phoenix Heir Egg,Legendary,PAID_T3,300,0,true,100,0,81,100,43200,2.0,1.333,PAID_GACHA_10PITY,Legendary hidden mutation chick guaranteed
+EGG-PAID3-003,Celestial Champion Throne Egg,Legendary,PAID_T3,300,0,true,100,0,81,100,43200,2.0,1.333,PAID_GACHA_10PITY,Legendary hidden mutation chick guaranteed
+EGG-PAID3-004,Dark Overlord Rooster Egg,Legendary,PAID_T3,300,0,true,100,0,81,100,43200,2.0,1.333,PAID_GACHA_10PITY,Legendary hidden mutation chick guaranteed
+EGG-PAID3-005,Zeus Thunderbolt Egg,Legendary,PAID_T3,300,0,true,100,0,81,100,43200,2.0,1.333,PAID_GACHA_10PITY,Legendary hidden mutation chick guaranteed
