@@ -1,0 +1,12 @@
+mode,style_id,style_code,style_name,primary_stat_1,primary_stat_2,bias_1,bias_2,bias_3,bias_4,bias_5,bias_6,weight_rule,noise_max_sec,note
+derby_race,1,RUNNER,Front Runner,start,speed,3,8,-4,0,-2,0,start:0.40;speed:0.40;stamina:0.20,1.20,Solo lead pace specialist
+derby_race,2,CLOSER,Late Closer,guts,stamina,0,-5,4,0,0,8,guts:0.40;stamina:0.40;speed:0.20,1.20,Final stretch burst specialist
+derby_race,3,LEADER,Stalker Leader,start,guts,2,5,0,0,0,5,start:0.35;guts:0.35;speed:0.30,1.20,Front pack challenger
+derby_race,4,VERSATILE,Versatile Pacer,stamina,focus,2,0,6,4,0,0,stamina:0.50;focus:0.30;speed:0.20,1.20,All-phase adaptive runner
+derby_race,5,PACE_SETTER,Mid-Pack Setter,speed,focus,4,4,0,2,0,0,speed:0.30;focus:0.30;stamina:0.20;guts:0.20,1.20,Stable mid-pack default style
+derby_race,6,TRICKSTER,Wildcard Trickster,temper,speed,2,3,0,0,8,-3,temper:0.50;speed:0.30;start:0.20,1.50,High-variance unpredictable runner
+rumble_pit,1,OUTFIGHTER,Outfighter,tec,rec,-3,0,0,3,3,0,range:mid_long;evade_focus,0.00,Hit-and-run spacing specialist
+rumble_pit,2,BRAWLER,Brawler,pow,def,8,5,0,0,-3,0,range:close;heavy_strike,0.00,High-power heavy brawler
+rumble_pit,3,INFIGHTER,Infighter,pow,tec,5,-4,0,0,0,0,range:close;rush_combo,0.00,Aggressive close-quarters rusher
+rumble_pit,4,BALANCED,Balanced,pow,def,0,0,0,0,0,0,range:all;hybrid_guard,0.00,All-round offense and defense
+rumble_pit,5,TECHNICIAN,Technician,tec,grt,0,-3,0,0,8,0,range:mid;counter_parry,0.00,Precision parry and counter specialist

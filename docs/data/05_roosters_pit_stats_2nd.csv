@@ -1,31 +1,31 @@
-rooster_no,rooster_id,rooster_name,fight_style,pow,def,max_hp,rec,tec,grt
-1,blazing-wing,Blazing Wing,Outfighter,53,63,726,50,58,44
-2,thunder-strike,Thunder Strike,Outfighter,53,64,640,46,59,42
-3,rapid-road,Rapid Road,Outfighter,40,53,788,56,56,47
-4,wind-runner,Wind Runner,Outfighter,56,65,714,50,58,45
-5,feather-dash,Feather Dash,Outfighter,66,74,650,45,63,43
-6,night-hawk,Night Hawk,Brawler,75,62,1038,68,48,64
-7,shadow-feather,Shadow Feather,Brawler,65,53,942,58,37,51
-8,silent-killer,Silent Killer,Brawler,69,53,880,56,38,54
-9,iron-heel,Iron Heel,Brawler,63,58,988,61,43,52
-10,last-spurter,Last Spurter,Brawler,72,61,938,61,46,58
-11,red-bullet,Red Bullet,Infighter,64,58,778,49,52,45
-12,speedy-phoenix,Speedy Phoenix,Infighter,61,57,718,48,54,47
-13,aero-dash,Aero Dash,Infighter,68,57,768,48,49,46
-14,golden-crest,Golden Crest,Infighter,59,59,734,49,56,46
-15,sprint-master,Sprint Master,Infighter,68,64,794,52,58,49
-16,iron-cluck,Iron Cluck,Balanced,55,56,892,56,49,50
-17,goliath,Goliath,Balanced,50,50,892,56,44,48
-18,endurance,Endurance,Balanced,58,59,838,54,51,50
-19,stone-wall,Stone Wall,Balanced,50,49,942,58,43,48
-20,marathoner,Marathoner,Balanced,56,57,842,54,51,50
-21,sunny-cluck,Sunny Cluck,Balanced,65,65,878,54,53,48
-22,even-keel,Even Keel,Balanced,60,62,850,53,53,47
-23,blue-ribbon,Blue Ribbon,Balanced,63,63,834,53,53,50
-24,stability,Stability,Balanced,59,61,908,57,52,50
-25,perfect-balance,Perfect Balance,Balanced,61,64,824,53,55,50
-26,mad-rooster,Mad Rooster,Technician,60,53,692,48,58,51
-27,wild-card,Wild Card,Technician,42,45,780,53,57,49
-28,russian-roulette,Russian Roulette,Technician,65,52,638,43,53,47
-29,chaos,Chaos,Technician,43,49,816,53,57,45
-30,dust-spur,Dust Spur,Technician,41,45,750,55,61,54
+rooster_no,rooster_id,rooster_name,fight_style_id,pow,def,max_hp,rec,tec,grt
+1,blazing-wing,Blazing Wing,1,63,72,822,60,72,54
+2,thunder-strike,Thunder Strike,1,65,76,762,58,77,55
+3,rapid-road,Rapid Road,1,50,63,882,65,70,56
+4,wind-runner,Wind Runner,1,68,76,830,62,76,57
+5,feather-dash,Feather Dash,1,80,88,788,59,83,57
+6,night-hawk,Night Hawk,2,87,75,1162,80,66,77
+7,shadow-feather,Shadow Feather,2,75,63,1046,68,53,61
+8,silent-killer,Silent Killer,2,81,65,996,68,56,66
+9,iron-heel,Iron Heel,2,75,69,1104,73,60,64
+10,last-spurter,Last Spurter,2,83,72,1052,72,63,70
+11,red-bullet,Red Bullet,3,74,68,880,60,67,56
+12,speedy-phoenix,Speedy Phoenix,3,72,68,824,59,70,58
+13,aero-dash,Aero Dash,3,79,67,872,59,65,56
+14,golden-crest,Golden Crest,3,71,71,854,61,74,58
+15,sprint-master,Sprint Master,3,80,76,916,64,76,61
+16,iron-cluck,Iron Cluck,4,65,66,990,66,64,60
+17,goliath,Goliath,4,60,60,992,66,59,58
+18,endurance,Endurance,4,67,68,928,63,65,59
+19,stone-wall,Stone Wall,4,61,60,1052,69,60,59
+20,marathoner,Marathoner,4,65,66,930,63,64,59
+21,sunny-cluck,Sunny Cluck,4,76,76,982,64,68,58
+22,even-keel,Even Keel,4,70,73,954,64,68,58
+23,blue-ribbon,Blue Ribbon,4,73,73,934,63,68,60
+24,stability,Stability,4,69,71,1008,67,68,60
+25,perfect-balance,Perfect Balance,4,72,74,930,64,71,60
+26,mad-rooster,Mad Rooster,5,70,63,790,58,72,61
+27,wild-card,Wild Card,5,53,57,892,65,74,61
+28,russian-roulette,Russian Roulette,5,77,64,754,55,71,59
+29,chaos,Chaos,5,56,62,950,66,77,58
+30,dust-spur,Dust Spur,5,51,55,848,65,76,64

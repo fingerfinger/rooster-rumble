@@ -1,49 +1,49 @@
-match_id,start_time,corner_a_no,corner_a_id,corner_a_name,corner_a_style,corner_b_no,corner_b_id,corner_b_name,corner_b_style,stat_diff,corner_a_total,corner_b_total,note
-F-20260905-01,00:00,1,blazing-wing,Blazing Wing,Outfighter,11,red-bullet,Red Bullet,Infighter,8,424,432,Daily opening fight
-F-20260905-02,00:30,2,thunder-strike,Thunder Strike,Outfighter,12,speedy-phoenix,Speedy Phoenix,Infighter,6,424,430,Regular 30-min live fight
-F-20260905-03,01:00,3,rapid-road,Rapid Road,Outfighter,13,aero-dash,Aero Dash,Infighter,7,435,442,Regular 30-min live fight
-F-20260905-04,01:30,4,wind-runner,Wind Runner,Outfighter,14,golden-crest,Golden Crest,Infighter,5,428,433,Regular 30-min live fight
-F-20260905-05,02:00,5,feather-dash,Feather Dash,Outfighter,15,sprint-master,Sprint Master,Infighter,6,431,437,Regular 30-min live fight
-F-20260905-06,02:30,6,night-hawk,Night Hawk,Brawler,16,iron-cluck,Iron Cluck,Balanced,23,455,432,Regular 30-min live fight
-F-20260905-07,03:00,7,shadow-feather,Shadow Feather,Brawler,17,goliath,Goliath,Balanced,15,444,429,Regular 30-min live fight
-F-20260905-08,03:30,8,silent-killer,Silent Killer,Brawler,18,endurance,Endurance,Balanced,10,441,431,Regular 30-min live fight
-F-20260905-09,04:00,9,iron-heel,Iron Heel,Brawler,19,stone-wall,Stone Wall,Balanced,20,450,430,Regular 30-min live fight
-F-20260905-10,04:30,10,last-spurter,Last Spurter,Brawler,20,marathoner,Marathoner,Balanced,16,448,432,Regular 30-min live fight
-F-20260905-11,05:00,11,red-bullet,Red Bullet,Infighter,21,sunny-cluck,Sunny Cluck,Balanced,5,432,427,Regular 30-min live fight
-F-20260905-12,05:30,12,speedy-phoenix,Speedy Phoenix,Infighter,22,even-keel,Even Keel,Balanced,5,430,425,Regular 30-min live fight
-F-20260905-13,06:00,13,aero-dash,Aero Dash,Infighter,23,blue-ribbon,Blue Ribbon,Balanced,16,442,426,Regular 30-min live fight
-F-20260905-14,06:30,14,golden-crest,Golden Crest,Infighter,24,stability,Stability,Balanced,5,433,428,Regular 30-min live fight
-F-20260905-15,07:00,15,sprint-master,Sprint Master,Infighter,25,perfect-balance,Perfect Balance,Balanced,7,437,430,Regular 30-min live fight
-F-20260905-16,07:30,1,blazing-wing,Blazing Wing,Outfighter,11,red-bullet,Red Bullet,Infighter,8,424,432,Regular 30-min live fight
-F-20260905-17,08:00,2,thunder-strike,Thunder Strike,Outfighter,12,speedy-phoenix,Speedy Phoenix,Infighter,6,424,430,Regular 30-min live fight
-F-20260905-18,08:30,3,rapid-road,Rapid Road,Outfighter,13,aero-dash,Aero Dash,Infighter,7,435,442,Regular 30-min live fight
-F-20260905-19,09:00,4,wind-runner,Wind Runner,Outfighter,14,golden-crest,Golden Crest,Infighter,5,428,433,Regular 30-min live fight
-F-20260905-20,09:30,5,feather-dash,Feather Dash,Outfighter,15,sprint-master,Sprint Master,Infighter,6,431,437,Regular 30-min live fight
-F-20260905-21,10:00,6,night-hawk,Night Hawk,Brawler,16,iron-cluck,Iron Cluck,Balanced,23,455,432,Regular 30-min live fight
-F-20260905-22,10:30,7,shadow-feather,Shadow Feather,Brawler,17,goliath,Goliath,Balanced,15,444,429,Regular 30-min live fight
-F-20260905-23,11:00,8,silent-killer,Silent Killer,Brawler,18,endurance,Endurance,Balanced,10,441,431,Regular 30-min live fight
-F-20260905-24,11:30,9,iron-heel,Iron Heel,Brawler,19,stone-wall,Stone Wall,Balanced,20,450,430,Regular 30-min live fight
-F-20260905-25,12:00,10,last-spurter,Last Spurter,Brawler,20,marathoner,Marathoner,Balanced,16,448,432,Regular 30-min live fight
-F-20260905-26,12:30,11,red-bullet,Red Bullet,Infighter,21,sunny-cluck,Sunny Cluck,Balanced,5,432,427,Regular 30-min live fight
-F-20260905-27,13:00,12,speedy-phoenix,Speedy Phoenix,Infighter,22,even-keel,Even Keel,Balanced,5,430,425,Regular 30-min live fight
-F-20260905-28,13:30,13,aero-dash,Aero Dash,Infighter,23,blue-ribbon,Blue Ribbon,Balanced,16,442,426,Regular 30-min live fight
-F-20260905-29,14:00,14,golden-crest,Golden Crest,Infighter,24,stability,Stability,Balanced,5,433,428,Regular 30-min live fight
-F-20260905-30,14:30,15,sprint-master,Sprint Master,Infighter,25,perfect-balance,Perfect Balance,Balanced,7,437,430,Regular 30-min live fight
-F-20260905-31,15:00,1,blazing-wing,Blazing Wing,Outfighter,11,red-bullet,Red Bullet,Infighter,8,424,432,Regular 30-min live fight
-F-20260905-32,15:30,2,thunder-strike,Thunder Strike,Outfighter,12,speedy-phoenix,Speedy Phoenix,Infighter,6,424,430,Regular 30-min live fight
-F-20260905-33,16:00,3,rapid-road,Rapid Road,Outfighter,13,aero-dash,Aero Dash,Infighter,7,435,442,Regular 30-min live fight
-F-20260905-34,16:30,4,wind-runner,Wind Runner,Outfighter,14,golden-crest,Golden Crest,Infighter,5,428,433,Regular 30-min live fight
-F-20260905-35,17:00,5,feather-dash,Feather Dash,Outfighter,15,sprint-master,Sprint Master,Infighter,6,431,437,Regular 30-min live fight
-F-20260905-36,17:30,6,night-hawk,Night Hawk,Brawler,16,iron-cluck,Iron Cluck,Balanced,23,455,432,Regular 30-min live fight
-F-20260905-37,18:00,7,shadow-feather,Shadow Feather,Brawler,17,goliath,Goliath,Balanced,15,444,429,Regular 30-min live fight
-F-20260905-38,18:30,8,silent-killer,Silent Killer,Brawler,18,endurance,Endurance,Balanced,10,441,431,Regular 30-min live fight
-F-20260905-39,19:00,9,iron-heel,Iron Heel,Brawler,19,stone-wall,Stone Wall,Balanced,20,450,430,Regular 30-min live fight
-F-20260905-40,19:30,10,last-spurter,Last Spurter,Brawler,20,marathoner,Marathoner,Balanced,16,448,432,Regular 30-min live fight
-F-20260905-41,20:00,11,red-bullet,Red Bullet,Infighter,21,sunny-cluck,Sunny Cluck,Balanced,5,432,427,Regular 30-min live fight
-F-20260905-42,20:30,12,speedy-phoenix,Speedy Phoenix,Infighter,22,even-keel,Even Keel,Balanced,5,430,425,Regular 30-min live fight
-F-20260905-43,21:00,13,aero-dash,Aero Dash,Infighter,23,blue-ribbon,Blue Ribbon,Balanced,16,442,426,Regular 30-min live fight
-F-20260905-44,21:30,14,golden-crest,Golden Crest,Infighter,24,stability,Stability,Balanced,5,433,428,Regular 30-min live fight
-F-20260905-45,22:00,15,sprint-master,Sprint Master,Infighter,25,perfect-balance,Perfect Balance,Balanced,7,437,430,Regular 30-min live fight
-F-20260905-46,22:30,1,blazing-wing,Blazing Wing,Outfighter,11,red-bullet,Red Bullet,Infighter,8,424,432,Regular 30-min live fight
-F-20260905-47,23:00,2,thunder-strike,Thunder Strike,Outfighter,12,speedy-phoenix,Speedy Phoenix,Infighter,6,424,430,Regular 30-min live fight
-F-20260905-48,23:30,3,rapid-road,Rapid Road,Outfighter,13,aero-dash,Aero Dash,Infighter,7,435,442,Daily final fight
+match_id,start_time,corner_a_no,corner_a_id,corner_a_name,corner_a_style_id,corner_b_no,corner_b_id,corner_b_name,corner_b_style_id,stat_diff,corner_a_total,corner_b_total,note
+F-20260905-01,00:00,20,marathoner,Marathoner,4,11,red-bullet,Red Bullet,3,3,410,413,Daily opening fight
+F-20260905-02,00:30,14,golden-crest,Golden Crest,3,16,iron-cluck,Iron Cluck,4,0,420,420,Regular 30-min live fight
+F-20260905-03,01:00,22,even-keel,Even Keel,4,4,wind-runner,Wind Runner,1,6,428,422,Regular 30-min live fight
+F-20260905-04,01:30,10,last-spurter,Last Spurter,2,21,sunny-cluck,Sunny Cluck,4,25,465,440,Regular 30-min live fight
+F-20260905-05,02:00,27,wild-card,Wild Card,5,1,blazing-wing,Blazing Wing,1,4,399,403,Regular 30-min live fight
+F-20260905-06,02:30,16,iron-cluck,Iron Cluck,4,29,chaos,Chaos,5,6,420,414,Regular 30-min live fight
+F-20260905-07,03:00,30,dust-spur,Dust Spur,5,3,rapid-road,Rapid Road,1,3,395,392,Regular 30-min live fight
+F-20260905-08,03:30,8,silent-killer,Silent Killer,2,23,blue-ribbon,Blue Ribbon,4,5,435,430,Regular 30-min live fight
+F-20260905-09,04:00,1,blazing-wing,Blazing Wing,1,30,dust-spur,Dust Spur,5,8,403,395,Regular 30-min live fight
+F-20260905-10,04:30,28,russian-roulette,Russian Roulette,5,3,rapid-road,Rapid Road,1,9,401,392,Regular 30-min live fight
+F-20260905-11,05:00,1,blazing-wing,Blazing Wing,1,26,mad-rooster,Mad Rooster,5,0,403,403,Regular 30-min live fight
+F-20260905-12,05:30,23,blue-ribbon,Blue Ribbon,4,7,shadow-feather,Shadow Feather,2,6,430,424,Regular 30-min live fight
+F-20260905-13,06:00,23,blue-ribbon,Blue Ribbon,4,5,feather-dash,Feather Dash,1,15,430,445,Regular 30-min live fight
+F-20260905-14,06:30,25,perfect-balance,Perfect Balance,4,5,feather-dash,Feather Dash,1,11,434,445,Regular 30-min live fight
+F-20260905-15,07:00,11,red-bullet,Red Bullet,3,29,chaos,Chaos,5,1,413,414,Regular 30-min live fight
+F-20260905-16,07:30,9,iron-heel,Iron Heel,2,25,perfect-balance,Perfect Balance,4,17,451,434,Regular 30-min live fight
+F-20260905-17,08:00,22,even-keel,Even Keel,4,8,silent-killer,Silent Killer,2,7,428,435,Regular 30-min live fight
+F-20260905-18,08:30,17,goliath,Goliath,4,27,wild-card,Wild Card,5,3,402,399,Regular 30-min live fight
+F-20260905-19,09:00,20,marathoner,Marathoner,4,12,speedy-phoenix,Speedy Phoenix,3,1,410,409,Regular 30-min live fight
+F-20260905-20,09:30,24,stability,Stability,4,9,iron-heel,Iron Heel,2,16,435,451,Regular 30-min live fight
+F-20260905-21,10:00,21,sunny-cluck,Sunny Cluck,4,6,night-hawk,Night Hawk,2,61,440,501,Regular 30-min live fight
+F-20260905-22,10:30,8,silent-killer,Silent Killer,2,25,perfect-balance,Perfect Balance,4,1,435,434,Regular 30-min live fight
+F-20260905-23,11:00,16,iron-cluck,Iron Cluck,4,4,wind-runner,Wind Runner,1,2,420,422,Regular 30-min live fight
+F-20260905-24,11:30,7,shadow-feather,Shadow Feather,2,22,even-keel,Even Keel,4,4,424,428,Regular 30-min live fight
+F-20260905-25,12:00,17,goliath,Goliath,4,28,russian-roulette,Russian Roulette,5,1,402,401,Regular 30-min live fight
+F-20260905-26,12:30,13,aero-dash,Aero Dash,3,2,thunder-strike,Thunder Strike,1,6,413,407,Regular 30-min live fight
+F-20260905-27,13:00,13,aero-dash,Aero Dash,3,18,endurance,Endurance,4,1,413,414,Regular 30-min live fight
+F-20260905-28,13:30,6,night-hawk,Night Hawk,2,15,sprint-master,Sprint Master,3,53,501,448,Regular 30-min live fight
+F-20260905-29,14:00,10,last-spurter,Last Spurter,2,24,stability,Stability,4,30,465,435,Regular 30-min live fight
+F-20260905-30,14:30,15,sprint-master,Sprint Master,3,21,sunny-cluck,Sunny Cluck,4,8,448,440,Regular 30-min live fight
+F-20260905-31,15:00,15,sprint-master,Sprint Master,3,10,last-spurter,Last Spurter,2,17,448,465,Regular 30-min live fight
+F-20260905-32,15:30,11,red-bullet,Red Bullet,3,18,endurance,Endurance,4,1,413,414,Regular 30-min live fight
+F-20260905-33,16:00,29,chaos,Chaos,5,19,stone-wall,Stone Wall,4,0,414,414,Regular 30-min live fight
+F-20260905-34,16:30,26,mad-rooster,Mad Rooster,5,20,marathoner,Marathoner,4,7,403,410,Regular 30-min live fight
+F-20260905-35,17:00,24,stability,Stability,4,6,night-hawk,Night Hawk,2,66,435,501,Regular 30-min live fight
+F-20260905-36,17:30,7,shadow-feather,Shadow Feather,2,16,iron-cluck,Iron Cluck,4,4,424,420,Regular 30-min live fight
+F-20260905-37,18:00,26,mad-rooster,Mad Rooster,5,2,thunder-strike,Thunder Strike,1,4,403,407,Regular 30-min live fight
+F-20260905-38,18:30,19,stone-wall,Stone Wall,4,11,red-bullet,Red Bullet,3,1,414,413,Regular 30-min live fight
+F-20260905-39,19:00,14,golden-crest,Golden Crest,3,4,wind-runner,Wind Runner,1,2,420,422,Regular 30-min live fight
+F-20260905-40,19:30,12,speedy-phoenix,Speedy Phoenix,3,2,thunder-strike,Thunder Strike,1,2,409,407,Regular 30-min live fight
+F-20260905-41,20:00,14,golden-crest,Golden Crest,3,18,endurance,Endurance,4,6,420,414,Regular 30-min live fight
+F-20260905-42,20:30,13,aero-dash,Aero Dash,3,19,stone-wall,Stone Wall,4,1,413,414,Regular 30-min live fight
+F-20260905-43,21:00,6,night-hawk,Night Hawk,2,5,feather-dash,Feather Dash,1,56,501,445,Regular 30-min live fight
+F-20260905-44,21:30,12,speedy-phoenix,Speedy Phoenix,3,26,mad-rooster,Mad Rooster,5,6,409,403,Regular 30-min live fight
+F-20260905-45,22:00,9,iron-heel,Iron Heel,2,21,sunny-cluck,Sunny Cluck,4,11,451,440,Regular 30-min live fight
+F-20260905-46,22:30,27,wild-card,Wild Card,5,3,rapid-road,Rapid Road,1,7,399,392,Regular 30-min live fight
+F-20260905-47,23:00,30,dust-spur,Dust Spur,5,17,goliath,Goliath,4,7,395,402,Regular 30-min live fight
+F-20260905-48,23:30,28,russian-roulette,Russian Roulette,5,1,blazing-wing,Blazing Wing,1,2,401,403,Daily final fight
