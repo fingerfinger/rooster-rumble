@@ -21,7 +21,7 @@
     {
       "src": "data",
       "dest": "docs/data",
-      "desc": "공용 마스터 CSV 데이터 (01~10) 폴더"
+      "desc": "공용 마스터 CSV 데이터 (01~09) 폴더"
     }
   ],
   "menu_sections": [

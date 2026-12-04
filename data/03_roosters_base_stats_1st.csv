@@ -1,31 +1,31 @@
-rooster_no,rooster_id,rooster_name,race_style_no,fight_style_no,str,dex,vit,men,lck,pot,base_stat_total
-1,blazing-wing,Blazing Wing,1,1,56,77,54,43,68,85,383
-2,thunder-strike,Thunder Strike,1,1,55,83,47,45,75,91,396
-3,rapid-road,Rapid Road,1,1,35,68,63,42,83,91,382
-4,wind-runner,Wind Runner,1,1,62,80,53,48,43,88,374
-5,feather-dash,Feather Dash,1,1,75,91,44,47,29,99,385
-6,night-hawk,Night Hawk,2,2,84,52,81,70,12,92,391
-7,shadow-feather,Shadow Feather,2,2,71,41,74,50,58,82,376
-8,silent-killer,Silent Killer,2,2,80,37,66,58,48,88,377
-9,iron-heel,Iron Heel,2,2,64,55,80,50,36,88,373
-10,last-spurter,Last Spurter,2,2,79,52,72,63,19,87,372
-11,red-bullet,Red Bullet,3,3,64,73,59,46,48,81,371
-12,speedy-phoenix,Speedy Phoenix,3,3,59,75,54,51,46,83,368
-13,aero-dash,Aero Dash,3,3,74,65,56,48,63,82,388
-14,golden-crest,Golden Crest,3,3,52,82,57,48,48,90,377
-15,sprint-master,Sprint Master,3,3,67,83,60,52,23,91,376
-16,iron-cluck,Iron Cluck,4,4,61,63,71,50,43,79,367
-17,goliath,Goliath,4,4,56,54,72,46,58,80,366
-18,endurance,Endurance,4,4,64,67,65,52,37,75,360
-19,stone-wall,Stone Wall,4,4,56,52,77,44,57,85,371
-20,marathoner,Marathoner,4,4,61,66,66,51,41,74,359
-21,sunny-cluck,Sunny Cluck,5,4,74,74,67,47,23,82,367
-22,even-keel,Even Keel,5,4,65,74,66,47,34,82,368
-23,blue-ribbon,Blue Ribbon,5,4,72,70,63,52,29,80,366
-24,stability,Stability,5,4,64,72,72,49,28,80,365
-25,perfect-balance,Perfect Balance,5,4,67,75,63,52,29,83,369
-26,mad-rooster,Mad Rooster,6,5,71,57,49,59,63,79,378
-27,wild-card,Wild Card,6,5,40,61,64,51,78,86,380
-28,russian-roulette,Russian Roulette,6,5,82,49,41,54,77,90,393
-29,chaos,Chaos,6,5,38,69,68,42,89,97,403
-30,dust-spur,Dust Spur,6,5,34,57,59,55,87,95,387
+rooster_no,rooster_id,rooster_name,race_style_no,fight_style_no,str,dex,vit,men,lck,pot,base_stat_total,color_base,color_sub
+1,blazing-wing,Blazing Wing,1,1,56,77,54,43,68,85,383,#111111,#FF2E2E
+2,thunder-strike,Thunder Strike,1,1,55,83,47,45,75,91,396,#FFE600,#D60000
+3,rapid-road,Rapid Road,1,1,35,68,63,42,83,91,382,#FFA500,#FFF000
+4,wind-runner,Wind Runner,1,1,62,80,53,48,43,88,374,#00D2FC,#005BC5
+5,feather-dash,Feather Dash,1,1,75,91,44,47,29,99,385,#A3FFF0,#FFFFFF
+6,night-hawk,Night Hawk,2,2,84,52,81,70,12,92,391,#1B1C25,#7F00FF
+7,shadow-feather,Shadow Feather,2,2,71,41,74,50,58,82,376,#555555,#FF4E00
+8,silent-killer,Silent Killer,2,2,80,37,66,58,48,88,377,#4A0E4E,#000000
+9,iron-heel,Iron Heel,2,2,64,55,80,50,36,88,373,#8C92AC,#8A7355
+10,last-spurter,Last Spurter,2,2,79,52,72,63,19,87,372,#A30000,#400000
+11,red-bullet,Red Bullet,3,3,64,73,59,46,48,81,371,#FF6B6B,#CCCCCC
+12,speedy-phoenix,Speedy Phoenix,3,3,59,75,54,51,46,83,368,#FF7F50,#FFD700
+13,aero-dash,Aero Dash,3,3,74,65,56,48,63,82,388,#87CEEB,#F5F5F5
+14,golden-crest,Golden Crest,3,3,52,82,57,48,48,90,377,#FFDF00,#B22222
+15,sprint-master,Sprint Master,3,3,67,83,60,52,23,91,376,#00FF7F,#F0F8FF
+16,iron-cluck,Iron Cluck,4,4,61,63,71,50,43,79,367,#BDC3C7,#34495E
+17,goliath,Goliath,4,4,56,54,72,46,58,80,366,#8B4513,#CD853F
+18,endurance,Endurance,4,4,64,67,65,52,37,75,360,#00A86B,#F4D03F
+19,stone-wall,Stone Wall,4,4,56,52,77,44,57,85,371,#3E4A59,#7F8C8D
+20,marathoner,Marathoner,4,4,61,66,66,51,41,74,359,#0F52BA,#1C2833
+21,sunny-cluck,Sunny Cluck,5,4,74,74,67,47,23,82,367,#FFC0CB,#FFFDD0
+22,even-keel,Even Keel,5,4,65,74,66,47,34,82,368,#98FF98,#E5E7E9
+23,blue-ribbon,Blue Ribbon,5,4,72,70,63,52,29,80,366,#0000FF,#FFFF00
+24,stability,Stability,5,4,64,72,72,49,28,80,365,#8FBC8F,#D3D3D3
+25,perfect-balance,Perfect Balance,5,4,67,75,63,52,29,83,369,#008080,#FF6B81
+26,mad-rooster,Mad Rooster,6,5,71,57,49,59,63,79,378,#FF1493,#1C1C1C
+27,wild-card,Wild Card,6,5,40,61,64,51,78,86,380,#BA55D3,#ADFF2F
+28,russian-roulette,Russian Roulette,6,5,82,49,41,54,77,90,393,#5C061C,#2C3E50
+29,chaos,Chaos,6,5,38,69,68,42,89,97,403,#4B0082,#EE82EE
+30,dust-spur,Dust Spur,6,5,34,57,59,55,87,95,387,#DAA520,#D2691E
