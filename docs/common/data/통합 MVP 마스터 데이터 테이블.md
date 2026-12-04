@@ -1,8 +1,8 @@
 # 🐓 ROOSTER RUMBLE: 통합 MVP 마스터 데이터 테이블 명세서
 
-* **현재 문서 버전**: `v1.3.0`
+* **현재 문서 버전**: `v1.3.1`
 * **마지막 개정일**: 2026-12-04
-* **문서 정체성**: 통합 MVP 스타일 마스터(`07` 기획 참조용 통합본 · `08` 경주 3열 · `09` 격투 3열), 경주 72회·격투 48회 일일 스케줄, 30두 선수(1차·2차 스탯) 및 알 가차 65종 마스터 데이터 명세서 *(시스템 직결 영문 소문자 CSV 9종 단일 진실 원천 동기화본)*
+* **문서 정체성**: 통합 MVP 경주 72회·격투 48회 일일 스케줄, 30두 선수 및 모드별 스타일 마스터(`08` 경주 3열 · `09` 격투 3열 · `07` 기획 참조), 알 가차 65종 마스터 데이터 명세서 *(시스템 직결 영문 소문자 CSV 9종 단일 진실 원천 동기화본)*
 
 ### ■ 문서 개정 이력 (Revision History)
 
@@ -15,7 +15,8 @@
 | **v1.0.0** | 2026-12-04 | 시스템 직결 영문 전용 CSV 전환 및 통합/섹션별 CSV 다운로드 링크 연결 |
 | **v1.1.0** | 2026-12-04 | 전 CSV 필드명 전체 소문자 통일, 정수 스타일 번호 도입, `03` POT/LCK 튜닝 및 `01`/`02` 30두 균등 스케줄 반영 |
 | **v1.2.0** | 2026-12-04 | 모드별 스타일 마스터 분리 및 각 모드 섹션별 다운로드 배치 |
-| **v1.3.0** | 2026-12-04 | **[기획 참조용 `07` 복원 + 모드별 3열 스타일 테이블(`08`/`09`) + `*_style_no` 외래키 통일]** 1) `07_style_master.csv` 기획 참조용 통합본 복원 유지, 2) 모드별 시스템 테이블 `08_derby_race_style_master.csv` · `09_rumble_pit_style_master.csv`를 `style_no, style_id, style_name`(스타일명 약어 snake_case) 3열로 정제, 3) `01~05` 능력치/매치 테이블 스타일 외래키를 `*_style_no`(`race_style_no`, `fight_style_no`, `corner_a/b_style_no`, `runner_style_nos`)로 전면 통일 |
+| **v1.3.0** | 2026-12-04 | 기획 참조용 `07_style_master.csv` 복원, 모드별 시스템 스타일 `08`/`09` 3열(`style_no, style_id, style_name`) 정제 및 `*_style_no` 외래키 통일 |
+| **v1.3.1** | 2026-12-04 | **[섹션 구조 재배치]** 스타일 마스터를 일일 스케줄(§1·§2)에서 분리하여 `3. [선수 마스터 데이터]` 하위에 모드별 데이터 묶음으로 통합 배치 (`§3.2` 경주 08+04 / `§3.3` 격투 09+05 / `§3.4` 기획참조 07) |
 
 ---
 
@@ -25,70 +26,35 @@
 
 | No | 파일명 | 용도 · 대상 섹션 | 레코드 수 | 핵심 소문자 스키마 (`Header`) | CSV 다운로드 |
 | :-: | :--- | :---: | :-: | :--- | :---: |
-| 01 | `01_derby_race_daily_schedule_72.csv` | 경주 ([§1.2](#12-하루치72회-경주-24시간-전체-타임-스케줄-명세표)) | 72행 | `match_id, start_time, league, runner_nos, runner_ids, runner_style_nos, stat_diff, ovr_min, ovr_max, note` | <a href="data/01_derby_race_daily_schedule_72.csv" download="01_derby_race_daily_schedule_72.csv" style="display:inline-block;padding:4px 10px;border-radius:6px;background:#2563eb;color:#fff;text-decoration:none;font-weight:600;font-size:0.85em;">⬇️ 01 CSV 다운로드</a> |
-| 02 | `02_rumble_pit_daily_matches_48.csv` | 격투 ([§2.2](#22-하루치48회-격투-24시간-전체-대진표-명세표)) | 48행 | `match_id, start_time, corner_a_no..style_no, corner_b_no..style_no, stat_diff, corner_a_total, corner_b_total, note` | <a href="data/02_rumble_pit_daily_matches_48.csv" download="02_rumble_pit_daily_matches_48.csv" style="display:inline-block;padding:4px 10px;border-radius:6px;background:#2563eb;color:#fff;text-decoration:none;font-weight:600;font-size:0.85em;">⬇️ 02 CSV 다운로드</a> |
-| 03 | `03_roosters_base_stats_1st.csv` | 육성 ([§3.1](#31-육성-모드-선수-기본-능력치-1차-스탯-데이터-세트)) | 30행 | `rooster_no, rooster_id, rooster_name, race_style_no, fight_style_no, str, dex, vit, men, lck, pot, base_stat_total` | <a href="data/03_roosters_base_stats_1st.csv" download="03_roosters_base_stats_1st.csv" style="display:inline-block;padding:4px 10px;border-radius:6px;background:#2563eb;color:#fff;text-decoration:none;font-weight:600;font-size:0.85em;">⬇️ 03 CSV 다운로드</a> |
-| 04 | `04_roosters_derby_stats_2nd.csv` | 경주 ([§3.2](#32-경주-모드-선수-경주-능력치-derby-race-스탯-데이터-세트)) | 30행 | `rooster_no, rooster_id, rooster_name, race_style_no, overall, speed, start, stamina, focus, temper, guts` | <a href="data/04_roosters_derby_stats_2nd.csv" download="04_roosters_derby_stats_2nd.csv" style="display:inline-block;padding:4px 10px;border-radius:6px;background:#2563eb;color:#fff;text-decoration:none;font-weight:600;font-size:0.85em;">⬇️ 04 CSV 다운로드</a> |
-| 05 | `05_roosters_pit_stats_2nd.csv` | 격투 ([§3.3](#33-격투-모드-선수-격투-능력치-rumble-pit-스탯-데이터-세트)) | 30행 | `rooster_no, rooster_id, rooster_name, fight_style_no, pow, def, max_hp, rec, tec, grt` | <a href="data/05_roosters_pit_stats_2nd.csv" download="05_roosters_pit_stats_2nd.csv" style="display:inline-block;padding:4px 10px;border-radius:6px;background:#2563eb;color:#fff;text-decoration:none;font-weight:600;font-size:0.85em;">⬇️ 05 CSV 다운로드</a> |
-| 06 | `06_egg_gacha_master_list_65.csv` | 농장 ([§4.1](#41-알-뽑기-65종-전체-마스터-데이터-세트)) | 65행 | `egg_id, egg_name, tier, tier_code, mobile_price_gem..effective_prob_pct, pool_type, note` | <a href="data/06_egg_gacha_master_list_65.csv" download="06_egg_gacha_master_list_65.csv" style="display:inline-block;padding:4px 10px;border-radius:6px;background:#2563eb;color:#fff;text-decoration:none;font-weight:600;font-size:0.85em;">⬇️ 06 CSV 다운로드</a> |
-| 07 | `07_style_master.csv` | 기획 참조 통합 ([§0](#0-기획-참조용-통합-스타일-마스터-가중치bias)) | 11행 | `mode, style_no, style_id, style_name, primary_stat_1/2, bias_1..6, weight_rule, noise_max_sec, note` | <a href="data/07_style_master.csv" download="07_style_master.csv" style="display:inline-block;padding:4px 10px;border-radius:6px;background:#2563eb;color:#fff;text-decoration:none;font-weight:600;font-size:0.85em;">⬇️ 07 기획참조 다운로드</a> |
-| 08 | `08_derby_race_style_master.csv` | 경주 스타일 3열 ([§1.1](#11-경주-주행-스타일-마스터-6종)) | 6행 | `style_no, style_id, style_name` | <a href="data/08_derby_race_style_master.csv" download="08_derby_race_style_master.csv" style="display:inline-block;padding:4px 10px;border-radius:6px;background:#2563eb;color:#fff;text-decoration:none;font-weight:600;font-size:0.85em;">⬇️ 08 경주스타일 다운로드</a> |
-| 09 | `09_rumble_pit_style_master.csv` | 격투 스타일 3열 ([§2.1](#21-격투-스타일-마스터-5종)) | 5행 | `style_no, style_id, style_name` | <a href="data/09_rumble_pit_style_master.csv" download="09_rumble_pit_style_master.csv" style="display:inline-block;padding:4px 10px;border-radius:6px;background:#2563eb;color:#fff;text-decoration:none;font-weight:600;font-size:0.85em;">⬇️ 09 격투스타일 다운로드</a> |
+| 01 | `01_derby_race_daily_schedule_72.csv` | 경주 스케줄 ([§1](#1-경주-모드-하루치72회-경주-24시간-전체-타임-스케줄-명세표)) | 72행 | `match_id, start_time, league, runner_nos, runner_ids, runner_style_nos, stat_diff, ovr_min, ovr_max, note` | <a href="data/01_derby_race_daily_schedule_72.csv" download="01_derby_race_daily_schedule_72.csv" style="display:inline-block;padding:4px 10px;border-radius:6px;background:#2563eb;color:#fff;text-decoration:none;font-weight:600;font-size:0.85em;">⬇️ 01 CSV 다운로드</a> |
+| 02 | `02_rumble_pit_daily_matches_48.csv` | 격투 대진표 ([§2](#2-격투-모드-하루치48회-격투-24시간-전체-대진표-명세표)) | 48행 | `match_id, start_time, corner_a_no..style_no, corner_b_no..style_no, stat_diff, corner_a_total, corner_b_total, note` | <a href="data/02_rumble_pit_daily_matches_48.csv" download="02_rumble_pit_daily_matches_48.csv" style="display:inline-block;padding:4px 10px;border-radius:6px;background:#2563eb;color:#fff;text-decoration:none;font-weight:600;font-size:0.85em;">⬇️ 02 CSV 다운로드</a> |
+| 03 | `03_roosters_base_stats_1st.csv` | 육성 1차 스탯 ([§3.1](#31-육성-모드-선수-기본-능력치-1차-스탯-데이터-세트)) | 30행 | `rooster_no, rooster_id, rooster_name, race_style_no, fight_style_no, str, dex, vit, men, lck, pot, base_stat_total` | <a href="data/03_roosters_base_stats_1st.csv" download="03_roosters_base_stats_1st.csv" style="display:inline-block;padding:4px 10px;border-radius:6px;background:#2563eb;color:#fff;text-decoration:none;font-weight:600;font-size:0.85em;">⬇️ 03 CSV 다운로드</a> |
+| 08 | `08_derby_race_style_master.csv` | 경주 스타일 3열 ([§3.2.1](#321-경주-주행-스타일-마스터-6종-·-3열)) | 6행 | `style_no, style_id, style_name` | <a href="data/08_derby_race_style_master.csv" download="08_derby_race_style_master.csv" style="display:inline-block;padding:4px 10px;border-radius:6px;background:#2563eb;color:#fff;text-decoration:none;font-weight:600;font-size:0.85em;">⬇️ 08 경주스타일 다운로드</a> |
+| 04 | `04_roosters_derby_stats_2nd.csv` | 경주 2차 스탯 ([§3.2.2](#322-선수-경주-능력치-derby-race-2차-스탯-30두)) | 30행 | `rooster_no, rooster_id, rooster_name, race_style_no, overall, speed, start, stamina, focus, temper, guts` | <a href="data/04_roosters_derby_stats_2nd.csv" download="04_roosters_derby_stats_2nd.csv" style="display:inline-block;padding:4px 10px;border-radius:6px;background:#2563eb;color:#fff;text-decoration:none;font-weight:600;font-size:0.85em;">⬇️ 04 CSV 다운로드</a> |
+| 09 | `09_rumble_pit_style_master.csv` | 격투 스타일 3열 ([§3.3.1](#331-격투-스타일-마스터-5종-·-3열)) | 5행 | `style_no, style_id, style_name` | <a href="data/09_rumble_pit_style_master.csv" download="09_rumble_pit_style_master.csv" style="display:inline-block;padding:4px 10px;border-radius:6px;background:#2563eb;color:#fff;text-decoration:none;font-weight:600;font-size:0.85em;">⬇️ 09 격투스타일 다운로드</a> |
+| 05 | `05_roosters_pit_stats_2nd.csv` | 격투 2차 스탯 ([§3.3.2](#332-선수-격투-능력치-rumble-pit-2차-스탯-30두)) | 30행 | `rooster_no, rooster_id, rooster_name, fight_style_no, pow, def, max_hp, rec, tec, grt` | <a href="data/05_roosters_pit_stats_2nd.csv" download="05_roosters_pit_stats_2nd.csv" style="display:inline-block;padding:4px 10px;border-radius:6px;background:#2563eb;color:#fff;text-decoration:none;font-weight:600;font-size:0.85em;">⬇️ 05 CSV 다운로드</a> |
+| 07 | `07_style_master.csv` | 기획 참조 통합 ([§3.4](#34-기획-참조용-통합-스타일-마스터-가중치·bias-전체)) | 11행 | `mode, style_no, style_id, style_name, primary_stat_1/2, bias_1..6, weight_rule, noise_max_sec, note` | <a href="data/07_style_master.csv" download="07_style_master.csv" style="display:inline-block;padding:4px 10px;border-radius:6px;background:#2563eb;color:#fff;text-decoration:none;font-weight:600;font-size:0.85em;">⬇️ 07 기획참조 다운로드</a> |
+| 06 | `06_egg_gacha_master_list_65.csv` | 농장 알 가차 ([§4.1](#41-알-뽑기-65종-전체-마스터-데이터-세트)) | 65행 | `egg_id, egg_name, tier, tier_code, mobile_price_gem..effective_prob_pct, pool_type, note` | <a href="data/06_egg_gacha_master_list_65.csv" download="06_egg_gacha_master_list_65.csv" style="display:inline-block;padding:4px 10px;border-radius:6px;background:#2563eb;color:#fff;text-decoration:none;font-weight:600;font-size:0.85em;">⬇️ 06 CSV 다운로드</a> |
 
 ---
 
 ## 목차
-0. [[#0. [기획 참조용] 통합 스타일 마스터 (가중치·Bias)]]
-1. [[#1. [경주 모드] 주행 스타일 마스터(6종) 및 하루치(72회) 타임 스케줄]]
-   - [[#1.1 경주 주행 스타일 마스터 (6종)]]
-   - [[#1.2 하루치(72회) 경주 24시간 전체 타임 스케줄 명세표]]
-2. [[#2. [격투 모드] 격투 스타일 마스터(5종) 및 하루치(48회) 대진표]]
-   - [[#2.1 격투 스타일 마스터 (5종)]]
-   - [[#2.2 하루치(48회) 격투 24시간 전체 대진표 명세표]]
+1. [[#1. [경주 모드] 하루치(72회) 경주 24시간 전체 타임 스케줄 명세표]]
+2. [[#2. [격투 모드] 하루치(48회) 격투 24시간 전체 대진표 명세표]]
 3. [[#3. [선수 마스터 데이터] 3개 모드 전용 30두 선수 데이터 세트]]
    - [[#3.1 [육성 모드] 선수 기본 능력치 (1차 스탯) 데이터 세트]]
-   - [[#3.2 [경주 모드] 선수 경주 능력치 (Derby Race 스탯) 데이터 세트]]
-   - [[#3.3 [격투 모드] 선수 격투 능력치 (Rumble Pit 스탯) 데이터 세트]]
+   - [[#3.2 [경주 모드] 경주 스타일 마스터 (6종) 및 선수 경주 능력치 (Derby Race)]]
+     - [[#3.2.1 경주 주행 스타일 마스터 (6종 · 3열)]]
+     - [[#3.2.2 선수 경주 능력치 (Derby Race 2차 스탯 30두)]]
+   - [[#3.3 [격투 모드] 격투 스타일 마스터 (5종) 및 선수 격투 능력치 (Rumble Pit)]]
+     - [[#3.3.1 격투 스타일 마스터 (5종 · 3열)]]
+     - [[#3.3.2 선수 격투 능력치 (Rumble Pit 2차 스탯 30두)]]
+   - [[#3.4 [기획 참조용] 통합 스타일 마스터 (가중치·Bias 전체)]]
 4. [[#4. [알 가차 모드] 획득 가능 알 65종 마스터 데이터 명세표]]
 
 ---
 
-## 0. [기획 참조용] 통합 스타일 마스터 (가중치·Bias)
-
-> 📥 **기획 참조용 통합 스타일 CSV 다운로드 (11행 · 가중치/Bias 포함)**: <a href="data/07_style_master.csv" download="07_style_master.csv" style="display:inline-block;padding:4px 10px;border-radius:6px;background:#2563eb;color:#fff;text-decoration:none;font-weight:600;font-size:0.85em;">⬇️ 07_style_master.csv 다운로드</a>
-
-| `mode` | `style_no` | `style_id` | `style_name` | `primary_stat_1/2` | `bias_1..6` | `weight_rule` | `noise_max_sec` |
-| :---: | :-: | :---: | :--- | :---: | :---: | :--- | :-: |
-| `derby_race` | 1 | `runner` | Front Runner | `start`, `speed` | `3, 8, -4, 0, -2, 0` | `start:0.40;speed:0.40;stamina:0.20` | 1.20 |
-| `derby_race` | 2 | `closer` | Late Closer | `guts`, `stamina` | `0, -5, 4, 0, 0, 8` | `guts:0.40;stamina:0.40;speed:0.20` | 1.20 |
-| `derby_race` | 3 | `leader` | Stalker Leader | `start`, `guts` | `2, 5, 0, 0, 0, 5` | `start:0.35;guts:0.35;speed:0.30` | 1.20 |
-| `derby_race` | 4 | `versatile` | Versatile Pacer | `stamina`, `focus` | `2, 0, 6, 4, 0, 0` | `stamina:0.50;focus:0.30;speed:0.20` | 1.20 |
-| `derby_race` | 5 | `pace_setter` | Mid-Pack Setter | `speed`, `focus` | `4, 4, 0, 2, 0, 0` | `speed:0.30;focus:0.30;stamina:0.20;guts:0.20` | 1.20 |
-| `derby_race` | 6 | `trickster` | Wildcard Trickster | `temper`, `speed` | `2, 3, 0, 0, 8, -3` | `temper:0.50;speed:0.30;start:0.20` | 1.50 |
-| `rumble_pit` | 1 | `outfighter` | Outfighter | `tec`, `rec` | `-3, 0, 0, 3, 3, 0` | `range:mid_long;evade_focus` | 0.00 |
-| `rumble_pit` | 2 | `brawler` | Brawler | `pow`, `def` | `8, 5, 0, 0, -3, 0` | `range:close;heavy_strike` | 0.00 |
-| `rumble_pit` | 3 | `infighter` | Infighter | `pow`, `tec` | `5, -4, 0, 0, 0, 0` | `range:close;rush_combo` | 0.00 |
-| `rumble_pit` | 4 | `balanced` | Balanced | `pow`, `def` | `0, 0, 0, 0, 0, 0` | `range:all;hybrid_guard` | 0.00 |
-| `rumble_pit` | 5 | `technician` | Technician | `tec`, `grt` | `0, -3, 0, 0, 8, 0` | `range:mid;counter_parry` | 0.00 |
-
----
-
-## 1. [경주 모드] 주행 스타일 마스터(6종) 및 하루치(72회) 타임 스케줄
-
-### 1.1 경주 주행 스타일 마스터 (6종)
-
-> 📥 **경주 스타일 마스터 CSV 다운로드 (3열 · 6행)**: <a href="data/08_derby_race_style_master.csv" download="08_derby_race_style_master.csv" style="display:inline-block;padding:4px 10px;border-radius:6px;background:#2563eb;color:#fff;text-decoration:none;font-weight:600;font-size:0.85em;">⬇️ 08_derby_race_style_master.csv 다운로드</a> &nbsp; <a href="data/07_style_master.csv" download="07_style_master.csv" style="display:inline-block;padding:4px 10px;border-radius:6px;background:#2563eb;color:#fff;text-decoration:none;font-weight:600;font-size:0.85em;">⬇️ 07 기획참조(가중치/Bias)</a>
-
-| `style_no` | `style_id` | `style_name` | 한글명 |
-| :-: | :---: | :--- | :---: |
-| **1** | `runner` | Front Runner | 도주 |
-| **2** | `closer` | Late Closer | 추입 |
-| **3** | `leader` | Stalker Leader | 선행 |
-| **4** | `versatile` | Versatile Pacer | 자재 |
-| **5** | `pace_setter` | Mid-Pack Setter | 선입 |
-| **6** | `trickster` | Wildcard Trickster | 변칙 |
-
-### 1.2 하루치(72회) 경주 24시간 전체 타임 스케줄 명세표
+## 1. [경주 모드] 하루치(72회) 경주 24시간 전체 타임 스케줄 명세표
 
 > 📥 **경주 스케줄 CSV 다운로드 (72행 · 30두 각 14~15회 균등 출전)**: <a href="data/01_derby_race_daily_schedule_72.csv" download="01_derby_race_daily_schedule_72.csv" style="display:inline-block;padding:4px 10px;border-radius:6px;background:#2563eb;color:#fff;text-decoration:none;font-weight:600;font-size:0.85em;">⬇️ 01_derby_race_daily_schedule_72.csv 다운로드</a>
 
@@ -169,21 +135,7 @@
 
 ---
 
-## 2. [격투 모드] 격투 스타일 마스터(5종) 및 하루치(48회) 대진표
-
-### 2.1 격투 스타일 마스터 (5종)
-
-> 📥 **격투 스타일 마스터 CSV 다운로드 (3열 · 5행)**: <a href="data/09_rumble_pit_style_master.csv" download="09_rumble_pit_style_master.csv" style="display:inline-block;padding:4px 10px;border-radius:6px;background:#2563eb;color:#fff;text-decoration:none;font-weight:600;font-size:0.85em;">⬇️ 09_rumble_pit_style_master.csv 다운로드</a> &nbsp; <a href="data/07_style_master.csv" download="07_style_master.csv" style="display:inline-block;padding:4px 10px;border-radius:6px;background:#2563eb;color:#fff;text-decoration:none;font-weight:600;font-size:0.85em;">⬇️ 07 기획참조(가중치/Bias)</a>
-
-| `style_no` | `style_id` | `style_name` | 한글명 |
-| :-: | :---: | :--- | :---: |
-| **1** | `outfighter` | Outfighter | 아웃파이터 |
-| **2** | `brawler` | Brawler | 브롤러 |
-| **3** | `infighter` | Infighter | 인파이터 |
-| **4** | `balanced` | Balanced | 밸런서 |
-| **5** | `technician` | Technician | 테크니션 |
-
-### 2.2 하루치(48회) 격투 24시간 전체 대진표 명세표
+## 2. [격투 모드] 하루치(48회) 격투 24시간 전체 대진표 명세표
 
 > 📥 **격투 대진표 CSV 다운로드 (48행 · 테크니션 5두 포함 30두 각 3~4회 균등 출전)**: <a href="data/02_rumble_pit_daily_matches_48.csv" download="02_rumble_pit_daily_matches_48.csv" style="display:inline-block;padding:4px 10px;border-radius:6px;background:#2563eb;color:#fff;text-decoration:none;font-weight:600;font-size:0.85em;">⬇️ 02_rumble_pit_daily_matches_48.csv 다운로드</a>
 
@@ -281,9 +233,24 @@
 
 ---
 
-### 3.2 [경주 모드] 선수 경주 능력치 (Derby Race 스탯) 데이터 세트
+### 3.2 [경주 모드] 경주 스타일 마스터 (6종) 및 선수 경주 능력치 (Derby Race)
 
-> 📥 **CSV 다운로드 (30행 · `race_style_no` 연결)**: <a href="data/04_roosters_derby_stats_2nd.csv" download="04_roosters_derby_stats_2nd.csv" style="display:inline-block;padding:4px 10px;border-radius:6px;background:#2563eb;color:#fff;text-decoration:none;font-weight:600;font-size:0.85em;">⬇️ 04_roosters_derby_stats_2nd.csv 다운로드</a> &nbsp; <a href="data/08_derby_race_style_master.csv" download="08_derby_race_style_master.csv" style="display:inline-block;padding:4px 10px;border-radius:6px;background:#2563eb;color:#fff;text-decoration:none;font-weight:600;font-size:0.85em;">⬇️ 08 경주 스타일 마스터(3열)</a>
+#### 3.2.1 경주 주행 스타일 마스터 (6종 · 3열)
+
+> 📥 **경주 스타일 마스터 CSV 다운로드 (시스템용 3열 · 6행)**: <a href="data/08_derby_race_style_master.csv" download="08_derby_race_style_master.csv" style="display:inline-block;padding:4px 10px;border-radius:6px;background:#2563eb;color:#fff;text-decoration:none;font-weight:600;font-size:0.85em;">⬇️ 08 경주 스타일 CSV 다운로드</a>
+
+| `style_no` | `style_id` | `style_name` | 한글명 |
+| :-: | :---: | :--- | :---: |
+| **1** | `runner` | Front Runner | 도주 |
+| **2** | `closer` | Late Closer | 추입 |
+| **3** | `leader` | Stalker Leader | 선행 |
+| **4** | `versatile` | Versatile Pacer | 자재 |
+| **5** | `pace_setter` | Mid-Pack Setter | 선입 |
+| **6** | `trickster` | Wildcard Trickster | 변칙 |
+
+#### 3.2.2 선수 경주 능력치 (Derby Race 2차 스탯 30두)
+
+> 📥 **경주 선수 능력치 CSV 다운로드 (30행 · `race_style_no` 연결)**: <a href="data/04_roosters_derby_stats_2nd.csv" download="04_roosters_derby_stats_2nd.csv" style="display:inline-block;padding:4px 10px;border-radius:6px;background:#2563eb;color:#fff;text-decoration:none;font-weight:600;font-size:0.85em;">⬇️ 04 경주 능력치 CSV 다운로드</a>
 
 | `rooster_no` | `rooster_id` | `rooster_name` | `race_style_no` | `overall` | `speed` | `start` | `stamina` | `focus` | `temper` | `guts` |
 | :-: | :--- | :--- | :---: | :-: | :-: | :-: | :-: | :-: | :-: | :-: |
@@ -320,9 +287,23 @@
 
 ---
 
-### 3.3 [격투 모드] 선수 격투 능력치 (Rumble Pit 스탯) 데이터 세트
+### 3.3 [격투 모드] 격투 스타일 마스터 (5종) 및 선수 격투 능력치 (Rumble Pit)
 
-> 📥 **CSV 다운로드 (30행 · `fight_style_no` 연결)**: <a href="data/05_roosters_pit_stats_2nd.csv" download="05_roosters_pit_stats_2nd.csv" style="display:inline-block;padding:4px 10px;border-radius:6px;background:#2563eb;color:#fff;text-decoration:none;font-weight:600;font-size:0.85em;">⬇️ 05_roosters_pit_stats_2nd.csv 다운로드</a> &nbsp; <a href="data/09_rumble_pit_style_master.csv" download="09_rumble_pit_style_master.csv" style="display:inline-block;padding:4px 10px;border-radius:6px;background:#2563eb;color:#fff;text-decoration:none;font-weight:600;font-size:0.85em;">⬇️ 09 격투 스타일 마스터(3열)</a>
+#### 3.3.1 격투 스타일 마스터 (5종 · 3열)
+
+> 📥 **격투 스타일 마스터 CSV 다운로드 (시스템용 3열 · 5행)**: <a href="data/09_rumble_pit_style_master.csv" download="09_rumble_pit_style_master.csv" style="display:inline-block;padding:4px 10px;border-radius:6px;background:#2563eb;color:#fff;text-decoration:none;font-weight:600;font-size:0.85em;">⬇️ 09 격투 스타일 CSV 다운로드</a>
+
+| `style_no` | `style_id` | `style_name` | 한글명 |
+| :-: | :---: | :--- | :---: |
+| **1** | `outfighter` | Outfighter | 아웃파이터 |
+| **2** | `brawler` | Brawler | 브롤러 |
+| **3** | `infighter` | Infighter | 인파이터 |
+| **4** | `balanced` | Balanced | 밸런서 |
+| **5** | `technician` | Technician | 테크니션 |
+
+#### 3.3.2 선수 격투 능력치 (Rumble Pit 2차 스탯 30두)
+
+> 📥 **격투 선수 능력치 CSV 다운로드 (30행 · `fight_style_no` 연결)**: <a href="data/05_roosters_pit_stats_2nd.csv" download="05_roosters_pit_stats_2nd.csv" style="display:inline-block;padding:4px 10px;border-radius:6px;background:#2563eb;color:#fff;text-decoration:none;font-weight:600;font-size:0.85em;">⬇️ 05 격투 능력치 CSV 다운로드</a>
 
 | `rooster_no` | `rooster_id` | `rooster_name` | `fight_style_no` | `pow` | `def` | `max_hp` | `rec` | `tec` | `grt` |
 | :-: | :--- | :--- | :---: | :-: | :-: | :-: | :-: | :-: | :-: |
@@ -356,6 +337,26 @@
 | 28 | `russian-roulette` | Russian Roulette | 5 (테크니션) | 77 | 64 | 754 | 55 | 71 | 59 |
 | 29 | `chaos` | Chaos | 5 (테크니션) | 56 | 62 | 950 | 66 | 77 | 58 |
 | 30 | `dust-spur` | Dust Spur | 5 (테크니션) | 51 | 55 | 848 | 65 | 76 | 64 |
+
+---
+
+### 3.4 [기획 참조용] 통합 스타일 마스터 (가중치·Bias 전체)
+
+> 📥 **기획 참조용 통합 스타일 CSV 다운로드 (11행 · 가중치/Bias 포함)**: <a href="data/07_style_master.csv" download="07_style_master.csv" style="display:inline-block;padding:4px 10px;border-radius:6px;background:#2563eb;color:#fff;text-decoration:none;font-weight:600;font-size:0.85em;">⬇️ 07 기획참조 통합 CSV 다운로드</a>
+
+| `mode` | `style_no` | `style_id` | `style_name` | `primary_stat_1/2` | `bias_1..6` | `weight_rule` | `noise_max_sec` |
+| :---: | :-: | :---: | :--- | :---: | :---: | :--- | :-: |
+| `derby_race` | 1 | `runner` | Front Runner | `start`, `speed` | `3, 8, -4, 0, -2, 0` | `start:0.40;speed:0.40;stamina:0.20` | 1.20 |
+| `derby_race` | 2 | `closer` | Late Closer | `guts`, `stamina` | `0, -5, 4, 0, 0, 8` | `guts:0.40;stamina:0.40;speed:0.20` | 1.20 |
+| `derby_race` | 3 | `leader` | Stalker Leader | `start`, `guts` | `2, 5, 0, 0, 0, 5` | `start:0.35;guts:0.35;speed:0.30` | 1.20 |
+| `derby_race` | 4 | `versatile` | Versatile Pacer | `stamina`, `focus` | `2, 0, 6, 4, 0, 0` | `stamina:0.50;focus:0.30;speed:0.20` | 1.20 |
+| `derby_race` | 5 | `pace_setter` | Mid-Pack Setter | `speed`, `focus` | `4, 4, 0, 2, 0, 0` | `speed:0.30;focus:0.30;stamina:0.20;guts:0.20` | 1.20 |
+| `derby_race` | 6 | `trickster` | Wildcard Trickster | `temper`, `speed` | `2, 3, 0, 0, 8, -3` | `temper:0.50;speed:0.30;start:0.20` | 1.50 |
+| `rumble_pit` | 1 | `outfighter` | Outfighter | `tec`, `rec` | `-3, 0, 0, 3, 3, 0` | `range:mid_long;evade_focus` | 0.00 |
+| `rumble_pit` | 2 | `brawler` | Brawler | `pow`, `def` | `8, 5, 0, 0, -3, 0` | `range:close;heavy_strike` | 0.00 |
+| `rumble_pit` | 3 | `infighter` | Infighter | `pow`, `tec` | `5, -4, 0, 0, 0, 0` | `range:close;rush_combo` | 0.00 |
+| `rumble_pit` | 4 | `balanced` | Balanced | `pow`, `def` | `0, 0, 0, 0, 0, 0` | `range:all;hybrid_guard` | 0.00 |
+| `rumble_pit` | 5 | `technician` | Technician | `tec`, `grt` | `0, -3, 0, 0, 8, 0` | `range:mid;counter_parry` | 0.00 |
 
 ---
 
