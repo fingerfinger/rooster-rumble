@@ -1,5 +1,5 @@
 # ROOSTER RUMBLE 모드 요약 소개
-> 범위: 경주(Derby Race) · 격투(Rumble Pit) · 농장(Rumble Farm) 3대 모드 및 VIP 라운지 단일 포인트(`Points`/`Cashable`) 사양 요약 (`v1.6.0`)
+> 범위: 경주(Derby Race) · 격투(Rumble Pit) · 농장(Rumble Farm) 3대 모드 및 VIP 라운지 단일 포인트(`Points`/`Cashable`) 사양 요약 (`v2.0.0`)
 
 ---
 

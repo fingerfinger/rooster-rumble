@@ -1,7 +1,7 @@
-# ROOSTER RUMBLE: Derby Race - 순위 산출 정의 (v1.8.14)
+# ROOSTER RUMBLE: Derby Race - 순위 산출 정의 (v2.0.0)
 
 문서 상태: 신규 정의 문서  
-작성일: 2026-06-16  
+작성일: 2026-06-16 (통합 기준선 개정: 2026-12-04)  
 대상 범위: Derby Race 서버 결과 계산, 순위 확정, 정산 연동  
 기준 문서: `ROOSTER RUMBLE_Derby Race_순위선정.md` v1.7.9  
 예시 코드: `ROOSTER RUMBLE_Derby Race_순위 산출 정의_예시코드.js`
