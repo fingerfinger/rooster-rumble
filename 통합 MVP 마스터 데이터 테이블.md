@@ -1,6 +1,6 @@
 # 🐓 ROOSTER RUMBLE: 통합 MVP 마스터 데이터 테이블 명세서
 
-* **현재 문서 버전**: `v1.3.2`
+* **현재 문서 버전**: `v1.3.3`
 * **마지막 개정일**: 2026-12-04
 * **문서 정체성**: 통합 MVP 경주 72회·격투 48회 일일 스케줄, 30두 선수 및 모드별 스타일 마스터(`08` 경주 3열 · `09` 격투 3열 · `07` 기획 참조), 알 가차 65종 마스터 데이터 명세서 *(시스템 직결 영문 소문자 CSV 9종 단일 진실 원천 동기화본)*
 
@@ -18,6 +18,7 @@
 | **v1.3.0** | 2026-12-04 | 기획 참조용 `07_style_master.csv` 복원, 모드별 시스템 스타일 `08`/`09` 3열(`style_no, style_id, style_name`) 정제 및 `*_style_no` 외래키 통일 |
 | **v1.3.1** | 2026-12-04 | **[섹션 구조 재배치]** 스타일 마스터를 일일 스케줄(§1·§2)에서 분리하여 `3. [선수 마스터 데이터]` 하위에 모드별 데이터 묶음으로 통합 배치 (`§3.2` 경주 08+04 / `§3.3` 격투 09+05 / `§3.4` 기획참조 07) |
 | **v1.3.2** | 2026-12-04 | **[경주 2차 스탯 CSV `overall` 컬럼 제거]** `04_roosters_derby_stats_2nd.csv`에서 `overall` 컬럼을 제거(11열 ➔ 10열)하고 상단 스키마 요약표 및 §3.2.2 경주 능력치 표 동기화 |
+| **v1.3.3** | 2026-12-04 | **[경주 스케줄 CSV `ovr_min`/`ovr_max` ➔ `stat_sum_min`/`stat_sum_max` 통일]** `04` CSV `overall` 제거에 맞춰 `01_derby_race_daily_schedule_72.csv` 컬럼명 및 §1 스키마 표기 현행화 |
 
 ---
 
@@ -27,7 +28,7 @@
 
 | No | 파일명 | 용도 · 대상 섹션 | 레코드 수 | 핵심 소문자 스키마 (`Header`) | CSV 다운로드 |
 | :-: | :--- | :---: | :-: | :--- | :---: |
-| 01 | `01_derby_race_daily_schedule_72.csv` | 경주 스케줄 ([§1](#1-경주-모드-하루치72회-경주-24시간-전체-타임-스케줄-명세표)) | 72행 | `match_id, start_time, league, runner_nos, runner_ids, runner_style_nos, stat_diff, ovr_min, ovr_max, note` | <a href="data/01_derby_race_daily_schedule_72.csv" download="01_derby_race_daily_schedule_72.csv" style="display:inline-block;padding:4px 10px;border-radius:6px;background:#2563eb;color:#fff;text-decoration:none;font-weight:600;font-size:0.85em;">⬇️ 01 CSV 다운로드</a> |
+| 01 | `01_derby_race_daily_schedule_72.csv` | 경주 스케줄 ([§1](#1-경주-모드-하루치72회-경주-24시간-전체-타임-스케줄-명세표)) | 72행 | `match_id, start_time, league, runner_nos, runner_ids, runner_style_nos, stat_diff, stat_sum_min, stat_sum_max, note` | <a href="data/01_derby_race_daily_schedule_72.csv" download="01_derby_race_daily_schedule_72.csv" style="display:inline-block;padding:4px 10px;border-radius:6px;background:#2563eb;color:#fff;text-decoration:none;font-weight:600;font-size:0.85em;">⬇️ 01 CSV 다운로드</a> |
 | 02 | `02_rumble_pit_daily_matches_48.csv` | 격투 대진표 ([§2](#2-격투-모드-하루치48회-격투-24시간-전체-대진표-명세표)) | 48행 | `match_id, start_time, corner_a_no..style_no, corner_b_no..style_no, stat_diff, corner_a_total, corner_b_total, note` | <a href="data/02_rumble_pit_daily_matches_48.csv" download="02_rumble_pit_daily_matches_48.csv" style="display:inline-block;padding:4px 10px;border-radius:6px;background:#2563eb;color:#fff;text-decoration:none;font-weight:600;font-size:0.85em;">⬇️ 02 CSV 다운로드</a> |
 | 03 | `03_roosters_base_stats_1st.csv` | 육성 1차 스탯 ([§3.1](#31-육성-모드-선수-기본-능력치-1차-스탯-데이터-세트)) | 30행 | `rooster_no, rooster_id, rooster_name, race_style_no, fight_style_no, str, dex, vit, men, lck, pot, base_stat_total` | <a href="data/03_roosters_base_stats_1st.csv" download="03_roosters_base_stats_1st.csv" style="display:inline-block;padding:4px 10px;border-radius:6px;background:#2563eb;color:#fff;text-decoration:none;font-weight:600;font-size:0.85em;">⬇️ 03 CSV 다운로드</a> |
 | 08 | `08_derby_race_style_master.csv` | 경주 스타일 3열 ([§3.2.1](#321-경주-주행-스타일-마스터-6종-·-3열)) | 6행 | `style_no, style_id, style_name` | <a href="data/08_derby_race_style_master.csv" download="08_derby_race_style_master.csv" style="display:inline-block;padding:4px 10px;border-radius:6px;background:#2563eb;color:#fff;text-decoration:none;font-weight:600;font-size:0.85em;">⬇️ 08 경주스타일 다운로드</a> |
@@ -59,7 +60,7 @@
 
 > 📥 **경주 스케줄 CSV 다운로드 (72행 · 30두 각 14~15회 균등 출전)**: <a href="data/01_derby_race_daily_schedule_72.csv" download="01_derby_race_daily_schedule_72.csv" style="display:inline-block;padding:4px 10px;border-radius:6px;background:#2563eb;color:#fff;text-decoration:none;font-weight:600;font-size:0.85em;">⬇️ 01_derby_race_daily_schedule_72.csv 다운로드</a>
 
-| `match_id` | `start_time` | `league` | `runner_nos` | `runner_ids` | `runner_style_nos` | `stat_diff` (`ovr_min~ovr_max`) | `note` |
+| `match_id` | `start_time` | `league` | `runner_nos` | `runner_ids` | `runner_style_nos` | `stat_diff` (`stat_sum_min~stat_sum_max`) | `note` |
 | :---: | :---: | :---: | :--- | :--- | :---: | :---: | :--- |
 | `R-20260905-01` | 00:00 | `Rookie` | 4, 8, 11, 19, 24, 26 | `wind-runner, silent-killer, red-bullet, stone-wall, stability, mad-rooster` | `1,2,3,4,5,6` | 25 (360~385) | Daily opening race |
 | `R-20260905-02` | 00:20 | `Bronze` | 3, 7, 13, 19, 21, 26 | `rapid-road, shadow-feather, aero-dash, stone-wall, sunny-cluck, mad-rooster` | `1,2,3,4,5,6` | 26 (362~388) | Regular 20-min live race |
