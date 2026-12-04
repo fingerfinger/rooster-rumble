@@ -527,6 +527,8 @@ $$\text{발동 확률(\%)} = \text{근성(GRT)} \times 0.5\%$$
 
 ### 4.4 격투 스타일 5종별 2차 보정값 (Fight Style Bias) 명세표
 
+> 📥 **격투 스타일 마스터 CSV**: [08_rumble_pit_style_master.csv](data/08_rumble_pit_style_master.csv) (`fight_style_id` 1~5, 2차 Bias·사거리·AI 성향 정의)
+
 | 격투 스타일 | POW_Bias (공격력) | DEF_Bias (방어력) | HP_Bias (최대 체력) | REC_Bias (회복력) | TEC_Bias (기술력) | GRT_Bias (근성) |
 | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
 | **인파이터 (Infighter)** | **+5** | **-4** | +0 | +0 | +0 | +0 |

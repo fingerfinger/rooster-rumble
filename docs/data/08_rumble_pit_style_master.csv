@@ -1,0 +1,6 @@
+fight_style_id,style_code,style_name,primary_stat_1,primary_stat_2,bias_pow,bias_def,bias_max_hp,bias_rec,bias_tec,bias_grt,preferred_range,ai_profile,note
+1,OUTFIGHTER,Outfighter,tec,rec,-3,0,0,3,3,0,mid_long,evade_focus,Hit-and-run spacing specialist
+2,BRAWLER,Brawler,pow,def,8,5,0,0,-3,0,close,heavy_strike,High-power heavy brawler
+3,INFIGHTER,Infighter,pow,tec,5,-4,0,0,0,0,close,rush_combo,Aggressive close-quarters rusher
+4,BALANCED,Balanced,pow,def,0,0,0,0,0,0,all,hybrid_guard,All-round offense and defense
+5,TECHNICIAN,Technician,tec,grt,0,-3,0,0,8,0,mid,counter_parry,Precision parry and counter specialist
