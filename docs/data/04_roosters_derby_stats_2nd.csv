@@ -1,4 +1,4 @@
-rooster_no,rooster_id,rooster_name,race_style_id,overall,speed,start,stamina,focus,temper,guts
+rooster_no,rooster_id,rooster_name,race_style_no,overall,speed,start,stamina,focus,temper,guts
 1,blazing-wing,Blazing Wing,1,389,75,84,54,62,59,55
 2,thunder-strike,Thunder Strike,1,404,79,90,51,66,63,55
 3,rapid-road,Rapid Road,1,388,66,81,60,60,63,58

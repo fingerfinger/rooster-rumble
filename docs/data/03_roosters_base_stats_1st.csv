@@ -1,4 +1,4 @@
-rooster_no,rooster_id,rooster_name,race_style_id,fight_style_id,str,dex,vit,men,lck,pot,base_stat_total
+rooster_no,rooster_id,rooster_name,race_style_no,fight_style_no,str,dex,vit,men,lck,pot,base_stat_total
 1,blazing-wing,Blazing Wing,1,1,56,77,54,43,68,85,383
 2,thunder-strike,Thunder Strike,1,1,55,83,47,45,75,91,396
 3,rapid-road,Rapid Road,1,1,35,68,63,42,83,91,382

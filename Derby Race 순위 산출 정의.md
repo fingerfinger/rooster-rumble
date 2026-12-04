@@ -320,7 +320,7 @@
 
 ### 7.1 스타일별 가중치
 
-> 📥 **경주 주행 스타일 마스터 CSV**: [07_derby_race_style_master.csv](data/07_derby_race_style_master.csv) (`race_style_id` 1~6, 가중치·Bias·난수 상한 영문 스키마)
+> 📥 **경주 주행 스타일 마스터 CSV**: [08_derby_race_style_master.csv](data/08_derby_race_style_master.csv) (`style_no, style_id, style_name` · [기획 참조 통합본 07_style_master.csv](data/07_style_master.csv))
 
 | 스타일 ID | 스타일 | 가중 능력치 구성                           |
 | -----: | --- | ----------------------------------- |

@@ -1,4 +1,4 @@
-match_id,start_time,league,runner_nos,runner_ids,runner_style_ids,stat_diff,ovr_min,ovr_max,note
+match_id,start_time,league,runner_nos,runner_ids,runner_style_nos,stat_diff,ovr_min,ovr_max,note
 R-20260905-01,00:00,Rookie,4;8;11;19;24;26,wind-runner;silent-killer;red-bullet;stone-wall;stability;mad-rooster,1;2;3;4;5;6,25,360,385,Daily opening race
 R-20260905-02,00:20,Bronze,3;7;13;19;21;26,rapid-road;shadow-feather;aero-dash;stone-wall;sunny-cluck;mad-rooster,1;2;3;4;5;6,26,362,388,Regular 20-min live race
 R-20260905-03,00:40,Silver,1;9;13;20;23;27,blazing-wing;iron-heel;aero-dash;marathoner;blue-ribbon;wild-card,1;2;3;4;5;6,19,372,391,Regular 20-min live race

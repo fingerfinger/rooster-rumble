@@ -259,7 +259,7 @@ graph TD
 
 ### 6.2 주행 스타일 스탯 가중치 및 최종 시간 산출 공식
 
-> 📥 **경주 주행 스타일 마스터 CSV**: [07_derby_race_style_master.csv](data/07_derby_race_style_master.csv) (`race_style_id` 1~6, 가중치·2차 Bias·난수 상한 정의)
+> 📥 **경주 주행 스타일 마스터 CSV**: [08_derby_race_style_master.csv](data/08_derby_race_style_master.csv) (`style_no, style_id, style_name` · [기획 참조 통합본 07_style_master.csv](data/07_style_master.csv))
 
 | 산출 단계 | 적용 공식 및 수치 | 설명 및 목적 |
 | :--- | :--- | :--- |

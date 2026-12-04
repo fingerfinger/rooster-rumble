@@ -527,7 +527,7 @@ $$\text{발동 확률(\%)} = \text{근성(GRT)} \times 0.5\%$$
 
 ### 4.4 격투 스타일 5종별 2차 보정값 (Fight Style Bias) 명세표
 
-> 📥 **격투 스타일 마스터 CSV**: [08_rumble_pit_style_master.csv](data/08_rumble_pit_style_master.csv) (`fight_style_id` 1~5, 2차 Bias·사거리·AI 성향 정의)
+> 📥 **격투 스타일 마스터 CSV**: [09_rumble_pit_style_master.csv](data/09_rumble_pit_style_master.csv) (`style_no, style_id, style_name` · [기획 참조 통합본 07_style_master.csv](data/07_style_master.csv))
 
 | 격투 스타일 | POW_Bias (공격력) | DEF_Bias (방어력) | HP_Bias (최대 체력) | REC_Bias (회복력) | TEC_Bias (기술력) | GRT_Bias (근성) |
 | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
@@ -539,7 +539,7 @@ $$\text{발동 확률(\%)} = \text{근성(GRT)} \times 0.5\%$$
 
 ### 4.5 알파 선수 30두 1차 피지컬 및 2차 격투 스탯 마스터 데이터 세트
 
-| ID | 선수 이름 | 격투 스타일 (`fight_style_id`) | 힘(STR) | 민첩(DEX) | 활력(VIT) | 정신(MEN) | 행운(LCK) | 잠재(POT) | 공격력(POW) | 방어력(DEF) | 최대체력(HP) | 회복력(REC) | 기술력(TEC) | 근성(GRT) |
+| ID | 선수 이름 | 격투 스타일 (`fight_style_no`) | 힘(STR) | 민첩(DEX) | 활력(VIT) | 정신(MEN) | 행운(LCK) | 잠재(POT) | 공격력(POW) | 방어력(DEF) | 최대체력(HP) | 회복력(REC) | 기술력(TEC) | 근성(GRT) |
 | :-: | :--- | :---: | :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: |
 | 1 | 블레이징 윙 | 1 (아웃파이터) | 56 | 77 | 54 | 43 | 68 | 85 | **63** | **72** | **822** | **60** | **72** | **54** |
 | 2 | 썬더 스트라이크 | 1 (아웃파이터) | 55 | 83 | 47 | 45 | 75 | 91 | **65** | **76** | **762** | **58** | **77** | **55** |
