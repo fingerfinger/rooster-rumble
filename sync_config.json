@@ -1066,7 +1066,7 @@
       "is_final": true,
       "badge": "최종확정",
       "badge_type": "primary",
-      "desc": "3D 교감 육성, 알 65종, 교배, 8종 훈련 및 VIP 단일 포인트(Points/Cashable) 4대 기능 기획서 (v1.7.0)",
+      "desc": "3D 교감 육성, 알 65종, 교배, 8종 훈련 및 VIP 단일 포인트(Points/Cashable) 4대 기능 기획서 (v2.0.0)",
       "tags": [
         "농장",
         "MVP",
@@ -1075,12 +1075,12 @@
         "VIP4대기능",
         "Points",
         "Cashable",
-        "v1.7.0"
+        "v2.0.0"
       ]
     },
     {
       "id": "demo_farm_prototype",
-      "title": "Rumble Farm 인터랙티브 프로토타입",
+      "title": "Rumble Farm VIP 라운지 3D 프로토타입",
       "category": "demos",
       "subcat": "demo",
       "game_mode": "farm",
@@ -1090,16 +1090,17 @@
       "is_demo": true,
       "badge": "프로토타입",
       "badge_type": "success",
-      "desc": "실시간 3D 럼블 팜 & 모바일 풀버전 ⇄ 미국 VIP 라운지(Points/Cashable·내부 환전·4대 기능) 전환 시뮬레이터",
+      "desc": "미국 VIP 라운지 전용 3D 목장 시연 프로토타입 (실제 GLB + 30두 PBR 텍스처 · Points/Cashable · 내부 환전 · VIP 4대 기능)",
       "tags": [
         "농장",
+        "VIP라운지",
         "프로토타입",
-        "VIP",
+        "3D_GLB",
+        "30두_PBR",
         "Points",
         "Cashable",
         "내부환전",
-        "3D",
-        "알65종"
+        "v2.0.0"
       ]
     }
   ]
