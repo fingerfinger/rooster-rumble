@@ -70,44 +70,39 @@ body::before {
 
 /* ==================== TOP HUD BAR (Live MVP Reference) ==================== */
 .top-hud {
-  height: 58px; flex-shrink: 0;
+  height: 54px; flex-shrink: 0;
   background: rgba(16, 18, 16, 0.94);
   border-bottom: 1px solid var(--border);
   backdrop-filter: blur(12px);
   display: flex; align-items: center; justify-content: space-between;
-  padding: 0 14px; gap: 10px;
+  padding: 0 16px; gap: 12px;
 }
 
 .hud-brand {
   display: flex; align-items: center; gap: 8px; flex-shrink: 0;
 }
 .brand-crest {
-  width: 32px; height: 32px; border-radius: 7px;
+  width: 30px; height: 30px; border-radius: 7px;
   background: #1c1e19; border: 1px solid var(--border-strong);
   display: flex; align-items: center; justify-content: center;
   box-shadow: 0 0 12px rgba(224, 83, 40, 0.25);
 }
-.brand-titles { display: flex; flex-direction: column; line-height: 1; }
+.brand-titles { display: flex; align-items: center; gap: 7px; line-height: 1; }
 .brand-main {
   font-family: var(--font-display); font-size: 1.15rem; font-weight: 800;
   letter-spacing: 0.04em; color: #fff; text-transform: uppercase; white-space: nowrap;
 }
-.brand-sub {
-  font-family: var(--font-display); font-size: 0.68rem; font-weight: 700;
-  letter-spacing: 0.12em; color: var(--rust); text-transform: uppercase; margin-top: 2px; white-space: nowrap;
-}
-.vip-seat-pill { display: none; }
 
 .hud-nav {
-  display: flex; align-items: center; gap: 3px; flex-wrap: nowrap;
+  display: flex; align-items: center; gap: 4px; flex-wrap: nowrap;
 }
 .nav-tab {
   position: relative;
   display: inline-flex; align-items: center; gap: 5px;
-  padding: 7px 10px; border-radius: 6px; border: 1px solid transparent;
+  padding: 7px 11px; border-radius: 6px; border: 1px solid transparent;
   background: transparent; color: var(--text-sub);
-  font-family: var(--font-display); font-size: 0.86rem; font-weight: 700;
-  letter-spacing: 0.04em; text-transform: uppercase; cursor: pointer;
+  font-family: var(--font-display); font-size: 0.88rem; font-weight: 700;
+  letter-spacing: 0.03em; cursor: pointer;
   transition: all 0.15s ease; white-space: nowrap; flex-shrink: 0;
 }
 .nav-tab:hover { color: #fff; background: rgba(255,255,255,0.04); }
@@ -124,47 +119,35 @@ body::before {
 .nav-tab.active .tab-badge { background: rgba(184, 233, 50, 0.22); color: var(--lime); }
 
 .hud-wallet {
-  display: flex; align-items: center; gap: 6px; flex-shrink: 0;
+  display: flex; align-items: center; gap: 8px; flex-shrink: 0;
 }
-.user-tag {
-  display: flex; flex-direction: column; align-items: flex-end; line-height: 1.1;
-  padding-right: 6px; border-right: 1px solid var(--border);
-}
-.user-id { font-family: var(--font-display); font-size: 0.86rem; font-weight: 700; letter-spacing: 0.06em; color: var(--gold); }
-.user-sub { font-size: 0.62rem; color: var(--text-muted); white-space: nowrap; }
-
-.bal-box {
-  display: flex; flex-direction: column; align-items: flex-end; line-height: 1.1;
-  padding: 3px 8px; border-radius: 6px;
+.bal-pill {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 5px 10px; border-radius: 6px;
   background: var(--bg-panel); border: 1px solid var(--border); white-space: nowrap;
 }
-.bal-label { font-family: var(--font-display); font-size: 0.62rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-muted); }
+.bal-label { font-family: var(--font-display); font-size: 0.7rem; font-weight: 700; letter-spacing: 0.06em; color: var(--text-muted); }
 .bal-val { font-family: var(--font-display); font-size: 0.96rem; font-weight: 800; font-variant-numeric: tabular-nums; }
 .bal-val.points { color: var(--gold); }
 .bal-val.cash { color: var(--lime); }
-.bal-usd { font-size: 0.64rem; color: var(--text-muted); font-weight: 600; margin-left: 3px; }
 
 .hud-btn {
   display: inline-flex; align-items: center; gap: 4px;
-  padding: 6px 9px; border-radius: 6px; border: 1px solid var(--border-strong);
+  padding: 6px 10px; border-radius: 6px; border: 1px solid var(--border-strong);
   background: var(--bg-panel-2); color: var(--text-main);
-  font-size: 0.75rem; font-weight: 700; cursor: pointer; transition: all 0.15s; white-space: nowrap; flex-shrink: 0;
+  font-size: 0.76rem; font-weight: 700; cursor: pointer; transition: all 0.15s; white-space: nowrap; flex-shrink: 0;
 }
 .hud-btn:hover { border-color: var(--gold); color: var(--gold); }
 .hud-btn.exchange {
   background: rgba(184, 233, 50, 0.12); border-color: rgba(184, 233, 50, 0.45); color: var(--lime);
 }
 .hud-btn.exchange:hover { background: var(--lime); color: #111; }
-.hud-btn.topup {
-  background: rgba(242, 190, 66, 0.12); border-color: rgba(242, 190, 66, 0.45); color: var(--gold);
-}
-.hud-btn.topup:hover { background: var(--gold); color: #111; }
 
 /* ==================== MAIN 2-COLUMN VIP TABLET WORKSPACE ==================== */
 .workspace {
   flex: 1; min-height: 0;
-  display: grid; grid-template-columns: minmax(420px, 46%) 1fr;
-  gap: 14px; padding: 14px 18px;
+  display: grid; grid-template-columns: 1fr 440px;
+  gap: 14px; padding: 12px 16px;
 }
 
 /* LEFT: LIVE 3D PADDOCK STAGE */
@@ -176,28 +159,33 @@ body::before {
 }
 .stage-top-strip {
   position: absolute; top: 10px; left: 10px; right: 10px; z-index: 10;
-  display: flex; align-items: flex-start; justify-content: space-between; pointer-events: none;
+  display: flex; align-items: center; justify-content: space-between; pointer-events: none;
 }
-.stage-eyebrow-box, .stage-cam-box {
+.stage-pill {
   pointer-events: auto;
-  background: rgba(16, 18, 16, 0.84); border: 1px solid var(--border-strong);
-  backdrop-filter: blur(8px); border-radius: 7px; padding: 7px 11px;
+  background: rgba(16, 18, 16, 0.82); border: 1px solid var(--border-strong);
+  backdrop-filter: blur(8px); border-radius: 99px; padding: 5px 12px;
+  font-family: var(--font-display); font-size: 0.84rem; font-weight: 700;
+  letter-spacing: 0.04em; color: #fff;
+}
+.stage-cam-box {
+  pointer-events: auto;
+  background: rgba(16, 18, 16, 0.82); border: 1px solid var(--border-strong);
+  backdrop-filter: blur(8px); border-radius: 7px; padding: 4px;
+  display: flex; align-items: center; gap: 4px;
 }
 .eyebrow {
-  font-family: var(--font-display); font-size: 0.72rem; font-weight: 700;
-  letter-spacing: 0.14em; text-transform: uppercase; color: var(--rust);
+  font-family: var(--font-display); font-size: 0.7rem; font-weight: 700;
+  letter-spacing: 0.12em; text-transform: uppercase; color: var(--rust);
 }
 .eyebrow.gold { color: var(--gold); }
 .eyebrow.lime { color: var(--lime); }
-.stage-scene-title { font-family: var(--font-display); font-size: 1.15rem; font-weight: 800; color: #fff; letter-spacing: 0.03em; }
-.stage-sub { font-size: 0.72rem; color: var(--text-sub); margin-top: 2px; }
 
-.stage-cam-box { display: flex; align-items: center; gap: 6px; }
 .cam-pill {
-  padding: 4px 9px; border-radius: 5px; border: 1px solid var(--border-strong);
-  background: #20231d; color: var(--text-sub); font-size: 0.73rem; font-weight: 700; cursor: pointer;
+  padding: 4px 9px; border-radius: 5px; border: 1px solid transparent;
+  background: transparent; color: var(--text-sub); font-size: 0.74rem; font-weight: 700; cursor: pointer;
 }
-.cam-pill:hover, .cam-pill.active { border-color: var(--lime); color: var(--lime); background: rgba(184,233,50,0.1); }
+.cam-pill:hover, .cam-pill.active { border-color: rgba(184,233,50,0.45); color: var(--lime); background: rgba(184,233,50,0.12); }
 
 #webgl-mount {
   width: 100%; flex: 1; min-height: 0; position: relative;
@@ -239,44 +227,62 @@ body::before {
 
 .stage-bottom-bar {
   position: absolute; bottom: 10px; left: 10px; right: 10px; z-index: 10;
-  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: nowrap;
   background: rgba(16, 18, 16, 0.9); border: 1px solid var(--border-strong);
-  backdrop-filter: blur(8px); border-radius: 8px; padding: 8px 12px;
+  backdrop-filter: blur(8px); border-radius: 8px; padding: 7px 10px;
 }
-.tool-group { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
-.tool-btn {
-  padding: 6px 11px; border-radius: 6px; border: 1px solid var(--border-strong);
-  background: var(--bg-panel-2); color: var(--text-sub); font-size: 0.76rem; font-weight: 700; cursor: pointer;
+.sel-switcher { display: flex; align-items: center; gap: 6px; min-width: 0; flex-shrink: 1; }
+.icon-step-btn {
+  width: 24px; height: 24px; border-radius: 5px; border: 1px solid var(--border-strong);
+  background: var(--bg-panel-2); color: var(--text-main); font-weight: 800; cursor: pointer; flex-shrink: 0;
+  display: inline-flex; align-items: center; justify-content: center;
 }
-.tool-btn:hover { color: #fff; border-color: var(--text-sub); }
-.tool-btn.active { background: var(--lime); color: #111; border-color: var(--lime); }
+.icon-step-btn:hover { border-color: var(--lime); color: var(--lime); }
+.sel-switcher .name {
+  font-weight: 800; font-size: 0.84rem; color: var(--gold);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.action-dock { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
 
-.selected-mini-hud {
-  display: flex; align-items: center; gap: 8px; font-size: 0.78rem;
-}
-.selected-mini-hud .name { font-weight: 800; color: var(--gold); }
-
-/* ==================== RIGHT: TACTILE ACTION WORKSPACE ==================== */
+/* ==================== RIGHT: FOCUSED ACTION CONSOLE ==================== */
 .panel-scroll {
   min-height: 0; overflow-y: auto; padding-right: 4px;
-  display: flex; flex-direction: column; gap: 12px;
+  display: flex; flex-direction: column; gap: 10px;
 }
-.panel-scroll::-webkit-scrollbar { width: 6px; }
+.panel-scroll::-webkit-scrollbar { width: 5px; }
 .panel-scroll::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 99px; }
 
-.tab-view { display: none; flex-direction: column; gap: 12px; }
+.tab-view { display: none; flex-direction: column; gap: 10px; }
 .tab-view.active { display: flex; }
 
-/* Section Header Banner (Derby Race "Open for Betting" pattern) */
-.sec-hero {
-  display: flex; align-items: flex-end; justify-content: space-between; gap: 12px;
-  padding-bottom: 8px; border-bottom: 1px dashed var(--border-strong);
+.panel-head {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  padding-bottom: 10px; border-bottom: 1px solid var(--border);
 }
-.sec-hero-title {
-  font-family: var(--font-display); font-size: 1.85rem; font-weight: 800;
-  letter-spacing: 0.02em; color: #fff; line-height: 1;
+.panel-title-wrap { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.panel-title {
+  font-family: var(--font-display); font-size: 1.4rem; font-weight: 800;
+  letter-spacing: 0.02em; color: #fff; line-height: 1; white-space: nowrap;
 }
-.sec-hero-meta { font-size: 0.8rem; color: var(--text-sub); margin-top: 4px; }
+
+.seg-bar {
+  display: flex; gap: 4px; padding: 4px;
+  background: var(--bg-panel); border: 1px solid var(--border); border-radius: 8px;
+}
+.seg-btn {
+  flex: 1; padding: 6px 8px; border-radius: 6px; border: none;
+  background: transparent; color: var(--text-sub);
+  font-size: 0.78rem; font-weight: 700; cursor: pointer; transition: all 0.15s; white-space: nowrap;
+}
+.seg-btn:hover { color: #fff; }
+.seg-btn.active { background: var(--bg-panel-2); color: var(--lime); box-shadow: inset 0 0 0 1px rgba(184,233,50,0.35); }
+
+.action-row {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  padding: 12px 14px; border-radius: 8px;
+  background: var(--bg-panel); border: 1px solid var(--border);
+}
+.action-row:hover { border-color: var(--border-strong); }
 
 /* Ticket Card with khakhi stub (Derby Race pattern) */
 .ticket-card {
@@ -342,13 +348,13 @@ body::before {
 .badge-blue { background: rgba(42, 109, 244, 0.16); color: #7eb0ff; border-color: rgba(42, 109, 244, 0.45); }
 .badge-muted { background: rgba(255,255,255,0.06); color: var(--text-sub); border-color: var(--border-strong); }
 
-/* Rooster Selection Grid (Derby Race 3x2 grid style) */
+/* Rooster Selection List (Clean 1-column) */
 .roster-grid {
-  display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 10px;
+  display: flex; flex-direction: column; gap: 8px;
 }
 .rooster-card {
-  position: relative; display: flex; flex-direction: column; gap: 8px;
-  padding: 11px; border-radius: 8px;
+  position: relative; display: flex; flex-direction: column; gap: 7px;
+  padding: 10px 12px; border-radius: 8px;
   background: var(--bg-panel); border: 1px solid var(--border);
   cursor: pointer; transition: all 0.15s;
 }
@@ -359,7 +365,7 @@ body::before {
 }
 .rooster-card-top { display: flex; align-items: center; gap: 10px; }
 .rooster-avatar {
-  width: 50px; height: 50px; border-radius: 8px; flex-shrink: 0;
+  width: 44px; height: 44px; border-radius: 8px; flex-shrink: 0;
   background: radial-gradient(circle at 50% 40%, #2a2e25, #121410);
   border: 1px solid var(--border-strong);
   display: flex; align-items: center; justify-content: center; overflow: hidden;
@@ -409,8 +415,8 @@ select.vip-select, input.vip-input {
   font-family: var(--font-body); font-size: 0.82rem; font-weight: 600;
 }
 
-/* Hatch Slots */
-.slots-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+/* Hatch Slots (Clean 1-column) */
+.slots-grid { display: flex; flex-direction: column; gap: 10px; }
 
 /* Training Cheer Gauge */
 .cheer-track {
@@ -493,7 +499,7 @@ select.vip-select, input.vip-input {
   <header class="top-hud">
     <div class="hud-brand">
       <div class="brand-crest" aria-hidden="true">
-        <svg width="24" height="24" viewBox="0 0 32 32" fill="none">
+        <svg width="20" height="20" viewBox="0 0 32 32" fill="none">
           <path d="M12 4L15 8L19 3L20 9L25 7L22 13L27 16L22 20L24 27L16 25L9 28L10 21L5 17L10 13L8 7L12 4Z" fill="#e05328"/>
           <path d="M22 14L29 15L23 18Z" fill="#f2be42"/>
           <circle cx="19" cy="13" r="1.8" fill="#101210"/>
@@ -501,38 +507,31 @@ select.vip-select, input.vip-input {
         </svg>
       </div>
       <div class="brand-titles">
-        <span class="brand-main">ROOSTER RUMBLE</span>
-        <span class="brand-sub">RUMBLE FARM · VIP</span>
+        <span class="brand-main">RUMBLE FARM</span>
+        <span class="badge badge-gold">VIP</span>
       </div>
-      <span class="vip-seat-pill" data-i18n="vipSeat">VIP LOUNGE · SEAT 09</span>
     </div>
 
     <nav class="hud-nav" aria-label="VIP Farm Navigation">
-      <button class="nav-tab active" data-tab="tab-home" onclick="switchTab('tab-home')">🏠 <span data-i18n="navHome">홈 목장</span></button>
+      <button class="nav-tab active" data-tab="tab-home" onclick="switchTab('tab-home')">🏠 <span data-i18n="navHome">목장</span></button>
       <button class="nav-tab" data-tab="tab-gacha" onclick="switchTab('tab-gacha')">🥚 <span data-i18n="navGacha">알 가차</span> <span class="tab-badge" id="badge-eggs">0</span></button>
       <button class="nav-tab" data-tab="tab-hatch" onclick="switchTab('tab-hatch')">🐣 <span data-i18n="navHatch">부화장</span> <span class="tab-badge" id="badge-slots">0/2</span></button>
-      <button class="nav-tab" data-tab="tab-train" onclick="switchTab('tab-train')">🏋️ <span data-i18n="navTrain">훈련장</span></button>
-      <button class="nav-tab" data-tab="tab-breed" onclick="switchTab('tab-breed')">💕 <span data-i18n="navBreed">교배실</span></button>
-      <button class="nav-tab" data-tab="tab-care" onclick="switchTab('tab-care')">♨️ <span data-i18n="navCare">케어 &amp; 시합</span></button>
+      <button class="nav-tab" data-tab="tab-train" onclick="switchTab('tab-train')">🏋️ <span data-i18n="navTrain">훈련</span></button>
+      <button class="nav-tab" data-tab="tab-breed" onclick="switchTab('tab-breed')">💕 <span data-i18n="navBreed">교배</span></button>
+      <button class="nav-tab" data-tab="tab-care" onclick="switchTab('tab-care')">♨️ <span data-i18n="navCare">케어</span></button>
     </nav>
 
     <div class="hud-wallet">
-      <div class="user-tag">
-        <span class="user-id">TT09</span>
-        <span class="user-sub">VIP SEAT 09</span>
+      <div class="bal-pill" title="충전·환전·구매 전용 Points (1P = $0.01)">
+        <span class="bal-label">P</span>
+        <span class="bal-val points" id="hud-points">10,000 P</span>
       </div>
-      <div class="bal-box" title="충전·내부환전·구매 전용 Points (1P = $0.01)">
-        <span class="bal-label">POINTS (구매/육성)</span>
-        <div><span class="bal-val points" id="hud-points">10,000 P</span><span class="bal-usd" id="hud-points-usd">($100.00)</span></div>
-      </div>
-      <div class="bal-box" title="경기 베팅 적중 수익 · 출금 가능 Cashable">
-        <span class="bal-label">CASHABLE (당첨/출금)</span>
-        <div><span class="bal-val cash" id="hud-cashable">3,500 P</span><span class="bal-usd" id="hud-cash-usd">($35.00)</span></div>
+      <div class="bal-pill" title="경기 적중 수익 · 출금 가능 Cashable">
+        <span class="bal-label">C</span>
+        <span class="bal-val cash" id="hud-cashable">3,500 C</span>
       </div>
       <button class="hud-btn exchange" onclick="openExchangeModal()">⇄ <span data-i18n="btnExchange">환전</span></button>
-      <button class="hud-btn topup" onclick="topupVipPoints(5000)" title="시연용 VIP Points +5,000P 충전">+5,000P</button>
-      <button class="hud-btn" onclick="openSettingsModal()" aria-label="Settings">⚙</button>
-      <button class="hud-btn" onclick="toggleApiDrawer()" title="VIP 시연 가이드 &amp; 서버 로그">📋</button>
+      <button class="hud-btn" onclick="openSettingsModal()" aria-label="설정 및 시연 메뉴" title="시연 설정 및 도구">⚙</button>
     </div>
   </header>
 
@@ -541,22 +540,16 @@ select.vip-select, input.vip-input {
     <!-- LEFT: REAL 3D CHICKEN GLB STAGE -->
     <section class="stage-card" aria-label="VIP 3D Rumble Farm Stage">
       <div class="stage-top-strip">
-        <div class="stage-eyebrow-box">
-          <div class="eyebrow" id="stage-eyebrow">VIP LOUNGE · PADDOCK STAGE</div>
-          <div class="stage-scene-title" id="stage-title">AUTUMN PADDOCK · 3D CHICKEN GLB</div>
-          <div class="stage-sub" id="stage-subtitle">실제 경기용 3D 수탉 GLB + 30두 PBR 텍스처 실시간 연동</div>
-        </div>
+        <div class="stage-pill" id="stage-pill">🏠 목장</div>
         <div class="stage-cam-box">
-          <button class="cam-pill active" id="cam-paddock" onclick="setCameraPreset('paddock')">전체 뷰</button>
-          <button class="cam-pill" id="cam-close" onclick="setCameraPreset('close')">근접 포커스</button>
-          <button class="cam-pill" onclick="resetCamera()">⟳ 리셋</button>
+          <button class="cam-pill" id="btn-cam-toggle" onclick="toggleCameraPreset()">🔍 확대</button>
+          <button class="cam-pill" onclick="resetCamera()" title="카메라 리셋">⟳</button>
         </div>
       </div>
 
       <div id="webgl-mount">
         <div class="fallback-stage" id="fallback-stage">
-          <div class="eyebrow gold" style="margin-bottom:6px;">2D TACTILE FALLBACK STAGE (WEBGL UNAVAILABLE)</div>
-          <div style="font-size:0.82rem;color:var(--text-sub);margin-bottom:14px;">보유 선수를 클릭하면 쓰다듬기 / 모이 급여 / 상세 정보 상호작용이 작동합니다.</div>
+          <div class="eyebrow gold" style="margin-bottom:6px;">2D FALLBACK STAGE</div>
           <div class="fallback-roosters" id="fallback-roosters"></div>
         </div>
       </div>
@@ -564,164 +557,139 @@ select.vip-select, input.vip-input {
       <div class="stage-bubbles" id="stage-bubbles"></div>
 
       <div class="stage-bottom-bar">
-        <div class="tool-group">
-          <button class="tool-btn active" id="tool-pet" onclick="setInteractTool('pet')">🖐️ 쓰다듬기 <span style="opacity:.75">(일 3회 무료)</span></button>
-          <button class="tool-btn" id="tool-feed" onclick="setInteractTool('feed')">🌾 영양 사료 <span style="opacity:.75">(일 3회 0P)</span></button>
-          <button class="tool-btn" id="tool-inspect" onclick="setInteractTool('inspect')">ℹ 상세 스탯</button>
-        </div>
-        <div class="selected-mini-hud">
-          <span class="badge badge-muted">선택</span>
+        <div class="sel-switcher">
+          <button class="icon-step-btn" onclick="cycleSelectedRooster(-1)" aria-label="이전 선수">‹</button>
           <span class="name" id="stage-sel-name">-</span>
-          <span class="badge badge-lime" id="stage-sel-cond">Normal</span>
-          <button class="btn btn-sm btn-ghost" onclick="openSelectedDetail()">(i)</button>
+          <span class="badge badge-lime" id="stage-sel-cond">Good</span>
+          <button class="icon-step-btn" onclick="cycleSelectedRooster(1)" aria-label="다음 선수">›</button>
+        </div>
+        <div class="action-dock">
+          <button class="btn btn-sm btn-lime" onclick="petSelectedRooster()">🖐️ 쓰다듬기</button>
+          <button class="btn btn-sm" onclick="giveFreeFeedSelected()">🌾 사료</button>
+          <button class="btn btn-sm btn-ghost" onclick="openSelectedDetail()">📊 상세</button>
         </div>
       </div>
     </section>
 
-    <!-- RIGHT: VIP LOUNGE 4-CORE FEATURE CONSOLE -->
+    <!-- RIGHT: FOCUSED 1-PURPOSE ACTION CONSOLE -->
     <section class="panel-scroll">
-      <!-- 1. HOME / ROSTER & QUICK CARE -->
+      <!-- 1. HOME / ROSTER -->
       <div class="tab-view active" id="tab-home">
-        <div class="sec-hero">
-          <div>
-            <div class="eyebrow">VIP LOUNGE · ROSTER CONTROL</div>
-            <h1 class="sec-hero-title">MY VIP ROOSTERS <span style="color:var(--lime);font-size:1.15rem;" id="home-roster-count">(4)</span></h1>
-            <p class="sec-hero-meta">선수를 선택해 3D 무대 포커스 전환 · 쓰다듬기(개체당 일 3회, 피로 0) · 훈련·교배·케어·시합 출전을 관리합니다.</p>
+        <div class="panel-head">
+          <div class="panel-title-wrap">
+            <h1 class="panel-title">보유 선수</h1>
+            <span class="badge badge-lime" id="home-roster-count">4두</span>
           </div>
-          <div style="display:flex;gap:8px;">
-            <button class="btn btn-gold" onclick="switchTab('tab-gacha')">🥚 유료 알 뽑기 (100P)</button>
-            <button class="btn btn-lime" onclick="openMasterModal()">📜 30두 영입 (시연용)</button>
-          </div>
-        </div>
-
-        <div class="ticket-card">
-          <div class="ticket-stub lime"><span class="stub-top">VIP</span><span class="stub-num">04</span></div>
-          <div class="ticket-body" style="flex-direction:row;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;">
-            <div>
-              <div style="font-weight:800;font-size:0.9rem;color:#fff;">미국 VIP 라운지 4대 허용 범위 (독립 DB 분리)</div>
-              <div style="font-size:0.76rem;color:var(--text-sub);margin-top:2px;">① 유료 알 가차(100P/1,000P) · ② 유료 교배(300P) · ③ 유/무료 성장(일반훈련 0P/즉시 50P~) · ④ 유/무료 회복(사료 일3회 0P/스파 100P)</div>
-            </div>
-            <span class="badge badge-lime">1 POINT = $0.01 USD</span>
-          </div>
+          <button class="btn btn-sm btn-gold" onclick="switchTab('tab-gacha')">🥚 알 뽑기</button>
         </div>
 
         <div class="roster-grid" id="home-roster-grid"></div>
       </div>
 
-      <!-- 2. EGG GACHA (VIP ① PAID 35 EGGS ONLY) -->
+      <!-- 2. EGG GACHA (SUB-TABS: DRAW / DIRECT / INVENTORY) -->
       <div class="tab-view" id="tab-gacha">
-        <div class="sec-hero">
-          <div>
-            <div class="eyebrow gold">VIP FEATURE ① · PAID EGG GACHA</div>
-            <h1 class="sec-hero-title">35 PAID EGGS <span style="color:var(--gold);font-size:1.1rem;" id="gacha-pity-txt">천장 0 / 10</span></h1>
-            <p class="sec-hero-meta">VIP 전용 유료 풀 35종 (Superior 20 · Rare 10 · Legendary 5). 2단계 티어 추첨(66.7% / 26.7% / 6.6%) · 10연차 시 전설 100% 확정.</p>
+        <div class="panel-head">
+          <div class="panel-title-wrap">
+            <h1 class="panel-title">유료 알 가차</h1>
           </div>
+          <span class="badge badge-gold" id="gacha-pity-txt">천장 0 / 10</span>
         </div>
 
-        <div class="ticket-card">
-          <div class="ticket-stub gold"><span class="stub-top">DRAW</span><span class="stub-num">P10</span></div>
-          <div class="ticket-body">
-            <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;">
-              <div>
-                <div style="font-weight:800;font-size:1rem;color:#fff;">유료 알 뽑기 (Points 전용)</div>
-                <div style="font-size:0.76rem;color:var(--text-sub);margin-top:2px;">단차 100P ($1.00) · 10연 뽑기 1,000P ($10.00, 전설 1개 확정) · 현금 출금 불가 Points로만 결제</div>
-              </div>
-              <div style="display:flex;gap:8px;flex-wrap:wrap;">
-                <button class="btn btn-gold" onclick="pullGacha(1)">🎲 1회 뽑기 (100P)</button>
-                <button class="btn btn-lime" onclick="pullGacha(10)">✨ 10연 천장 뽑기 (1,000P)</button>
-              </div>
+        <div class="seg-bar">
+          <button class="seg-btn active" data-gacha="draw" onclick="setGachaSubTab('draw')">뽑기</button>
+          <button class="seg-btn" data-gacha="direct" onclick="setGachaSubTab('direct')">확정 구매</button>
+          <button class="seg-btn" data-gacha="inv" onclick="setGachaSubTab('inv')">보유 알 (<span id="inv-egg-count">0</span>)</button>
+        </div>
+
+        <div id="gacha-pane-draw" style="display:flex;flex-direction:column;gap:10px;">
+          <div class="bc-card">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+              <span style="font-size:0.8rem;font-weight:700;color:var(--text-sub);">전설 확정 천장 게이지</span>
+              <span style="font-size:0.78rem;color:var(--gold);font-weight:800;">10회 시 전설 100%</span>
             </div>
             <div class="prog-track"><div class="prog-fill gold" id="gacha-pity-bar" style="width:0%"></div></div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px;">
+              <button class="btn btn-gold" onclick="pullGacha(1)">🎲 1회 · 100P</button>
+              <button class="btn btn-lime" onclick="pullGacha(10)">✨ 10연 · 1,000P</button>
+            </div>
+          </div>
+          <div class="bc-card" id="gacha-last-result" style="display:none;"></div>
+        </div>
+
+        <div id="gacha-pane-direct" style="display:none;flex-direction:column;gap:8px;">
+          <div class="action-row">
+            <div>
+              <div style="font-weight:800;color:#7eb0ff;">Superior 20종</div>
+              <div style="font-size:0.75rem;color:var(--text-sub);">POT 46~60 · 부화 1시간</div>
+            </div>
+            <button class="btn btn-gold btn-sm" onclick="buyDirectEgg('PAID_T1')">100P 구매</button>
+          </div>
+          <div class="action-row">
+            <div>
+              <div style="font-weight:800;color:var(--gold);">Rare 10종</div>
+              <div style="font-size:0.75rem;color:var(--text-sub);">POT 61~75 · 부화 3시간</div>
+            </div>
+            <button class="btn btn-gold btn-sm" onclick="buyDirectEgg('PAID_T2')">300P 구매</button>
           </div>
         </div>
 
-        <div class="bc-card">
-          <div class="bc-card-head">
-            <span class="bc-title">직접 확정 구매 (VIP Direct Purchase)</span>
-            <span class="badge badge-muted">Legendary는 가차/천장 전용</span>
-          </div>
-          <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:10px;">
-            <div style="padding:12px;background:#101210;border:1px solid var(--border-strong);border-radius:8px;display:flex;align-items:center;justify-content:space-between;gap:8px;">
-              <div>
-                <div style="font-weight:800;color:#7eb0ff;">Superior (PAID_T1) 20종</div>
-                <div style="font-size:0.75rem;color:var(--text-sub);margin-top:2px;">POT 46~60 · 부화 1h · 슬롯 3칸</div>
-              </div>
-              <button class="btn btn-gold btn-sm" onclick="buyDirectEgg('PAID_T1')">100P 구매</button>
-            </div>
-            <div style="padding:12px;background:#101210;border:1px solid var(--border-strong);border-radius:8px;display:flex;align-items:center;justify-content:space-between;gap:8px;">
-              <div>
-                <div style="font-weight:800;color:var(--gold);">Rare (PAID_T2) 10종</div>
-                <div style="font-size:0.75rem;color:var(--text-sub);margin-top:2px;">POT 61~75 · 부화 3h · 슬롯 4칸</div>
-              </div>
-              <button class="btn btn-gold btn-sm" onclick="buyDirectEgg('PAID_T2')">300P 구매</button>
-            </div>
-          </div>
-        </div>
-
-        <div class="bc-card">
-          <div class="bc-card-head">
-            <span class="bc-title">보유 중인 유료 알 인벤토리 (<span id="inv-egg-count">0</span>)</span>
-            <button class="btn btn-sm btn-ghost" onclick="switchTab('tab-hatch')">🐣 부화장으로 이동 →</button>
-          </div>
-          <div id="egg-inventory-list" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px;"></div>
+        <div id="gacha-pane-inv" style="display:none;flex-direction:column;gap:8px;">
+          <div id="egg-inventory-list" style="display:flex;flex-direction:column;gap:8px;"></div>
         </div>
       </div>
 
-      <!-- 3. HATCHERY (VIP ③ FREE WAIT / MINIGAME + 50P INSTANT HATCH) -->
+      <!-- 3. HATCHERY (PROGRESSIVE MINIGAME + DIRECT SLOT ACTIONS) -->
       <div class="tab-view" id="tab-hatch">
-        <div class="sec-hero">
-          <div>
-            <div class="eyebrow lime">VIP FEATURE ③ · INCUBATOR BAY</div>
-            <h1 class="sec-hero-title">HATCHERY <span style="color:var(--lime);font-size:1.1rem;" id="hatch-slot-title">2 / 4 SLOTS</span></h1>
-            <p class="sec-hero-meta">기본 2슬롯 무료 제공 · 500P 확장(최대 4슬롯). 무료 10초 알 깨기 미니게임(-5~-20%) 또는 50P 즉시 부화.</p>
+        <div class="panel-head">
+          <div class="panel-title-wrap">
+            <h1 class="panel-title">부화장</h1>
+            <span class="badge badge-lime" id="hatch-slot-title">2/4 슬롯</span>
           </div>
-          <button class="btn btn-gold" id="btn-expand-slot" onclick="expandHatchSlot()">➕ 슬롯 확장 (500P)</button>
+          <button class="btn btn-sm btn-gold" id="btn-expand-slot" onclick="expandHatchSlot()">+ 슬롯 확장 (500P)</button>
+        </div>
+
+        <div class="ticket-card" id="hatch-mg-card" style="display:none;">
+          <div class="ticket-stub lime"><span class="stub-top">TAP</span><span class="stub-num" id="mg-taps-num">0</span></div>
+          <div class="ticket-body">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+              <strong style="color:#fff;">✋ 10초 알 깨기 (-5~20%)</strong>
+              <span style="font-family:var(--font-display);font-size:1rem;font-weight:800;color:var(--gold);" id="mg-timer">10.0s · 0회</span>
+            </div>
+            <button class="btn btn-gold" id="btn-mg-tap" onclick="tapHatchMinigame()">🥚 연타해서 시간 단축!</button>
+          </div>
         </div>
 
         <div class="slots-grid" id="hatch-slots-grid"></div>
 
-        <div class="bc-card">
-          <div class="bc-card-head">
-            <span class="bc-title">✋ 10초 3D 알 깨기 미니게임 (무료 0P 가속)</span>
-            <span class="badge badge-lime" id="mg-status-badge">대기중</span>
-          </div>
-          <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;">
-            <div style="font-size:0.8rem;color:var(--text-sub);">안치된 슬롯을 대상으로 10초간 연타하면 5~20% 부화 시간을 무료 단축합니다.</div>
-            <div style="display:flex;gap:8px;align-items:center;">
-              <span style="font-family:var(--font-display);font-size:1.05rem;font-weight:800;color:var(--gold);font-variant-numeric:tabular-nums;" id="mg-timer">10.0s · 0회</span>
-              <button class="btn btn-lime btn-sm" id="btn-mg-start" onclick="startHatchMinigame()">▶ 시작</button>
-              <button class="btn btn-gold btn-sm" id="btn-mg-tap" onclick="tapHatchMinigame()" disabled>🥚 알 톡톡 치기!</button>
-            </div>
-          </div>
-        </div>
-
-        <div class="bc-card">
-          <div class="bc-card-head"><span class="bc-title">대기 알 즉시 안치</span></div>
-          <div id="hatch-egg-picker" style="display:flex;gap:8px;flex-wrap:wrap;"></div>
+        <div class="bc-card" id="hatch-picker-wrap" style="display:none;">
+          <div style="font-size:0.78rem;font-weight:700;color:var(--text-sub);margin-bottom:8px;">대기 알 안치</div>
+          <div id="hatch-egg-picker" style="display:flex;gap:6px;flex-wrap:wrap;"></div>
         </div>
       </div>
 
-      <!-- 4. TRAINING (VIP ③ 0P FREE NORMAL + 50/75/100P RAPID) -->
+      <!-- 4. TRAINING (FILTER CHIPS + COMPACT ACTION ROWS) -->
       <div class="tab-view" id="tab-train">
-        <div class="sec-hero">
-          <div>
-            <div class="eyebrow lime">VIP FEATURE ③ · 8 TRAINING GROUNDS</div>
-            <h1 class="sec-hero-title">TRAINING <span style="color:var(--lime);font-size:1.1rem;" id="train-target-label">대상: -</span></h1>
-            <p class="sec-hero-meta">VIP 일반 훈련은 재화 소모 0원(0P) 무료! 급속 훈련(50~100P)은 대기 0초 즉시 완료. POT 상한 제어 엄격 적용.</p>
+        <div class="panel-head">
+          <div class="panel-title-wrap">
+            <h1 class="panel-title">훈련장</h1>
           </div>
-          <select class="vip-select" id="train-rooster-select" style="width:240px;" onchange="selectRooster(this.value)"></select>
+          <select class="vip-select" id="train-rooster-select" style="width:205px;" onchange="selectRooster(this.value)"></select>
         </div>
 
-        <!-- Interactive Cheer Gauge -->
+        <div class="seg-bar">
+          <button class="seg-btn active" data-train="DERBY" onclick="setTrainFilter('DERBY')">경주</button>
+          <button class="seg-btn" data-train="PIT" onclick="setTrainFilter('PIT')">격투</button>
+          <button class="seg-btn" data-train="COMMON" onclick="setTrainFilter('COMMON')">공통</button>
+          <button class="seg-btn" data-train="ALL" onclick="setTrainFilter('ALL')">전체</button>
+        </div>
+
+        <!-- Interactive Cheer Gauge (only while free training is active) -->
         <div class="ticket-card" id="train-cheer-card" style="display:none;">
-          <div class="ticket-stub lime"><span class="stub-top">CHEER</span><span class="stub-num">+15%</span></div>
+          <div class="ticket-stub lime"><span class="stub-top">CHEER</span><span class="stub-num">+2</span></div>
           <div class="ticket-body">
-            <div style="display:flex;align-items:center;justify-content:space-between;">
-              <div>
-                <div style="font-weight:800;color:#fff;">🥁 참여형 리듬 응원 미니게임 진행중!</div>
-                <div style="font-size:0.74rem;color:var(--text-sub);">중앙 초록 존에서 응원 버튼을 누르면 부스트(+2 추가 스탯)가 적중합니다.</div>
-              </div>
-              <button class="btn btn-lime" onclick="hitTrainCheer()">👏 지금 응원하기!</button>
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+              <strong style="color:#fff;font-size:0.86rem;">🥁 초록 존에 맞춰 응원하기</strong>
+              <button class="btn btn-sm btn-lime" onclick="hitTrainCheer()">👏 응원!</button>
             </div>
             <div class="cheer-track">
               <div class="cheer-sweet"></div>
@@ -730,98 +698,97 @@ select.vip-select, input.vip-input {
           </div>
         </div>
 
-        <div id="training-grid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:10px;"></div>
+        <div id="training-grid" style="display:flex;flex-direction:column;gap:8px;"></div>
       </div>
 
-      <!-- 5. BREEDING (VIP ② PAID 300P BREEDING + 100P COOLDOWN SKIP) -->
+      <!-- 5. BREEDING (COMPACT SIRE x DAM + CONDITIONAL COOLDOWN SKIP) -->
       <div class="tab-view" id="tab-breed">
-        <div class="sec-hero">
-          <div>
-            <div class="eyebrow" style="color:var(--gold);">VIP FEATURE ② · GENETIC LINEAGE</div>
-            <h1 class="sec-hero-title">BREEDING LAB <span style="color:var(--gold);font-size:1.1rem;">300P / CD SKIP 100P</span></h1>
-            <p class="sec-hero-meta">수컷(ROOSTER) + 암컷(HEN) 유료 교배. 자식 1차 스탯은 부모 평균 90% ± 난수, POT는 Max × 1.05 돌파 가능.</p>
+        <div class="panel-head">
+          <div class="panel-title-wrap">
+            <h1 class="panel-title">교배실</h1>
           </div>
+          <span class="badge badge-gold">300P</span>
         </div>
 
         <div class="vs-grid">
           <div class="corner-box red">
-            <div class="eyebrow" style="color:#ff7e80;">SIRE · MALE (ROOSTER)</div>
-            <select class="vip-select" id="breed-sire" onchange="renderBreedingTab()"></select>
-            <div id="breed-sire-info" style="font-size:0.78rem;color:var(--text-sub);"></div>
+            <div class="eyebrow" style="color:#ff7e80;">수컷 · ♂</div>
+            <select class="vip-select" id="breed-sire" onchange="renderBreeding()"></select>
+            <div id="breed-sire-info" style="font-size:0.75rem;color:var(--text-sub);"></div>
           </div>
           <div class="vs-badge">×</div>
           <div class="corner-box blue">
-            <div class="eyebrow" style="color:#85b2ff;">DAM · FEMALE (HEN)</div>
-            <select class="vip-select" id="breed-dam" onchange="renderBreedingTab()"></select>
-            <div id="breed-dam-info" style="font-size:0.78rem;color:var(--text-sub);"></div>
+            <div class="eyebrow" style="color:#85b2ff;">암컷 · ♀</div>
+            <select class="vip-select" id="breed-dam" onchange="renderBreeding()"></select>
+            <div id="breed-dam-info" style="font-size:0.75rem;color:var(--text-sub);"></div>
           </div>
         </div>
 
-        <div class="ticket-card">
-          <div class="ticket-stub gold"><span class="stub-top">GEN2</span><span class="stub-num">1.05×</span></div>
-          <div class="ticket-body">
-            <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;">
-              <div>
-                <div style="font-weight:800;color:#fff;" id="breed-preview-title">교배 유전 예측</div>
-                <div style="font-size:0.76rem;color:var(--text-sub);margin-top:3px;" id="breed-preview-desc">암수를 선택해 예상 POT 및 외형 상속을 확인하세요.</div>
-              </div>
-              <div style="display:flex;gap:8px;flex-wrap:wrap;">
-                <button class="btn btn-gold" onclick="executeBreeding()">💕 2세대 교배 (300P)</button>
-                <button class="btn btn-rust" onclick="skipBreedingCooldown()">⚡ 쿨다운 해제 (100P)</button>
-              </div>
-            </div>
+        <div class="action-row" style="flex-direction:column;align-items:stretch;gap:10px;">
+          <div style="font-weight:800;font-size:0.9rem;color:#fff;" id="breed-preview-title">교배 유전 예측</div>
+          <div style="display:flex;gap:8px;">
+            <button class="btn btn-gold" style="flex:1;" onclick="executeBreeding()">💕 교배 시작 (300P)</button>
+            <button class="btn btn-rust" id="btn-breed-cd-skip" style="display:none;" onclick="skipBreedingCooldown()">⚡ 쿨다운 해제 (100P)</button>
           </div>
         </div>
       </div>
 
-      <!-- 6. CARE & SPA + MATCH DISPATCH (VIP ④ + CASHABLE EARN) -->
+      <!-- 6. CARE & DISPATCH (SUB-TABS: RECOVER / MATCH) -->
       <div class="tab-view" id="tab-care">
-        <div class="sec-hero">
-          <div>
-            <div class="eyebrow lime">VIP FEATURE ④ · RECOVERY &amp; ARENA DISPATCH</div>
-            <h1 class="sec-hero-title">CARE, SPA &amp; MATCHES</h1>
-            <p class="sec-hero-meta">닭장 휴식(0P) · 영양 사료(일 3회 무료 0P, 피로 -20 / 컨디션 +10) · 프리미엄 스파(100P 완충 · 만땅 시 중복결제 차단).</p>
+        <div class="panel-head">
+          <div class="panel-title-wrap">
+            <h1 class="panel-title">케어</h1>
           </div>
-          <select class="vip-select" id="care-rooster-select" style="width:240px;" onchange="selectRooster(this.value)"></select>
+          <select class="vip-select" id="care-rooster-select" style="width:205px;" onchange="selectRooster(this.value)"></select>
         </div>
 
-        <div class="ticket-card">
-          <div class="ticket-stub" id="care-stub"><span class="stub-top">CARE</span><span class="stub-num" id="care-fat-num">0</span></div>
-          <div class="ticket-body" id="care-status-body"></div>
+        <div class="seg-bar">
+          <button class="seg-btn active" data-care="recover" onclick="setCareSubTab('recover')">회복 케어</button>
+          <button class="seg-btn" data-care="match" onclick="setCareSubTab('match')">경기 출전</button>
         </div>
 
-        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;">
-          <div class="bc-card">
-            <div class="eyebrow lime">FREE CARE · 0P</div>
-            <div class="bc-title" style="margin:4px 0;">🛏️ 닭장 자연 휴식</div>
-            <p style="font-size:0.76rem;color:var(--text-sub);margin-bottom:10px;">시간당 피로도 -10 자연 회복. 토글로 즉시 휴식 전환.</p>
-            <button class="btn btn-lime" style="width:100%;" onclick="toggleRestSelected()">휴식 전환 (0P)</button>
+        <div id="care-pane-recover" style="display:flex;flex-direction:column;gap:8px;">
+          <div class="ticket-card">
+            <div class="ticket-stub" id="care-stub"><span class="stub-top">피로</span><span class="stub-num" id="care-fat-num">0%</span></div>
+            <div class="ticket-body" id="care-status-body"></div>
           </div>
-          <div class="bc-card">
-            <div class="eyebrow lime">DAILY 3/DAY · 0P</div>
-            <div class="bc-title" style="margin:4px 0;">🌾 VIP 영양 사료</div>
-            <p style="font-size:0.76rem;color:var(--text-sub);margin-bottom:10px;" id="care-feed-quota">별도 재화 없이 일 3회 무료 (피로 -20, 컨디션 +10).</p>
-            <button class="btn btn-lime" id="btn-free-feed" style="width:100%;" onclick="giveFreeFeedSelected()">무료 사료 급여 (0P)</button>
-          </div>
-          <div class="bc-card">
-            <div class="eyebrow gold">VIP SPA · 100P</div>
-            <div class="bc-title" style="margin:4px 0;">♨️ 노천 온천 스파</div>
-            <p style="font-size:0.76rem;color:var(--text-sub);margin-bottom:10px;">피로 0 · 부상 완치 · 컨디션 100. 만땅 시 중복 결제 차단.</p>
-            <button class="btn btn-gold" style="width:100%;" onclick="useSpaSelected()">스파 이용 (100P)</button>
-          </div>
-        </div>
-
-        <div class="bc-card">
-          <div class="bc-card-head">
-            <span class="bc-title">🏁 VIP 라운지 경기 출전 시뮬 (적중 수익 → CASHABLE 적립)</span>
-            <span class="badge badge-gold">피로 +25 · 부상 30% · 30m 쿨다운</span>
-          </div>
-          <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between;">
-            <div style="font-size:0.78rem;color:var(--text-sub);">실제 경기 출전 후 피로/부상 환류 및 <code>Cashable</code> 적립 ➔ 상단 <code>⇄ 환전</code> 테스트 가능</div>
-            <div style="display:flex;gap:8px;">
-              <button class="btn btn-lime" onclick="dispatchMatch('derby')">🏁 Derby Race 출전 (+150~400 Cashable)</button>
-              <button class="btn btn-rust" onclick="dispatchMatch('pit')">🥊 Rumble Pit 출전 (+200~500 Cashable)</button>
+          <div class="action-row">
+            <div>
+              <div style="font-weight:800;font-size:0.88rem;color:#fff;">🛏️ 닭장 휴식</div>
+              <div style="font-size:0.74rem;color:var(--text-sub);">시간당 피로 자연 회복</div>
             </div>
+            <button class="btn btn-sm btn-lime" id="btn-toggle-rest" onclick="toggleRestSelected()">휴식 (무료)</button>
+          </div>
+          <div class="action-row">
+            <div>
+              <div style="font-weight:800;font-size:0.88rem;color:#fff;">🌾 영양 사료</div>
+              <div style="font-size:0.74rem;color:var(--text-sub);" id="care-feed-quota">피로 -20 · 컨디션 +10 (잔여 3/3)</div>
+            </div>
+            <button class="btn btn-sm btn-lime" id="btn-free-feed" onclick="giveFreeFeedSelected()">급여 (무료)</button>
+          </div>
+          <div class="action-row">
+            <div>
+              <div style="font-weight:800;font-size:0.88rem;color:var(--gold);">♨️ 온천 스파</div>
+              <div style="font-size:0.74rem;color:var(--text-sub);">피로 0 · 부상 완치 · 컨디션 100</div>
+            </div>
+            <button class="btn btn-sm btn-gold" onclick="useSpaSelected()">이용 (100P)</button>
+          </div>
+        </div>
+
+        <div id="care-pane-match" style="display:none;flex-direction:column;gap:8px;">
+          <div class="action-row">
+            <div>
+              <div style="font-weight:800;font-size:0.9rem;color:var(--lime);">🏁 Derby Race 출전</div>
+              <div style="font-size:0.74rem;color:var(--text-sub);">수익 +150~400 Cashable · 피로 +25</div>
+            </div>
+            <button class="btn btn-sm btn-lime" onclick="dispatchMatch('derby')">출전</button>
+          </div>
+          <div class="action-row">
+            <div>
+              <div style="font-weight:800;font-size:0.9rem;color:#ff8661;">🥊 Rumble Pit 출전</div>
+              <div style="font-size:0.74rem;color:var(--text-sub);">수익 +200~500 Cashable · 피로 +25</div>
+            </div>
+            <button class="btn btn-sm btn-rust" onclick="dispatchMatch('pit')">출전</button>
           </div>
         </div>
       </div>
@@ -929,7 +896,10 @@ const state = {
   audioOn: true,
   speed: 60,
   activeTab: "tab-home",
-  interactTool: "pet",
+  gachaSubTab: "draw",
+  trainFilter: "DERBY",
+  careSubTab: "recover",
+  lastGachaPull: [],
   radarMode: "base",
   vipPoints: 10000,
   vipCashable: 3500,
@@ -2064,70 +2034,93 @@ window.switchTab = function(tabId) {
   document.querySelectorAll(".nav-tab").forEach(b => b.classList.toggle("active", b.dataset.tab === tabId));
   document.querySelectorAll(".tab-view").forEach(v => v.classList.toggle("active", v.id === tabId));
 
-  const titleMap = {
-    "tab-home": ["VIP LOUNGE · PADDOCK STAGE", "AUTUMN PADDOCK · 3D CHICKEN GLB", "보유 선수 3D 실시간 교감 (쓰다듬기 일 3회 / 사료 일 3회 무료)"],
-    "tab-gacha": ["VIP FEATURE ① · PAID EGG GACHA", "LEGENDARY HATCHERY VAULT", "유료 35종 알 가차 (100P) · 10연차 전설 100% 천장 확정"],
-    "tab-hatch": ["VIP FEATURE ③ · INCUBATOR BAY", "3D INCUBATION PODIUM", "무료 10초 알 깨기 미니게임(-5~20%) 또는 50P 즉시 부화"],
-    "tab-train": ["VIP FEATURE ③ · 8 TRAINING GROUNDS", "ACTION TRAINING ARENA", "일반 훈련 0원 무료 + 응원 게이지 / 급속 훈련 50~100P"],
-    "tab-breed": ["VIP FEATURE ② · GENETIC LINEAGE", "DUAL CORNER BREEDING STAGE", "암수 300P 교배 · 1.05× 잠재력 돌파 & 100P 쿨다운 해제"],
-    "tab-care":  ["VIP FEATURE ④ · RECOVERY & SPA", "HOT SPRING CARE & DISPATCH", "무료 사료(일 3회) · 100P 스파 · 경기 파견 ➔ Cashable 적립"]
+  const pillMap = {
+    "tab-home": "🏠 목장",
+    "tab-gacha": "🥚 알 가차",
+    "tab-hatch": "🐣 부화장",
+    "tab-train": "🏋️ 훈련",
+    "tab-breed": "💕 교배",
+    "tab-care":  "♨️ 케어"
   };
-  const [eb, tt, sb] = titleMap[tabId] || titleMap["tab-home"];
-  document.getElementById("stage-eyebrow").textContent = eb;
-  document.getElementById("stage-title").textContent = tt;
-  document.getElementById("stage-subtitle").textContent = sb;
+  document.getElementById("stage-pill").textContent = pillMap[tabId] || "🏠 목장";
   Stage3D.syncScene();
   renderAll();
 };
 
-window.setCameraPreset = preset => {
-  document.querySelectorAll(".cam-pill").forEach(b => b.classList.remove("active"));
-  document.getElementById(preset === "close" ? "cam-close" : "cam-paddock")?.classList.add("active");
-  Stage3D.setCamera(preset);
+window.setGachaSubTab = sub => {
+  state.gachaSubTab = sub;
+  playSfx("click");
+  renderGacha();
 };
-window.resetCamera = () => Stage3D.setCamera(Stage3D.camPreset);
+window.setTrainFilter = filter => {
+  state.trainFilter = filter;
+  playSfx("click");
+  renderTrain();
+};
+window.setCareSubTab = sub => {
+  state.careSubTab = sub;
+  playSfx("click");
+  renderCare();
+};
 
-window.setInteractTool = tool => {
-  state.interactTool = tool;
-  document.querySelectorAll(".tool-btn").forEach(b => b.classList.remove("active"));
-  document.getElementById(`tool-${tool}`)?.classList.add("active");
+window.setCameraPreset = preset => {
+  Stage3D.setCamera(preset);
+  const btn = document.getElementById("btn-cam-toggle");
+  if (btn) {
+    btn.textContent = preset === "close" ? "🔎 전체" : "🔍 확대";
+    btn.classList.toggle("active", preset === "close");
+  }
 };
+window.toggleCameraPreset = () => setCameraPreset(Stage3D.camPreset === "close" ? "paddock" : "close");
+window.resetCamera = () => Stage3D.setCamera(Stage3D.camPreset);
 
 window.selectRooster = uid => {
   state.selectedUid = uid;
   renderAll();
   Stage3D.syncScene();
 };
+window.cycleSelectedRooster = dir => {
+  if (!state.roosters.length) return;
+  const idx = Math.max(0, state.roosters.findIndex(x => x.uid === state.selectedUid));
+  const nxt = (idx + dir + state.roosters.length) % state.roosters.length;
+  selectRooster(state.roosters[nxt].uid);
+};
+
+function petRooster(r) {
+  if (!r) return;
+  const used = state.petCountTodayByUid[r.uid] || 0;
+  Stage3D.playRoosterAnim(r.uid, "Idle_Shake", 1600);
+  if (used >= 3) {
+    playSfx("click");
+    spawnBubble(`💖 ${r.koName} 애교!`);
+    showToast(`${r.koName}: 일일 쓰다듬기 보너스(3/3)를 모두 받았습니다.`);
+  } else {
+    state.petCountTodayByUid[r.uid] = used + 1;
+    r.condition = Math.min(100, r.condition + 2);
+    playSfx("fanfare");
+    spawnBubble(`💕 +2 컨디션 (${used+1}/3)`);
+    logApi("POST /api/v1/vip/farm/pet", `${r.koName} 쓰다듬기 (컨디션 ➔ ${r.condition}, 일일 ${used+1}/3)`);
+    showToast(`💕 ${r.koName} 쓰다듬기! 컨디션 +2`);
+  }
+  renderAll();
+}
+window.petSelectedRooster = () => {
+  const r = state.roosters.find(x => x.uid === state.selectedUid);
+  if (r) petRooster(r);
+};
 
 window.interactWithRooster3D = uid => {
   const r = state.roosters.find(x => x.uid === uid);
   if (!r) return;
-  state.selectedUid = uid;
-  if (state.interactTool === "inspect") {
-    renderAll();
-    openRoosterDetailModal(uid);
-    return;
-  }
-  if (state.interactTool === "feed") {
-    giveFreeFeed(r);
-    return;
-  }
-  // Default: Petting (daily 3/rooster free, Condition +2 capped at +6 daily)
-  const used = state.petCountTodayByUid[uid] || 0;
-  Stage3D.playRoosterAnim(uid, "Idle_Shake", 1600);
-  if (used >= 3) {
+  if (state.selectedUid !== uid) {
+    state.selectedUid = uid;
     playSfx("click");
-    spawnBubble(`💖 ${r.koName} 애교!`);
-    showToast(`${r.koName}: 일일 쓰다듬기 컨디션 보너스(3/3)는 모두 적용되었습니다.`);
-  } else {
-    state.petCountTodayByUid[uid] = used + 1;
-    r.condition = Math.min(100, r.condition + 2);
-    playSfx("fanfare");
-    spawnBubble(`💕 +2 컨디션 (${used+1}/3)`);
-    logApi("POST /api/v1/vip/farm/pet", `${r.koName} 쓰다듬기 완료 (컨디션 +2 ➔ ${r.condition}, 일일 ${used+1}/3)`);
-    showToast(`💕 ${r.koName} 쓰다듬기! 컨디션 +2 (피로도 변화 없음)`);
+    Stage3D.syncScene();
+    renderAll();
+    spawnBubble(`✓ ${r.koName} 선택`);
+    return;
   }
-  renderAll();
+  petRooster(r);
 };
 
 window.topupVipPoints = amount => {
@@ -2169,6 +2162,7 @@ window.pullGacha = count => {
     state.eggs.push(obj);
     pulled.push(obj);
   }
+  state.lastGachaPull = pulled;
   playSfx(pulled.some(x => x.code === "PAID_T3") ? "fanfare" : "coin");
   Stage3D.playRoosterAnim(state.selectedUid, "Race_Fly", 2000);
   const legCnt = pulled.filter(x => x.code === "PAID_T3").length;
@@ -2188,6 +2182,7 @@ window.buyDirectEgg = tierCode => {
   state.vipPoints -= cost;
   const egg = { ...pool[Math.floor(Math.random() * pool.length)], eggUid: nextUid("EGG") };
   state.eggs.push(egg);
+  state.lastGachaPull = [egg];
   playSfx("coin");
   logApi("POST /api/v1/vip/farm/egg-buy", `${egg.name} (${tierCode}) 직접 구매 (-${cost}P)`);
   showToast(`🛒 ${egg.name} (${egg.tier}) 구매 완료!`);
@@ -2250,13 +2245,15 @@ window.claimHatchedEgg = slotIdx => {
   renderAll();
 };
 
-window.startHatchMinigame = () => {
-  const idx = state.hatchSlots.findIndex((s, i) => i < state.slotCount && s && !s.done);
+window.startHatchMinigame = targetIdx => {
+  const idx = (typeof targetIdx === "number" && targetIdx < state.slotCount && state.hatchSlots[targetIdx] && !state.hatchSlots[targetIdx].done)
+    ? targetIdx
+    : state.hatchSlots.findIndex((s, i) => i < state.slotCount && s && !s.done);
   if (idx < 0) { playSfx("warn"); return showToast("먼저 부화 슬롯에 알을 안치하세요."); }
   state.minigame = { active: true, endAt: Date.now() + 10000, taps: 0, slotIdx: idx };
-  document.getElementById("btn-mg-start").disabled = true;
-  document.getElementById("btn-mg-tap").disabled = false;
-  document.getElementById("mg-status-badge").textContent = "진행중 (10초!)";
+  document.getElementById("hatch-mg-card").style.display = "flex";
+  document.getElementById("mg-taps-num").textContent = "0";
+  document.getElementById("mg-timer").textContent = "10.0s · 0회";
   playSfx("click");
 };
 
@@ -2264,21 +2261,20 @@ window.tapHatchMinigame = () => {
   if (!state.minigame.active) return;
   state.minigame.taps += 1;
   playSfx("click");
+  document.getElementById("mg-taps-num").textContent = state.minigame.taps;
   document.getElementById("mg-timer").textContent = `${Math.max(0, (state.minigame.endAt - Date.now())/1000).toFixed(1)}s · ${state.minigame.taps}회`;
 };
 
 function finishMinigame() {
   const mg = state.minigame;
   mg.active = false;
-  document.getElementById("btn-mg-start").disabled = false;
-  document.getElementById("btn-mg-tap").disabled = true;
+  document.getElementById("hatch-mg-card").style.display = "none";
   const pct = mg.taps >= 25 ? 20 : mg.taps >= 16 ? 15 : mg.taps >= 8 ? 10 : 5;
   const s = state.hatchSlots[mg.slotIdx];
   if (s && !s.done) {
     s.remainSec = Math.max(0, Math.floor(s.remainSec * (1 - pct / 100)));
     if (s.remainSec === 0) s.done = true;
   }
-  document.getElementById("mg-status-badge").textContent = `완료 (-${pct}%)`;
   playSfx("fanfare");
   logApi("POST /api/v1/vip/farm/hatch/minigame", `터치 ${mg.taps}회 ➔ 무료 부화시간 -${pct}% 단축`);
   showToast(`✋ 알 깨기 완료! ${mg.taps}회 터치로 부화 시간 -${pct}% 단축 (0P)`);
@@ -2522,9 +2518,12 @@ window.openExchangeModal = () => {
         <button class="btn btn-sm btn-lime" onclick="setExchVal(${state.vipCashable})">MAX</button>
       </div>
     </div>
-    <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:6px;">
-      <button class="btn btn-ghost" onclick="closeModal()">취소</button>
-      <button class="btn btn-lime" onclick="executeExchange()">⇄ 내부 환전 확정 (1:1)</button>
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:6px;">
+      <button class="btn btn-sm btn-gold" onclick="topupVipPoints(5000)">+5,000P 테스트 충전</button>
+      <div style="display:flex;gap:8px;">
+        <button class="btn btn-ghost" onclick="closeModal()">취소</button>
+        <button class="btn btn-lime" onclick="executeExchange()">⇄ 내부 환전 확정 (1:1)</button>
+      </div>
     </div>`;
   document.getElementById("modal-backdrop").classList.add("open");
 };
@@ -2696,12 +2695,17 @@ window.recruitMaster = no => {
 };
 
 window.openSettingsModal = () => {
-  document.getElementById("modal-eyebrow").textContent = "VIP TABLET SETTINGS";
-  document.getElementById("modal-title").textContent = "시연 환경 & VIP 좌석 설정";
+  document.getElementById("modal-eyebrow").textContent = "VIP LOUNGE MENU";
+  document.getElementById("modal-title").textContent = "설정 및 시연 도구";
   document.getElementById("modal-body").innerHTML = `
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;">
+      <button class="btn btn-gold" onclick="topupVipPoints(5000)">🪙 +5,000P 충전</button>
+      <button class="btn btn-lime" onclick="openMasterModal()">📜 30두 선수 영입</button>
+      <button class="btn" onclick="closeModal();toggleApiDrawer()">📋 서버 검증 로그</button>
+    </div>
     <div class="parchment-ticket">
       <div style="display:flex;align-items:center;justify-content:space-between;">
-        <strong>🌐 Language / 표시 언어</strong>
+        <strong>🌐 표시 언어 (TT09 · VIP Seat 09)</strong>
         <div style="display:flex;gap:6px;">
           <button class="btn btn-sm ${state.lang==='ko' ? 'btn-lime' : ''}" onclick="setLang('ko');openSettingsModal();">한국어</button>
           <button class="btn btn-sm ${state.lang==='en' ? 'btn-lime' : ''}" onclick="setLang('en');openSettingsModal();">English</button>
@@ -2723,14 +2727,14 @@ window.openSettingsModal = () => {
       </div>
     </div>
     <div style="display:flex;justify-content:flex-end;">
-      <button class="btn btn-lime" onclick="closeModal()">Save changes</button>
+      <button class="btn btn-lime" onclick="closeModal()">닫기</button>
     </div>`;
   document.getElementById("modal-backdrop").classList.add("open");
 };
 
 const I18N = {
-  ko: { vipSeat:"VIP LOUNGE · SEAT 09", navHome:"홈 목장", navGacha:"알 가차", navHatch:"부화장", navTrain:"훈련장", navBreed:"교배실", navCare:"케어 & 시합", btnExchange:"환전" },
-  en: { vipSeat:"VIP LOUNGE · SEAT 09", navHome:"HOME", navGacha:"EGG GACHA", navHatch:"HATCHERY", navTrain:"TRAINING", navBreed:"BREEDING", navCare:"CARE & SPA", btnExchange:"EXCHANGE" }
+  ko: { navHome:"목장", navGacha:"알 가차", navHatch:"부화장", navTrain:"훈련", navBreed:"교배", navCare:"케어", btnExchange:"환전" },
+  en: { navHome:"RANCH", navGacha:"GACHA", navHatch:"HATCHERY", navTrain:"TRAIN", navBreed:"BREED", navCare:"CARE", btnExchange:"EXCHANGE" }
 };
 window.setLang = lang => {
   state.lang = lang;
@@ -2751,6 +2755,10 @@ window.resetDemoState = () => {
   state.slotCount = 2;
   state.freeFeedUsedToday = 0;
   state.petCountTodayByUid = {};
+  state.lastGachaPull = [];
+  state.minigame = { active:false, endAt:0, taps:0, slotIdx:0 };
+  const mgCard = document.getElementById("hatch-mg-card");
+  if (mgCard) mgCard.style.display = "none";
   state.eggs = [
     { ...VIP_EGGS_35[0], eggUid: nextUid("EGG") },
     { ...VIP_EGGS_35[20], eggUid: nextUid("EGG") }
@@ -2772,9 +2780,7 @@ window.resetDemoState = () => {
 // ==================== RENDERING ====================
 function renderHUD() {
   document.getElementById("hud-points").textContent = `${state.vipPoints.toLocaleString()} P`;
-  document.getElementById("hud-points-usd").textContent = `($${(state.vipPoints/100).toFixed(2)})`;
-  document.getElementById("hud-cashable").textContent = `${state.vipCashable.toLocaleString()} P`;
-  document.getElementById("hud-cash-usd").textContent = `($${(state.vipCashable/100).toFixed(2)})`;
+  document.getElementById("hud-cashable").textContent = `${state.vipCashable.toLocaleString()} C`;
   document.getElementById("badge-eggs").textContent = state.eggs.length;
   const usedSlots = state.hatchSlots.filter((s, i) => i < state.slotCount && s).length;
   document.getElementById("badge-slots").textContent = `${usedSlots}/${state.slotCount}`;
@@ -2790,30 +2796,30 @@ function renderHUD() {
 }
 
 function renderHome() {
-  document.getElementById("home-roster-count").textContent = `(${state.roosters.length})`;
+  document.getElementById("home-roster-count").textContent = `${state.roosters.length}두`;
   document.getElementById("home-roster-grid").innerHTML = state.roosters.map(r => {
     const cond = getCondLabel(r.condition);
-    const d = calcDerby2nd(r);
-    const p = calcPit2nd(r);
     const fatCls = r.fatigue >= 75 ? "rust" : r.fatigue >= 40 ? "gold" : "lime";
     return `
       <div class="rooster-card ${r.uid === state.selectedUid ? 'selected' : ''}" onclick="selectRooster('${r.uid}')">
-        <button class="info-icon-btn" onclick="event.stopPropagation();openRoosterDetailModal('${r.uid}')" title="상세 스탯">i</button>
         <div class="rooster-card-top">
-          <div class="rooster-avatar">${roosterSvgMarkup(r, 44)}</div>
-          <div style="min-width:0;">
-            <div style="font-weight:800;font-size:0.95rem;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${r.koName}</div>
-            <div style="font-size:0.72rem;color:var(--text-sub);">${r.gender === 'ROOSTER' ? '♂' : '♀'} Gen${r.gen} · ${r.raceStyle} / ${r.fightStyle}</div>
+          <div class="rooster-avatar">${roosterSvgMarkup(r, 38)}</div>
+          <div style="flex:1;min-width:0;">
+            <div style="display:flex;align-items:center;gap:6px;">
+              <strong style="font-size:0.92rem;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${r.koName}</strong>
+              <span style="font-size:0.72rem;color:var(--text-sub);">${r.gender === 'ROOSTER' ? '♂' : '♀'} · ${r.raceStyle}/${r.fightStyle}</span>
+            </div>
+            <div style="display:flex;gap:5px;margin-top:4px;align-items:center;">
+              <span class="badge ${cond.cls}">${cond.text}</span>
+              <span class="badge badge-gold">POT ${r.POT}</span>
+              ${r.injured ? '<span class="badge badge-rust">부상</span>' : ''}
+            </div>
           </div>
+          <button class="btn btn-sm btn-ghost" onclick="event.stopPropagation();openRoosterDetailModal('${r.uid}')">상세</button>
         </div>
-        <div style="display:flex;gap:5px;flex-wrap:wrap;">
-          <span class="badge ${cond.cls}">${cond.text}</span>
-          <span class="badge badge-gold">POT ${r.POT}</span>
-          ${r.injured ? '<span class="badge badge-rust">🩹 부상</span>' : ''}
-        </div>
-        <div class="stat-mini-bars">
-          <div>피로 ${r.fatigue}% <div class="prog-track"><div class="prog-fill ${fatCls}" style="width:${r.fatigue}%"></div></div></div>
-          <div>경주합 ${d.total} · POW ${p.POW}<div class="prog-track"><div class="prog-fill lime" style="width:${Math.min(100, r.condition)}%"></div></div></div>
+        <div style="display:flex;align-items:center;gap:8px;font-size:0.72rem;color:var(--text-sub);">
+          <span style="min-width:56px;">피로 ${r.fatigue}%</span>
+          <div class="prog-track" style="flex:1;margin-top:0;"><div class="prog-fill ${fatCls}" style="width:${r.fatigue}%"></div></div>
         </div>
       </div>`;
   }).join("");
@@ -2823,18 +2829,40 @@ function renderGacha() {
   document.getElementById("gacha-pity-txt").textContent = `천장 ${state.pity} / 10`;
   document.getElementById("gacha-pity-bar").style.width = `${state.pity * 10}%`;
   document.getElementById("inv-egg-count").textContent = state.eggs.length;
+
+  document.querySelectorAll("[data-gacha]").forEach(b => b.classList.toggle("active", b.dataset.gacha === state.gachaSubTab));
+  document.getElementById("gacha-pane-draw").style.display = state.gachaSubTab === "draw" ? "flex" : "none";
+  document.getElementById("gacha-pane-direct").style.display = state.gachaSubTab === "direct" ? "flex" : "none";
+  document.getElementById("gacha-pane-inv").style.display = state.gachaSubTab === "inv" ? "flex" : "none";
+
+  const resBox = document.getElementById("gacha-last-result");
+  if (state.lastGachaPull.length) {
+    resBox.style.display = "block";
+    resBox.innerHTML = `
+      <div style="font-size:0.78rem;font-weight:700;color:var(--text-sub);margin-bottom:6px;">최근 획득 (${state.lastGachaPull.length}개)</div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;">
+        ${state.lastGachaPull.slice(0, 6).map(e => {
+          const cls = e.code === "PAID_T3" ? "badge-gold" : e.code === "PAID_T2" ? "badge-blue" : "badge-lime";
+          return `<span class="badge ${cls}">🥚 ${e.name}</span>`;
+        }).join("")}
+        ${state.lastGachaPull.length > 6 ? `<span class="badge badge-muted">+${state.lastGachaPull.length - 6}</span>` : ""}
+      </div>`;
+  } else {
+    resBox.style.display = "none";
+  }
+
   const list = document.getElementById("egg-inventory-list");
   if (!state.eggs.length) {
-    list.innerHTML = `<div style="color:var(--text-muted);font-size:0.8rem;">보유 중인 유료 알이 없습니다. 위에서 100P / 1,000P 가차를 실행하세요.</div>`;
+    list.innerHTML = `<div style="color:var(--text-muted);font-size:0.8rem;padding:12px;text-align:center;">보유 중인 알이 없습니다.</div>`;
     return;
   }
   list.innerHTML = state.eggs.map(e => {
     const tCls = e.code === "PAID_T3" ? "badge-gold" : e.code === "PAID_T2" ? "badge-blue" : "badge-lime";
     return `
-      <div style="padding:10px;background:#101210;border:1px solid var(--border-strong);border-radius:7px;display:flex;align-items:center;justify-content:space-between;gap:8px;">
+      <div class="action-row" style="padding:9px 12px;">
         <div>
           <div style="font-weight:800;font-size:0.84rem;color:#fff;">🥚 ${e.name}</div>
-          <div style="display:flex;gap:5px;margin-top:4px;"><span class="badge ${tCls}">${e.tier}</span><span class="badge badge-muted">POT ${e.potMin}~${e.potMax}</span></div>
+          <div style="display:flex;gap:5px;margin-top:3px;"><span class="badge ${tCls}">${e.tier}</span><span class="badge badge-muted">POT ${e.potMin}~${e.potMax}</span></div>
         </div>
         <button class="btn btn-sm btn-lime" onclick="placeEggFirst('${e.eggUid}')">안치</button>
       </div>`;
@@ -2848,24 +2876,20 @@ window.placeEggFirst = eggUid => {
 };
 
 function renderHatch() {
-  document.getElementById("hatch-slot-title").textContent = `${state.slotCount} / 4 SLOTS`;
-  document.getElementById("btn-expand-slot").disabled = state.slotCount >= 4;
-  document.getElementById("btn-expand-slot").textContent = state.slotCount >= 4 ? "최대 4슬롯 개방됨" : "➕ 슬롯 확장 (500P)";
+  document.getElementById("hatch-slot-title").textContent = `${state.slotCount}/4 슬롯`;
+  const expBtn = document.getElementById("btn-expand-slot");
+  expBtn.style.display = state.slotCount >= 4 ? "none" : "inline-flex";
 
   const grid = document.getElementById("hatch-slots-grid");
-  grid.innerHTML = Array.from({ length: 4 }, (_, i) => {
-    if (i >= state.slotCount) {
-      return `<div class="bc-card" style="opacity:0.5;border-style:dashed;text-align:center;padding:24px;">
-        <div class="eyebrow">LOCKED BAY #${i+1}</div>
-        <div style="font-size:0.82rem;color:var(--text-sub);margin:6px 0;">슬롯 확장 시 추가 동시 부화</div>
-        <button class="btn btn-sm btn-gold" onclick="expandHatchSlot()">500P 개방</button>
-      </div>`;
-    }
+  grid.innerHTML = Array.from({ length: state.slotCount }, (_, i) => {
     const s = state.hatchSlots[i];
     if (!s) {
-      return `<div class="bc-card" style="border-style:dashed;text-align:center;padding:24px;">
-        <div class="eyebrow lime">EMPTY BAY #${i+1}</div>
-        <div style="font-size:0.8rem;color:var(--text-sub);margin-top:4px;">아래 알 목록에서 안치하세요</div>
+      return `<div class="action-row" style="border-style:dashed;">
+        <div>
+          <div style="font-weight:800;font-size:0.86rem;color:var(--lime);">빈 슬롯 #${i+1}</div>
+          <div style="font-size:0.74rem;color:var(--text-sub);">${state.eggs.length ? '아래 대기 알을 클릭해 안치하세요' : '알 가차 탭에서 알을 획득하세요'}</div>
+        </div>
+        ${state.eggs.length ? `<button class="btn btn-sm btn-lime" onclick="placeEggInSlot('${state.eggs[0].eggUid}', ${i})">첫 알 안치</button>` : ''}
       </div>`;
     }
     const pct = Math.min(100, Math.round(((s.totalSec - s.remainSec) / s.totalSec) * 100));
@@ -2876,52 +2900,49 @@ function renderHatch() {
       <div class="ticket-body">
         <div style="display:flex;justify-content:space-between;align-items:center;">
           <strong style="color:#fff;">🥚 ${s.egg.name}</strong>
-          <span class="badge badge-gold">POT ${s.egg.potMin}~${s.egg.potMax}</span>
-        </div>
-        <div style="font-family:var(--font-display);font-size:1.1rem;font-weight:800;color:${s.done ? 'var(--lime)' : 'var(--gold)'};font-variant-numeric:tabular-nums;">
-          ${s.done ? "부화 완료! 수령 가능" : `남은 시간 ${mm}:${ss} (${pct}%)`}
+          <span style="font-family:var(--font-display);font-size:0.95rem;font-weight:800;color:${s.done ? 'var(--lime)' : 'var(--gold)'};">
+            ${s.done ? "부화 완료!" : `${mm}:${ss} (${pct}%)`}
+          </span>
         </div>
         <div class="prog-track"><div class="prog-fill ${s.done ? 'lime' : 'gold'}" style="width:${pct}%"></div></div>
-        <div style="display:flex;gap:8px;margin-top:4px;">
+        <div style="display:flex;gap:6px;margin-top:2px;">
           ${s.done
-            ? `<button class="btn btn-lime btn-sm" onclick="claimHatchedEgg(${i})">🐣 부화 수령하기</button>`
-            : `<button class="btn btn-gold btn-sm" onclick="fastHatch(${i})">⚡ 즉시 부화 (50P)</button>`}
+            ? `<button class="btn btn-lime btn-sm" onclick="claimHatchedEgg(${i})">🐣 부화 수령</button>`
+            : `<button class="btn btn-lime btn-sm" onclick="startHatchMinigame(${i})">✋ 깨기 (무료)</button>
+               <button class="btn btn-gold btn-sm" onclick="fastHatch(${i})">⚡ 즉시 (50P)</button>`}
         </div>
       </div>
     </div>`;
   }).join("");
 
+  const pickWrap = document.getElementById("hatch-picker-wrap");
   const picker = document.getElementById("hatch-egg-picker");
   if (!state.eggs.length) {
-    picker.innerHTML = `<span style="font-size:0.78rem;color:var(--text-muted);">대기 중인 알이 없습니다. EGG GACHA 탭에서 알을 뽑으세요.</span>`;
+    pickWrap.style.display = "none";
   } else {
-    picker.innerHTML = state.eggs.map(e => `<button class="btn btn-sm btn-lime" onclick="placeEggFirst('${e.eggUid}')">🥚 ${e.name} (POT ${e.potMin}~${e.potMax}) 안치</button>`).join("");
+    pickWrap.style.display = "block";
+    picker.innerHTML = state.eggs.map(e => `<button class="btn btn-sm btn-lime" onclick="placeEggFirst('${e.eggUid}')">🥚 ${e.name} 안치</button>`).join("");
   }
 }
 
 function renderTrain() {
-  const sel = state.roosters.find(x => x.uid === state.selectedUid);
-  document.getElementById("train-target-label").textContent = sel ? `대상: ${sel.koName} (POT ${sel.POT})` : "-";
   const optHtml = state.roosters.map(r => `<option value="${r.uid}" ${r.uid===state.selectedUid ? 'selected' : ''}>${r.koName} (피로 ${r.fatigue}% · POT ${r.POT})</option>`).join("");
   document.getElementById("train-rooster-select").innerHTML = optHtml;
   document.getElementById("train-cheer-card").style.display = state.cheer.active ? "flex" : "none";
+  document.querySelectorAll("[data-train]").forEach(b => b.classList.toggle("active", b.dataset.train === state.trainFilter));
 
-  document.getElementById("training-grid").innerHTML = TRAINING_LIST.map(tr => `
-    <div class="ticket-card">
-      <div class="ticket-stub ${tr.mode === 'PIT' ? 'rust' : tr.mode === 'DERBY' ? 'lime' : 'gold'}">
-        <span class="stub-top">${tr.mode}</span>
-        <span class="stub-num">${tr.id.slice(3)}</span>
-      </div>
-      <div class="ticket-body">
-        <div style="display:flex;align-items:center;justify-content:space-between;">
-          <strong style="color:#fff;font-size:0.95rem;">${tr.name}</strong>
+  const filtered = state.trainFilter === "ALL" ? TRAINING_LIST : TRAINING_LIST.filter(tr => tr.mode === state.trainFilter);
+  document.getElementById("training-grid").innerHTML = filtered.map(tr => `
+    <div class="action-row" style="padding:10px 12px;">
+      <div style="min-width:0;">
+        <div style="display:flex;align-items:center;gap:6px;">
+          <strong style="color:#fff;font-size:0.9rem;">${tr.name}</strong>
           <span class="badge badge-lime">${tr.target}</span>
         </div>
-        <div style="font-size:0.74rem;color:var(--text-sub);">${tr.desc}</div>
-        <div style="display:flex;gap:8px;margin-top:auto;">
-          <button class="btn btn-sm btn-lime" onclick="startTraining('${tr.id}', false)">▶ 일반 훈련 (0P)</button>
-          <button class="btn btn-sm btn-gold" onclick="startTraining('${tr.id}', true)">⚡ 급속 (${tr.vipP}P)</button>
-        </div>
+      </div>
+      <div style="display:flex;gap:6px;flex-shrink:0;">
+        <button class="btn btn-sm btn-lime" onclick="startTraining('${tr.id}', false)">무료</button>
+        <button class="btn btn-sm btn-gold" onclick="startTraining('${tr.id}', true)">⚡ ${tr.vipP}P</button>
       </div>
     </div>`).join("");
 }
@@ -2932,28 +2953,37 @@ function renderBreeding() {
   const sSel = document.getElementById("breed-sire");
   const dSel = document.getElementById("breed-dam");
   const prevS = sSel.value, prevD = dSel.value;
-  sSel.innerHTML = sires.map(r => `<option value="${r.uid}">${r.koName} (POT ${r.POT}, 교배 ${r.breedCount}/5)</option>`).join("");
-  dSel.innerHTML = dams.map(r => `<option value="${r.uid}">${r.koName} (POT ${r.POT}, 교배 ${r.breedCount}/5)</option>`).join("");
+  sSel.innerHTML = sires.map(r => `<option value="${r.uid}">${r.koName} (POT ${r.POT})</option>`).join("");
+  dSel.innerHTML = dams.map(r => `<option value="${r.uid}">${r.koName} (POT ${r.POT})</option>`).join("");
   if (sires.some(r => r.uid === prevS)) sSel.value = prevS;
   if (dams.some(r => r.uid === prevD)) dSel.value = prevD;
 
   const sire = sires.find(r => r.uid === sSel.value);
   const dam = dams.find(r => r.uid === dSel.value);
   document.getElementById("breed-sire-info").innerHTML = sire
-    ? `POT <strong>${sire.POT}</strong> · 스타일 ${sire.raceStyle}/${sire.fightStyle} · 쿨다운 ${sire.breedCdSec > 0 ? '대기중' : '가능'}`
-    : "수컷 닭이 없습니다.";
+    ? `POT <strong>${sire.POT}</strong> · 교배 ${sire.breedCount}/5${sire.breedCdSec > 0 ? ' · 쿨다운' : ''}`
+    : "수컷 없음";
   document.getElementById("breed-dam-info").innerHTML = dam
-    ? `POT <strong>${dam.POT}</strong> · 스타일 ${dam.raceStyle}/${dam.fightStyle} · 쿨다운 ${dam.breedCdSec > 0 ? '대기중' : '가능'}`
-    : "암컷 닭이 없습니다.";
+    ? `POT <strong>${dam.POT}</strong> · 교배 ${dam.breedCount}/5${dam.breedCdSec > 0 ? ' · 쿨다운' : ''}`
+    : "암컷 없음";
+
+  const hasCd = (sire && sire.breedCdSec > 0) || (dam && dam.breedCdSec > 0);
+  document.getElementById("btn-breed-cd-skip").style.display = hasCd ? "inline-flex" : "none";
+
   if (sire && dam) {
     const expPot = Math.min(100, Math.round(Math.max(sire.POT, dam.POT) * 1.05));
-    document.getElementById("breed-preview-title").textContent = `${sire.koName} × ${dam.koName} ➔ 예상 2세대 POT ${expPot}`;
-    document.getElementById("breed-preview-desc").textContent = `예상 1차 스탯은 부모 평균 90% ± 난수, 잠재력 상한 Max(${sire.POT}, ${dam.POT}) × 1.05 = ${expPot} 돌파.`;
+    document.getElementById("breed-preview-title").textContent = `${sire.koName} × ${dam.koName} ➔ 예상 POT ${expPot}`;
+  } else {
+    document.getElementById("breed-preview-title").textContent = "교배할 수컷과 암컷을 선택하세요";
   }
 }
 
 function renderCare() {
   document.getElementById("care-rooster-select").innerHTML = state.roosters.map(r => `<option value="${r.uid}" ${r.uid===state.selectedUid ? 'selected' : ''}>${r.koName} (피로 ${r.fatigue}% · ${r.injured ? '부상' : '정상'})</option>`).join("");
+  document.querySelectorAll("[data-care]").forEach(b => b.classList.toggle("active", b.dataset.care === state.careSubTab));
+  document.getElementById("care-pane-recover").style.display = state.careSubTab === "recover" ? "flex" : "none";
+  document.getElementById("care-pane-match").style.display = state.careSubTab === "match" ? "flex" : "none";
+
   const r = state.roosters.find(x => x.uid === state.selectedUid);
   if (!r) return;
   const stub = document.getElementById("care-stub");
@@ -2961,18 +2991,21 @@ function renderCare() {
   document.getElementById("care-fat-num").textContent = `${r.fatigue}%`;
   const cond = getCondLabel(r.condition);
   document.getElementById("care-status-body").innerHTML = `
-    <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;">
-      <strong style="font-size:1.05rem;color:#fff;">${r.koName} 상태 진단</strong>
-      <div style="display:flex;gap:6px;">
-        <span class="badge ${cond.cls}">${cond.text} (${r.condition})</span>
-        <span class="badge ${r.injured ? 'badge-rust' : 'badge-lime'}">${r.injured ? '🩹 부상 치료 필요' : '✓ 정상'}</span>
-        <span class="badge badge-muted">${r.resting ? '🛏️ 휴식중' : '대기(IDLE)'}</span>
+    <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;">
+      <strong style="font-size:0.95rem;color:#fff;">${r.koName}</strong>
+      <div style="display:flex;gap:5px;">
+        <span class="badge ${cond.cls}">${cond.text} ${r.condition}</span>
+        <span class="badge ${r.injured ? 'badge-rust' : 'badge-lime'}">${r.injured ? '부상' : '정상'}</span>
+        ${r.resting ? '<span class="badge badge-muted">휴식중</span>' : ''}
       </div>
     </div>
     <div class="prog-track"><div class="prog-fill ${r.fatigue >= 70 ? 'rust' : 'lime'}" style="width:${r.fatigue}%"></div></div>`;
 
+  const restBtn = document.getElementById("btn-toggle-rest");
+  if (restBtn) restBtn.textContent = r.resting ? "휴식 해제" : "휴식 (무료)";
+
   const remFeed = Math.max(0, 3 - state.freeFeedUsedToday);
-  document.getElementById("care-feed-quota").textContent = `일일 무료 3회 한정 (오늘 잔여 ${remFeed}/3회) · 피로 -20, 컨디션 +10`;
+  document.getElementById("care-feed-quota").textContent = `피로 -20 · 컨디션 +10 (오늘 잔여 ${remFeed}/3)`;
   document.getElementById("btn-free-feed").disabled = remFeed <= 0;
 }
 
