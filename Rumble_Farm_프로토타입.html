@@ -231,6 +231,9 @@ body::before {
   background: rgba(16, 18, 16, 0.9); border: 1px solid var(--border-strong);
   backdrop-filter: blur(8px); border-radius: 8px; padding: 7px 10px;
 }
+.stage-bar-mode { display: flex; align-items: center; justify-content: space-between; width: 100%; gap: 10px; min-width: 0; }
+.stage-zone-info { display: flex; align-items: center; gap: 6px; min-width: 0; flex-wrap: nowrap; }
+.stage-zone-title { font-weight: 800; font-size: 0.84rem; color: var(--gold); white-space: nowrap; }
 .sel-switcher { display: flex; align-items: center; gap: 6px; min-width: 0; flex-shrink: 1; }
 .icon-step-btn {
   width: 24px; height: 24px; border-radius: 5px; border: 1px solid var(--border-strong);
@@ -557,16 +560,40 @@ select.vip-select, input.vip-input {
       <div class="stage-bubbles" id="stage-bubbles"></div>
 
       <div class="stage-bottom-bar">
-        <div class="sel-switcher">
-          <button class="icon-step-btn" onclick="cycleSelectedRooster(-1)" aria-label="이전 선수">‹</button>
-          <span class="name" id="stage-sel-name">-</span>
-          <span class="badge badge-lime" id="stage-sel-cond">Good</span>
-          <button class="icon-step-btn" onclick="cycleSelectedRooster(1)" aria-label="다음 선수">›</button>
+        <div class="stage-bar-mode" id="stage-bar-ranch">
+          <div class="sel-switcher">
+            <button class="icon-step-btn" onclick="cycleSelectedRooster(-1)" aria-label="이전 선수">‹</button>
+            <span class="name" id="stage-sel-name">-</span>
+            <span class="badge badge-lime" id="stage-sel-cond">Good</span>
+            <button class="icon-step-btn" onclick="cycleSelectedRooster(1)" aria-label="다음 선수">›</button>
+          </div>
+          <div class="action-dock">
+            <button class="btn btn-sm btn-lime" onclick="petSelectedRooster()">🖐️ 쓰다듬기</button>
+            <button class="btn btn-sm" onclick="giveFreeFeedSelected()">🌾 사료</button>
+            <button class="btn btn-sm btn-ghost" onclick="openSelectedDetail()">📊 상세</button>
+          </div>
         </div>
-        <div class="action-dock">
-          <button class="btn btn-sm btn-lime" onclick="petSelectedRooster()">🖐️ 쓰다듬기</button>
-          <button class="btn btn-sm" onclick="giveFreeFeedSelected()">🌾 사료</button>
-          <button class="btn btn-sm btn-ghost" onclick="openSelectedDetail()">📊 상세</button>
+        <div class="stage-bar-mode" id="stage-bar-gacha" style="display:none;">
+          <div class="stage-zone-info">
+            <span class="stage-zone-title">🥚 VIP 알 성소</span>
+            <span class="badge badge-gold" id="stage-gacha-pity">천장 0/10</span>
+            <span class="badge badge-lime" id="stage-gacha-inv">보유 알 0개</span>
+          </div>
+          <div class="action-dock">
+            <button class="btn btn-sm btn-gold" onclick="pullGacha(1)">🎲 1회 (100P)</button>
+            <button class="btn btn-sm btn-lime" onclick="pullGacha(10)">✨ 10연 (1,000P)</button>
+          </div>
+        </div>
+        <div class="stage-bar-mode" id="stage-bar-hatch" style="display:none;">
+          <div class="stage-zone-info">
+            <span class="stage-zone-title">🐣 스마트 부화실</span>
+            <span class="badge badge-lime" id="stage-hatch-summary">부화 0/2</span>
+            <span class="badge badge-muted" id="stage-hatch-wait">대기 0개</span>
+          </div>
+          <div class="action-dock">
+            <button class="btn btn-sm btn-gold" id="stage-btn-mg" onclick="startHatchMinigame()">✋ 알 깨기</button>
+            <button class="btn btn-sm btn-ghost" onclick="switchTab('tab-gacha')">🥚 알 뽑기</button>
+          </div>
         </div>
       </div>
     </section>
@@ -1050,7 +1077,13 @@ const Stage3D = {
   texCache: new Map(),
   texLoader: new THREE.TextureLoader(),
   roosterActors: new Map(), // uid -> { group, mixer, actions, activeAction, roosterId }
+  ranchBaseGroup: new THREE.Group(),
   propsGroup: new THREE.Group(),
+  skyObj: null,
+  lights: { hemi: null, sun: null, rim: null },
+  gachaFx: { burstTime: 0, tierCode: "PAID_T3", ringMesh: null, heroEgg: null, haloRing: null, motes: null, pillars: [] },
+  hatchBays: [],
+  lastHatchSig: "",
   camPreset: "paddock",
   loadedCount: 0,
 
@@ -1082,23 +1115,24 @@ const Stage3D = {
       this.setCamera("paddock");
 
       // Warm VIP Paddock Lighting
-      this.scene.add(new THREE.HemisphereLight(0xffeed6, 0x26291e, 1.15));
-      const sun = new THREE.DirectionalLight(0xfff1d4, 2.2);
-      sun.position.set(6, 10, 5);
-      sun.castShadow = true;
-      sun.shadow.mapSize.set(1024, 1024);
-      this.scene.add(sun);
-      const rim = new THREE.DirectionalLight(0xb8e932, 0.55);
-      rim.position.set(-6, 4, -5);
-      this.scene.add(rim);
+      this.lights.hemi = new THREE.HemisphereLight(0xffeed6, 0x26291e, 1.15);
+      this.scene.add(this.lights.hemi);
+      this.lights.sun = new THREE.DirectionalLight(0xfff1d4, 2.2);
+      this.lights.sun.position.set(6, 10, 5);
+      this.lights.sun.castShadow = true;
+      this.lights.sun.shadow.mapSize.set(1024, 1024);
+      this.scene.add(this.lights.sun);
+      this.lights.rim = new THREE.DirectionalLight(0xb8e932, 0.55);
+      this.lights.rim.position.set(-6, 4, -5);
+      this.scene.add(this.lights.rim);
 
-      // Paddock Turf + Wooden Ring Floor
+      // Paddock Turf + Wooden Ring Floor (isolated inside ranchBaseGroup)
       const floorGeo = new THREE.CircleGeometry(18, 48);
       const floorMat = new THREE.MeshStandardMaterial({ color: 0x2a3122, roughness: 0.92, metalness: 0.02 });
       const floor = new THREE.Mesh(floorGeo, floorMat);
       floor.rotation.x = -Math.PI / 2;
       floor.receiveShadow = true;
-      this.scene.add(floor);
+      this.ranchBaseGroup.add(floor);
 
       const dirtGeo = new THREE.CircleGeometry(4.38, 48);
       const dirtMat = new THREE.MeshStandardMaterial({ color: 0x433627, roughness: 0.95 });
@@ -1106,7 +1140,7 @@ const Stage3D = {
       dirt.rotation.x = -Math.PI / 2;
       dirt.position.y = 0.005;
       dirt.receiveShadow = true;
-      this.scene.add(dirt);
+      this.ranchBaseGroup.add(dirt);
 
       const trimGeo = new THREE.RingGeometry(4.32, 4.68, 48);
       const trimMat = new THREE.MeshStandardMaterial({ color: 0x312a1d, roughness: 0.95 });
@@ -1114,8 +1148,9 @@ const Stage3D = {
       trim.rotation.x = -Math.PI / 2;
       trim.position.y = 0.003;
       trim.receiveShadow = true;
-      this.scene.add(trim);
+      this.ranchBaseGroup.add(trim);
 
+      this.scene.add(this.ranchBaseGroup);
       this.scene.add(this.propsGroup);
       this.supported = true;
 
@@ -1149,6 +1184,7 @@ const Stage3D = {
       if (sky) {
         const skyObj = sky.scene;
         skyObj.scale.setScalar(0.6);
+        this.skyObj = skyObj;
         this.scene.add(skyObj);
       }
       logApi("3D ASSETS READY", `${ENV_ASSETS.chickenGlb} (${ck.animations.length} anims) + env GLBs loaded`);
@@ -1187,10 +1223,27 @@ const Stage3D = {
   setCamera(preset) {
     this.camPreset = preset;
     if (!this.supported || !this.camera) return;
-    if (preset === "close") {
+    const tab = (typeof state !== "undefined" && state.activeTab) ? state.activeTab : "tab-home";
+    if (tab === "tab-gacha") {
+      if (preset === "close") {
+        this.camera.position.set(0, 1.65, 3.25);
+        this.controls.target.set(0, 0.95, 0);
+      } else {
+        this.camera.position.set(0, 2.35, 5.35);
+        this.controls.target.set(0, 0.85, -0.35);
+      }
+    } else if (tab === "tab-hatch") {
+      if (preset === "close") {
+        this.camera.position.set(0, 2.05, 3.65);
+        this.controls.target.set(0, 0.48, 0.25);
+      } else {
+        this.camera.position.set(0, 3.35, 5.55);
+        this.controls.target.set(0, 0.42, -0.20);
+      }
+    } else if (preset === "close") {
       this.camera.position.set(2.1, 1.55, 2.7);
       this.controls.target.set(0, 0.55, 0);
-    } else if (this.scene && state.activeTab === "tab-breed") {
+    } else if (this.scene && tab === "tab-breed") {
       this.camera.position.set(0, 2.2, 5.2);
       this.controls.target.set(0, 0.55, 0);
     } else {
@@ -1198,6 +1251,524 @@ const Stage3D = {
       this.controls.target.set(0, 0.45, 0);
     }
     this.controls.update();
+  },
+
+  applyZoneAtmosphere(tab) {
+    if (!this.scene) return;
+    const isEggZone = (tab === "tab-gacha" || tab === "tab-hatch");
+    this.ranchBaseGroup.visible = !isEggZone;
+    if (this.skyObj) this.skyObj.visible = !isEggZone;
+
+    if (tab === "tab-gacha") {
+      this.scene.background.setHex(0x0b0e15);
+      this.scene.fog.color.setHex(0x0b0e15);
+      this.scene.fog.density = 0.044;
+      if (this.lights.hemi) {
+        this.lights.hemi.color.setHex(0xffe9b5);
+        this.lights.hemi.groundColor.setHex(0x161924);
+        this.lights.hemi.intensity = 0.85;
+      }
+      if (this.lights.sun) {
+        this.lights.sun.color.setHex(0xffe3a8);
+        this.lights.sun.intensity = 1.65;
+      }
+      if (this.lights.rim) {
+        this.lights.rim.color.setHex(0xf2be42);
+        this.lights.rim.intensity = 0.90;
+      }
+    } else if (tab === "tab-hatch") {
+      this.scene.background.setHex(0x10141a);
+      this.scene.fog.color.setHex(0x10141a);
+      this.scene.fog.density = 0.040;
+      if (this.lights.hemi) {
+        this.lights.hemi.color.setHex(0xfff0d4);
+        this.lights.hemi.groundColor.setHex(0x1b2028);
+        this.lights.hemi.intensity = 1.05;
+      }
+      if (this.lights.sun) {
+        this.lights.sun.color.setHex(0xffebd0);
+        this.lights.sun.intensity = 1.80;
+      }
+      if (this.lights.rim) {
+        this.lights.rim.color.setHex(0x7fd8ff);
+        this.lights.rim.intensity = 0.72;
+      }
+    } else {
+      this.scene.background.setHex(0x131611);
+      this.scene.fog.color.setHex(0x131611);
+      this.scene.fog.density = 0.032;
+      if (this.lights.hemi) {
+        this.lights.hemi.color.setHex(0xffeed6);
+        this.lights.hemi.groundColor.setHex(0x26291e);
+        this.lights.hemi.intensity = 1.15;
+      }
+      if (this.lights.sun) {
+        this.lights.sun.color.setHex(0xfff1d4);
+        this.lights.sun.intensity = 2.2;
+      }
+      if (this.lights.rim) {
+        this.lights.rim.color.setHex(0xb8e932);
+        this.lights.rim.intensity = 0.55;
+      }
+    }
+  },
+
+  getEggTierPalette(tierCode) {
+    if (tierCode === "PAID_T3") {
+      return { color: 0xffca3a, emissive: 0x6b4300, accent: 0xffe27a };
+    }
+    if (tierCode === "PAID_T2") {
+      return { color: 0x4da3ff, emissive: 0x0d366e, accent: 0x85c1ff };
+    }
+    return { color: 0x9be236, emissive: 0x224606, accent: 0xc8f77c };
+  },
+
+  computeHatchSig() {
+    const slots = (typeof state !== "undefined" && state.hatchSlots) ? state.hatchSlots : [];
+    const cnt = (typeof state !== "undefined") ? state.slotCount : 2;
+    return `${cnt}|` + slots.map((s, i) => {
+      if (i >= cnt) return "LOCK";
+      if (!s) return "EMPTY";
+      return `${s.egg.eggUid}:${s.egg.code}:${s.done ? 1 : 0}`;
+    }).join(",");
+  },
+
+  buildGachaSanctuary() {
+    const vault = new THREE.Group();
+    vault.name = "gachaVault";
+    this.gachaFx.pillars = [];
+
+    // 1. 원형 옵시디언 대리석 바닥 + 동심원 금빛 인레이 링
+    const floor = new THREE.Mesh(
+      new THREE.CircleGeometry(10, 48),
+      new THREE.MeshStandardMaterial({ color: 0x12151f, roughness: 0.42, metalness: 0.28 })
+    );
+    floor.rotation.x = -Math.PI / 2;
+    floor.receiveShadow = true;
+    vault.add(floor);
+
+    [1.75, 3.15, 4.45].forEach((r, idx) => {
+      const inlay = new THREE.Mesh(
+        new THREE.RingGeometry(r - 0.03, r + 0.03, 56),
+        new THREE.MeshStandardMaterial({
+          color: 0xf2be42, emissive: 0x7a560b, emissiveIntensity: idx === 0 ? 0.9 : 0.45,
+          roughness: 0.3, metalness: 0.7, side: THREE.DoubleSide
+        })
+      );
+      inlay.rotation.x = -Math.PI / 2;
+      inlay.position.y = 0.008;
+      vault.add(inlay);
+    });
+
+    // 2. 중앙 2단 로열 제단
+    const baseMat = new THREE.MeshStandardMaterial({ color: 0x1b1f2b, roughness: 0.38, metalness: 0.42 });
+    const topMat = new THREE.MeshStandardMaterial({ color: 0x23293a, roughness: 0.35, metalness: 0.48 });
+    const goldMat = new THREE.MeshStandardMaterial({
+      color: 0xf2be42, emissive: 0x5c3d04, emissiveIntensity: 0.65, roughness: 0.25, metalness: 0.75
+    });
+
+    const step1 = new THREE.Mesh(new THREE.CylinderGeometry(1.48, 1.62, 0.16, 36), baseMat);
+    step1.position.y = 0.08;
+    step1.receiveShadow = true;
+    vault.add(step1);
+
+    const step2 = new THREE.Mesh(new THREE.CylinderGeometry(0.98, 1.12, 0.24, 36), topMat);
+    step2.position.y = 0.28;
+    step2.castShadow = true;
+    step2.receiveShadow = true;
+    vault.add(step2);
+
+    const rimBot = new THREE.Mesh(new THREE.TorusGeometry(1.49, 0.032, 10, 40), goldMat);
+    rimBot.rotation.x = Math.PI / 2;
+    rimBot.position.y = 0.16;
+    vault.add(rimBot);
+
+    const rimTop = new THREE.Mesh(new THREE.TorusGeometry(1.00, 0.036, 10, 40), goldMat);
+    rimTop.rotation.x = Math.PI / 2;
+    rimTop.position.y = 0.40;
+    vault.add(rimTop);
+
+    // 3. 상부 스포트라이트 빛기둥 & 전용 조명
+    const beam = new THREE.Mesh(
+      new THREE.ConeGeometry(1.45, 5.2, 28, 1, true),
+      new THREE.MeshBasicMaterial({
+        color: 0xffd466, transparent: true, opacity: 0.075, depthWrite: false, side: THREE.DoubleSide
+      })
+    );
+    beam.position.y = 2.85;
+    vault.add(beam);
+
+    const keyLight = new THREE.PointLight(0xffd269, 4.8, 10);
+    keyLight.position.set(0, 3.3, 0.6);
+    vault.add(keyLight);
+
+    const backLight = new THREE.PointLight(0x528bff, 2.2, 9);
+    backLight.position.set(0, 2.2, -3.0);
+    vault.add(backLight);
+
+    // 4. 중앙 히어로 알 + 궤도 링 + 쇼크웨이브 링
+    const pal = this.getEggTierPalette(this.gachaFx.tierCode || "PAID_T3");
+    const heroEgg = new THREE.Mesh(
+      new THREE.SphereGeometry(0.48, 28, 22),
+      new THREE.MeshStandardMaterial({
+        color: pal.color, emissive: pal.emissive, emissiveIntensity: 0.7, roughness: 0.22, metalness: 0.48
+      })
+    );
+    heroEgg.scale.set(0.84, 1.22, 0.84);
+    heroEgg.position.set(0, 1.18, 0);
+    heroEgg.castShadow = true;
+    heroEgg.name = "heroEgg";
+    heroEgg.userData.gachaHeroEgg = true;
+    vault.add(heroEgg);
+    this.gachaFx.heroEgg = heroEgg;
+
+    const haloRing = new THREE.Mesh(
+      new THREE.TorusGeometry(0.68, 0.022, 10, 40),
+      new THREE.MeshStandardMaterial({
+        color: pal.accent, emissive: pal.color, emissiveIntensity: 0.85, roughness: 0.25, metalness: 0.7
+      })
+    );
+    haloRing.position.set(0, 1.18, 0);
+    haloRing.rotation.set(Math.PI * 0.36, 0.3, 0);
+    vault.add(haloRing);
+    this.gachaFx.haloRing = haloRing;
+
+    const ringMesh = new THREE.Mesh(
+      new THREE.RingGeometry(0.95, 1.14, 36),
+      new THREE.MeshBasicMaterial({
+        color: 0xffd269, transparent: true, opacity: 0.0, side: THREE.DoubleSide, depthWrite: false
+      })
+    );
+    ringMesh.rotation.x = -Math.PI / 2;
+    ringMesh.position.y = 0.42;
+    vault.add(ringMesh);
+    this.gachaFx.ringMesh = ringMesh;
+
+    // 5. 후방 3등급 알 쇼케이스 기둥 (Superior / Legendary / Rare)
+    const showcaseSpecs = [
+      { x: -2.15, z: -1.75, h: 0.72, tier: "PAID_T1", phase: 0.0 },
+      { x:  0.00, z: -2.55, h: 0.98, tier: "PAID_T3", phase: 1.6 },
+      { x:  2.15, z: -1.75, h: 0.72, tier: "PAID_T2", phase: 3.1 },
+    ];
+    showcaseSpecs.forEach(sp => {
+      const spPal = this.getEggTierPalette(sp.tier);
+      const col = new THREE.Mesh(new THREE.CylinderGeometry(0.36, 0.44, sp.h, 20), topMat);
+      col.position.set(sp.x, sp.h / 2, sp.z);
+      col.castShadow = true;
+      col.receiveShadow = true;
+      vault.add(col);
+
+      const capRing = new THREE.Mesh(
+        new THREE.TorusGeometry(0.38, 0.022, 8, 28),
+        new THREE.MeshStandardMaterial({ color: spPal.accent, emissive: spPal.color, emissiveIntensity: 0.8 })
+      );
+      capRing.rotation.x = Math.PI / 2;
+      capRing.position.set(sp.x, sp.h + 0.01, sp.z);
+      vault.add(capRing);
+
+      const sEgg = new THREE.Mesh(
+        new THREE.SphereGeometry(0.24, 20, 16),
+        new THREE.MeshStandardMaterial({
+          color: spPal.color, emissive: spPal.emissive, emissiveIntensity: 0.75, roughness: 0.24, metalness: 0.45
+        })
+      );
+      sEgg.scale.set(0.84, 1.20, 0.84);
+      sEgg.position.set(sp.x, sp.h + 0.38, sp.z);
+      sEgg.castShadow = true;
+      vault.add(sEgg);
+      this.gachaFx.pillars.push({ mesh: sEgg, baseY: sp.h + 0.38, phase: sp.phase });
+    });
+
+    // 6. 성소 외곽 실내 갤러리 기둥 4개
+    const colAngles = [0.66, -0.66, 2.18, -2.18];
+    colAngles.forEach(ang => {
+      const px = Math.cos(ang) * 4.25;
+      const pz = Math.sin(ang) * 4.25;
+      const pillar = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.22, 3.2, 12), baseMat);
+      pillar.position.set(px, 1.6, pz);
+      vault.add(pillar);
+      const orb = new THREE.Mesh(
+        new THREE.SphereGeometry(0.12, 12, 10),
+        new THREE.MeshBasicMaterial({ color: 0xffc65c })
+      );
+      orb.position.set(px, 3.28, pz);
+      vault.add(orb);
+    });
+
+    // 7. 부유 골드 입자 16개
+    const motes = new THREE.Group();
+    for (let i = 0; i < 16; i++) {
+      const m = new THREE.Mesh(
+        new THREE.SphereGeometry(0.032 + (i % 3) * 0.012, 8, 8),
+        new THREE.MeshBasicMaterial({ color: i % 3 === 0 ? 0xffe27a : 0xf2be42, transparent: true, opacity: 0.72 })
+      );
+      const a = (i / 16) * Math.PI * 2;
+      const rad = 1.15 + (i % 4) * 0.45;
+      m.position.set(Math.cos(a) * rad, 0.45 + (i % 5) * 0.35, Math.sin(a) * rad);
+      m.userData.moteAngle = a;
+      m.userData.moteRad = rad;
+      m.userData.motePhase = i * 0.55;
+      motes.add(m);
+    }
+    vault.add(motes);
+    this.gachaFx.motes = motes;
+
+    this.propsGroup.add(vault);
+  },
+
+  buildHatcheryChamber() {
+    const chamber = new THREE.Group();
+    chamber.name = "hatchChamber";
+    this.hatchBays = [];
+
+    // 1. 원형 스마트 부화실 바닥 + 중앙 플랫폼
+    const floor = new THREE.Mesh(
+      new THREE.CircleGeometry(10, 48),
+      new THREE.MeshStandardMaterial({ color: 0x161a21, roughness: 0.55, metalness: 0.18 })
+    );
+    floor.rotation.x = -Math.PI / 2;
+    floor.receiveShadow = true;
+    chamber.add(floor);
+
+    const deck = new THREE.Mesh(
+      new THREE.CylinderGeometry(2.65, 2.82, 0.08, 44),
+      new THREE.MeshStandardMaterial({ color: 0x1f2530, roughness: 0.48, metalness: 0.30 })
+    );
+    deck.position.y = 0.04;
+    deck.receiveShadow = true;
+    chamber.add(deck);
+
+    const deckRing = new THREE.Mesh(
+      new THREE.TorusGeometry(2.68, 0.028, 8, 48),
+      new THREE.MeshStandardMaterial({ color: 0x5bc0be, emissive: 0x1e5c63, emissiveIntensity: 0.75 })
+    );
+    deckRing.rotation.x = Math.PI / 2;
+    deckRing.position.y = 0.082;
+    chamber.add(deckRing);
+
+    // 2. 후방 중앙 온도/습도 제어 코어
+    const coreX = 0, coreZ = -2.25;
+    const coreMat = new THREE.MeshStandardMaterial({ color: 0x262d3a, roughness: 0.35, metalness: 0.52 });
+    const corePillar = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.52, 1.75, 24), coreMat);
+    corePillar.position.set(coreX, 0.875, coreZ);
+    corePillar.castShadow = true;
+    chamber.add(corePillar);
+
+    [0.55, 0.95, 1.35].forEach(ry => {
+      const cRing = new THREE.Mesh(
+        new THREE.TorusGeometry(0.45, 0.025, 8, 28),
+        new THREE.MeshStandardMaterial({ color: 0xffbe55, emissive: 0xd97d16, emissiveIntensity: 0.9 })
+      );
+      cRing.rotation.x = Math.PI / 2;
+      cRing.position.set(coreX, ry, coreZ);
+      chamber.add(cRing);
+    });
+
+    const coreBeacon = new THREE.Mesh(
+      new THREE.SphereGeometry(0.18, 16, 14),
+      new THREE.MeshBasicMaterial({ color: 0xffd175 })
+    );
+    coreBeacon.position.set(coreX, 1.88, coreZ);
+    chamber.add(coreBeacon);
+
+    const warmLight = new THREE.PointLight(0xffbe6b, 4.0, 11);
+    warmLight.position.set(0, 3.2, 0.4);
+    chamber.add(warmLight);
+
+    const bayCoords = [
+      { x: -1.35, y: 0.08, z:  0.65 },
+      { x:  1.35, y: 0.08, z:  0.65 },
+      { x: -1.50, y: 0.08, z: -1.00 },
+      { x:  1.50, y: 0.08, z: -1.00 },
+    ];
+
+    const slotCount = (typeof state !== "undefined") ? state.slotCount : 2;
+    const slots = (typeof state !== "undefined" && state.hatchSlots) ? state.hatchSlots : [];
+
+    bayCoords.forEach((coord, i) => {
+      const unlocked = i < slotCount;
+      const slot = slots[i] || null;
+      const isActive = unlocked && !!slot;
+      const isDone = isActive && !!slot.done;
+
+      // 제어 코어 -> 베이 연결 도관 라인
+      const dx = coord.x - coreX;
+      const dz = coord.z - coreZ;
+      const len = Math.hypot(dx, dz);
+      const conduit = new THREE.Mesh(
+        new THREE.BoxGeometry(0.055, 0.02, len),
+        new THREE.MeshStandardMaterial({
+          color: unlocked ? (isDone ? 0xb8e932 : isActive ? 0xffbe55 : 0x4ca6a8) : 0x2c3340,
+          emissive: unlocked ? (isDone ? 0x5d7a10 : isActive ? 0x7d4b0a : 0x18434a) : 0x000000,
+          emissiveIntensity: 0.8
+        })
+      );
+      conduit.position.set((coreX + coord.x) / 2, 0.088, (coreZ + coord.z) / 2);
+      conduit.rotation.y = Math.atan2(dx, dz);
+      chamber.add(conduit);
+
+      const bayGroup = new THREE.Group();
+      bayGroup.position.set(coord.x, coord.y, coord.z);
+      bayGroup.userData.hatchSlotIdx = i;
+
+      // 받침대
+      const baseColor = unlocked ? 0x252c38 : 0x191d25;
+      const ped = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.64, 0.74, 0.22, 24),
+        new THREE.MeshStandardMaterial({ color: baseColor, roughness: 0.42, metalness: 0.38 })
+      );
+      ped.position.y = 0.11;
+      ped.castShadow = true;
+      ped.receiveShadow = true;
+      bayGroup.add(ped);
+
+      // 상태 링
+      const ringColor = !unlocked ? 0x3f4756 : isDone ? 0xb8e932 : isActive ? 0xf2be42 : 0x62d69b;
+      const ringMat = new THREE.MeshStandardMaterial({
+        color: ringColor,
+        emissive: unlocked ? ringColor : 0x000000,
+        emissiveIntensity: isDone ? 1.1 : isActive ? 0.85 : unlocked ? 0.45 : 0.0,
+        roughness: 0.3
+      });
+      const ringMesh = new THREE.Mesh(new THREE.TorusGeometry(0.66, 0.032, 10, 32), ringMat);
+      ringMesh.rotation.x = Math.PI / 2;
+      ringMesh.position.y = 0.225;
+      bayGroup.add(ringMesh);
+
+      // 보온 둥지 (짚 톤 토러스)
+      const nest = new THREE.Mesh(
+        new THREE.TorusGeometry(0.38, 0.095, 10, 24),
+        new THREE.MeshStandardMaterial({
+          color: unlocked ? 0xb58642 : 0x4b473e, roughness: 0.88
+        })
+      );
+      nest.rotation.x = Math.PI / 2;
+      nest.position.y = 0.26;
+      nest.receiveShadow = true;
+      bayGroup.add(nest);
+
+      // 상부 온열 램프 아치
+      const archStem = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.032, 0.038, 0.96, 8),
+        new THREE.MeshStandardMaterial({ color: 0x394150, roughness: 0.4, metalness: 0.55 })
+      );
+      archStem.position.set(0, 0.68, -0.52);
+      bayGroup.add(archStem);
+
+      const archArm = new THREE.Mesh(
+        new THREE.BoxGeometry(0.06, 0.055, 0.58),
+        new THREE.MeshStandardMaterial({ color: 0x394150, roughness: 0.4, metalness: 0.55 })
+      );
+      archArm.position.set(0, 1.15, -0.25);
+      bayGroup.add(archArm);
+
+      const lampHead = new THREE.Mesh(
+        new THREE.ConeGeometry(0.16, 0.14, 16),
+        new THREE.MeshStandardMaterial({ color: 0x465063, roughness: 0.35, metalness: 0.6 })
+      );
+      lampHead.position.set(0, 1.11, 0);
+      bayGroup.add(lampHead);
+
+      const bulbMat = new THREE.MeshBasicMaterial({
+        color: !unlocked ? 0x2c313b : isDone ? 0xd9ff66 : isActive ? 0xffcc66 : 0x8be8b4
+      });
+      const bulb = new THREE.Mesh(new THREE.SphereGeometry(0.075, 12, 10), bulbMat);
+      bulb.position.set(0, 1.04, 0);
+      bayGroup.add(bulb);
+
+      let eggMesh = null;
+      const sparkles = [];
+
+      if (!unlocked) {
+        // 잠금 상태: 어두운 반투명 잠금 캡
+        const lockCap = new THREE.Mesh(
+          new THREE.SphereGeometry(0.54, 18, 14, 0, Math.PI * 2, 0, Math.PI * 0.55),
+          new THREE.MeshStandardMaterial({
+            color: 0x3a4252, transparent: true, opacity: 0.32, roughness: 0.3, depthWrite: false
+          })
+        );
+        lockCap.position.y = 0.22;
+        bayGroup.add(lockCap);
+      } else if (isActive) {
+        const ePal = this.getEggTierPalette(slot.egg.code);
+        eggMesh = new THREE.Mesh(
+          new THREE.SphereGeometry(0.32, 24, 18),
+          new THREE.MeshStandardMaterial({
+            color: ePal.color, emissive: ePal.emissive,
+            emissiveIntensity: isDone ? 0.95 : 0.55, roughness: 0.25, metalness: 0.38
+          })
+        );
+        eggMesh.scale.set(0.84, 1.18, 0.84);
+        eggMesh.position.y = 0.56;
+        eggMesh.castShadow = true;
+        bayGroup.add(eggMesh);
+
+        if (!isDone) {
+          // 부화 중 투명 유리 인큐베이터 돔
+          const glassDome = new THREE.Mesh(
+            new THREE.SphereGeometry(0.54, 22, 16, 0, Math.PI * 2, 0, Math.PI * 0.58),
+            new THREE.MeshStandardMaterial({
+              color: 0xaee6ff, transparent: true, opacity: 0.16, roughness: 0.12, metalness: 0.1, depthWrite: false
+            })
+          );
+          glassDome.position.y = 0.22;
+          bayGroup.add(glassDome);
+        } else {
+          // 부화 완료 스파클 3개
+          for (let k = 0; k < 3; k++) {
+            const spk = new THREE.Mesh(
+              new THREE.OctahedronGeometry(0.065, 0),
+              new THREE.MeshBasicMaterial({ color: 0xe6ff6b })
+            );
+            const sa = (k / 3) * Math.PI * 2;
+            spk.position.set(Math.cos(sa) * 0.42, 0.72 + k * 0.08, Math.sin(sa) * 0.42);
+            spk.userData.baseAngle = sa;
+            bayGroup.add(spk);
+            sparkles.push(spk);
+          }
+        }
+      }
+
+      // 레이캐스팅용 태그를 베이 전체 자식에 전파
+      bayGroup.traverse(obj => { obj.userData.hatchSlotIdx = i; });
+      chamber.add(bayGroup);
+      this.hatchBays.push({
+        idx: i,
+        unlocked,
+        isActive,
+        isDone,
+        eggMesh,
+        ringMesh,
+        sparkles,
+        baseEggY: 0.56,
+        tapShake: 0
+      });
+    });
+
+    this.lastHatchSig = this.computeHatchSig();
+    this.propsGroup.add(chamber);
+  },
+
+  triggerGachaReveal(tierCode = "PAID_T3") {
+    this.gachaFx.tierCode = tierCode || "PAID_T3";
+    this.gachaFx.burstTime = 1.5;
+    const pal = this.getEggTierPalette(this.gachaFx.tierCode);
+    if (this.gachaFx.heroEgg?.material) {
+      this.gachaFx.heroEgg.material.color.setHex(pal.color);
+      this.gachaFx.heroEgg.material.emissive.setHex(pal.emissive);
+    }
+    if (this.gachaFx.haloRing?.material) {
+      this.gachaFx.haloRing.material.color.setHex(pal.accent);
+      this.gachaFx.haloRing.material.emissive.setHex(pal.color);
+    }
+    if (this.gachaFx.ringMesh?.material) {
+      this.gachaFx.ringMesh.material.color.setHex(pal.accent);
+    }
+  },
+
+  triggerHatchTap(slotIdx) {
+    const bay = this.hatchBays.find(b => b.idx === slotIdx);
+    if (bay) bay.tapShake = 1.0;
   },
 
   buildRanchFence() {
@@ -1269,7 +1840,26 @@ const Stage3D = {
     while (this.propsGroup.children.length) {
       this.propsGroup.remove(this.propsGroup.children[0]);
     }
+    this.gachaFx.heroEgg = null;
+    this.gachaFx.haloRing = null;
+    this.gachaFx.ringMesh = null;
+    this.gachaFx.motes = null;
+    this.gachaFx.pillars = [];
+    this.hatchBays = [];
+
     if (!this.supported) return;
+
+    this.applyZoneAtmosphere(tab);
+
+    // 알 가차 & 부화장 탭은 목장 소품(울타리/건초/물통)을 숨기고 알 전용 공간으로 구성
+    if (tab === "tab-gacha") {
+      this.buildGachaSanctuary();
+      return;
+    }
+    if (tab === "tab-hatch") {
+      this.buildHatcheryChamber();
+      return;
+    }
 
     // 16각형 원형 목장 울타리
     this.buildRanchFence();
@@ -1308,34 +1898,8 @@ const Stage3D = {
     troughGroup.add(troughBody, troughWater);
     this.propsGroup.add(troughGroup);
 
-    // Tab-specific thematic props (Hatchery pedestals / Spa hot pool / Breeding VS spotlights)
-    if (tab === "tab-hatch" || tab === "tab-gacha") {
-      const ped = new THREE.Mesh(
-        new THREE.CylinderGeometry(1.0, 1.15, 0.25, 24),
-        new THREE.MeshStandardMaterial({ color: 0x22252a, roughness: 0.45, metalness: 0.35 })
-      );
-      ped.position.set(0, 0.125, 0);
-      ped.receiveShadow = true;
-      this.propsGroup.add(ped);
-
-      const goldRim = new THREE.Mesh(
-        new THREE.TorusGeometry(1.01, 0.045, 10, 32),
-        new THREE.MeshStandardMaterial({ color: 0xf2be42, roughness: 0.28, metalness: 0.65 })
-      );
-      goldRim.rotation.x = Math.PI / 2;
-      goldRim.position.y = 0.25;
-      this.propsGroup.add(goldRim);
-
-      const egg = new THREE.Mesh(
-        new THREE.SphereGeometry(0.42, 24, 20),
-        new THREE.MeshStandardMaterial({ color: 0xf2be42, roughness: 0.35, metalness: 0.25, emissive: 0x422a00 })
-      );
-      egg.scale.set(0.82, 1.18, 0.82);
-      egg.position.set(0, 0.72, 0);
-      egg.castShadow = true;
-      egg.name = "heroEgg";
-      this.propsGroup.add(egg);
-    } else if (tab === "tab-care") {
+    // Tab-specific thematic props (Spa hot pool / Breeding VS spotlights)
+    if (tab === "tab-care") {
       const rim = new THREE.Mesh(
         new THREE.TorusGeometry(1.55, 0.18, 12, 32),
         new THREE.MeshStandardMaterial({ color: 0x7c5c3e, roughness: 0.8 })
@@ -1781,8 +2345,15 @@ const Stage3D = {
     }
     this.roosterActors.clear();
 
-    const visibleList = state.roosters.slice(0, 6);
     const tab = state.activeTab;
+    // 알 가차 / 부화장에서는 닭이 등장하지 않는 알 특화 3D 공간만 표시
+    if (tab === "tab-gacha" || tab === "tab-hatch") {
+      this.setCamera(this.camPreset);
+      this.renderFallbackStage();
+      return;
+    }
+
+    const visibleList = state.roosters.slice(0, 6);
 
     visibleList.forEach((r, idx) => {
       const clone = SkeletonUtils.clone(this.glbs.chicken.scene);
@@ -1970,6 +2541,40 @@ const Stage3D = {
           interactWithRooster3D(cur.userData.roosterUid);
           return;
         }
+        if (cur.userData?.gachaHeroEgg) {
+          this.triggerGachaReveal(this.gachaFx.tierCode);
+          playSfx("click");
+          spawnBubble(`✨ 전설 천장 ${state.pity}/10 · 알 뽑기!`);
+          return;
+        }
+        if (cur.userData?.hatchSlotIdx !== undefined) {
+          const idx = cur.userData.hatchSlotIdx;
+          if (idx >= state.slotCount) {
+            playSfx("warn");
+            showToast("🔒 슬롯 확장(500P)으로 부화 베이를 개방하세요.");
+            return;
+          }
+          const s = state.hatchSlots[idx];
+          if (!s) {
+            if (state.eggs.length > 0) {
+              placeEggInSlot(state.eggs[0].eggUid, idx);
+            } else {
+              playSfx("warn");
+              showToast("🥚 보유 중인 알이 없습니다. 알 가차 탭에서 알을 뽑아보세요.");
+            }
+            return;
+          }
+          if (s.done) {
+            claimHatchedEgg(idx);
+            return;
+          }
+          if (state.minigame.active && state.minigame.slotIdx === idx) {
+            tapHatchMinigame();
+          } else {
+            startHatchMinigame(idx);
+          }
+          return;
+        }
         cur = cur.parent;
       }
     }
@@ -1986,20 +2591,89 @@ const Stage3D = {
   animate() {
     requestAnimationFrame(() => this.animate());
     const dt = Math.min(this.clock.getDelta(), 0.05);
-    this.updateRoosters(dt);
-    for (const a of this.roosterActors.values()) a.mixer.update(dt);
-    const egg = this.propsGroup.getObjectByName("heroEgg");
-    if (egg) egg.rotation.y += dt * 0.9;
-    const steam = this.propsGroup.getObjectByName("steamPuffs");
-    if (steam) {
-      for (const puff of steam.children) {
-        puff.userData.steamPhase = (puff.userData.steamPhase || 0) + dt * 1.1;
-        const p = (puff.userData.steamPhase % 2.4) / 2.4;
-        puff.position.y = 0.28 + p * 1.25;
-        puff.material.opacity = Math.sin(p * Math.PI) * 0.36;
-        puff.scale.setScalar(0.8 + p * 0.65);
+    const t = performance.now() * 0.001;
+
+    if (state.activeTab === "tab-gacha") {
+      if (this.gachaFx.burstTime > 0) {
+        this.gachaFx.burstTime = Math.max(0, this.gachaFx.burstTime - dt);
+      }
+      const p = this.gachaFx.burstTime / 1.5;
+      if (this.gachaFx.heroEgg) {
+        const egg = this.gachaFx.heroEgg;
+        egg.rotation.y += dt * (0.85 + p * 6.5);
+        egg.position.y = 1.18 + Math.sin(t * 2.1) * 0.07 + Math.sin(p * Math.PI) * 0.22;
+      }
+      if (this.gachaFx.haloRing) {
+        this.gachaFx.haloRing.rotation.z += dt * (0.75 + p * 3.5);
+        this.gachaFx.haloRing.rotation.x = Math.PI * 0.36 + Math.sin(t * 1.4) * 0.08;
+        this.gachaFx.haloRing.position.y = 1.18 + Math.sin(t * 2.1) * 0.07;
+      }
+      if (this.gachaFx.ringMesh) {
+        const ring = this.gachaFx.ringMesh;
+        if (p > 0.01) {
+          const prog = 1 - p;
+          ring.scale.setScalar(1 + prog * 2.1);
+          ring.material.opacity = (1 - prog) * 0.72;
+        } else {
+          ring.material.opacity = 0;
+          ring.scale.setScalar(1);
+        }
+      }
+      for (const pil of this.gachaFx.pillars) {
+        pil.mesh.rotation.y += dt * 0.65;
+        pil.mesh.position.y = pil.baseY + Math.sin(t * 1.8 + pil.phase) * 0.04;
+      }
+      if (this.gachaFx.motes) {
+        for (const m of this.gachaFx.motes.children) {
+          m.userData.moteAngle += dt * 0.28;
+          m.userData.motePhase += dt * 0.9;
+          const a = m.userData.moteAngle;
+          const r = m.userData.moteRad;
+          m.position.x = Math.cos(a) * r;
+          m.position.z = Math.sin(a) * r;
+          m.position.y = 0.35 + ((m.userData.motePhase % 2.6) / 2.6) * 2.2;
+          m.material.opacity = Math.sin(((m.userData.motePhase % 2.6) / 2.6) * Math.PI) * 0.75;
+        }
+      }
+    } else if (state.activeTab === "tab-hatch") {
+      for (const bay of this.hatchBays) {
+        if (bay.tapShake > 0) bay.tapShake = Math.max(0, bay.tapShake - dt * 3.5);
+        const s = state.hatchSlots[bay.idx];
+        if (bay.eggMesh && s) {
+          const pct = s.totalSec > 0 ? Math.min(1, (s.totalSec - s.remainSec) / s.totalSec) : 0;
+          const wobbleAmp = bay.isDone ? 0.14 : (0.015 + pct * 0.065) + bay.tapShake * 0.16;
+          const wobbleFreq = bay.isDone ? 9.0 : (3.5 + pct * 4.5 + bay.tapShake * 14.0);
+          bay.eggMesh.rotation.z = Math.sin(t * wobbleFreq + bay.idx * 1.4) * wobbleAmp;
+          bay.eggMesh.rotation.y += dt * (bay.isDone ? 1.4 : 0.35);
+          bay.eggMesh.position.y = bay.baseEggY + Math.abs(Math.sin(t * wobbleFreq * 0.5)) * (bay.isDone ? 0.045 : bay.tapShake * 0.06);
+        }
+        if (bay.ringMesh?.material && bay.unlocked) {
+          bay.ringMesh.material.emissiveIntensity = (bay.isDone ? 1.0 : bay.isActive ? 0.8 : 0.4) + Math.sin(t * 2.8 + bay.idx) * 0.18;
+        }
+        for (const spk of bay.sparkles) {
+          spk.userData.baseAngle += dt * 1.6;
+          const a = spk.userData.baseAngle;
+          spk.position.x = Math.cos(a) * 0.44;
+          spk.position.z = Math.sin(a) * 0.44;
+          spk.position.y = 0.72 + Math.sin(t * 3.5 + a) * 0.09;
+          spk.rotation.y += dt * 2.5;
+        }
+      }
+    } else {
+      this.updateRoosters(dt);
+      for (const a of this.roosterActors.values()) a.mixer.update(dt);
+      const steam = this.propsGroup.getObjectByName("steamPuffs");
+      if (steam) {
+        for (const puff of steam.children) {
+          puff.userData.steamPhase = (puff.userData.steamPhase || 0) + dt * 1.1;
+          const p = (puff.userData.steamPhase % 2.4) / 2.4;
+          puff.position.y = 0.28 + p * 1.25;
+          puff.material.opacity = Math.sin(p * Math.PI) * 0.36;
+          puff.scale.setScalar(0.8 + p * 0.65);
+        }
       }
     }
+
     this.controls?.update();
     this.renderer?.render(this.scene, this.camera);
   },
@@ -2007,6 +2681,23 @@ const Stage3D = {
   renderFallbackStage() {
     const box = document.getElementById("fallback-roosters");
     if (!box) return;
+    if (state.activeTab === "tab-gacha") {
+      box.innerHTML = `<div style="padding:16px 20px;background:rgba(20,24,33,0.92);border:1px solid var(--gold);border-radius:10px;text-align:center;">
+        <div style="font-size:1.6rem;">🥚</div>
+        <div style="font-weight:800;color:var(--gold);margin-top:4px;">VIP 알 성소</div>
+        <div style="font-size:0.75rem;color:var(--text-sub);margin-top:4px;">천장 ${state.pity}/10 · 보유 알 ${state.eggs.length}개</div>
+      </div>`;
+      return;
+    }
+    if (state.activeTab === "tab-hatch") {
+      const used = state.hatchSlots.filter((s, i) => i < state.slotCount && s).length;
+      box.innerHTML = `<div style="padding:16px 20px;background:rgba(20,24,33,0.92);border:1px solid var(--lime);border-radius:10px;text-align:center;">
+        <div style="font-size:1.6rem;">🐣</div>
+        <div style="font-weight:800;color:var(--lime);margin-top:4px;">VIP 스마트 부화실</div>
+        <div style="font-size:0.75rem;color:var(--text-sub);margin-top:4px;">가동 베이 ${used}/${state.slotCount} · 대기 알 ${state.eggs.length}개</div>
+      </div>`;
+      return;
+    }
     box.innerHTML = state.roosters.slice(0, 6).map(r => `
       <button class="fallback-chick-btn" onclick="interactWithRooster3D('${r.uid}')">
         ${roosterSvgMarkup(r, 46)}
@@ -2036,8 +2727,8 @@ window.switchTab = function(tabId) {
 
   const pillMap = {
     "tab-home": "🏠 목장",
-    "tab-gacha": "🥚 알 가차",
-    "tab-hatch": "🐣 부화장",
+    "tab-gacha": "🥚 VIP 알 성소",
+    "tab-hatch": "🐣 스마트 부화실",
     "tab-train": "🏋️ 훈련",
     "tab-breed": "💕 교배",
     "tab-care":  "♨️ 케어"
@@ -2164,9 +2855,11 @@ window.pullGacha = count => {
   }
   state.lastGachaPull = pulled;
   playSfx(pulled.some(x => x.code === "PAID_T3") ? "fanfare" : "coin");
-  Stage3D.playRoosterAnim(state.selectedUid, "Race_Fly", 2000);
   const legCnt = pulled.filter(x => x.code === "PAID_T3").length;
   const rareCnt = pulled.filter(x => x.code === "PAID_T2").length;
+  const bestTier = legCnt > 0 ? "PAID_T3" : rareCnt > 0 ? "PAID_T2" : "PAID_T1";
+  Stage3D.triggerGachaReveal(bestTier);
+  spawnBubble(legCnt > 0 ? `🌟 전설 알 ${legCnt}개 등장!` : `🥚 알 ${count}개 획득!`);
   logApi("POST /api/v1/vip/farm/gacha", `${count}연 뽑기 (-${cost}P) ➔ 전설 ${legCnt}, 희귀 ${rareCnt}, 상급 ${count - legCnt - rareCnt}`);
   showToast(`🥚 알 ${count}개 획득! (전설 ${legCnt} · 희귀 ${rareCnt})`);
   renderAll();
@@ -2184,6 +2877,8 @@ window.buyDirectEgg = tierCode => {
   state.eggs.push(egg);
   state.lastGachaPull = [egg];
   playSfx("coin");
+  Stage3D.triggerGachaReveal(tierCode);
+  spawnBubble(`🛒 ${egg.name} 획득!`);
   logApi("POST /api/v1/vip/farm/egg-buy", `${egg.name} (${tierCode}) 직접 구매 (-${cost}P)`);
   showToast(`🛒 ${egg.name} (${egg.tier}) 구매 완료!`);
   renderAll();
@@ -2237,9 +2932,11 @@ window.claimHatchedEgg = slotIdx => {
   state.selectedUid = newborn.uid;
   state.hatchSlots[slotIdx] = null;
   playSfx("fanfare");
-  spawnBubble(`🐣 ${newborn.koName} 탄생! (POT ${pot})`);
+  spawnBubble(`🐣 ${newborn.koName} 탄생! (POT ${pot}) · 목장 합류`);
   Stage3D.syncScene();
-  Stage3D.playRoosterAnim(newborn.uid, "Race_Fly", 2200);
+  if (state.activeTab !== "tab-hatch" && state.activeTab !== "tab-gacha") {
+    Stage3D.playRoosterAnim(newborn.uid, "Race_Fly", 2200);
+  }
   logApi("POST /api/v1/vip/farm/hatch/claim", `${newborn.koName} [${newborn.gender}] 부화 (POT ${pot}, ${s.egg.code})`);
   showToast(`🐣 축하합니다! ${newborn.koName} (POT ${pot}) 부화 완료!`);
   renderAll();
@@ -2261,6 +2958,7 @@ window.tapHatchMinigame = () => {
   if (!state.minigame.active) return;
   state.minigame.taps += 1;
   playSfx("click");
+  Stage3D.triggerHatchTap(state.minigame.slotIdx);
   document.getElementById("mg-taps-num").textContent = state.minigame.taps;
   document.getElementById("mg-timer").textContent = `${Math.max(0, (state.minigame.endAt - Date.now())/1000).toFixed(1)}s · ${state.minigame.taps}회`;
 };
@@ -2759,11 +3457,16 @@ window.resetDemoState = () => {
   state.minigame = { active:false, endAt:0, taps:0, slotIdx:0 };
   const mgCard = document.getElementById("hatch-mg-card");
   if (mgCard) mgCard.style.display = "none";
+  const initIncubating = { ...VIP_EGGS_35[20], eggUid: nextUid("EGG") };
   state.eggs = [
-    { ...VIP_EGGS_35[0], eggUid: nextUid("EGG") },
-    { ...VIP_EGGS_35[20], eggUid: nextUid("EGG") }
+    { ...VIP_EGGS_35[0], eggUid: nextUid("EGG") }
   ];
-  state.hatchSlots = [null, null, null, null];
+  state.hatchSlots = [
+    { egg: initIncubating, remainSec: Math.round(initIncubating.sec * 0.65), totalSec: initIncubating.sec, done: false },
+    null,
+    null,
+    null
+  ];
   state.roosters = [
     createRoosterInstance(MASTER_ROOSTERS_30[0], "PAID_T2", "ROOSTER"),
     createRoosterInstance(MASTER_ROOSTERS_30[14], "PAID_T3", "HEN"),
@@ -2784,6 +3487,30 @@ function renderHUD() {
   document.getElementById("badge-eggs").textContent = state.eggs.length;
   const usedSlots = state.hatchSlots.filter((s, i) => i < state.slotCount && s).length;
   document.getElementById("badge-slots").textContent = `${usedSlots}/${state.slotCount}`;
+
+  const barRanch = document.getElementById("stage-bar-ranch");
+  const barGacha = document.getElementById("stage-bar-gacha");
+  const barHatch = document.getElementById("stage-bar-hatch");
+  if (barRanch && barGacha && barHatch) {
+    barRanch.style.display = (state.activeTab !== "tab-gacha" && state.activeTab !== "tab-hatch") ? "flex" : "none";
+    barGacha.style.display = state.activeTab === "tab-gacha" ? "flex" : "none";
+    barHatch.style.display = state.activeTab === "tab-hatch" ? "flex" : "none";
+  }
+
+  const gPity = document.getElementById("stage-gacha-pity");
+  const gInv = document.getElementById("stage-gacha-inv");
+  if (gPity) gPity.textContent = `천장 ${state.pity}/10`;
+  if (gInv) gInv.textContent = `보유 알 ${state.eggs.length}개`;
+
+  const hSum = document.getElementById("stage-hatch-summary");
+  const hWait = document.getElementById("stage-hatch-wait");
+  const hMgBtn = document.getElementById("stage-btn-mg");
+  if (hSum) hSum.textContent = `부화 ${usedSlots}/${state.slotCount}`;
+  if (hWait) hWait.textContent = `대기 ${state.eggs.length}개`;
+  if (hMgBtn) {
+    const canMg = state.hatchSlots.some((s, i) => i < state.slotCount && s && !s.done);
+    hMgBtn.disabled = !canMg;
+  }
 
   const sel = state.roosters.find(x => x.uid === state.selectedUid);
   if (sel) {
@@ -2923,6 +3650,10 @@ function renderHatch() {
     pickWrap.style.display = "block";
     picker.innerHTML = state.eggs.map(e => `<button class="btn btn-sm btn-lime" onclick="placeEggFirst('${e.eggUid}')">🥚 ${e.name} 안치</button>`).join("");
   }
+
+  if (state.activeTab === "tab-hatch" && Stage3D.supported && Stage3D.computeHatchSig() !== Stage3D.lastHatchSig) {
+    Stage3D.buildPropsForTab("tab-hatch");
+  }
 }
 
 function renderTrain() {
@@ -3060,7 +3791,13 @@ logApi("BOOT VIP LOUNGE", "VIP 라운지 전용 독립 DB · 35 유료 알 · 30
 Stage3D.init();
 window.__stage3dDebug = () => ({
   tab: state.activeTab,
+  zone: state.activeTab === "tab-gacha" ? "gacha_vault" : state.activeTab === "tab-hatch" ? "hatchery_chamber" : "ranch_paddock",
+  ranchBaseVisible: !!Stage3D.ranchBaseGroup?.visible,
   fencePresent: !!Stage3D.propsGroup.getObjectByName("ranchFence"),
+  gachaVaultPresent: !!Stage3D.propsGroup.getObjectByName("gachaVault"),
+  hatchChamberPresent: !!Stage3D.propsGroup.getObjectByName("hatchChamber"),
+  hatchBayCount: Stage3D.hatchBays.length,
+  roosterCount: Stage3D.roosterActors.size,
   roosters: Array.from(Stage3D.roosterActors.entries()).map(([uid, a]) => ({
     uid,
     role: a.ai?.role || "",
