@@ -209,7 +209,7 @@ body::before {
 }
 .fallback-chick-btn:hover { transform: translateY(-3px); border-color: var(--gold); }
 
-/* Floating interaction bubbles & stage bottom bar */
+/* Floating interaction bubbles, VFX overlays & newborn hatch reveal card */
 .stage-bubbles {
   position: absolute; inset: 0; pointer-events: none; z-index: 8; overflow: hidden;
 }
@@ -223,6 +223,55 @@ body::before {
   0% { opacity: 0; transform: translate(-50%, 6px) scale(0.9); }
   20% { opacity: 1; transform: translate(-50%, 0) scale(1); }
   100% { opacity: 0; transform: translate(-50%, -44px) scale(0.95); }
+}
+
+.stage-fx-flash {
+  position: absolute; inset: 0; pointer-events: none; z-index: 7; opacity: 0;
+}
+.stage-fx-flash.fx-gold {
+  background: radial-gradient(circle at 50% 48%, rgba(255,214,90,0.48) 0%, rgba(242,190,66,0.16) 42%, transparent 74%);
+  animation: stageFlash 0.72s ease-out forwards;
+}
+.stage-fx-flash.fx-lime {
+  background: radial-gradient(circle at 50% 48%, rgba(184,233,50,0.42) 0%, rgba(120,210,45,0.14) 42%, transparent 74%);
+  animation: stageFlash 0.68s ease-out forwards;
+}
+.stage-fx-flash.fx-blue {
+  background: radial-gradient(circle at 50% 48%, rgba(82,168,255,0.44) 0%, rgba(42,109,244,0.15) 42%, transparent 74%);
+  animation: stageFlash 0.68s ease-out forwards;
+}
+@keyframes stageFlash {
+  0% { opacity: 0; transform: scale(0.92); }
+  18% { opacity: 1; transform: scale(1.02); }
+  100% { opacity: 0; transform: scale(1.06); }
+}
+
+.stage-fx-banner {
+  position: absolute; top: 52px; left: 50%; transform: translate(-50%, -8px); z-index: 12;
+  pointer-events: none; opacity: 0; white-space: nowrap;
+  padding: 6px 14px; border-radius: 99px;
+  background: rgba(16, 20, 26, 0.92); border: 1px solid var(--gold);
+  box-shadow: 0 8px 24px rgba(0,0,0,0.55), 0 0 18px rgba(242,190,66,0.28);
+  color: #fff; font-size: 0.82rem; font-weight: 800; letter-spacing: 0.02em;
+  transition: opacity 0.22s ease, transform 0.22s ease;
+}
+.stage-fx-banner.show { opacity: 1; transform: translate(-50%, 0); }
+.stage-fx-banner.lime { border-color: var(--lime); color: var(--lime); box-shadow: 0 8px 24px rgba(0,0,0,0.55), 0 0 18px rgba(184,233,50,0.28); }
+.stage-fx-banner.blue { border-color: #60a5fa; color: #93c5fd; box-shadow: 0 8px 24px rgba(0,0,0,0.55), 0 0 18px rgba(96,165,250,0.28); }
+
+.stage-reveal-card {
+  position: absolute; bottom: 60px; left: 50%; transform: translateX(-50%); z-index: 11;
+  width: min(440px, calc(100% - 28px));
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 10px 14px; border-radius: 10px;
+  background: rgba(14, 18, 22, 0.94); border: 1.5px solid var(--lime);
+  box-shadow: 0 12px 32px rgba(0,0,0,0.72), 0 0 24px rgba(184,233,50,0.22);
+  backdrop-filter: blur(10px);
+  animation: revealPop 0.34s cubic-bezier(0.22, 1.28, 0.36, 1) forwards;
+}
+@keyframes revealPop {
+  0% { opacity: 0; transform: translate(-50%, 16px) scale(0.94); }
+  100% { opacity: 1; transform: translate(-50%, 0) scale(1); }
 }
 
 .stage-bottom-bar {
@@ -558,6 +607,9 @@ select.vip-select, input.vip-input {
       </div>
 
       <div class="stage-bubbles" id="stage-bubbles"></div>
+      <div class="stage-fx-flash" id="stage-fx-flash"></div>
+      <div class="stage-fx-banner" id="stage-fx-banner"></div>
+      <div class="stage-reveal-card" id="stage-reveal-card" style="display:none;"></div>
 
       <div class="stage-bottom-bar">
         <div class="stage-bar-mode" id="stage-bar-ranch">
@@ -1027,16 +1079,39 @@ function playSfx(kind) {
   try {
     audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
     const now = audioCtx.currentTime;
-    const osc = audioCtx.createOscillator();
-    const g = audioCtx.createGain();
-    osc.connect(g); g.connect(audioCtx.destination);
-    const freqMap = { click: 520, coin: 880, fanfare: 660, cheer: 740, warn: 260, spa: 590 };
-    osc.type = kind === "warn" ? "sawtooth" : "triangle";
-    osc.frequency.setValueAtTime(freqMap[kind] || 480, now);
-    if (kind === "coin") osc.frequency.exponentialRampToValueAtTime(1320, now + 0.12);
-    g.gain.setValueAtTime(0.06, now);
-    g.gain.exponentialRampToValueAtTime(0.001, now + 0.16);
-    osc.start(now); osc.stop(now + 0.17);
+    const playTone = (freq, start, dur, type = "triangle", gainPeak = 0.06, slideTo = null) => {
+      const osc = audioCtx.createOscillator();
+      const g = audioCtx.createGain();
+      osc.connect(g); g.connect(audioCtx.destination);
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, now + start);
+      if (slideTo) osc.frequency.exponentialRampToValueAtTime(slideTo, now + start + dur);
+      g.gain.setValueAtTime(0.0001, now + start);
+      g.gain.linearRampToValueAtTime(gainPeak, now + start + 0.015);
+      g.gain.exponentialRampToValueAtTime(0.0008, now + start + dur);
+      osc.start(now + start);
+      osc.stop(now + start + dur + 0.02);
+    };
+
+    if (kind === "paid") {
+      playTone(190, 0.0, 0.14, "sine", 0.08, 120);
+      playTone(880, 0.02, 0.12, "triangle", 0.065, 1320);
+      playTone(1320, 0.10, 0.16, "triangle", 0.055, 1760);
+    } else if (kind === "legendary") {
+      [523.25, 659.25, 783.99, 1046.5].forEach((f, idx) => playTone(f, idx * 0.075, 0.24, "triangle", 0.075));
+      playTone(261.63, 0.0, 0.35, "sine", 0.06);
+    } else if (kind === "hatchDone") {
+      [659.25, 783.99, 987.77, 1318.5].forEach((f, idx) => playTone(f, idx * 0.07, 0.20, "sine", 0.065));
+    } else if (kind === "unlock") {
+      [440, 659.25, 880, 1174.66].forEach((f, idx) => playTone(f, idx * 0.055, 0.16, "triangle", 0.06));
+    } else if (kind === "coin") {
+      playTone(880, 0.0, 0.16, "triangle", 0.06, 1320);
+    } else if (kind === "warn") {
+      playTone(260, 0.0, 0.16, "sawtooth", 0.055);
+    } else {
+      const freqMap = { click: 520, fanfare: 660, cheer: 740, spa: 590 };
+      playTone(freqMap[kind] || 480, 0.0, 0.16, "triangle", 0.06);
+    }
   } catch (_) {}
 }
 
@@ -1079,10 +1154,20 @@ const Stage3D = {
   roosterActors: new Map(), // uid -> { group, mixer, actions, activeAction, roosterId }
   ranchBaseGroup: new THREE.Group(),
   propsGroup: new THREE.Group(),
+  vfxGroup: new THREE.Group(),
+  revealGroup: new THREE.Group(),
   skyObj: null,
   lights: { hemi: null, sun: null, rim: null },
   gachaFx: { burstTime: 0, tierCode: "PAID_T3", ringMesh: null, heroEgg: null, haloRing: null, motes: null, pillars: [] },
   hatchBays: [],
+  hatchReveal: null,
+  trainDemo: null,
+  activeTrainPropId: "__NONE__",
+  trainPropGroup: null,
+  vfxParticles: [],
+  vfxRings: [],
+  vfxBeams: [],
+  camShake: { time: 0, dur: 0, amp: 0 },
   lastHatchSig: "",
   camPreset: "paddock",
   loadedCount: 0,
@@ -1152,6 +1237,8 @@ const Stage3D = {
 
       this.scene.add(this.ranchBaseGroup);
       this.scene.add(this.propsGroup);
+      this.scene.add(this.vfxGroup);
+      this.scene.add(this.revealGroup);
       this.supported = true;
 
       // Resize & click listeners
@@ -1233,7 +1320,10 @@ const Stage3D = {
         this.controls.target.set(0, 0.85, -0.35);
       }
     } else if (tab === "tab-hatch") {
-      if (preset === "close") {
+      if (this.hatchReveal) {
+        this.camera.position.set(0, 1.92, 4.05);
+        this.controls.target.set(0, 0.72, 0.18);
+      } else if (preset === "close") {
         this.camera.position.set(0, 2.05, 3.65);
         this.controls.target.set(0, 0.48, 0.25);
       } else {
@@ -1749,9 +1839,311 @@ const Stage3D = {
     this.propsGroup.add(chamber);
   },
 
-  triggerGachaReveal(tierCode = "PAID_T3") {
+  getBayCoords() {
+    return [
+      { x: -1.35, y: 0.08, z:  0.65 },
+      { x:  1.35, y: 0.08, z:  0.65 },
+      { x: -1.50, y: 0.08, z: -1.00 },
+      { x:  1.50, y: 0.08, z: -1.00 },
+    ];
+  },
+
+  spawnBurst3D(pos, opts = {}) {
+    if (!this.supported || !this.vfxGroup) return;
+    const { color = 0xffca3a, accent = 0xb8e932, count = 24, speed = 2.8, gravity = 5.2, scale = 0.07, life = 1.0 } = opts;
+    while (this.vfxParticles.length > 140) {
+      const old = this.vfxParticles.shift();
+      this.vfxGroup.remove(old.mesh);
+    }
+    const px = pos?.x || 0, py = pos?.y || 0.5, pz = pos?.z || 0;
+    for (let i = 0; i < count; i++) {
+      const col = i % 3 === 0 ? accent : color;
+      const geo = i % 2 === 0 ? new THREE.OctahedronGeometry(scale, 0) : new THREE.SphereGeometry(scale * 0.78, 6, 6);
+      const mat = new THREE.MeshBasicMaterial({ color: col, transparent: true, opacity: 0.95, depthWrite: false });
+      const mesh = new THREE.Mesh(geo, mat);
+      mesh.position.set(px + (Math.random() - 0.5) * 0.25, py + (Math.random() - 0.5) * 0.20, pz + (Math.random() - 0.5) * 0.25);
+      const ang = Math.random() * Math.PI * 2;
+      const spd = speed * (0.45 + Math.random() * 0.75);
+      const vy = speed * (0.55 + Math.random() * 0.85);
+      this.vfxGroup.add(mesh);
+      this.vfxParticles.push({
+        mesh,
+        vx: Math.cos(ang) * spd,
+        vy,
+        vz: Math.sin(ang) * spd,
+        gravity,
+        age: 0,
+        life: life * (0.75 + Math.random() * 0.5)
+      });
+    }
+  },
+
+  spawnShockwave3D(pos, opts = {}) {
+    if (!this.supported || !this.vfxGroup) return;
+    const { color = 0xffca3a, innerR = 0.35, outerR = 0.55, maxScale = 3.2, duration = 0.75, delay = 0 } = opts;
+    const mat = new THREE.MeshBasicMaterial({ color, transparent: true, opacity: delay > 0 ? 0 : 0.85, side: THREE.DoubleSide, depthWrite: false });
+    const mesh = new THREE.Mesh(new THREE.RingGeometry(innerR, outerR, 36), mat);
+    mesh.rotation.x = -Math.PI / 2;
+    mesh.position.set(pos?.x || 0, Math.max(0.05, pos?.y || 0.14), pos?.z || 0);
+    this.vfxGroup.add(mesh);
+    this.vfxRings.push({ mesh, age: -delay, duration, maxScale });
+  },
+
+  spawnLightPillar3D(pos, opts = {}) {
+    if (!this.supported || !this.vfxGroup) return;
+    const { color = 0xffd269, radius = 0.85, height = 4.6, duration = 0.95 } = opts;
+    const mat = new THREE.MeshBasicMaterial({
+      color, transparent: true, opacity: 0.42, depthWrite: false, side: THREE.DoubleSide
+    });
+    const mesh = new THREE.Mesh(new THREE.CylinderGeometry(radius * 0.45, radius, height, 24, 1, true), mat);
+    mesh.position.set(pos?.x || 0, (pos?.y || 0) + height * 0.5, pos?.z || 0);
+    this.vfxGroup.add(mesh);
+    this.vfxBeams.push({ mesh, age: 0, duration, baseOpacity: 0.42 });
+  },
+
+  addCameraShake(amp = 0.08, dur = 0.32) {
+    this.camShake = { time: dur, dur, amp };
+  },
+
+  updateVfx(dt) {
+    for (let i = this.vfxParticles.length - 1; i >= 0; i--) {
+      const p = this.vfxParticles[i];
+      p.age += dt;
+      if (p.age >= p.life) {
+        this.vfxGroup.remove(p.mesh);
+        this.vfxParticles.splice(i, 1);
+        continue;
+      }
+      p.vy -= p.gravity * dt;
+      p.mesh.position.x += p.vx * dt;
+      p.mesh.position.y += p.vy * dt;
+      p.mesh.position.z += p.vz * dt;
+      if (p.mesh.position.y < 0.04) {
+        p.mesh.position.y = 0.04;
+        p.vy *= -0.35;
+        p.vx *= 0.72;
+        p.vz *= 0.72;
+      }
+      p.mesh.rotation.x += dt * 4.5;
+      p.mesh.rotation.y += dt * 5.2;
+      const k = 1 - p.age / p.life;
+      p.mesh.material.opacity = Math.max(0, k * 0.95);
+      p.mesh.scale.setScalar(0.4 + k * 0.65);
+    }
+
+    for (let i = this.vfxRings.length - 1; i >= 0; i--) {
+      const r = this.vfxRings[i];
+      r.age += dt;
+      if (r.age < 0) continue;
+      if (r.age >= r.duration) {
+        this.vfxGroup.remove(r.mesh);
+        this.vfxRings.splice(i, 1);
+        continue;
+      }
+      const prog = r.age / r.duration;
+      r.mesh.scale.setScalar(1 + prog * r.maxScale);
+      r.mesh.material.opacity = (1 - prog) * 0.82;
+    }
+
+    for (let i = this.vfxBeams.length - 1; i >= 0; i--) {
+      const b = this.vfxBeams[i];
+      b.age += dt;
+      if (b.age >= b.duration) {
+        this.vfxGroup.remove(b.mesh);
+        this.vfxBeams.splice(i, 1);
+        continue;
+      }
+      const prog = b.age / b.duration;
+      const pulse = prog < 0.2 ? (prog / 0.2) : (1 - (prog - 0.2) / 0.8);
+      b.mesh.material.opacity = Math.max(0, pulse * b.baseOpacity);
+      b.mesh.scale.set(1 + prog * 0.35, 1, 1 + prog * 0.35);
+    }
+  },
+
+  clearHatchReveal(restoreCam = true) {
+    while (this.revealGroup.children.length) {
+      this.revealGroup.remove(this.revealGroup.children[0]);
+    }
+    this.hatchReveal = null;
+    const card = document.getElementById("stage-reveal-card");
+    if (card) card.style.display = "none";
+    if (restoreCam && state.activeTab === "tab-hatch") {
+      this.setCamera(this.camPreset);
+    }
+  },
+
+  showHatchReveal(rooster, slotIdx = 0, opts = {}) {
+    const { isPaid = false, eggName = "" } = opts;
+    this.clearHatchReveal(false);
+
+    const coords = this.getBayCoords();
+    const bayPos = coords[slotIdx] || { x: 0, y: 0.14, z: 0.28 };
+    const centerPos = { x: 0, y: 0.14, z: 0.28 };
+
+    // 1. 강력한 부화 버스트 이펙트 (베이 + 중앙 포디움)
+    this.spawnBurst3D({ x: bayPos.x, y: 0.62, z: bayPos.z }, {
+      color: isPaid ? 0xffca3a : 0xb8e932,
+      accent: 0xffffff,
+      count: isPaid ? 28 : 22,
+      speed: 2.8,
+      scale: 0.065,
+      life: 0.95
+    });
+    this.spawnLightPillar3D(centerPos, { color: isPaid ? 0xffd269 : 0xb8e932, radius: 0.95, height: 4.8, duration: 1.15 });
+    this.spawnShockwave3D(centerPos, { color: isPaid ? 0xffca3a : 0xb8e932, maxScale: 3.4, duration: 0.8 });
+    this.spawnShockwave3D(centerPos, { color: 0xffffff, maxScale: 2.6, duration: 0.65, delay: 0.12 });
+    if (isPaid) {
+      this.spawnShockwave3D(centerPos, { color: 0xf2be42, maxScale: 4.1, duration: 0.95, delay: 0.22 });
+      this.addCameraShake(0.09, 0.35);
+    } else {
+      this.addCameraShake(0.05, 0.24);
+    }
+    this.spawnBurst3D({ x: 0, y: 0.65, z: 0.28 }, {
+      color: isPaid ? 0xffd269 : 0xb8e932,
+      accent: isPaid ? 0xb8e932 : 0xffd269,
+      count: isPaid ? 44 : 34,
+      speed: 3.3,
+      scale: 0.08,
+      life: 1.2
+    });
+
+    if (typeof triggerStageFx === "function") {
+      triggerStageFx(
+        isPaid ? "gold" : "lime",
+        isPaid
+          ? `⚡ 즉시 부화 (-50P) · 🐣 ${rooster.koName} (POT ${rooster.POT})`
+          : `🐣 부화 완료! ${rooster.koName} (POT ${rooster.POT}) 탄생!`
+      );
+    }
+
+    // 2. 중앙 쇼케이스 포디움 + 부화된 실제 3D 닭 캐릭터 (1마리)
+    if (this.supported && this.glbs.chicken) {
+      const podMat = new THREE.MeshStandardMaterial({ color: 0x1b212c, roughness: 0.38, metalness: 0.45 });
+      const pod = new THREE.Mesh(new THREE.CylinderGeometry(0.88, 1.02, 0.14, 32), podMat);
+      pod.position.set(0, 0.10, 0.28);
+      pod.receiveShadow = true;
+      this.revealGroup.add(pod);
+
+      const glowRing = new THREE.Mesh(
+        new THREE.TorusGeometry(0.90, 0.036, 10, 36),
+        new THREE.MeshStandardMaterial({
+          color: isPaid ? 0xffca3a : 0xb8e932,
+          emissive: isPaid ? 0xb57b00 : 0x5c8510,
+          emissiveIntensity: 1.2
+        })
+      );
+      glowRing.rotation.x = Math.PI / 2;
+      glowRing.position.set(0, 0.175, 0.28);
+      this.revealGroup.add(glowRing);
+
+      const spot = new THREE.PointLight(isPaid ? 0xffd773 : 0xd8ff6b, 4.5, 8);
+      spot.position.set(0, 2.5, 1.2);
+      this.revealGroup.add(spot);
+
+      const clone = SkeletonUtils.clone(this.glbs.chicken.scene);
+      const pbrMat = this.getPbrMaterial(rooster.masterId);
+      clone.traverse(obj => {
+        if (obj.isMesh) {
+          obj.material = pbrMat;
+          obj.castShadow = true;
+          obj.receiveShadow = true;
+        }
+      });
+      const grp = new THREE.Group();
+      grp.add(clone);
+      grp.position.set(0, 0.17, 0.28);
+      grp.rotation.y = 0.12;
+      grp.scale.setScalar(0.25);
+      this.revealGroup.add(grp);
+
+      const mixer = new THREE.AnimationMixer(clone);
+      const actions = {};
+      this.glbs.chicken.animations.forEach(clip => {
+        actions[clip.name] = mixer.clipAction(clip);
+      });
+      const actorProxy = { group: grp, mixer, actions, active: null, activeClip: "" };
+      this.switchActorAnim(actorProxy, "Race_Fly", 1.15, 0.12);
+
+      this.hatchReveal = {
+        uid: rooster.uid,
+        rooster,
+        group: grp,
+        mixer,
+        actions,
+        actorProxy,
+        ringMesh: glowRing,
+        elapsed: 0,
+        phase: 0
+      };
+      this.setCamera(this.camPreset);
+    }
+
+    // 3. 부화 결과 오버레이 카드 표시
+    const card = document.getElementById("stage-reveal-card");
+    if (card) {
+      const tLabel = rooster.tierCode === "PAID_T3" ? "LEGENDARY" : rooster.tierCode === "PAID_T2" ? "RARE" : "SUPERIOR";
+      const tCls = rooster.tierCode === "PAID_T3" ? "badge-gold" : rooster.tierCode === "PAID_T2" ? "badge-blue" : "badge-lime";
+      card.innerHTML = `
+        <div style="display:flex;align-items:center;gap:10px;min-width:0;">
+          <div class="rooster-avatar" style="width:48px;height:48px;flex-shrink:0;">${roosterSvgMarkup(rooster, 42)}</div>
+          <div style="min-width:0;">
+            <div style="display:flex;align-items:center;gap:5px;flex-wrap:wrap;">
+              <span class="badge ${tCls}">${tLabel}</span>
+              <span class="badge badge-lime">🐣 부화 완료</span>
+              <span class="badge badge-gold">POT ${rooster.POT}</span>
+            </div>
+            <div style="font-weight:800;font-size:0.94rem;color:#fff;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">
+              ${rooster.koName} (${rooster.gender === 'ROOSTER' ? '♂' : '♀'}) · ${rooster.raceStyle}/${rooster.fightStyle}
+            </div>
+            ${eggName ? `<div style="font-size:0.70rem;color:var(--text-sub);">🥚 ${eggName}</div>` : ''}
+          </div>
+        </div>
+        <div style="display:flex;gap:6px;flex-shrink:0;">
+          <button class="btn btn-sm btn-ghost" onclick="openRoosterDetailModal('${rooster.uid}')">📊 상세</button>
+          <button class="btn btn-sm btn-lime" onclick="dismissHatchReveal()">✓ 확인</button>
+        </div>`;
+      card.style.display = "flex";
+    }
+  },
+
+  triggerBayUnlockFx(slotIdx) {
+    const coords = this.getBayCoords();
+    const p = coords[slotIdx] || { x: 0, y: 0.14, z: 0 };
+    this.spawnLightPillar3D(p, { color: 0x62d69b, radius: 0.72, height: 4.2, duration: 1.0 });
+    this.spawnShockwave3D(p, { color: 0xf2be42, maxScale: 2.8, duration: 0.75 });
+    this.spawnShockwave3D(p, { color: 0x62d69b, maxScale: 3.4, duration: 0.9, delay: 0.1 });
+    this.spawnBurst3D({ x: p.x, y: 0.55, z: p.z }, { color: 0xf2be42, accent: 0x62d69b, count: 32, speed: 2.9, scale: 0.075 });
+    this.addCameraShake(0.06, 0.25);
+    if (typeof triggerStageFx === "function") {
+      triggerStageFx("gold", `🔓 부화 베이 #${slotIdx + 1} 개방 완료! (-500P)`);
+    }
+  },
+
+  triggerHatchReadyFx(slotIdx) {
+    const coords = this.getBayCoords();
+    const p = coords[slotIdx] || { x: 0, y: 0.14, z: 0 };
+    this.spawnLightPillar3D(p, { color: 0xb8e932, radius: 0.75, height: 4.0, duration: 1.1 });
+    this.spawnShockwave3D(p, { color: 0xb8e932, maxScale: 2.6, duration: 0.8 });
+    this.spawnBurst3D({ x: p.x, y: 0.62, z: p.z }, { color: 0xb8e932, accent: 0xffd269, count: 26, speed: 2.4, scale: 0.068 });
+    if (typeof triggerStageFx === "function") {
+      triggerStageFx("lime", `🐣 BAY 0${slotIdx + 1} 부화 완료! 수령을 눌러 닭을 확인하세요`);
+    }
+  },
+
+  triggerMinigameFinishFx(slotIdx, pct) {
+    const coords = this.getBayCoords();
+    const p = coords[slotIdx] || { x: 0, y: 0.14, z: 0 };
+    this.spawnShockwave3D(p, { color: 0xb8e932, maxScale: 2.4, duration: 0.65 });
+    this.spawnBurst3D({ x: p.x, y: 0.62, z: p.z }, { color: 0xb8e932, accent: 0xffffff, count: 20, speed: 2.3, scale: 0.06 });
+    if (typeof triggerStageFx === "function") {
+      triggerStageFx("lime", `✋ 알 깨기 완료! 부화 시간 -${pct}% 단축 (0P)`);
+    }
+  },
+
+  triggerGachaReveal(tierCode = "PAID_T3", opts = {}) {
+    const { count = 1, isPaid = false, cost = 0, direct = false, legCnt = 0 } = opts;
     this.gachaFx.tierCode = tierCode || "PAID_T3";
-    this.gachaFx.burstTime = 1.5;
+    this.gachaFx.burstTime = isPaid ? 1.8 : 1.5;
     const pal = this.getEggTierPalette(this.gachaFx.tierCode);
     if (this.gachaFx.heroEgg?.material) {
       this.gachaFx.heroEgg.material.color.setHex(pal.color);
@@ -1764,11 +2156,46 @@ const Stage3D = {
     if (this.gachaFx.ringMesh?.material) {
       this.gachaFx.ringMesh.material.color.setHex(pal.accent);
     }
+
+    if (isPaid) {
+      const center = { x: 0, y: 0.42, z: 0 };
+      const isBig = count >= 10 || tierCode === "PAID_T3";
+      this.spawnLightPillar3D(center, { color: pal.accent, radius: isBig ? 1.15 : 0.85, height: 5.4, duration: isBig ? 1.25 : 0.9 });
+      this.spawnShockwave3D(center, { color: pal.color, maxScale: isBig ? 3.8 : 2.8, duration: 0.85 });
+      this.spawnShockwave3D(center, { color: 0xffffff, maxScale: 2.8, duration: 0.65, delay: 0.12 });
+      if (isBig) {
+        this.spawnShockwave3D(center, { color: 0xffd269, maxScale: 4.5, duration: 1.0, delay: 0.24 });
+        this.addCameraShake(0.08, 0.34);
+      } else {
+        this.addCameraShake(0.04, 0.20);
+      }
+      this.spawnBurst3D({ x: 0, y: 1.18, z: 0 }, {
+        color: pal.color,
+        accent: pal.accent,
+        count: count >= 10 ? 52 : 28,
+        speed: count >= 10 ? 3.6 : 2.7,
+        scale: count >= 10 ? 0.085 : 0.068,
+        life: 1.15
+      });
+
+      if (typeof triggerStageFx === "function") {
+        const flashKind = tierCode === "PAID_T3" || count >= 10 ? "gold" : (tierCode === "PAID_T2" ? "blue" : "lime");
+        const bannerText = direct
+          ? `🛒 확정 구매 완료 (-${cost.toLocaleString()}P)`
+          : (legCnt > 0
+            ? `🌟 전설 ${legCnt}개 포함 ${count}연 가차! (-${cost.toLocaleString()}P)`
+            : `✨ VIP 가차 ${count}회 완료! (-${cost.toLocaleString()}P)`);
+        triggerStageFx(flashKind, bannerText);
+      }
+    }
   },
 
   triggerHatchTap(slotIdx) {
     const bay = this.hatchBays.find(b => b.idx === slotIdx);
     if (bay) bay.tapShake = 1.0;
+    const coords = this.getBayCoords();
+    const p = coords[slotIdx] || { x: 0, y: 0.5, z: 0 };
+    this.spawnBurst3D({ x: p.x, y: 0.62, z: p.z }, { color: 0xffe27a, accent: 0xb8e932, count: 6, speed: 1.8, scale: 0.042, life: 0.45 });
   },
 
   buildRanchFence() {
@@ -1928,6 +2355,10 @@ const Stage3D = {
         steamGroup.add(puff);
       }
       this.propsGroup.add(steamGroup);
+    } else if (tab === "tab-train") {
+      this.activeTrainPropId = "__NONE__";
+      this.trainPropGroup = null;
+      this.syncTrainingProp();
     } else if (tab === "tab-breed") {
       const redRing = new THREE.Mesh(
         new THREE.RingGeometry(0.65, 0.78, 32),
@@ -1940,6 +2371,323 @@ const Stage3D = {
       );
       blueRing.rotation.x = -Math.PI / 2; blueRing.position.set(1.3, 0.02, 0);
       this.propsGroup.add(redRing, blueRing);
+    }
+  },
+
+  getActiveTrainingForSelected() {
+    if (typeof state === "undefined") return null;
+    const sel = state.roosters.find(x => x.uid === state.selectedUid);
+    if (sel && sel.status === "TRAINING" && sel.trainJob?.trId) {
+      return { trId: sel.trainJob.trId, isPaid: false, active: true };
+    }
+    if (this.trainDemo && this.trainDemo.uid === state.selectedUid && this.trainDemo.until > performance.now()) {
+      return { trId: this.trainDemo.trId, isPaid: this.trainDemo.isPaid, active: true };
+    }
+    return null;
+  },
+
+  syncTrainingProp() {
+    if (!this.supported || state.activeTab !== "tab-train") return;
+    const info = this.getActiveTrainingForSelected();
+    const trId = info ? info.trId : null;
+    if (this.activeTrainPropId === trId && this.trainPropGroup) return;
+    if (this.trainPropGroup) {
+      this.propsGroup.remove(this.trainPropGroup);
+      this.trainPropGroup = null;
+    }
+    this.activeTrainPropId = trId;
+    const grp = this.buildTrainingProp(trId);
+    this.trainPropGroup = grp;
+    this.propsGroup.add(grp);
+  },
+
+  buildTrainingProp(trId) {
+    const grp = new THREE.Group();
+    grp.name = "trainProp";
+    const woodMat = new THREE.MeshStandardMaterial({ color: 0x6f4a2b, roughness: 0.82 });
+    const ropeMat = new THREE.MeshStandardMaterial({ color: 0xc29b59, roughness: 0.88 });
+    const metalMat = new THREE.MeshStandardMaterial({ color: 0x454e5e, roughness: 0.38, metalness: 0.55 });
+
+    if (trId === "TR_01") {
+      // 고속 트랙 주행: 라임/화이트 원형 트랙 + 출발 아치
+      const trackRing = new THREE.Mesh(
+        new THREE.RingGeometry(1.02, 1.48, 44),
+        new THREE.MeshStandardMaterial({ color: 0x263120, roughness: 0.85, side: THREE.DoubleSide })
+      );
+      trackRing.rotation.x = -Math.PI / 2;
+      trackRing.position.y = 0.014;
+      grp.add(trackRing);
+      [1.03, 1.47].forEach(r => {
+        const line = new THREE.Mesh(
+          new THREE.RingGeometry(r - 0.025, r + 0.025, 44),
+          new THREE.MeshBasicMaterial({ color: 0xb8e932, side: THREE.DoubleSide })
+        );
+        line.rotation.x = -Math.PI / 2;
+        line.position.y = 0.018;
+        grp.add(line);
+      });
+      // 출발 아치 게이트
+      const pL = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.04, 1.05, 8), metalMat);
+      pL.position.set(-0.98, 0.52, 0);
+      const pR = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.04, 1.05, 8), metalMat);
+      pR.position.set(-1.52, 0.52, 0);
+      const archTop = new THREE.Mesh(
+        new THREE.BoxGeometry(0.64, 0.14, 0.10),
+        new THREE.MeshStandardMaterial({ color: 0xb8e932, emissive: 0x3b5208, roughness: 0.35 })
+      );
+      archTop.position.set(-1.25, 1.02, 0);
+      grp.add(pL, pR, archTop);
+    } else if (trId === "TR_02") {
+      // 타이어 튀기기: 동서남북 고무 타이어 4개
+      const rubberMat = new THREE.MeshStandardMaterial({ color: 0x22262e, roughness: 0.78 });
+      const stripeMat = new THREE.MeshBasicMaterial({ color: 0xb8e932 });
+      [0, Math.PI * 0.5, Math.PI, Math.PI * 1.5].forEach(ang => {
+        const tx = Math.cos(ang) * 1.15;
+        const tz = Math.sin(ang) * 1.15;
+        const tire = new THREE.Mesh(new THREE.TorusGeometry(0.28, 0.11, 10, 22), rubberMat);
+        tire.rotation.x = Math.PI / 2;
+        tire.position.set(tx, 0.11, tz);
+        tire.castShadow = true;
+        grp.add(tire);
+        const mk = new THREE.Mesh(new THREE.RingGeometry(0.22, 0.25, 20), stripeMat);
+        mk.rotation.x = -Math.PI / 2;
+        mk.position.set(tx, 0.21, tz);
+        grp.add(mk);
+      });
+    } else if (trId === "TR_03") {
+      // 모래언덕 오르기: 중앙 경사 모래 언덕 + 깃발
+      const sandMat = new THREE.MeshStandardMaterial({ color: 0xc29e62, roughness: 0.94 });
+      const mound = new THREE.Mesh(new THREE.CylinderGeometry(0.45, 1.52, 0.58, 32), sandMat);
+      mound.position.y = 0.29;
+      mound.receiveShadow = true;
+      grp.add(mound);
+      const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.025, 0.025, 0.75, 8), metalMat);
+      pole.position.set(0, 0.95, 0);
+      const flag = new THREE.Mesh(
+        new THREE.BoxGeometry(0.32, 0.18, 0.02),
+        new THREE.MeshBasicMaterial({ color: 0xf2be42 })
+      );
+      flag.position.set(0.16, 1.22, 0);
+      grp.add(pole, flag);
+    } else if (trId === "TR_04") {
+      // 통나무 타격하기: 반동 흔들리는 중앙 타격 통나무
+      const base = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.48, 0.10, 20), metalMat);
+      base.position.y = 0.05;
+      grp.add(base);
+      const logPivot = new THREE.Group();
+      logPivot.name = "trainLog";
+      logPivot.position.set(0, 0.10, 0);
+      const log = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.24, 1.05, 16), woodMat);
+      log.position.y = 0.525;
+      log.castShadow = true;
+      logPivot.add(log);
+      [0.32, 0.62].forEach(ry => {
+        const band = new THREE.Mesh(new THREE.TorusGeometry(0.23, 0.032, 8, 20), ropeMat);
+        band.rotation.x = Math.PI / 2;
+        band.position.y = ry;
+        logPivot.add(band);
+      });
+      grp.add(logPivot);
+    } else if (trId === "TR_05") {
+      // 과녁 정밀 타격: 중앙 회전 표적 스탠드
+      const stand = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.10, 0.75, 10), metalMat);
+      stand.position.y = 0.375;
+      grp.add(stand);
+      const targetPivot = new THREE.Group();
+      targetPivot.name = "trainTarget";
+      targetPivot.position.set(0, 0.78, 0);
+      [
+        { r: 0.44, col: 0xd9383a, d: 0.04 },
+        { r: 0.30, col: 0xf3f2eb, d: 0.05 },
+        { r: 0.16, col: 0xf2be42, d: 0.06 }
+      ].forEach(c => {
+        const disc = new THREE.Mesh(
+          new THREE.CylinderGeometry(c.r, c.r, c.d, 24),
+          new THREE.MeshStandardMaterial({ color: c.col, roughness: 0.4 })
+        );
+        disc.rotation.x = Math.PI / 2;
+        targetPivot.add(disc);
+      });
+      grp.add(targetPivot);
+    } else if (trId === "TR_06") {
+      // 깃털 부풀려 버티기: 가드 링 + 스윙 범퍼
+      const guardRing = new THREE.Mesh(
+        new THREE.RingGeometry(0.55, 0.68, 28),
+        new THREE.MeshBasicMaterial({ color: 0x38bdf8, side: THREE.DoubleSide })
+      );
+      guardRing.rotation.x = -Math.PI / 2;
+      guardRing.position.y = 0.02;
+      grp.add(guardRing);
+      const framePole = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.04, 1.35, 8), metalMat);
+      framePole.position.set(-0.75, 0.675, -0.35);
+      grp.add(framePole);
+      const bumperArm = new THREE.Group();
+      bumperArm.name = "trainBumper";
+      bumperArm.position.set(0, 0.62, -0.35);
+      const pad = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.18, 0.18, 0.48, 16),
+        new THREE.MeshStandardMaterial({ color: 0xe05328, roughness: 0.55 })
+      );
+      pad.rotation.z = Math.PI / 2;
+      bumperArm.add(pad);
+      grp.add(bumperArm);
+    } else if (trId === "TR_07") {
+      // 외나무 밸런스 균형: 양쪽 지지대 + 공중 외나무다리
+      [-1.05, 1.05].forEach(sx => {
+        const post = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.11, 0.42, 10), woodMat);
+        post.position.set(sx, 0.21, 0);
+        post.castShadow = true;
+        grp.add(post);
+      });
+      const beam = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.11, 2.45, 14), woodMat);
+      beam.rotation.z = Math.PI / 2;
+      beam.position.set(0, 0.42, 0);
+      beam.castShadow = true;
+      grp.add(beam);
+    } else if (trId === "TR_08") {
+      // 진흙탕 극기 훈련: 원형 진흙탕 + 흙둑
+      const rim = new THREE.Mesh(
+        new THREE.TorusGeometry(1.42, 0.14, 10, 36),
+        new THREE.MeshStandardMaterial({ color: 0x4f3923, roughness: 0.92 })
+      );
+      rim.rotation.x = Math.PI / 2;
+      rim.position.y = 0.06;
+      grp.add(rim);
+      const mud = new THREE.Mesh(
+        new THREE.CircleGeometry(1.38, 32),
+        new THREE.MeshStandardMaterial({ color: 0x3b2a19, roughness: 0.28, metalness: 0.12 })
+      );
+      mud.rotation.x = -Math.PI / 2;
+      mud.position.y = 0.035;
+      grp.add(mud);
+    } else {
+      // 훈련 대기 상태: 워밍업 매트 링
+      const warmup = new THREE.Mesh(
+        new THREE.RingGeometry(0.88, 1.06, 36),
+        new THREE.MeshBasicMaterial({ color: 0x628024, transparent: true, opacity: 0.72, side: THREE.DoubleSide })
+      );
+      warmup.rotation.x = -Math.PI / 2;
+      warmup.position.y = 0.015;
+      grp.add(warmup);
+    }
+    return grp;
+  },
+
+  updateTrainingActor(actor, activeTrain, dt, t) {
+    const grp = actor.group;
+    const ai = actor.ai;
+    if (!activeTrain) {
+      // 대기 워밍업: 링 주변 차분한 움직임
+      ai.lapAngle += dt * 0.42;
+      const r = 1.05;
+      const nx = Math.cos(ai.lapAngle) * r;
+      const nz = Math.sin(ai.lapAngle) * r;
+      const dx = nx - grp.position.x;
+      const dz = nz - grp.position.z;
+      grp.position.set(nx, 0, nz);
+      grp.rotation.set(0, this.lerpAngle(grp.rotation.y, Math.atan2(dx, dz), Math.min(1, dt * 4)), 0);
+      this.switchActorAnim(actor, "Run", 0.42, 0.35);
+      return;
+    }
+
+    const { trId, isPaid } = activeTrain;
+    const spdMul = isPaid ? 1.25 : 1.0;
+
+    if (trId === "TR_01") {
+      // 고속 트랙 주행
+      const r = 1.25;
+      ai.lapAngle += 2.25 * spdMul * dt;
+      const nx = Math.cos(ai.lapAngle) * r;
+      const nz = Math.sin(ai.lapAngle) * r;
+      const dx = nx - grp.position.x;
+      const dz = nz - grp.position.z;
+      grp.position.set(nx, 0, nz);
+      grp.rotation.x = 0;
+      grp.rotation.z = 0.14;
+      if (Math.hypot(dx, dz) > 0.001) {
+        grp.rotation.y = this.lerpAngle(grp.rotation.y, Math.atan2(dx, dz), Math.min(1, dt * 8));
+      }
+      this.switchActorAnim(actor, "Run_Overtake", 1.25 * spdMul, 0.22);
+      if (Math.random() < dt * 7) {
+        this.spawnBurst3D({ x: nx, y: 0.08, z: nz }, { color: 0xc8b482, accent: 0xb8e932, count: 1, speed: 0.9, scale: 0.035, life: 0.45 });
+      }
+    } else if (trId === "TR_02") {
+      // 타이어 튀기기: 4개 타이어 위를 통통 점프
+      const r = 1.15;
+      ai.lapAngle += 1.65 * spdMul * dt;
+      const nx = Math.cos(ai.lapAngle) * r;
+      const nz = Math.sin(ai.lapAngle) * r;
+      const dx = nx - grp.position.x;
+      const dz = nz - grp.position.z;
+      const hop = Math.abs(Math.sin(ai.lapAngle * 2.0)) * 0.44;
+      grp.position.set(nx, hop, nz);
+      grp.rotation.set(0, this.lerpAngle(grp.rotation.y, Math.atan2(dx, dz), Math.min(1, dt * 6)), 0);
+      this.switchActorAnim(actor, "Sprint_Flap", 1.15 * spdMul, 0.22);
+    } else if (trId === "TR_03") {
+      // 모래언덕 오르기: 언덕 경사를 오르내리며 날갯짓
+      const r = 0.85 + Math.sin(t * 2.1 * spdMul) * 0.55;
+      ai.lapAngle += 1.25 * spdMul * dt;
+      const nx = Math.cos(ai.lapAngle) * r;
+      const nz = Math.sin(ai.lapAngle) * r;
+      const climbY = Math.max(0, (1.50 - r) / 1.05) * 0.54;
+      const dx = nx - grp.position.x;
+      const dz = nz - grp.position.z;
+      grp.position.set(nx, climbY, nz);
+      grp.rotation.z = 0;
+      grp.rotation.x = Math.cos(t * 2.1 * spdMul) * 0.18;
+      if (Math.hypot(dx, dz) > 0.001) {
+        grp.rotation.y = this.lerpAngle(grp.rotation.y, Math.atan2(dx, dz), Math.min(1, dt * 6));
+      }
+      this.switchActorAnim(actor, climbY > 0.34 ? "Race_Fly" : "Run_Overtake", 1.05 * spdMul, 0.25);
+    } else if (trId === "TR_04") {
+      // 통나무 타격하기: 정면에서 고속 연속 쪼기 + 반동
+      const strike = Math.max(0, Math.sin(t * 7.5 * spdMul));
+      grp.position.set(0.72 - strike * 0.18, strike * 0.05, 0);
+      grp.rotation.set(0, -Math.PI * 0.5, 0);
+      this.switchActorAnim(actor, "Idle_Peck", 1.85 * spdMul, 0.18);
+      const log = this.trainPropGroup?.getObjectByName("trainLog");
+      if (log) log.rotation.z = strike * 0.14;
+      if (strike > 0.92 && Math.random() < dt * 10) {
+        this.spawnBurst3D({ x: 0.24, y: 0.55, z: 0 }, { color: 0xffa834, accent: 0xffe27a, count: 3, speed: 1.8, scale: 0.036, life: 0.4 });
+      }
+    } else if (trId === "TR_05") {
+      // 과녁 정밀 타격: 회전 과녁 정면에서 스텝 & 정밀 급습
+      const lunge = Math.pow(Math.max(0, Math.sin(t * 4.2 * spdMul)), 2);
+      const swayZ = Math.sin(t * 2.1) * 0.38;
+      grp.position.set(0.95 - lunge * 0.42, lunge * 0.12, swayZ);
+      grp.rotation.set(0, Math.atan2(-grp.position.x, -grp.position.z), 0);
+      this.switchActorAnim(actor, lunge > 0.45 ? "Race_Fly" : "Idle_Peck", 1.45 * spdMul, 0.18);
+      const tgt = this.trainPropGroup?.getObjectByName("trainTarget");
+      if (tgt) tgt.rotation.y = t * 1.6;
+    } else if (trId === "TR_06") {
+      // 깃털 부풀려 버티기: 중앙에서 웅크려 흔들리며 방어
+      const impact = Math.sin(t * 4.5 * spdMul);
+      grp.position.set(impact * 0.08, Math.abs(impact) * 0.04, 0.18);
+      grp.rotation.set(0, 0.1, impact * 0.08);
+      this.switchActorAnim(actor, "Idle_Shake", 1.55 * spdMul, 0.2);
+      const bumper = this.trainPropGroup?.getObjectByName("trainBumper");
+      if (bumper) bumper.position.x = Math.sin(t * 4.5 * spdMul) * 0.55;
+    } else if (trId === "TR_07") {
+      // 외나무 밸런스 균형: y=0.51 외나무 위 좌우 왕복 보행 & 날개 균형
+      const x = Math.sin(t * 1.15 * spdMul) * 0.85;
+      const vx = Math.cos(t * 1.15 * spdMul);
+      const tilt = Math.sin(t * 5.2) * 0.22;
+      grp.position.set(x, 0.51, 0);
+      grp.rotation.set(0, vx >= 0 ? Math.PI * 0.5 : -Math.PI * 0.5, tilt);
+      this.switchActorAnim(actor, "Sprint_Flap", 0.82 * spdMul, 0.25);
+    } else if (trId === "TR_08") {
+      // 진흙탕 극기 훈련: 진흙탕 내부 8자 무거운 주파 + 흙 튐
+      const ang = t * 1.35 * spdMul;
+      const nx = Math.sin(ang) * 0.92;
+      const nz = Math.sin(ang * 2) * 0.55;
+      const dx = nx - grp.position.x;
+      const dz = nz - grp.position.z;
+      grp.position.set(nx, 0.02, nz);
+      grp.rotation.set(0, this.lerpAngle(grp.rotation.y, Math.atan2(dx, dz), Math.min(1, dt * 6)), 0);
+      this.switchActorAnim(actor, "Run", 0.62 * spdMul, 0.24);
+      if (Math.random() < dt * 9) {
+        this.spawnBurst3D({ x: nx, y: 0.08, z: nz }, { color: 0x6b4b2a, accent: 0x997044, count: 2, speed: 1.3, scale: 0.036, life: 0.42 });
+      }
     }
   },
 
@@ -2169,13 +2917,21 @@ const Stage3D = {
 
   updateRoosters(dt) {
     const now = performance.now();
+    const t = now * 0.001;
     const tab = state.activeTab;
     const actors = Array.from(this.roosterActors.values());
+    const activeTrain = tab === "tab-train" ? this.getActiveTrainingForSelected() : null;
+    if (tab === "tab-train") this.syncTrainingProp();
 
     // 1. Update each rooster AI movement & animation transition
     for (const actor of actors) {
       const ai = actor.ai;
       const grp = actor.group;
+
+      if (ai.role === "TRAIN_LAP") {
+        this.updateTrainingActor(actor, activeTrain, dt, t);
+        continue;
+      }
 
       if (ai.overrideUntil > now) {
         continue;
@@ -2191,20 +2947,6 @@ const Stage3D = {
       if (ai.hopDur > 0 && ai.hopTime < ai.hopDur) {
         ai.hopTime = Math.min(ai.hopDur, ai.hopTime + dt);
         hopOffset = Math.sin((ai.hopTime / ai.hopDur) * Math.PI) * 0.10;
-      }
-
-      if (ai.role === "TRAIN_LAP") {
-        const lapR = 1.15;
-        ai.lapAngle += (ai.speed / lapR) * dt;
-        const nx = Math.cos(ai.lapAngle) * lapR;
-        const nz = Math.sin(ai.lapAngle) * lapR;
-        const dx = nx - grp.position.x;
-        const dz = nz - grp.position.z;
-        grp.position.set(nx, ai.baseY + hopOffset, nz);
-        if (Math.hypot(dx, dz) > 0.001) {
-          grp.rotation.y = this.lerpAngle(grp.rotation.y, Math.atan2(dx, dz), Math.min(1, dt * 5.5));
-        }
-        continue;
       }
 
       const dx = ai.target.x - grp.position.x;
@@ -2597,23 +3339,23 @@ const Stage3D = {
       if (this.gachaFx.burstTime > 0) {
         this.gachaFx.burstTime = Math.max(0, this.gachaFx.burstTime - dt);
       }
-      const p = this.gachaFx.burstTime / 1.5;
+      const p = this.gachaFx.burstTime / 1.8;
       if (this.gachaFx.heroEgg) {
         const egg = this.gachaFx.heroEgg;
-        egg.rotation.y += dt * (0.85 + p * 6.5);
-        egg.position.y = 1.18 + Math.sin(t * 2.1) * 0.07 + Math.sin(p * Math.PI) * 0.22;
+        egg.rotation.y += dt * (0.85 + p * 7.5);
+        egg.position.y = 1.18 + Math.sin(t * 2.1) * 0.07 + Math.sin(p * Math.PI) * 0.28;
       }
       if (this.gachaFx.haloRing) {
-        this.gachaFx.haloRing.rotation.z += dt * (0.75 + p * 3.5);
+        this.gachaFx.haloRing.rotation.z += dt * (0.75 + p * 4.2);
         this.gachaFx.haloRing.rotation.x = Math.PI * 0.36 + Math.sin(t * 1.4) * 0.08;
-        this.gachaFx.haloRing.position.y = 1.18 + Math.sin(t * 2.1) * 0.07;
+        this.gachaFx.haloRing.position.y = 1.18 + Math.sin(t * 2.1) * 0.07 + Math.sin(p * Math.PI) * 0.14;
       }
       if (this.gachaFx.ringMesh) {
         const ring = this.gachaFx.ringMesh;
         if (p > 0.01) {
           const prog = 1 - p;
-          ring.scale.setScalar(1 + prog * 2.1);
-          ring.material.opacity = (1 - prog) * 0.72;
+          ring.scale.setScalar(1 + prog * 2.4);
+          ring.material.opacity = (1 - prog) * 0.78;
         } else {
           ring.material.opacity = 0;
           ring.scale.setScalar(1);
@@ -2659,6 +3401,32 @@ const Stage3D = {
           spk.rotation.y += dt * 2.5;
         }
       }
+      if (this.hatchReveal) {
+        const rev = this.hatchReveal;
+        rev.elapsed += dt;
+        rev.mixer.update(dt);
+        if (rev.elapsed < 0.48) {
+          const k = rev.elapsed / 0.48;
+          const s = 0.25 + (1.36 - 0.25) * (1 - Math.pow(1 - k, 3));
+          rev.group.scale.setScalar(s);
+        } else {
+          rev.group.scale.setScalar(1.36);
+        }
+        if (rev.phase === 0 && rev.elapsed >= 1.6) {
+          rev.phase = 1;
+          this.switchActorAnim(rev.actorProxy, "Sprint_Flap", 1.05, 0.25);
+        } else if (rev.phase === 1 && rev.elapsed >= 3.0) {
+          rev.phase = 2;
+          this.switchActorAnim(rev.actorProxy, "Idle_Shake", 0.95, 0.32);
+        } else if (rev.phase === 2 && rev.elapsed >= 5.2) {
+          rev.phase = 3;
+          this.switchActorAnim(rev.actorProxy, "Idle_LookAround", 0.9, 0.35);
+        }
+        rev.group.rotation.y = Math.sin(rev.elapsed * 0.85) * 0.32;
+        if (rev.ringMesh?.material) {
+          rev.ringMesh.material.emissiveIntensity = 0.95 + Math.sin(t * 4.0) * 0.28;
+        }
+      }
     } else {
       this.updateRoosters(dt);
       for (const a of this.roosterActors.values()) a.mixer.update(dt);
@@ -2674,8 +3442,22 @@ const Stage3D = {
       }
     }
 
+    this.updateVfx(dt);
     this.controls?.update();
-    this.renderer?.render(this.scene, this.camera);
+
+    if (this.camShake.time > 0 && this.camera) {
+      this.camShake.time = Math.max(0, this.camShake.time - dt);
+      const decay = this.camShake.time / Math.max(0.01, this.camShake.dur);
+      const ox = (Math.random() - 0.5) * 2 * this.camShake.amp * decay;
+      const oy = (Math.random() - 0.5) * 2 * this.camShake.amp * decay;
+      this.camera.position.x += ox;
+      this.camera.position.y += oy;
+      this.renderer?.render(this.scene, this.camera);
+      this.camera.position.x -= ox;
+      this.camera.position.y -= oy;
+    } else {
+      this.renderer?.render(this.scene, this.camera);
+    }
   },
 
   renderFallbackStage() {
@@ -2718,10 +3500,32 @@ function spawnBubble(text) {
   setTimeout(() => el.remove(), 1550);
 }
 
+let fxBannerTimer = null;
+function triggerStageFx(kind = "gold", bannerText = "") {
+  const flash = document.getElementById("stage-fx-flash");
+  if (flash) {
+    flash.className = "stage-fx-flash";
+    void flash.offsetWidth;
+    flash.classList.add(`fx-${kind}`);
+  }
+  const banner = document.getElementById("stage-fx-banner");
+  if (banner && bannerText) {
+    banner.textContent = bannerText;
+    banner.className = `stage-fx-banner ${kind === "lime" ? "lime" : kind === "blue" ? "blue" : ""} show`.trim();
+    clearTimeout(fxBannerTimer);
+    fxBannerTimer = setTimeout(() => banner.classList.remove("show"), 2000);
+  }
+}
+
+window.dismissHatchReveal = () => {
+  Stage3D.clearHatchReveal(true);
+};
+
 // ==================== GLOBAL INTERACTIONS & VIP BUSINESS LOGIC ====================
 window.switchTab = function(tabId) {
   playSfx("click");
   state.activeTab = tabId;
+  if (tabId !== "tab-hatch") Stage3D.clearHatchReveal(false);
   document.querySelectorAll(".nav-tab").forEach(b => b.classList.toggle("active", b.dataset.tab === tabId));
   document.querySelectorAll(".tab-view").forEach(v => v.classList.toggle("active", v.id === tabId));
 
@@ -2854,11 +3658,11 @@ window.pullGacha = count => {
     pulled.push(obj);
   }
   state.lastGachaPull = pulled;
-  playSfx(pulled.some(x => x.code === "PAID_T3") ? "fanfare" : "coin");
   const legCnt = pulled.filter(x => x.code === "PAID_T3").length;
   const rareCnt = pulled.filter(x => x.code === "PAID_T2").length;
   const bestTier = legCnt > 0 ? "PAID_T3" : rareCnt > 0 ? "PAID_T2" : "PAID_T1";
-  Stage3D.triggerGachaReveal(bestTier);
+  playSfx(legCnt > 0 ? "legendary" : "paid");
+  Stage3D.triggerGachaReveal(bestTier, { count, isPaid: true, cost, legCnt });
   spawnBubble(legCnt > 0 ? `🌟 전설 알 ${legCnt}개 등장!` : `🥚 알 ${count}개 획득!`);
   logApi("POST /api/v1/vip/farm/gacha", `${count}연 뽑기 (-${cost}P) ➔ 전설 ${legCnt}, 희귀 ${rareCnt}, 상급 ${count - legCnt - rareCnt}`);
   showToast(`🥚 알 ${count}개 획득! (전설 ${legCnt} · 희귀 ${rareCnt})`);
@@ -2876,8 +3680,8 @@ window.buyDirectEgg = tierCode => {
   const egg = { ...pool[Math.floor(Math.random() * pool.length)], eggUid: nextUid("EGG") };
   state.eggs.push(egg);
   state.lastGachaPull = [egg];
-  playSfx("coin");
-  Stage3D.triggerGachaReveal(tierCode);
+  playSfx("paid");
+  Stage3D.triggerGachaReveal(tierCode, { count: 1, isPaid: true, cost, direct: true });
   spawnBubble(`🛒 ${egg.name} 획득!`);
   logApi("POST /api/v1/vip/farm/egg-buy", `${egg.name} (${tierCode}) 직접 구매 (-${cost}P)`);
   showToast(`🛒 ${egg.name} (${egg.tier}) 구매 완료!`);
@@ -2904,7 +3708,8 @@ window.expandHatchSlot = () => {
   if (state.vipPoints < 500) { playSfx("warn"); return showToast("❌ 500 Points가 필요합니다."); }
   state.vipPoints -= 500;
   state.slotCount += 1;
-  playSfx("coin");
+  playSfx("unlock");
+  Stage3D.triggerBayUnlockFx(state.slotCount - 1);
   logApi("POST /api/v1/vip/farm/hatch/expand", `슬롯 ${state.slotCount}칸 확장 (-500P)`);
   showToast(`➕ 부화 슬롯 #${state.slotCount} 개방 완료 (-500P)`);
   renderAll();
@@ -2917,12 +3722,12 @@ window.fastHatch = slotIdx => {
   state.vipPoints -= 50;
   s.remainSec = 0;
   s.done = true;
-  playSfx("coin");
+  playSfx("paid");
   logApi("POST /api/v1/vip/farm/hatch/instant", `슬롯 #${slotIdx+1} 즉시 부화 (-50P)`);
-  claimHatchedEgg(slotIdx);
+  claimHatchedEgg(slotIdx, { isPaid: true });
 };
 
-window.claimHatchedEgg = slotIdx => {
+window.claimHatchedEgg = (slotIdx, opts = {}) => {
   const s = state.hatchSlots[slotIdx];
   if (!s || !s.done) return;
   const tpl = MASTER_ROOSTERS_30[Math.floor(Math.random() * MASTER_ROOSTERS_30.length)];
@@ -2931,10 +3736,12 @@ window.claimHatchedEgg = slotIdx => {
   state.roosters.unshift(newborn);
   state.selectedUid = newborn.uid;
   state.hatchSlots[slotIdx] = null;
-  playSfx("fanfare");
-  spawnBubble(`🐣 ${newborn.koName} 탄생! (POT ${pot}) · 목장 합류`);
+  playSfx(opts.isPaid ? "legendary" : "hatchDone");
+  spawnBubble(`🐣 ${newborn.koName} 탄생! (POT ${pot})`);
   Stage3D.syncScene();
-  if (state.activeTab !== "tab-hatch" && state.activeTab !== "tab-gacha") {
+  if (state.activeTab === "tab-hatch") {
+    Stage3D.showHatchReveal(newborn, slotIdx, { isPaid: !!opts.isPaid, eggName: s.egg.name });
+  } else if (state.activeTab !== "tab-gacha") {
     Stage3D.playRoosterAnim(newborn.uid, "Race_Fly", 2200);
   }
   logApi("POST /api/v1/vip/farm/hatch/claim", `${newborn.koName} [${newborn.gender}] 부화 (POT ${pot}, ${s.egg.code})`);
@@ -2969,11 +3776,14 @@ function finishMinigame() {
   document.getElementById("hatch-mg-card").style.display = "none";
   const pct = mg.taps >= 25 ? 20 : mg.taps >= 16 ? 15 : mg.taps >= 8 ? 10 : 5;
   const s = state.hatchSlots[mg.slotIdx];
+  let becameDone = false;
   if (s && !s.done) {
     s.remainSec = Math.max(0, Math.floor(s.remainSec * (1 - pct / 100)));
-    if (s.remainSec === 0) s.done = true;
+    if (s.remainSec === 0) { s.done = true; becameDone = true; }
   }
-  playSfx("fanfare");
+  playSfx(becameDone ? "hatchDone" : "fanfare");
+  if (becameDone) Stage3D.triggerHatchReadyFx(mg.slotIdx);
+  else Stage3D.triggerMinigameFinishFx(mg.slotIdx, pct);
   logApi("POST /api/v1/vip/farm/hatch/minigame", `터치 ${mg.taps}회 ➔ 무료 부화시간 -${pct}% 단축`);
   showToast(`✋ 알 깨기 완료! ${mg.taps}회 터치로 부화 시간 -${pct}% 단축 (0P)`);
   renderAll();
@@ -2992,8 +3802,13 @@ window.startTraining = (trId, isPaid) => {
     if (state.vipPoints < tr.vipP) { playSfx("warn"); return showToast(`❌ 급속 훈련에 ${tr.vipP}P가 필요합니다.`); }
     state.vipPoints -= tr.vipP;
     applyTrainingReward(r, tr, true, 0);
-    playSfx("coin");
-    Stage3D.playRoosterAnim(r.uid, "Run_Overtake", 1800);
+    playSfx("paid");
+    Stage3D.trainDemo = { uid: r.uid, trId, isPaid: true, until: performance.now() + 5000 };
+    Stage3D.syncTrainingProp();
+    Stage3D.spawnLightPillar3D({ x: 0, y: 0, z: 0 }, { color: 0xffd269, radius: 0.9, height: 4.2, duration: 0.95 });
+    Stage3D.spawnShockwave3D({ x: 0, y: 0.08, z: 0 }, { color: 0xffca3a, maxScale: 3.0, duration: 0.8 });
+    Stage3D.spawnBurst3D({ x: 0, y: 0.65, z: 0 }, { color: 0xffca3a, accent: 0xb8e932, count: 28, speed: 2.8 });
+    triggerStageFx("gold", `⚡ ${tr.name} 급속 특훈 완료! (-${tr.vipP}P)`);
     renderAll();
     return;
   }
@@ -3001,11 +3816,15 @@ window.startTraining = (trId, isPaid) => {
   r.status = "TRAINING";
   r.trainJob = { trId, remainSec: tr.sec };
   state.cheer = { active: true, pos: 15, dir: 1, uid: r.uid, trId };
+  Stage3D.trainDemo = null;
   playSfx("click");
   Stage3D.syncScene();
-  Stage3D.playRoosterAnim(r.uid, "Run", 3000);
+  const actor = Stage3D.roosterActors.get(r.uid);
+  if (actor) actor.ai.overrideUntil = 0;
+  Stage3D.syncTrainingProp();
+  triggerStageFx("lime", `🏋️ ${tr.name} 훈련 중!`);
   logApi("POST /api/v1/vip/farm/train", `${r.koName} ${tr.name} 개시 (VIP 일반 훈련 0P)`);
-  showToast(`🏋️ ${tr.name} 개시 (VIP 무료 0P) · 리듬 응원 게이지를 노려보세요!`);
+  showToast(`🏋️ ${tr.name} 개시 (VIP 무료 0P) · 전용 훈련 모션 & 리듬 응원!`);
   renderAll();
 };
 
@@ -3019,6 +3838,9 @@ window.hitTrainCheer = () => {
     if (r.trainJob) r.trainJob.remainSec = Math.floor(r.trainJob.remainSec * 0.5);
     applyTrainingReward(r, tr, false, hit ? 2 : 0);
     playSfx(hit ? "fanfare" : "click");
+    Stage3D.spawnShockwave3D({ x: 0, y: 0.08, z: 0 }, { color: 0xb8e932, maxScale: 2.5, duration: 0.65 });
+    Stage3D.spawnBurst3D({ x: 0, y: 0.6, z: 0 }, { color: 0xb8e932, accent: 0xffe27a, count: 20, speed: 2.4 });
+    Stage3D.syncTrainingProp();
   }
   renderAll();
 };
@@ -3046,6 +3868,8 @@ function applyTrainingReward(r, tr, isPaid, cheerBonus) {
   r.fatigue = Math.min(100, r.fatigue + 12);
   r.status = "IDLE";
   r.trainJob = null;
+  if (state.cheer.uid === r.uid) state.cheer.active = false;
+  Stage3D.syncTrainingProp();
   spawnBubble(`🏋️ ${gains.join(", ")}`);
   logApi("TRAIN COMPLETE", `${r.koName} ${tr.name} (${isPaid ? `급속 -${tr.vipP}P` : "일반 0P"}) ➔ ${gains.join(", ")}`);
   showToast(`✅ ${r.koName} 훈련 완료! ${gains.join(", ")}`);
@@ -3662,20 +4486,31 @@ function renderTrain() {
   document.getElementById("train-cheer-card").style.display = state.cheer.active ? "flex" : "none";
   document.querySelectorAll("[data-train]").forEach(b => b.classList.toggle("active", b.dataset.train === state.trainFilter));
 
+  const activeInfo = Stage3D.getActiveTrainingForSelected();
+  const activeTrId = activeInfo?.trId || null;
+  if (state.activeTab === "tab-train") {
+    const activeTrObj = activeTrId ? TRAINING_LIST.find(x => x.id === activeTrId) : null;
+    document.getElementById("stage-pill").textContent = activeTrObj ? `🏋️ ${activeTrObj.name} 진행 중` : "🏋️ 훈련";
+  }
+
   const filtered = state.trainFilter === "ALL" ? TRAINING_LIST : TRAINING_LIST.filter(tr => tr.mode === state.trainFilter);
-  document.getElementById("training-grid").innerHTML = filtered.map(tr => `
-    <div class="action-row" style="padding:10px 12px;">
+  document.getElementById("training-grid").innerHTML = filtered.map(tr => {
+    const isRunning = activeTrId === tr.id;
+    return `
+    <div class="action-row" style="padding:10px 12px;${isRunning ? 'border-color:var(--lime);background:rgba(184,233,50,0.08);' : ''}">
       <div style="min-width:0;">
-        <div style="display:flex;align-items:center;gap:6px;">
+        <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
           <strong style="color:#fff;font-size:0.9rem;">${tr.name}</strong>
           <span class="badge badge-lime">${tr.target}</span>
+          ${isRunning ? '<span class="badge badge-gold">🔥 모션 진행 중</span>' : ''}
         </div>
       </div>
       <div style="display:flex;gap:6px;flex-shrink:0;">
         <button class="btn btn-sm btn-lime" onclick="startTraining('${tr.id}', false)">무료</button>
         <button class="btn btn-sm btn-gold" onclick="startTraining('${tr.id}', true)">⚡ ${tr.vipP}P</button>
       </div>
-    </div>`).join("");
+    </div>`;
+  }).join("");
 }
 
 function renderBreeding() {
@@ -3750,23 +4585,40 @@ function renderAll() {
   renderCare();
 }
 
-// Simulation tick (hatch countdown + cheer needle + rest recovery)
+// Simulation tick (hatch countdown + training countdown + cheer needle + rest recovery)
 setInterval(() => {
   const dt = state.speed >= 9999 ? 99999 : state.speed;
   let dirty = false;
   state.hatchSlots.forEach((s, i) => {
     if (i < state.slotCount && s && !s.done && s.remainSec > 0) {
       s.remainSec = Math.max(0, s.remainSec - Math.max(1, Math.round(dt / 4)));
-      if (s.remainSec === 0) s.done = true;
+      if (s.remainSec === 0) {
+        s.done = true;
+        playSfx("hatchDone");
+        Stage3D.triggerHatchReadyFx(i);
+      }
       dirty = true;
     }
   });
   state.roosters.forEach(r => {
+    if (r.status === "TRAINING" && r.trainJob) {
+      r.trainJob.remainSec = Math.max(0, r.trainJob.remainSec - Math.max(1, Math.round(dt / 4)));
+      if (r.trainJob.remainSec === 0) {
+        const tr = TRAINING_LIST.find(t => t.id === r.trainJob.trId);
+        if (tr) applyTrainingReward(r, tr, false, 0);
+      }
+      dirty = true;
+    }
     if (r.resting && r.fatigue > 0) {
       r.fatigue = Math.max(0, r.fatigue - (dt >= 9999 ? 100 : 1));
       dirty = true;
     }
   });
+  if (Stage3D.trainDemo && Stage3D.trainDemo.until <= performance.now()) {
+    Stage3D.trainDemo = null;
+    Stage3D.syncTrainingProp();
+    dirty = true;
+  }
   if (state.minigame.active) {
     const left = state.minigame.endAt - Date.now();
     if (left <= 0) finishMinigame();
@@ -3797,6 +4649,10 @@ window.__stage3dDebug = () => ({
   gachaVaultPresent: !!Stage3D.propsGroup.getObjectByName("gachaVault"),
   hatchChamberPresent: !!Stage3D.propsGroup.getObjectByName("hatchChamber"),
   hatchBayCount: Stage3D.hatchBays.length,
+  hatchRevealUid: Stage3D.hatchReveal?.uid || null,
+  activeTrainId: Stage3D.getActiveTrainingForSelected()?.trId || null,
+  trainPropPresent: !!Stage3D.trainPropGroup,
+  vfxParticleCount: Stage3D.vfxParticles.length,
   roosterCount: Stage3D.roosterActors.size,
   roosters: Array.from(Stage3D.roosterActors.entries()).map(([uid, a]) => ({
     uid,
