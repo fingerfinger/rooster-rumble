@@ -152,7 +152,7 @@ body::before {
 
 /* LEFT: LIVE 3D PADDOCK STAGE */
 .stage-card {
-  position: relative; display: flex; flex-direction: column;
+  position: relative; display: flex; flex-direction: column; min-width: 0;
   background: #141712; border: 1px solid var(--border-strong);
   border-radius: 10px; overflow: hidden;
   box-shadow: 0 18px 40px rgba(0,0,0,0.55);
@@ -298,13 +298,13 @@ body::before {
 
 /* ==================== RIGHT: FOCUSED ACTION CONSOLE ==================== */
 .panel-scroll {
-  min-height: 0; overflow-y: auto; padding-right: 4px;
+  min-height: 0; min-width: 0; overflow-y: auto; padding-right: 4px;
   display: flex; flex-direction: column; gap: 10px;
 }
 .panel-scroll::-webkit-scrollbar { width: 5px; }
 .panel-scroll::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 99px; }
 
-.tab-view { display: none; flex-direction: column; gap: 10px; }
+.tab-view { display: none; flex-direction: column; gap: 10px; min-width: 0; }
 .tab-view.active { display: flex; }
 
 .panel-head {
@@ -964,7 +964,14 @@ function resolveAssetBase() {
   if (path.includes("/farm/demo/")) return "../../race/demo/derby-race-demos/assets/";
   return "derby-race-demos/assets/";
 }
-const ASSET_BASE = resolveAssetBase();
+let RESOLVED_ASSET_BASE = resolveAssetBase();
+const ASSET_BASE_CANDIDATES = Array.from(new Set([
+  RESOLVED_ASSET_BASE,
+  "../../race/demo/derby-race-demos/assets/",
+  "../../derby-race-demos/assets/",
+  "derby-race-demos/assets/",
+  "./derby-race-demos/assets/"
+]));
 
 // ==================== STATE ====================
 let uidSeq = 100;
@@ -1179,9 +1186,11 @@ const Stage3D = {
       const gl = testCanvas.getContext("webgl2") || testCanvas.getContext("webgl");
       if (!gl) throw new Error("WebGL context unavailable");
 
+      const initW = Math.max(1, mount.clientWidth);
+      const initH = Math.max(1, mount.clientHeight);
       this.renderer = new THREE.WebGLRenderer({ antialias: true, alpha: false, powerPreference: "high-performance" });
       this.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-      this.renderer.setSize(mount.clientWidth, mount.clientHeight);
+      this.renderer.setSize(initW, initH);
       this.renderer.outputColorSpace = THREE.SRGBColorSpace;
       this.renderer.shadowMap.enabled = true;
       this.renderer.shadowMap.type = THREE.PCFSoftShadowMap;
@@ -1191,13 +1200,12 @@ const Stage3D = {
       this.scene.background = new THREE.Color(0x131611);
       this.scene.fog = new THREE.FogExp2(0x131611, 0.032);
 
-      this.camera = new THREE.PerspectiveCamera(42, mount.clientWidth / mount.clientHeight, 0.1, 160);
+      this.camera = new THREE.PerspectiveCamera(42, initW / initH, 0.1, 160);
       this.controls = new OrbitControls(this.camera, this.renderer.domElement);
       this.controls.enableDamping = true;
       this.controls.maxPolarAngle = Math.PI * 0.46;
       this.controls.minDistance = 2.4;
       this.controls.maxDistance = 14;
-      this.setCamera("paddock");
 
       // Warm VIP Paddock Lighting
       this.lights.hemi = new THREE.HemisphereLight(0xffeed6, 0x26291e, 1.15);
@@ -1241,8 +1249,16 @@ const Stage3D = {
       this.scene.add(this.revealGroup);
       this.supported = true;
 
-      // Resize & click listeners
+      // Initialize camera & zone props before waiting for GLB fetch
+      this.buildPropsForTab(state.activeTab);
+      this.setCamera("paddock");
+
+      // Resize, ResizeObserver & click listeners
       window.addEventListener("resize", () => this.onResize());
+      if (typeof ResizeObserver !== "undefined") {
+        const ro = new ResizeObserver(() => this.onResize());
+        ro.observe(mount);
+      }
       this.renderer.domElement.addEventListener("pointerdown", e => this.onPointerDown(e));
 
       this.animate();
@@ -1259,13 +1275,20 @@ const Stage3D = {
   async loadSharedAssets() {
     const loader = new GLTFLoader();
     const loadOne = (url) => new Promise((res, rej) => loader.load(url, res, undefined, rej));
+    let ck = null;
+    for (const base of ASSET_BASE_CANDIDATES) {
+      try {
+        ck = await loadOne(base + ENV_ASSETS.chickenGlb);
+        RESOLVED_ASSET_BASE = base;
+        break;
+      } catch (_) {}
+    }
+    this.glbs.chicken = ck;
     try {
-      const [ck, hay, sky] = await Promise.all([
-        loadOne(ASSET_BASE + ENV_ASSETS.chickenGlb),
-        loadOne(ASSET_BASE + ENV_ASSETS.hayGlb).catch(() => null),
-        loadOne(ASSET_BASE + ENV_ASSETS.skyGlb).catch(() => null),
+      const [hay, sky] = await Promise.all([
+        loadOne(RESOLVED_ASSET_BASE + ENV_ASSETS.hayGlb).catch(() => null),
+        loadOne(RESOLVED_ASSET_BASE + ENV_ASSETS.skyGlb).catch(() => null),
       ]);
-      this.glbs.chicken = ck;
       this.glbs.hay = hay;
       this.glbs.sky = sky;
       if (sky) {
@@ -1274,35 +1297,98 @@ const Stage3D = {
         this.skyObj = skyObj;
         this.scene.add(skyObj);
       }
-      logApi("3D ASSETS READY", `${ENV_ASSETS.chickenGlb} (${ck.animations.length} anims) + env GLBs loaded`);
+      if (ck) {
+        logApi("3D ASSETS READY", `${ENV_ASSETS.chickenGlb} (${ck.animations.length} anims) · base=${RESOLVED_ASSET_BASE}`);
+      } else {
+        logApi("3D PROCEDURAL MODE", "GLB 외부 로드 제한 환경 — 3D 프로시저럴 닭 모델 활성화");
+      }
     } catch (err) {
-      console.warn("GLB Load warning:", err);
-      document.getElementById("fallback-stage").classList.add("active");
-      this.renderFallbackStage();
+      console.warn("Env GLB Load warning:", err);
     }
   },
 
-  getPbrMaterial(roosterId) {
+  createProceduralRooster(r) {
+    const g = new THREE.Group();
+    const bodyMat = new THREE.MeshStandardMaterial({ color: r.colorBase || "#e05328", roughness: 0.65 });
+    const subMat = new THREE.MeshStandardMaterial({ color: r.colorSub || "#f2be42", roughness: 0.6 });
+    const combMat = new THREE.MeshStandardMaterial({ color: "#d9383a", roughness: 0.45 });
+    const beakMat = new THREE.MeshStandardMaterial({ color: "#f2be42", roughness: 0.4 });
+
+    const body = new THREE.Mesh(new THREE.SphereGeometry(0.24, 16, 14), bodyMat);
+    body.scale.set(0.88, 0.92, 1.24);
+    body.position.set(0, 0.36, 0);
+    body.castShadow = true;
+    g.add(body);
+
+    const chest = new THREE.Mesh(new THREE.SphereGeometry(0.16, 14, 12), subMat);
+    chest.position.set(0, 0.44, 0.16);
+    chest.castShadow = true;
+    g.add(chest);
+
+    const head = new THREE.Mesh(new THREE.SphereGeometry(0.13, 14, 12), bodyMat);
+    head.position.set(0, 0.60, 0.22);
+    head.castShadow = true;
+    g.add(head);
+
+    const comb = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.12, 0.15), combMat);
+    comb.position.set(0, 0.74, 0.22);
+    g.add(comb);
+
+    const wattle = new THREE.Mesh(new THREE.SphereGeometry(0.045, 8, 8), combMat);
+    wattle.position.set(0, 0.51, 0.29);
+    g.add(wattle);
+
+    const beak = new THREE.Mesh(new THREE.ConeGeometry(0.045, 0.12, 8), beakMat);
+    beak.rotation.x = Math.PI * 0.5;
+    beak.position.set(0, 0.59, 0.37);
+    g.add(beak);
+
+    const tail = new THREE.Mesh(new THREE.ConeGeometry(0.13, 0.36, 10), subMat);
+    tail.rotation.x = -0.65;
+    tail.position.set(0, 0.52, -0.32);
+    tail.castShadow = true;
+    g.add(tail);
+
+    [-0.08, 0.08].forEach(lx => {
+      const leg = new THREE.Mesh(new THREE.CylinderGeometry(0.02, 0.022, 0.22, 6), beakMat);
+      leg.position.set(lx, 0.11, 0);
+      g.add(leg);
+    });
+    return g;
+  },
+
+  getPbrMaterial(roosterId, fallbackHex = "#e05328") {
     const manifest = PBR_MANIFEST[roosterId] || PBR_MANIFEST["blazing-wing"];
     if (this.texCache.has(roosterId)) return this.texCache.get(roosterId);
 
-    const loadTex = (file, isSrgb) => {
-      const t = this.texLoader.load(ASSET_BASE + file);
-      t.flipY = false;
-      t.colorSpace = isSrgb ? THREE.SRGBColorSpace : THREE.NoColorSpace;
-      t.wrapS = t.wrapT = THREE.RepeatWrapping;
-      return t;
-    };
-    const mrTex = loadTex(manifest.mr, false);
     const mat = new THREE.MeshStandardMaterial({
       name: roosterId,
-      map: loadTex(manifest.bc, true),
-      normalMap: loadTex(manifest.nm, false),
-      roughnessMap: mrTex,
-      metalnessMap: mrTex,
+      color: 0xffffff,
       roughness: 0.72,
       metalness: 0.12
     });
+    const loadTex = (file, isSrgb, onFail) => {
+      return this.texLoader.load(
+        RESOLVED_ASSET_BASE + file,
+        t => {
+          t.flipY = false;
+          t.colorSpace = isSrgb ? THREE.SRGBColorSpace : THREE.NoColorSpace;
+          t.wrapS = t.wrapT = THREE.RepeatWrapping;
+          mat.needsUpdate = true;
+        },
+        undefined,
+        () => { if (onFail) onFail(); }
+      );
+    };
+    mat.map = loadTex(manifest.bc, true, () => {
+      mat.map = null;
+      mat.color.set(fallbackHex || "#e05328");
+      mat.needsUpdate = true;
+    });
+    mat.normalMap = loadTex(manifest.nm, false, () => { mat.normalMap = null; });
+    const mrTex = loadTex(manifest.mr, false, () => { mat.roughnessMap = null; mat.metalnessMap = null; });
+    mat.roughnessMap = mrTex;
+    mat.metalnessMap = mrTex;
     this.texCache.set(roosterId, mat);
     return mat;
   },
@@ -2023,8 +2109,8 @@ const Stage3D = {
       );
     }
 
-    // 2. 중앙 쇼케이스 포디움 + 부화된 실제 3D 닭 캐릭터 (1마리)
-    if (this.supported && this.glbs.chicken) {
+    // 2. 중앙 쇼케이스 포디움 + 부화된 실제 3D 닭 캐릭터 (1마리, GLB 미로드 시 프로시저럴 3D 폴백)
+    if (this.supported) {
       const podMat = new THREE.MeshStandardMaterial({ color: 0x1b212c, roughness: 0.38, metalness: 0.45 });
       const pod = new THREE.Mesh(new THREE.CylinderGeometry(0.88, 1.02, 0.14, 32), podMat);
       pod.position.set(0, 0.10, 0.28);
@@ -2047,29 +2133,38 @@ const Stage3D = {
       spot.position.set(0, 2.5, 1.2);
       this.revealGroup.add(spot);
 
-      const clone = SkeletonUtils.clone(this.glbs.chicken.scene);
-      const pbrMat = this.getPbrMaterial(rooster.masterId);
-      clone.traverse(obj => {
-        if (obj.isMesh) {
-          obj.material = pbrMat;
-          obj.castShadow = true;
-          obj.receiveShadow = true;
-        }
-      });
+      let modelNode = null;
+      let mixer = null;
+      const actions = {};
+      if (this.glbs.chicken) {
+        const clone = SkeletonUtils.clone(this.glbs.chicken.scene);
+        const pbrMat = this.getPbrMaterial(rooster.masterId, rooster.colorBase);
+        clone.traverse(obj => {
+          if (obj.isMesh) {
+            obj.material = pbrMat;
+            obj.castShadow = true;
+            obj.receiveShadow = true;
+            obj.frustumCulled = false;
+          }
+        });
+        mixer = new THREE.AnimationMixer(clone);
+        this.glbs.chicken.animations.forEach(clip => {
+          actions[clip.name] = mixer.clipAction(clip);
+        });
+        modelNode = clone;
+      } else {
+        modelNode = this.createProceduralRooster(rooster);
+      }
+
       const grp = new THREE.Group();
-      grp.add(clone);
+      grp.add(modelNode);
       grp.position.set(0, 0.17, 0.28);
       grp.rotation.y = 0.12;
       grp.scale.setScalar(0.25);
       this.revealGroup.add(grp);
 
-      const mixer = new THREE.AnimationMixer(clone);
-      const actions = {};
-      this.glbs.chicken.animations.forEach(clip => {
-        actions[clip.name] = mixer.clipAction(clip);
-      });
       const actorProxy = { group: grp, mixer, actions, active: null, activeClip: "" };
-      this.switchActorAnim(actorProxy, "Race_Fly", 1.15, 0.12);
+      if (mixer) this.switchActorAnim(actorProxy, "Race_Fly", 1.15, 0.12);
 
       this.hatchReveal = {
         uid: rooster.uid,
@@ -2083,6 +2178,7 @@ const Stage3D = {
         phase: 0
       };
       this.setCamera(this.camPreset);
+      this.renderer?.render(this.scene, this.camera);
     }
 
     // 3. 부화 결과 오버레이 카드 표시
@@ -3098,26 +3194,41 @@ const Stage3D = {
     if (tab === "tab-gacha" || tab === "tab-hatch") {
       this.setCamera(this.camPreset);
       this.renderFallbackStage();
+      this.renderer?.render(this.scene, this.camera);
       return;
     }
-    if (!this.glbs.chicken) return;
 
     const visibleList = state.roosters.slice(0, 6);
 
     visibleList.forEach((r, idx) => {
-      const clone = SkeletonUtils.clone(this.glbs.chicken.scene);
-      const pbrMat = this.getPbrMaterial(r.masterId);
-      clone.traverse(obj => {
-        if (obj.isMesh) {
-          obj.material = pbrMat;
-          obj.castShadow = true;
-          obj.receiveShadow = true;
-          obj.userData.roosterUid = r.uid;
-        }
-      });
+      let modelNode = null;
+      let mixer = null;
+      const actions = {};
+
+      if (this.glbs.chicken) {
+        const clone = SkeletonUtils.clone(this.glbs.chicken.scene);
+        const pbrMat = this.getPbrMaterial(r.masterId, r.colorBase);
+        clone.traverse(obj => {
+          if (obj.isMesh) {
+            obj.material = pbrMat;
+            obj.castShadow = true;
+            obj.receiveShadow = true;
+            obj.frustumCulled = false;
+            obj.userData.roosterUid = r.uid;
+          }
+        });
+        mixer = new THREE.AnimationMixer(clone);
+        this.glbs.chicken.animations.forEach(clip => {
+          actions[clip.name] = mixer.clipAction(clip);
+        });
+        modelNode = clone;
+      } else {
+        modelNode = this.createProceduralRooster(r);
+        modelNode.traverse(obj => { if (obj.isMesh) obj.userData.roosterUid = r.uid; });
+      }
 
       const grp = new THREE.Group();
-      grp.add(clone);
+      grp.add(modelNode);
       grp.userData.roosterUid = r.uid;
 
       // Selection halo ring beneath active rooster
@@ -3226,12 +3337,6 @@ const Stage3D = {
 
       this.scene.add(grp);
 
-      const mixer = new THREE.AnimationMixer(clone);
-      const actions = {};
-      this.glbs.chicken.animations.forEach(clip => {
-        actions[clip.name] = mixer.clipAction(clip);
-      });
-
       const actor = {
         group: grp,
         mixer,
@@ -3260,6 +3365,7 @@ const Stage3D = {
 
     this.setCamera(this.camPreset);
     this.renderFallbackStage();
+    this.renderer?.render(this.scene, this.camera);
   },
 
   playRoosterAnim(uid, clipName, durationMs = 1800) {
@@ -3411,7 +3517,7 @@ const Stage3D = {
       if (this.hatchReveal) {
         const rev = this.hatchReveal;
         rev.elapsed += dt;
-        rev.mixer.update(dt);
+        rev.mixer?.update(dt);
         if (rev.elapsed < 0.48) {
           const k = rev.elapsed / 0.48;
           const s = 0.25 + (1.36 - 0.25) * (1 - Math.pow(1 - k, 3));
@@ -3419,13 +3525,13 @@ const Stage3D = {
         } else {
           rev.group.scale.setScalar(1.36);
         }
-        if (rev.phase === 0 && rev.elapsed >= 1.6) {
+        if (rev.mixer && rev.phase === 0 && rev.elapsed >= 1.6) {
           rev.phase = 1;
           this.switchActorAnim(rev.actorProxy, "Sprint_Flap", 1.05, 0.25);
-        } else if (rev.phase === 1 && rev.elapsed >= 3.0) {
+        } else if (rev.mixer && rev.phase === 1 && rev.elapsed >= 3.0) {
           rev.phase = 2;
           this.switchActorAnim(rev.actorProxy, "Idle_Shake", 0.95, 0.32);
-        } else if (rev.phase === 2 && rev.elapsed >= 5.2) {
+        } else if (rev.mixer && rev.phase === 2 && rev.elapsed >= 5.2) {
           rev.phase = 3;
           this.switchActorAnim(rev.actorProxy, "Idle_LookAround", 0.9, 0.35);
         }
@@ -3436,7 +3542,7 @@ const Stage3D = {
       }
     } else {
       this.updateRoosters(dt);
-      for (const a of this.roosterActors.values()) a.mixer.update(dt);
+      for (const a of this.roosterActors.values()) a.mixer?.update(dt);
       const steam = this.propsGroup.getObjectByName("steamPuffs");
       if (steam) {
         for (const puff of steam.children) {
