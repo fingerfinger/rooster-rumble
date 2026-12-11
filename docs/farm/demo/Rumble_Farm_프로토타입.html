@@ -619,7 +619,7 @@ select.vip-select, input.vip-input {
             <span class="badge badge-lime" id="stage-sel-cond">Good</span>
             <button class="icon-step-btn" onclick="cycleSelectedRooster(1)" aria-label="다음 선수">›</button>
           </div>
-          <div class="action-dock">
+          <div class="action-dock" id="stage-ranch-actions">
             <button class="btn btn-sm btn-lime" onclick="petSelectedRooster()">🖐️ 쓰다듬기</button>
             <button class="btn btn-sm" onclick="giveFreeFeedSelected()">🌾 사료</button>
             <button class="btn btn-sm btn-ghost" onclick="openSelectedDetail()">📊 상세</button>
@@ -806,9 +806,10 @@ select.vip-select, input.vip-input {
         <div class="action-row" style="flex-direction:column;align-items:stretch;gap:10px;">
           <div style="font-weight:800;font-size:0.9rem;color:#fff;" id="breed-preview-title">교배 유전 예측</div>
           <div style="display:flex;gap:8px;">
-            <button class="btn btn-gold" style="flex:1;" onclick="executeBreeding()">💕 교배 시작 (300P)</button>
+            <button class="btn btn-gold" id="btn-breed-execute" style="flex:1;" onclick="executeBreeding()">💕 교배 시작 (300P)</button>
             <button class="btn btn-rust" id="btn-breed-cd-skip" style="display:none;" onclick="skipBreedingCooldown()">⚡ 쿨다운 해제 (100P)</button>
           </div>
+          <div id="breed-chick-notice" style="display:none;align-items:center;justify-content:space-between;gap:8px;padding:8px 10px;border-radius:6px;background:rgba(242,190,66,0.1);border:1px solid rgba(242,190,66,0.4);font-size:0.76rem;color:#f3d98b;"></div>
         </div>
       </div>
 
@@ -825,6 +826,8 @@ select.vip-select, input.vip-input {
           <button class="seg-btn active" data-care="recover" onclick="setCareSubTab('recover')">회복 케어</button>
           <button class="seg-btn" data-care="match" onclick="setCareSubTab('match')">경기 출전</button>
         </div>
+
+        <div class="action-row" id="care-chick-banner" style="display:none;border-color:var(--gold);background:rgba(242,190,66,0.10);"></div>
 
         <div id="care-pane-recover" style="display:flex;flex-direction:column;gap:8px;">
           <div class="ticket-card">
@@ -850,7 +853,7 @@ select.vip-select, input.vip-input {
               <div style="font-weight:800;font-size:0.88rem;color:var(--gold);">♨️ 온천 스파</div>
               <div style="font-size:0.74rem;color:var(--text-sub);">피로 0 · 부상 완치 · 컨디션 100</div>
             </div>
-            <button class="btn btn-sm btn-gold" onclick="useSpaSelected()">이용 (100P)</button>
+            <button class="btn btn-sm btn-gold" id="btn-use-spa" onclick="useSpaSelected()">이용 (100P)</button>
           </div>
         </div>
 
@@ -860,14 +863,14 @@ select.vip-select, input.vip-input {
               <div style="font-weight:800;font-size:0.9rem;color:var(--lime);">🏁 Derby Race 출전</div>
               <div style="font-size:0.74rem;color:var(--text-sub);">수익 +150~400 Cashable · 피로 +25</div>
             </div>
-            <button class="btn btn-sm btn-lime" onclick="dispatchMatch('derby')">출전</button>
+            <button class="btn btn-sm btn-lime" id="btn-dispatch-derby" onclick="dispatchMatch('derby')">출전</button>
           </div>
           <div class="action-row">
             <div>
               <div style="font-weight:800;font-size:0.9rem;color:#ff8661;">🥊 Rumble Pit 출전</div>
               <div style="font-size:0.74rem;color:var(--text-sub);">수익 +200~500 Cashable · 피로 +25</div>
             </div>
-            <button class="btn btn-sm btn-rust" onclick="dispatchMatch('pit')">출전</button>
+            <button class="btn btn-sm btn-rust" id="btn-dispatch-pit" onclick="dispatchMatch('pit')">출전</button>
           </div>
         </div>
       </div>
@@ -1034,8 +1037,9 @@ function getCondLabel(cond) {
   if (cond >= 50) return { text:"Normal", cls:"badge-muted", mult:0.9 };
   return { text:"Tired", cls:"badge-rust", mult:0.7 };
 }
-function createRoosterInstance(src, tierCode = "PAID_T1", gender = null, gen = 1) {
+function createRoosterInstance(src, tierCode = "PAID_T1", gender = null, gen = 1, stage = "ADULT") {
   const g = gender || (Math.random() < 0.5 ? "ROOSTER" : "HEN");
+  const isChick = stage === "CHICK";
   const slotCap = tierCode === "PAID_T3" ? 5 : tierCode === "PAID_T2" ? 4 : 3;
   const skills = PIT_SKILLS_9.slice(0, tierCode === "PAID_T3" ? 4 : 2).map(s => s.id);
   if (tierCode === "PAID_T3" && !skills.includes("F33")) skills.push("F33");
@@ -1046,6 +1050,9 @@ function createRoosterInstance(src, tierCode = "PAID_T1", gender = null, gen = 1
     koName: src.koName || src.name,
     gender: g,
     gen,
+    stage: isChick ? "CHICK" : "ADULT",
+    growthExp: isChick ? 0 : 100,
+    _growTick: 0,
     tierCode,
     raceStyle: src.raceStyle,
     fightStyle: src.fightStyle,
@@ -1079,24 +1086,27 @@ function roosterSvgMarkup(r, size = 44) {
   </svg>`;
 }
 
-// SVG Newborn Fluffy Chick Portrait (with cracked Faberge shell beneath)
-function chickSvgMarkup(r, size = 44) {
-  const b = r?.colorBase || "#ffd24d";
-  const s = r?.colorSub || "#fff1a8";
+// SVG Realistic Side-Profile Baby Chick Portrait (optional cracked shell)
+function chickSvgMarkup(r, size = 44, withShell = false) {
+  const s = r?.colorSub || "#eab949";
+  const legY = withShell ? 50 : 56;
+  const shellSvg = withShell
+    ? `<path d="M14 45 L20 50 L25 45 L31 51 L37 45 L43 50 L50 45 L46 57 C38 61 25 61 18 57 Z" fill="#e6be53" stroke="#101210" stroke-width="1.8"/>`
+    : `<path d="M28 44 L27 54 M27 54 L22 56 M27 54 L31 56 M27 54 L24 53 M35 44 L36 54 M36 54 L32 56 M36 54 L41 56" stroke="#d98a2b" stroke-width="2" stroke-linecap="round"/>`;
   return `<svg width="${size}" height="${size}" viewBox="0 0 64 64" fill="none" aria-hidden="true">
-    <circle cx="32" cy="36" r="15" fill="#ffe066" stroke="#101210" stroke-width="2"/>
-    <ellipse cx="32" cy="40" rx="10" ry="8" fill="${s}" opacity="0.55"/>
-    <circle cx="32" cy="22" r="12" fill="#ffe680" stroke="#101210" stroke-width="2"/>
-    <path d="M28 11 C29 6 33 6 34 11 C36 7 39 9 37 13 Z" fill="${b}" stroke="#101210" stroke-width="1.5"/>
-    <ellipse cx="18" cy="35" rx="6" ry="4" transform="rotate(-24 18 35)" fill="${b}" stroke="#101210" stroke-width="1.8"/>
-    <ellipse cx="46" cy="35" rx="6" ry="4" transform="rotate(24 46 35)" fill="${b}" stroke="#101210" stroke-width="1.8"/>
-    <circle cx="27" cy="21" r="2.6" fill="#101210"/>
-    <circle cx="37" cy="21" r="2.6" fill="#101210"/>
-    <circle cx="26.2" cy="20.1" r="0.9" fill="#fff"/>
-    <circle cx="36.2" cy="20.1" r="0.9" fill="#fff"/>
-    <path d="M29 24 L35 24 L32 29 Z" fill="#ff9824" stroke="#101210" stroke-width="1.5"/>
-    <path d="M16 44 L22 49 L27 44 L32 50 L37 44 L42 49 L48 44 L45 56 C38 60 26 60 19 56 Z" fill="#f2be42" stroke="#101210" stroke-width="2"/>
+    ${shellSvg}
+    <path d="M14 33 C12 27 18 23 26 24 C30 16 37 14 43 16 C48 18 50 23 49 28 C48 34 45 43 37 46 C27 48 16 44 13 36 L10 31 Z" fill="#f5d76e" stroke="#101210" stroke-width="1.8" stroke-linejoin="round"/>
+    <ellipse cx="37" cy="36" rx="8" ry="6" fill="#fff2bd" opacity="0.65"/>
+    <path d="M24 31 C28 29 34 31 35 36 C32 40 23 39 20 35 Z" fill="${s}" opacity="0.72" stroke="#101210" stroke-width="1.3"/>
+    <path d="M36 15 Q39 12 42 15" stroke="#df7f73" stroke-width="2.2" stroke-linecap="round"/>
+    <path d="M48 21 L55 23 L48 26 Z" fill="#e59235" stroke="#101210" stroke-width="1.4" stroke-linejoin="round"/>
+    <circle cx="43.5" cy="21" r="2.2" fill="#17110d"/>
+    <circle cx="42.9" cy="20.3" r="0.75" fill="#fff"/>
   </svg>`;
+}
+
+function getRoosterAvatarSvg(r, size = 44) {
+  return r?.stage === "CHICK" ? chickSvgMarkup(r, size, false) : roosterSvgMarkup(r, size);
 }
 
 // ==================== WEBAUDIO FEEDBACK ====================
@@ -1793,77 +1803,146 @@ const Stage3D = {
     if (t3) t3.visible = (key === "PAID_T3");
   },
 
-  // 막 부화한 약병아리(병아리) 3D 캐릭터 + 깨진 파베르제 알껍질
-  createNewbornChickMesh(rooster, tierCode = "PAID_T1") {
+  // 실제 병아리에 가까운 조류 해부학 3D 모델 (선택적 깨진 파베르제 알껍질 포함)
+  createRealisticChick(rooster, opts = {}) {
+    const withShell = !!opts.withShell;
+    const tierCode = opts.tierCode || rooster?.tierCode || "PAID_T1";
     const root = new THREE.Group();
-    const downYellow = new THREE.Color("#ffe06b");
-    const geneticCol = new THREE.Color(rooster?.colorBase || "#ffd24d");
-    const bodyCol = downYellow.clone().lerp(geneticCol, 0.36);
-    const wingCol = downYellow.clone().lerp(new THREE.Color(rooster?.colorSub || "#f5b832"), 0.55);
 
-    const bodyMat = new THREE.MeshStandardMaterial({ color: bodyCol, roughness: 0.72 });
-    const bellyMat = new THREE.MeshStandardMaterial({ color: 0xfff3ba, roughness: 0.78 });
-    const wingMat = new THREE.MeshStandardMaterial({ color: wingCol, roughness: 0.7 });
-    const crestMat = new THREE.MeshStandardMaterial({ color: rooster?.colorBase || "#e05328", roughness: 0.55 });
-    const orangeMat = new THREE.MeshStandardMaterial({ color: 0xff9424, roughness: 0.42 });
-    const eyeMat = new THREE.MeshStandardMaterial({ color: 0x111318, roughness: 0.15 });
+    const downYellow = new THREE.Color("#f5d76e");
+    const geneticCol = new THREE.Color(rooster?.colorBase || "#e8b44c");
+    const bodyCol = downYellow.clone().lerp(geneticCol, 0.18);
+    const backCol = downYellow.clone().lerp(geneticCol, 0.34);
+    const wingCol = downYellow.clone().lerp(new THREE.Color(rooster?.colorSub || "#dfb043"), 0.32);
+
+    const bodyMat = new THREE.MeshStandardMaterial({ color: bodyCol, roughness: 0.88, metalness: 0.0 });
+    const bellyMat = new THREE.MeshStandardMaterial({ color: 0xfff3c4, roughness: 0.90, metalness: 0.0 });
+    const backMat = new THREE.MeshStandardMaterial({ color: backCol, roughness: 0.88, metalness: 0.0 });
+    const wingMat = new THREE.MeshStandardMaterial({ color: wingCol, roughness: 0.86, metalness: 0.0 });
+    const combMat = new THREE.MeshStandardMaterial({ color: 0xe37d72, roughness: 0.62, metalness: 0.0 });
+    const beakMat = new THREE.MeshStandardMaterial({ color: 0xe49236, roughness: 0.48, metalness: 0.04 });
+    const legMat = new THREE.MeshStandardMaterial({ color: 0xdf984e, roughness: 0.54, metalness: 0.0 });
+    const lidMat = new THREE.MeshStandardMaterial({ color: 0x5c4028, roughness: 0.7 });
+    const eyeMat = new THREE.MeshStandardMaterial({ color: 0x160f0b, roughness: 0.10, metalness: 0.1 });
     const gleamMat = new THREE.MeshBasicMaterial({ color: 0xffffff });
 
-    // 깨진 파베르제 하반구 껍질 (병아리 발치 뒤쪽)
-    const shellHalf = new THREE.Mesh(
-      new THREE.SphereGeometry(0.36, 24, 14, 0, Math.PI * 2, Math.PI * 0.46, Math.PI * 0.54),
-      this.getEggPatternMaterial(tierCode)
-    );
-    shellHalf.scale.set(0.95, 1.05, 0.95);
-    shellHalf.position.set(0, 0.25, -0.05);
-    shellHalf.rotation.x = 0.24;
-    shellHalf.castShadow = true;
-    root.add(shellHalf);
+    // 선택: 깨진 파베르제 알껍질 (부화장 리빌 전용)
+    if (withShell) {
+      const shellHalf = new THREE.Mesh(
+        new THREE.SphereGeometry(0.35, 24, 14, 0, Math.PI * 2, Math.PI * 0.46, Math.PI * 0.54),
+        this.getEggPatternMaterial(tierCode)
+      );
+      shellHalf.scale.set(0.94, 1.04, 0.94);
+      shellHalf.position.set(0, 0.22, -0.08);
+      shellHalf.rotation.x = 0.28;
+      shellHalf.castShadow = true;
+      root.add(shellHalf);
 
-    const shellInner = new THREE.Mesh(
-      new THREE.SphereGeometry(0.342, 20, 12, 0, Math.PI * 2, Math.PI * 0.46, Math.PI * 0.54),
-      new THREE.MeshStandardMaterial({ color: 0xf7eed7, roughness: 0.85, side: THREE.BackSide })
-    );
-    shellInner.scale.set(0.95, 1.05, 0.95);
-    shellInner.position.copy(shellHalf.position);
-    shellInner.rotation.copy(shellHalf.rotation);
-    root.add(shellInner);
+      const shellInner = new THREE.Mesh(
+        new THREE.SphereGeometry(0.332, 20, 12, 0, Math.PI * 2, Math.PI * 0.46, Math.PI * 0.54),
+        new THREE.MeshStandardMaterial({ color: 0xf7eed7, roughness: 0.85, side: THREE.BackSide })
+      );
+      shellInner.scale.set(0.94, 1.04, 0.94);
+      shellInner.position.copy(shellHalf.position);
+      shellInner.rotation.copy(shellHalf.rotation);
+      root.add(shellInner);
 
-    // 고정된 작은 주황색 다리 2개
-    [-0.085, 0.085].forEach(lx => {
-      const leg = new THREE.Mesh(new THREE.CylinderGeometry(0.02, 0.022, 0.18, 8), orangeMat);
-      leg.position.set(lx, 0.09, 0.02);
-      const foot = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.02, 0.09), orangeMat);
-      foot.position.set(lx, 0.015, 0.045);
-      root.add(leg, foot);
-    });
+      // 가장자리 깨진 조각 지그재그
+      for (let sIdx = 0; sIdx < 6; sIdx++) {
+        const a = (sIdx / 6) * Math.PI * 2 + 0.3;
+        const shard = new THREE.Mesh(
+          new THREE.ConeGeometry(0.055, 0.11, 3),
+          this.getEggPatternMaterial(tierCode)
+        );
+        shard.position.set(Math.cos(a) * 0.28, 0.25, -0.08 + Math.sin(a) * 0.27);
+        shard.rotation.set(0.28 + Math.sin(a) * 0.25, a, Math.cos(a) * 0.25);
+        root.add(shard);
+      }
+    }
 
-    // 움직이는 몸통 그룹 (발 위)
+    // 조류형 지행성 다리 좌/우 (깃털 허벅지 + 가는 정강이 + 앞3·뒤1 발가락)
+    const buildLeg = side => {
+      const legPivot = new THREE.Group();
+      legPivot.position.set(side * 0.068, 0.16, -0.015);
+
+      const thigh = new THREE.Mesh(new THREE.ConeGeometry(0.050, 0.095, 10), bodyMat);
+      thigh.rotation.x = Math.PI - 0.18;
+      thigh.position.set(0, -0.032, 0.005);
+      legPivot.add(thigh);
+
+      const shin = new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.010, 0.125, 8), legMat);
+      shin.position.set(0, -0.092, 0.012);
+      shin.rotation.x = 0.18;
+      shin.castShadow = true;
+      legPivot.add(shin);
+
+      const ankleY = -0.151;
+      const ankleZ = 0.024;
+      [-0.44, 0, 0.44].forEach(ang => {
+        const toeLen = ang === 0 ? 0.072 : 0.058;
+        const toe = new THREE.Mesh(new THREE.CylinderGeometry(0.0065, 0.0045, toeLen, 6), legMat);
+        toe.rotation.x = Math.PI * 0.5;
+        toe.rotation.z = -ang;
+        toe.position.set(Math.sin(ang) * toeLen * 0.48, ankleY, ankleZ + Math.cos(ang) * toeLen * 0.48);
+        legPivot.add(toe);
+      });
+      const backToe = new THREE.Mesh(new THREE.CylinderGeometry(0.006, 0.004, 0.036, 6), legMat);
+      backToe.rotation.x = Math.PI * 0.5;
+      backToe.position.set(0, ankleY, ankleZ - 0.018);
+      legPivot.add(backToe);
+
+      return legPivot;
+    };
+    const leftLeg = buildLeg(-1);
+    const rightLeg = buildLeg(1);
+    root.add(leftLeg, rightLeg);
+
+    // 움직이는 몸통 그룹
     const bodyGroup = new THREE.Group();
     bodyGroup.position.set(0, 0.16, 0);
 
-    const torso = new THREE.Mesh(new THREE.SphereGeometry(0.24, 18, 16), bodyMat);
-    torso.scale.set(0.96, 0.94, 1.08);
-    torso.position.set(0, 0.18, 0);
+    // 눈물방울형 수평 경사 조류 몸통
+    const torso = new THREE.Mesh(new THREE.SphereGeometry(0.21, 24, 18), bodyMat);
+    torso.scale.set(0.86, 0.84, 1.24);
+    torso.rotation.x = -0.22;
+    torso.position.set(0, 0.135, -0.02);
     torso.castShadow = true;
+    torso.receiveShadow = true;
     bodyGroup.add(torso);
 
-    const belly = new THREE.Mesh(new THREE.SphereGeometry(0.18, 14, 12), bellyMat);
-    belly.position.set(0, 0.16, 0.085);
-    bodyGroup.add(belly);
+    // 크림색 가슴·배 솜털
+    const chest = new THREE.Mesh(new THREE.SphereGeometry(0.16, 18, 14), bellyMat);
+    chest.scale.set(0.88, 0.88, 0.95);
+    chest.position.set(0, 0.115, 0.092);
+    bodyGroup.add(chest);
 
-    const tailTuft = new THREE.Mesh(new THREE.ConeGeometry(0.085, 0.16, 10), wingMat);
-    tailTuft.rotation.x = -0.75;
-    tailTuft.position.set(0, 0.25, -0.23);
-    bodyGroup.add(tailTuft);
+    // 등 유전 컬러 은은한 솜털 패치
+    const backPatch = new THREE.Mesh(new THREE.SphereGeometry(0.165, 16, 12), backMat);
+    backPatch.scale.set(0.78, 0.46, 0.96);
+    backPatch.rotation.x = -0.26;
+    backPatch.position.set(0, 0.21, -0.035);
+    bodyGroup.add(backPatch);
 
-    // 파닥이는 아기 날개 좌/우 피벗
+    // 뒤로 모인 3가닥 꽁지 솜털
+    const tailGroup = new THREE.Group();
+    tailGroup.position.set(0, 0.145, -0.24);
+    [[-0.028, 0.01, -0.22, 0.95], [0, 0.028, 0, 1.15], [0.028, 0.01, 0.22, 0.95]].forEach(([tx, ty, rz, sc]) => {
+      const tuft = new THREE.Mesh(new THREE.ConeGeometry(0.052, 0.14 * sc, 8), wingMat);
+      tuft.rotation.x = -1.24;
+      tuft.rotation.z = rz;
+      tuft.position.set(tx, ty, -0.02);
+      tailGroup.add(tuft);
+    });
+    bodyGroup.add(tailGroup);
+
+    // 몸통에 자연스럽게 밀착된 아기 날개 좌/우 피벗
     const makeWing = side => {
       const pivot = new THREE.Group();
-      pivot.position.set(side * 0.21, 0.22, 0);
-      const wingMesh = new THREE.Mesh(new THREE.SphereGeometry(0.11, 12, 10), wingMat);
-      wingMesh.scale.set(0.55, 0.72, 1.15);
-      wingMesh.position.set(side * 0.04, -0.02, -0.02);
+      pivot.position.set(side * 0.145, 0.155, 0.025);
+      const wingMesh = new THREE.Mesh(new THREE.SphereGeometry(0.105, 16, 12), wingMat);
+      wingMesh.scale.set(0.32, 0.62, 1.38);
+      wingMesh.rotation.set(-0.18, side * -0.14, side * -0.16);
+      wingMesh.position.set(side * 0.022, -0.028, -0.095);
       wingMesh.castShadow = true;
       pivot.add(wingMesh);
       return pivot;
@@ -1872,42 +1951,71 @@ const Stage3D = {
     const rightWing = makeWing(1);
     bodyGroup.add(leftWing, rightWing);
 
-    // 큰 둥근 약병아리 머리 그룹
-    const headGroup = new THREE.Group();
-    headGroup.position.set(0, 0.40, 0.06);
+    // 몸통과 머리를 잇는 짧은 솜털 목
+    const neck = new THREE.Mesh(new THREE.CylinderGeometry(0.086, 0.118, 0.12, 14), bodyMat);
+    neck.rotation.x = 0.34;
+    neck.position.set(0, 0.242, 0.096);
+    bodyGroup.add(neck);
 
-    const head = new THREE.Mesh(new THREE.SphereGeometry(0.19, 18, 16), bodyMat);
+    // 조류형 타원 머리 그룹
+    const headGroup = new THREE.Group();
+    headGroup.position.set(0, 0.295, 0.135);
+
+    const head = new THREE.Mesh(new THREE.SphereGeometry(0.142, 22, 18), bodyMat);
+    head.scale.set(0.92, 0.94, 1.12);
     head.castShadow = true;
     headGroup.add(head);
 
-    // 작은 3알 새싹 볏
-    [[-0.02, 0.19, 0.02, 0.036], [0.0, 0.215, 0.0, 0.044], [0.02, 0.19, -0.02, 0.034]].forEach(([cx, cy, cz, cr]) => {
-      const sprout = new THREE.Mesh(new THREE.SphereGeometry(cr, 10, 8), crestMat);
-      sprout.position.set(cx, cy, cz);
-      headGroup.add(sprout);
-    });
-
-    // 크고 반짝이는 검은 눈 + 흰 캐치라이트
+    // 보송한 양볼 솜털
     [-1, 1].forEach(side => {
-      const eye = new THREE.Mesh(new THREE.SphereGeometry(0.036, 10, 10), eyeMat);
-      eye.position.set(side * 0.095, 0.03, 0.155);
-      const gleam = new THREE.Mesh(new THREE.SphereGeometry(0.012, 6, 6), gleamMat);
-      gleam.position.set(side * 0.088, 0.045, 0.186);
-      headGroup.add(eye, gleam);
+      const cheek = new THREE.Mesh(new THREE.SphereGeometry(0.072, 12, 10), bellyMat);
+      cheek.scale.set(0.85, 0.78, 0.92);
+      cheek.position.set(side * 0.062, -0.028, 0.036);
+      headGroup.add(cheek);
     });
 
-    // 작은 삼각 부리 (상/하 분리 -> 삐약 모션 가능)
-    const beakTop = new THREE.Mesh(new THREE.ConeGeometry(0.042, 0.085, 8), orangeMat);
-    beakTop.rotation.x = Math.PI * 0.5;
-    beakTop.position.set(0, 0.005, 0.205);
-    const beakBot = new THREE.Mesh(new THREE.ConeGeometry(0.032, 0.065, 8), orangeMat);
-    beakBot.rotation.x = Math.PI * 0.52;
-    beakBot.position.set(0, -0.022, 0.195);
-    headGroup.add(beakTop, beakBot);
+    // 낮고 작은 아기 볏 능선 (연분홍)
+    [[0, 0.132, 0.055, 0.017], [0, 0.138, 0.025, 0.021], [0, 0.130, -0.005, 0.016]].forEach(([cx, cy, cz, cr]) => {
+      const bump = new THREE.Mesh(new THREE.SphereGeometry(cr, 10, 8), combMat);
+      bump.scale.set(0.55, 0.75, 1.25);
+      bump.position.set(cx, cy, cz);
+      headGroup.add(bump);
+    });
+
+    // 측면 조류 눈 (눈꺼풀 림 + 짙은 흑갈색 홍채 + 흰 캐치라이트)
+    [-1, 1].forEach(side => {
+      const eyeGroup = new THREE.Group();
+      eyeGroup.position.set(side * 0.106, 0.024, 0.072);
+      eyeGroup.rotation.y = side * 0.62;
+
+      const lid = new THREE.Mesh(new THREE.TorusGeometry(0.0235, 0.0042, 8, 16), lidMat);
+      const eye = new THREE.Mesh(new THREE.SphereGeometry(0.023, 12, 10), eyeMat);
+      eye.scale.set(1.0, 0.94, 0.78);
+      const gleam = new THREE.Mesh(new THREE.SphereGeometry(0.0065, 6, 6), gleamMat);
+      gleam.position.set(side * -0.005, 0.008, 0.016);
+      eyeGroup.add(lid, eye, gleam);
+      headGroup.add(eyeGroup);
+    });
+
+    // 뾰족한 2단 병아리 부리 (상/하 분리 -> 삐약 모션 가능)
+    const beakTop = new THREE.Mesh(new THREE.ConeGeometry(0.028, 0.088, 10), beakMat);
+    beakTop.scale.set(0.92, 1.0, 0.68);
+    beakTop.rotation.x = Math.PI * 0.54;
+    beakTop.position.set(0, 0.002, 0.172);
+    headGroup.add(beakTop);
+
+    const beakBot = new THREE.Group();
+    beakBot.position.set(0, -0.012, 0.132);
+    const beakBotMesh = new THREE.Mesh(new THREE.ConeGeometry(0.021, 0.068, 10), beakMat);
+    beakBotMesh.scale.set(0.86, 1.0, 0.58);
+    beakBotMesh.rotation.x = Math.PI * 0.5;
+    beakBotMesh.position.set(0, 0, 0.032);
+    beakBot.add(beakBotMesh);
+    headGroup.add(beakBot);
 
     bodyGroup.add(headGroup);
     root.add(bodyGroup);
-    return { root, bodyGroup, headGroup, leftWing, rightWing, beakBot };
+    return { root, bodyGroup, headGroup, leftWing, rightWing, beakBot, leftLeg, rightLeg };
   },
 
   computeHatchSig() {
@@ -2516,10 +2624,10 @@ const Stage3D = {
       spot.position.set(0, 2.5, 1.2);
       this.revealGroup.add(spot);
 
-      const chickRig = this.createNewbornChickMesh(rooster, rooster.tierCode);
+      const chickRig = this.createRealisticChick(rooster, { withShell: true, tierCode: rooster.tierCode });
       const grp = chickRig.root;
       grp.position.set(0, 0.17, 0.28);
-      grp.rotation.y = 0.12;
+      grp.rotation.y = 0.24;
       grp.scale.setScalar(0.28);
       this.revealGroup.add(grp);
 
@@ -2537,24 +2645,24 @@ const Stage3D = {
       this.renderer?.render(this.scene, this.camera);
     }
 
-    // 3. 부화 결과 오버레이 카드 표시 (약병아리 전용 안내)
+    // 3. 부화 결과 오버레이 카드 표시 (병아리 전용 안내)
     const card = document.getElementById("stage-reveal-card");
     if (card) {
       const tLabel = rooster.tierCode === "PAID_T3" ? "LEGENDARY" : rooster.tierCode === "PAID_T2" ? "RARE" : "SUPERIOR";
       const tCls = rooster.tierCode === "PAID_T3" ? "badge-gold" : rooster.tierCode === "PAID_T2" ? "badge-blue" : "badge-lime";
       card.innerHTML = `
         <div style="display:flex;align-items:center;gap:10px;min-width:0;">
-          <div class="rooster-avatar" style="width:48px;height:48px;flex-shrink:0;">${chickSvgMarkup(rooster, 42)}</div>
+          <div class="rooster-avatar" style="width:48px;height:48px;flex-shrink:0;">${chickSvgMarkup(rooster, 42, true)}</div>
           <div style="min-width:0;">
             <div style="display:flex;align-items:center;gap:5px;flex-wrap:wrap;">
               <span class="badge ${tCls}">${tLabel}</span>
-              <span class="badge badge-lime">🐣 갓 부화한 병아리</span>
+              <span class="badge badge-lime">🐥 갓 부화한 병아리</span>
               <span class="badge badge-gold">POT ${rooster.POT}</span>
             </div>
             <div style="font-weight:800;font-size:0.94rem;color:#fff;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">
               ${rooster.koName} (${rooster.gender === 'ROOSTER' ? '♂' : '♀'}) · ${rooster.raceStyle}/${rooster.fightStyle}
             </div>
-            <div style="font-size:0.70rem;color:var(--text-sub);">${eggName ? `🥚 ${eggName} · ` : ''}목장 합류 시 성체 출전 가능</div>
+            <div style="font-size:0.70rem;color:var(--text-sub);">${eggName ? `🥚 ${eggName} · ` : ''}목장에서 육성해 성체 성장 시 훈련·교배·케어·출전 해금</div>
           </div>
         </div>
         <div style="display:flex;gap:6px;flex-shrink:0;">
@@ -2562,6 +2670,20 @@ const Stage3D = {
           <button class="btn btn-sm btn-lime" onclick="dismissHatchReveal()">✓ 확인</button>
         </div>`;
       card.style.display = "flex";
+    }
+  },
+
+  triggerGrowToAdultFx(uid) {
+    const actor = this.roosterActors.get(uid);
+    const p = actor ? { x: actor.group.position.x, y: actor.group.position.y + 0.08, z: actor.group.position.z } : { x: 0, y: 0.08, z: 0 };
+    this.spawnLightPillar3D(p, { color: 0xffd269, radius: 0.85, height: 4.6, duration: 1.1 });
+    this.spawnShockwave3D(p, { color: 0xf2be42, maxScale: 3.1, duration: 0.8 });
+    this.spawnShockwave3D(p, { color: 0xb8e932, maxScale: 3.6, duration: 0.95, delay: 0.1 });
+    this.spawnBurst3D({ x: p.x, y: p.y + 0.6, z: p.z }, { color: 0xffd269, accent: 0xb8e932, count: 34, speed: 3.1, scale: 0.072, life: 1.0 });
+    this.addCameraShake(0.06, 0.26);
+    if (typeof triggerStageFx === "function") {
+      const r = state.roosters.find(x => x.uid === uid);
+      triggerStageFx("gold", `🐓 ${r ? r.koName : '선수'} 성체 성장 완료! 훈련·교배·케어·출전 해금`);
     }
   },
 
@@ -3154,7 +3276,9 @@ const Stage3D = {
   },
 
   switchActorAnim(actor, clipName, timeScale = 1.0, fade = 0.38) {
-    if (!actor || !actor.actions) return;
+    if (!actor) return;
+    actor.activeClip = clipName;
+    if (!actor.actions || !actor.mixer) return;
     const next = actor.actions[clipName] || actor.actions["Idle"] || Object.values(actor.actions)[0];
     if (!next) return;
     next.timeScale = timeScale;
@@ -3163,6 +3287,67 @@ const Stage3D = {
       next.reset().fadeIn(fade).play();
       actor.active = next;
       actor.activeClip = next.getClip()?.name || clipName;
+    }
+  },
+
+  updateChickActorAnim(actor, dt, t) {
+    const rig = actor.chickRig;
+    if (!rig) return;
+    const { bodyGroup, headGroup, leftWing, rightWing, beakBot, leftLeg, rightLeg } = rig;
+    const isMoving = actor.ai.speed > 0.01;
+    const clip = actor.activeClip || "Idle";
+
+    if (isMoving) {
+      actor.walkPhase = (actor.walkPhase || 0) + dt * (8.5 + actor.ai.speed * 6.5);
+      const p = actor.walkPhase;
+      const stride = Math.sin(p) * 0.44;
+      leftLeg.rotation.x = stride;
+      rightLeg.rotation.x = -stride;
+      bodyGroup.position.set(0, 0.16 + Math.abs(Math.cos(p)) * 0.018, 0);
+      bodyGroup.rotation.set(0.05, 0, Math.sin(p) * 0.065);
+      headGroup.rotation.set(-0.04 + Math.sin(p * 2) * 0.05, Math.sin(p * 0.5) * 0.08, 0);
+      const flap = clip === "Sprint_Flap" ? Math.sin(t * 16.0) * 0.42 : Math.abs(Math.sin(p)) * 0.14;
+      leftWing.rotation.z = 0.10 + flap;
+      rightWing.rotation.z = -0.10 - flap;
+      beakBot.rotation.x = clip === "Sprint_Flap" ? Math.abs(Math.sin(t * 12.0)) * 0.25 : 0.02;
+      return;
+    }
+
+    // 정지 시 두 발을 자연스럽게 지면에 안착
+    leftLeg.rotation.x *= Math.max(0, 1 - dt * 10);
+    rightLeg.rotation.x *= Math.max(0, 1 - dt * 10);
+
+    if (clip === "Idle_Peck") {
+      const peck = Math.pow(Math.max(0, Math.sin(t * 7.2 + actor.walkPhase)), 2);
+      bodyGroup.position.set(0, 0.16, 0);
+      bodyGroup.rotation.set(peck * 0.26, 0, 0);
+      headGroup.rotation.set(peck * 0.52, Math.sin(t * 2.0) * 0.06, 0);
+      leftWing.rotation.z = 0.08 + peck * 0.12;
+      rightWing.rotation.z = -0.08 - peck * 0.12;
+      beakBot.rotation.x = peck * 0.22;
+    } else if (clip === "Idle_Shake" || actor.ai.overrideUntil > performance.now()) {
+      const shake = Math.sin(t * 22.0) * 0.11;
+      const flap = Math.sin(t * 16.0) * 0.36;
+      bodyGroup.position.set(0, 0.16 + Math.abs(Math.sin(t * 8.0)) * 0.035, 0);
+      bodyGroup.rotation.set(0, 0, shake);
+      headGroup.rotation.set(-0.06, -shake * 0.65, 0);
+      leftWing.rotation.z = 0.22 + flap;
+      rightWing.rotation.z = -0.22 - flap;
+      beakBot.rotation.x = Math.abs(Math.sin(t * 11.0)) * 0.28;
+    } else if (clip === "Idle_LookAround") {
+      bodyGroup.position.set(0, 0.16 + Math.sin(t * 2.8) * 0.008, 0);
+      bodyGroup.rotation.set(0, Math.sin(t * 1.1 + actor.walkPhase) * 0.07, 0);
+      headGroup.rotation.set(Math.sin(t * 1.9) * 0.07, Math.sin(t * 2.1 + actor.walkPhase) * 0.42, Math.sin(t * 1.5) * 0.14);
+      leftWing.rotation.z = 0.05;
+      rightWing.rotation.z = -0.05;
+      beakBot.rotation.x = Math.max(0, Math.sin(t * 3.5)) * 0.08;
+    } else {
+      bodyGroup.position.set(0, 0.16 + Math.sin(t * 3.2 + actor.walkPhase) * 0.007, 0);
+      bodyGroup.rotation.set(0, 0, 0);
+      headGroup.rotation.set(Math.sin(t * 1.8) * 0.04, Math.sin(t * 1.2 + actor.walkPhase) * 0.15, 0);
+      leftWing.rotation.z = 0.04;
+      rightWing.rotation.z = -0.04;
+      beakBot.rotation.x = 0.02;
     }
   },
 
@@ -3623,14 +3808,24 @@ const Stage3D = {
       return;
     }
 
-    const visibleList = state.roosters.slice(0, 6);
+    const baseVisible = state.roosters.slice(0, 6);
+    const selObj = state.roosters.find(x => x.uid === state.selectedUid);
+    const visibleList = (selObj && !baseVisible.some(x => x.uid === selObj.uid))
+      ? [selObj, ...baseVisible.slice(0, 5)]
+      : baseVisible;
 
     visibleList.forEach((r, idx) => {
+      const isChick = r.stage === "CHICK";
       let modelNode = null;
       let mixer = null;
+      let chickRig = null;
       const actions = {};
 
-      if (this.glbs.chicken) {
+      if (isChick) {
+        chickRig = this.createRealisticChick(r, { withShell: false, tierCode: r.tierCode });
+        modelNode = chickRig.root;
+        modelNode.traverse(obj => { if (obj.isMesh) obj.userData.roosterUid = r.uid; });
+      } else if (this.glbs.chicken) {
         const clone = SkeletonUtils.clone(this.glbs.chicken.scene);
         const pbrMat = this.getPbrMaterial(r.masterId, r.colorBase);
         clone.traverse(obj => {
@@ -3656,11 +3851,11 @@ const Stage3D = {
       grp.add(modelNode);
       grp.userData.roosterUid = r.uid;
 
-      // Selection halo ring beneath active rooster
+      // Selection halo ring beneath active rooster / chick
       if (r.uid === state.selectedUid) {
         const halo = new THREE.Mesh(
-          new THREE.RingGeometry(0.45, 0.54, 28),
-          new THREE.MeshBasicMaterial({ color: 0xb8e932, side: THREE.DoubleSide })
+          isChick ? new THREE.RingGeometry(0.28, 0.35, 24) : new THREE.RingGeometry(0.45, 0.54, 28),
+          new THREE.MeshBasicMaterial({ color: isChick ? 0xf2be42 : 0xb8e932, side: THREE.DoubleSide })
         );
         halo.rotation.x = -Math.PI / 2;
         halo.position.y = 0.02;
@@ -3670,16 +3865,17 @@ const Stage3D = {
       let role = "ROAM";
       let baseY = 0;
       const anchor = new THREE.Vector3();
+      const chickScale = r.uid === state.selectedUid ? 0.88 : 0.78;
 
       if (tab === "tab-breed") {
         const sireId = document.getElementById("breed-sire")?.value;
         const damId = document.getElementById("breed-dam")?.value;
-        if (r.uid === sireId || (!sireId && idx === 0)) {
+        if (!isChick && r.uid === sireId) {
           role = "BREED_PAIR";
           anchor.set(-1.3, 0, 0);
           grp.position.copy(anchor);
           grp.rotation.y = Math.PI * 0.45;
-        } else if (r.uid === damId || (!damId && idx === 1) || (idx < 2 && r.uid !== sireId)) {
+        } else if (!isChick && r.uid === damId) {
           role = "BREED_PAIR";
           anchor.set(1.3, 0, 0);
           grp.position.copy(anchor);
@@ -3689,7 +3885,7 @@ const Stage3D = {
           const ang = (idx / Math.max(1, visibleList.length)) * Math.PI * 2 + 0.4;
           grp.position.set(Math.cos(ang) * 2.85, 0, Math.sin(ang) * 2.85);
           grp.rotation.y = -ang + Math.PI * 0.5;
-          grp.scale.setScalar(0.95);
+          grp.scale.setScalar(isChick ? 0.76 : 0.95);
         }
       } else if (tab === "tab-gacha") {
         role = "ROAM_OUTER_EGG";
@@ -3710,9 +3906,9 @@ const Stage3D = {
           grp.position.set(Math.cos(ang) * 2.95, 0, Math.sin(ang) * 2.75);
           grp.rotation.y = Math.atan2(-grp.position.x, -grp.position.z);
         }
-        grp.scale.setScalar(r.uid === state.selectedUid ? 1.12 : 1.0);
+        grp.scale.setScalar(isChick ? chickScale : (r.uid === state.selectedUid ? 1.12 : 1.0));
       } else if (tab === "tab-hatch") {
-        if (r.uid === state.selectedUid) {
+        if (r.uid === state.selectedUid && !isChick) {
           role = "HATCH_GUARD";
           grp.position.set(2.15, 0, 0.45);
           grp.rotation.y = Math.atan2(-2.15, -0.45);
@@ -3722,10 +3918,10 @@ const Stage3D = {
           const ang = (idx / Math.max(1, visibleList.length)) * Math.PI * 2 + 0.8;
           grp.position.set(Math.cos(ang) * 2.75, 0, Math.sin(ang) * 2.55);
           grp.rotation.y = Math.atan2(-grp.position.x, -grp.position.z);
-          grp.scale.setScalar(0.95);
+          grp.scale.setScalar(isChick ? chickScale : 0.95);
         }
       } else if (tab === "tab-care") {
-        if (r.uid === state.selectedUid) {
+        if (r.uid === state.selectedUid && !isChick) {
           role = "SPA_RELAX";
           baseY = 0.08;
           grp.position.set(0, baseY, 0);
@@ -3736,10 +3932,10 @@ const Stage3D = {
           const ang = (idx / Math.max(1, visibleList.length)) * Math.PI * 2 + 0.5;
           grp.position.set(Math.cos(ang) * 2.85, 0, Math.sin(ang) * 2.65);
           grp.rotation.y = -ang + Math.PI * 0.5;
-          grp.scale.setScalar(0.95);
+          grp.scale.setScalar(isChick ? chickScale : 0.95);
         }
       } else if (tab === "tab-train") {
-        if (r.uid === state.selectedUid) {
+        if (r.uid === state.selectedUid && !isChick) {
           role = "TRAIN_LAP";
           grp.position.set(1.15, 0, 0);
           grp.rotation.y = 0;
@@ -3749,7 +3945,7 @@ const Stage3D = {
           const ang = (idx / Math.max(1, visibleList.length)) * Math.PI * 2 + 0.4;
           grp.position.set(Math.cos(ang) * 2.75, 0, Math.sin(ang) * 2.45);
           grp.rotation.y = -ang + Math.PI * 0.5;
-          grp.scale.setScalar(0.95);
+          grp.scale.setScalar(isChick ? chickScale : 0.95);
         }
       } else {
         role = "ROAM";
@@ -3757,7 +3953,7 @@ const Stage3D = {
         const radius = r.uid === state.selectedUid ? 0.65 : 2.35;
         grp.position.set(Math.cos(angle) * radius, 0, Math.sin(angle) * radius);
         grp.rotation.y = -angle + Math.PI * 0.4;
-        grp.scale.setScalar(r.uid === state.selectedUid ? 1.15 : 1.0);
+        grp.scale.setScalar(isChick ? chickScale : (r.uid === state.selectedUid ? 1.15 : 1.0));
       }
 
       this.scene.add(grp);
@@ -3767,7 +3963,10 @@ const Stage3D = {
         mixer,
         actions,
         active: null,
-        activeClip: "",
+        activeClip: "Idle",
+        isChick,
+        chickRig,
+        walkPhase: Math.random() * Math.PI * 2,
         ai: {
           role,
           mode: "INIT",
@@ -3951,66 +4150,68 @@ const Stage3D = {
           rev.group.scale.setScalar(1.35);
         }
         if (rev.chick) {
-          const { bodyGroup, headGroup, leftWing, rightWing, beakBot } = rev.chick;
+          const { bodyGroup, headGroup, leftWing, rightWing, beakBot, leftLeg, rightLeg } = rev.chick;
+          if (leftLeg) leftLeg.rotation.x = 0;
+          if (rightLeg) rightLeg.rotation.x = 0;
           if (e < 1.35) {
             // 단계 1: 탄생 환호 깡충 점프 + 아기 날개 파닥 + 부리 삐약 (달리기 모션 없음)
-            const hop = Math.abs(Math.sin(e * 9.5)) * 0.11;
-            const flap = Math.sin(e * 18.0) * 0.62;
+            const hop = Math.abs(Math.sin(e * 9.5)) * 0.09;
+            const flap = Math.sin(e * 18.0) * 0.55;
             bodyGroup.position.set(0, 0.16 + hop, 0);
-            bodyGroup.rotation.set(0, 0, Math.sin(e * 8.0) * 0.06);
+            bodyGroup.rotation.set(0, 0, Math.sin(e * 8.0) * 0.05);
             headGroup.rotation.set(-0.08, Math.sin(e * 4.5) * 0.14, 0);
-            leftWing.rotation.z = 0.35 + flap;
-            rightWing.rotation.z = -0.35 - flap;
-            beakBot.rotation.x = Math.PI * 0.52 + Math.abs(Math.sin(e * 14.0)) * 0.32;
+            leftWing.rotation.z = 0.28 + flap;
+            rightWing.rotation.z = -0.28 - flap;
+            beakBot.rotation.x = Math.abs(Math.sin(e * 14.0)) * 0.30;
           } else if (e < 3.4) {
             // 단계 2: 발 고정 호기심 두리번(갸우뚱)
             const p = e - 1.35;
-            bodyGroup.position.set(0, 0.16 + Math.sin(p * 3.0) * 0.012, 0);
-            bodyGroup.rotation.set(0, Math.sin(p * 1.4) * 0.10, 0);
-            headGroup.rotation.set(Math.sin(p * 2.2) * 0.08, Math.sin(p * 2.1) * 0.48, Math.sin(p * 1.7) * 0.16);
-            leftWing.rotation.z = 0.08 + Math.max(0, Math.sin(p * 6.0)) * 0.22;
-            rightWing.rotation.z = -0.08 - Math.max(0, Math.sin(p * 6.0)) * 0.22;
-            beakBot.rotation.x = Math.PI * 0.52;
+            bodyGroup.position.set(0, 0.16 + Math.sin(p * 3.0) * 0.010, 0);
+            bodyGroup.rotation.set(0, Math.sin(p * 1.4) * 0.09, 0);
+            headGroup.rotation.set(Math.sin(p * 2.2) * 0.07, Math.sin(p * 2.1) * 0.46, Math.sin(p * 1.7) * 0.15);
+            leftWing.rotation.z = 0.06 + Math.max(0, Math.sin(p * 6.0)) * 0.18;
+            rightWing.rotation.z = -0.06 - Math.max(0, Math.sin(p * 6.0)) * 0.18;
+            beakBot.rotation.x = Math.abs(Math.sin(p * 5.0)) * 0.12;
           } else {
-            // 단계 3: 3초 주기 순환 (털기 -> 두리번 -> 바닥 쪼기)
+            // 단계 3: 4.5초 주기 순환 (털기 -> 두리번 -> 바닥 쪼기)
             const cyc = (e - 3.4) % 4.5;
             if (cyc < 1.4) {
-              // 보송 털기 & 날갯짓
-              const shake = Math.sin(cyc * 26.0) * 0.13;
-              const flap = Math.sin(cyc * 20.0) * 0.42;
+              const shake = Math.sin(cyc * 26.0) * 0.11;
+              const flap = Math.sin(cyc * 20.0) * 0.38;
               bodyGroup.position.set(0, 0.16, 0);
               bodyGroup.rotation.set(0, 0, shake);
-              headGroup.rotation.set(0, -shake * 0.8, 0);
-              leftWing.rotation.z = 0.24 + flap;
-              rightWing.rotation.z = -0.24 - flap;
+              headGroup.rotation.set(0, -shake * 0.75, 0);
+              leftWing.rotation.z = 0.20 + flap;
+              rightWing.rotation.z = -0.20 - flap;
             } else if (cyc < 3.0) {
-              // 두리번 호기심
               const p = cyc - 1.4;
-              bodyGroup.position.set(0, 0.16 + Math.sin(p * 3.2) * 0.01, 0);
-              bodyGroup.rotation.set(0, Math.sin(p * 1.6) * 0.08, 0);
-              headGroup.rotation.set(0, Math.sin(p * 2.5) * 0.42, Math.sin(p * 1.9) * 0.15);
-              leftWing.rotation.z = 0.06;
-              rightWing.rotation.z = -0.06;
+              bodyGroup.position.set(0, 0.16 + Math.sin(p * 3.2) * 0.008, 0);
+              bodyGroup.rotation.set(0, Math.sin(p * 1.6) * 0.07, 0);
+              headGroup.rotation.set(0, Math.sin(p * 2.5) * 0.40, Math.sin(p * 1.9) * 0.14);
+              leftWing.rotation.z = 0.05;
+              rightWing.rotation.z = -0.05;
             } else {
-              // 귀여운 바닥 쪼기(Peck)
               const peck = Math.pow(Math.max(0, Math.sin((cyc - 3.0) * 8.5)), 2);
               bodyGroup.position.set(0, 0.16, 0);
               bodyGroup.rotation.set(peck * 0.22, 0, 0);
-              headGroup.rotation.set(peck * 0.48, 0, 0);
-              leftWing.rotation.z = 0.12 + peck * 0.18;
-              rightWing.rotation.z = -0.12 - peck * 0.18;
+              headGroup.rotation.set(peck * 0.46, 0, 0);
+              leftWing.rotation.z = 0.08 + peck * 0.14;
+              rightWing.rotation.z = -0.08 - peck * 0.14;
             }
-            beakBot.rotation.x = Math.PI * 0.52 + Math.abs(Math.sin(e * 4.2)) * 0.14;
+            beakBot.rotation.x = Math.abs(Math.sin(e * 4.2)) * 0.14;
           }
         }
-        rev.group.rotation.y = Math.sin(e * 0.65) * 0.18;
+        rev.group.rotation.y = Math.sin(e * 0.65) * 0.22 + 0.24;
         if (rev.ringMesh?.material) {
           rev.ringMesh.material.emissiveIntensity = 0.95 + Math.sin(t * 4.0) * 0.28;
         }
       }
     } else {
       this.updateRoosters(dt);
-      for (const a of this.roosterActors.values()) a.mixer?.update(dt);
+      for (const a of this.roosterActors.values()) {
+        if (a.mixer) a.mixer.update(dt);
+        else if (a.chickRig) this.updateChickActorAnim(a, dt, t);
+      }
       const steam = this.propsGroup.getObjectByName("steamPuffs");
       if (steam) {
         for (const puff of steam.children) {
@@ -4063,9 +4264,9 @@ const Stage3D = {
     }
     box.innerHTML = state.roosters.slice(0, 6).map(r => `
       <button class="fallback-chick-btn" onclick="interactWithRooster3D('${r.uid}')">
-        ${roosterSvgMarkup(r, 46)}
-        <span style="font-weight:800;font-size:0.78rem;color:${r.uid===state.selectedUid ? 'var(--lime)' : '#fff'};">${r.koName}</span>
-        <span style="font-size:0.68rem;color:var(--text-sub);">${r.raceStyle} / ${r.fightStyle}</span>
+        ${getRoosterAvatarSvg(r, 46)}
+        <span style="font-weight:800;font-size:0.78rem;color:${r.uid===state.selectedUid ? 'var(--lime)' : '#fff'};">${r.stage === 'CHICK' ? '🐥 ' : ''}${r.koName}</span>
+        <span style="font-size:0.68rem;color:var(--text-sub);">${r.stage === 'CHICK' ? `병아리 · 성장 ${r.growthExp}%` : `${r.raceStyle} / ${r.fightStyle}`}</span>
       </button>`).join("");
   }
 };
@@ -4170,6 +4371,10 @@ window.cycleSelectedRooster = dir => {
 
 function petRooster(r) {
   if (!r) return;
+  if (r.stage === "CHICK") {
+    nurtureChick(r.uid, "pet");
+    return;
+  }
   const used = state.petCountTodayByUid[r.uid] || 0;
   Stage3D.playRoosterAnim(r.uid, "Idle_Shake", 1600);
   if (used >= 3) {
@@ -4186,6 +4391,59 @@ function petRooster(r) {
   }
   renderAll();
 }
+
+function promoteChickToAdult(r) {
+  if (!r || r.stage === "ADULT") return;
+  r.stage = "ADULT";
+  r.growthExp = 100;
+  r._growTick = 0;
+  Stage3D.syncScene();
+  Stage3D.triggerGrowToAdultFx(r.uid);
+  Stage3D.playRoosterAnim(r.uid, "Idle_Shake", 2000);
+  playSfx("legendary");
+  spawnBubble(`🐓 ${r.koName} 성체 성장 완료!`);
+  logApi("POST /api/v1/vip/farm/chick/mature", `${r.koName} 병아리 ➔ 성체 성장 완료 (훈련·교배·케어·출전 해금)`);
+  showToast(`🐓 축하합니다! ${r.koName}이(가) 성체로 성장했습니다! 이제 훈련·교배·케어·경기 출전이 가능합니다.`);
+  renderAll();
+}
+
+window.nurtureChick = (uid, kind) => {
+  const r = state.roosters.find(x => x.uid === uid);
+  if (!r) return;
+  if (r.stage !== "CHICK") {
+    playSfx("warn");
+    return showToast("이미 성체로 성장한 선수입니다.");
+  }
+  if (kind === "pet") {
+    r.growthExp = Math.min(100, r.growthExp + 25);
+    Stage3D.playRoosterAnim(r.uid, "Idle_Shake", 1500);
+    playSfx("fanfare");
+    spawnBubble(`🐥 ${r.koName} 쓰다듬기! 성장 ${r.growthExp}%`);
+    logApi("POST /api/v1/vip/farm/chick/nurture", `${r.koName} 병아리 쓰다듬기 (0P, 성장 ${r.growthExp}%)`);
+    showToast(`🐥 ${r.koName} 쓰다듬기! 성장도 +25% (현재 ${r.growthExp}%)`);
+  } else if (kind === "feed") {
+    r.growthExp = Math.min(100, r.growthExp + 35);
+    Stage3D.playRoosterAnim(r.uid, "Idle_Peck", 1600);
+    playSfx("fanfare");
+    spawnBubble(`🌾 ${r.koName} 이유식! 성장 ${r.growthExp}%`);
+    logApi("POST /api/v1/vip/farm/chick/nurture", `${r.koName} 병아리 이유식 급여 (0P, 성장 ${r.growthExp}%)`);
+    showToast(`🌾 ${r.koName} 병아리 이유식 급여! 성장도 +35% (현재 ${r.growthExp}%)`);
+  } else if (kind === "boost") {
+    if (state.vipPoints < 50) {
+      playSfx("warn");
+      return showToast("❌ 성체 즉시 성장에는 50 Points가 필요합니다.");
+    }
+    state.vipPoints -= 50;
+    r.growthExp = 100;
+    playSfx("paid");
+    logApi("POST /api/v1/vip/farm/chick/grow-instant", `${r.koName} 즉시 성체 성장 (-50P)`);
+  }
+  if (r.growthExp >= 100) {
+    promoteChickToAdult(r);
+  } else {
+    renderAll();
+  }
+};
 window.petSelectedRooster = () => {
   const r = state.roosters.find(x => x.uid === state.selectedUid);
   if (r) petRooster(r);
@@ -4319,20 +4577,20 @@ window.claimHatchedEgg = (slotIdx, opts = {}) => {
   if (!s || !s.done) return;
   const tpl = MASTER_ROOSTERS_30[Math.floor(Math.random() * MASTER_ROOSTERS_30.length)];
   const pot = Math.floor(s.egg.potMin + Math.random() * (s.egg.potMax - s.egg.potMin + 1));
-  const newborn = createRoosterInstance({ ...tpl, POT: pot }, s.egg.code);
+  const newborn = createRoosterInstance({ ...tpl, POT: pot }, s.egg.code, null, 1, "CHICK");
   state.roosters.unshift(newborn);
   state.selectedUid = newborn.uid;
   state.hatchSlots[slotIdx] = null;
   playSfx(opts.isPaid ? "legendary" : "hatchDone");
-  spawnBubble(`🐣 ${newborn.koName} 탄생! (POT ${pot})`);
+  spawnBubble(`🐥 ${newborn.koName} 병아리 탄생! (POT ${pot})`);
   Stage3D.syncScene();
   if (state.activeTab === "tab-hatch") {
     Stage3D.showHatchReveal(newborn, slotIdx, { isPaid: !!opts.isPaid, eggName: s.egg.name });
   } else if (state.activeTab !== "tab-gacha") {
-    Stage3D.playRoosterAnim(newborn.uid, "Race_Fly", 2200);
+    Stage3D.playRoosterAnim(newborn.uid, "Idle_Shake", 1800);
   }
-  logApi("POST /api/v1/vip/farm/hatch/claim", `${newborn.koName} [${newborn.gender}] 부화 (POT ${pot}, ${s.egg.code})`);
-  showToast(`🐣 축하합니다! ${newborn.koName} (POT ${pot}) 부화 완료!`);
+  logApi("POST /api/v1/vip/farm/hatch/claim", `${newborn.koName} [${newborn.gender}] 병아리 부화 (POT ${pot}, ${s.egg.code})`);
+  showToast(`🐣 축하합니다! ${newborn.koName} 병아리(POT ${pot}) 부화! 목장에서 성체로 육성해 주세요.`);
   renderAll();
 };
 
@@ -4381,6 +4639,10 @@ window.startTraining = (trId, isPaid) => {
   const r = state.roosters.find(x => x.uid === state.selectedUid);
   const tr = TRAINING_LIST.find(t => t.id === trId);
   if (!r || !tr) return;
+  if (r.stage === "CHICK") {
+    playSfx("warn");
+    return showToast("🐥 병아리는 훈련할 수 없습니다. 목장에서 성체로 먼저 육성해 주세요.");
+  }
   if (r.injured || r.fatigue >= 80 || r.status !== "IDLE") {
     playSfx("warn");
     return showToast("❌ 대기(IDLE) · 미부상 · 피로 80 미만 상태에서만 훈련 가능합니다.");
@@ -4468,7 +4730,10 @@ window.executeBreeding = () => {
   const dUid = document.getElementById("breed-dam")?.value;
   const sire = state.roosters.find(x => x.uid === sUid);
   const dam = state.roosters.find(x => x.uid === dUid);
-  if (!sire || !dam || sire.uid === dam.uid) { playSfx("warn"); return showToast("서로 다른 수컷과 암컷을 선택하세요."); }
+  if (!sire || !dam || sire.uid === dam.uid) { playSfx("warn"); return showToast("서로 다른 성체 수컷과 암컷을 선택하세요."); }
+  if (sire.stage === "CHICK" || dam.stage === "CHICK") {
+    playSfx("warn"); return showToast("🐥 병아리는 교배할 수 없습니다. 성체로 성장시킨 후 이용해 주세요.");
+  }
   if (sire.breedCount >= 5 || dam.breedCount >= 5 || sire.breedCdSec > 0 || dam.breedCdSec > 0) {
     playSfx("warn"); return showToast("❌ 생애 교배 한도(5회) 또는 쿨다운을 확인하세요 (우측 버튼으로 100P 해제 가능).");
   }
@@ -4497,16 +4762,16 @@ window.executeBreeding = () => {
     POT: childPot,
     colorBase: Math.random() < 0.5 ? sire.colorBase : dam.colorBase,
     colorSub: Math.random() < 0.5 ? dam.colorSub : sire.colorSub,
-  }, childTier, null, Math.max(sire.gen, dam.gen) + 1);
+  }, childTier, null, Math.max(sire.gen, dam.gen) + 1, "CHICK");
 
   state.roosters.unshift(child);
   state.selectedUid = child.uid;
   playSfx("fanfare");
   Stage3D.syncScene();
-  Stage3D.playRoosterAnim(child.uid, "Race_Fly", 2200);
-  spawnBubble(`🧬 2세대 ${child.koName} (POT ${childPot})!`);
-  logApi("POST /api/v1/vip/farm/breed", `${sire.koName}×${dam.koName} (-300P) ➔ ${child.koName} (POT ${childPot}, Gen ${child.gen})`);
-  showToast(`💕 교배 성공! ${child.koName} (POT ${childPot}) 탄생 (-300P)`);
+  Stage3D.playRoosterAnim(child.uid, "Idle_Shake", 1800);
+  spawnBubble(`🐥 2세대 ${child.koName} 병아리 탄생 (POT ${childPot})!`);
+  logApi("POST /api/v1/vip/farm/breed", `${sire.koName}×${dam.koName} (-300P) ➔ ${child.koName} 병아리 (POT ${childPot}, Gen ${child.gen})`);
+  showToast(`💕 교배 성공! 2세대 ${child.koName} 병아리(POT ${childPot}) 탄생! 목장에서 육성하세요.`);
   renderAll();
 };
 
@@ -4528,6 +4793,10 @@ window.skipBreedingCooldown = () => {
 window.toggleRestSelected = () => {
   const r = state.roosters.find(x => x.uid === state.selectedUid);
   if (!r) return;
+  if (r.stage === "CHICK") {
+    playSfx("warn");
+    return showToast("🐥 병아리는 성체 성장 전까지 닭장 휴식 케어를 이용할 수 없습니다.");
+  }
   r.resting = !r.resting;
   r.status = r.resting ? "RESTING" : "IDLE";
   playSfx("click");
@@ -4536,6 +4805,11 @@ window.toggleRestSelected = () => {
 };
 
 function giveFreeFeed(r) {
+  if (!r) return;
+  if (r.stage === "CHICK") {
+    playSfx("warn");
+    return showToast("🐥 병아리는 성체용 사료·케어가 불가합니다. 목장의 병아리 이유식을 이용해 주세요.");
+  }
   if (state.freeFeedUsedToday >= 3) {
     playSfx("warn");
     return showToast("❌ VIP 영양 사료 일일 무료 한도(3/3)를 모두 사용했습니다.");
@@ -4558,6 +4832,10 @@ window.giveFreeFeedSelected = () => {
 window.useSpaSelected = () => {
   const r = state.roosters.find(x => x.uid === state.selectedUid);
   if (!r) return;
+  if (r.stage === "CHICK") {
+    playSfx("warn");
+    return showToast("🐥 병아리는 성체 성장 전까지 온천 스파를 이용할 수 없습니다.");
+  }
   // Security rule: block duplicate 100P payment when already at full condition & 0 fatigue & uninjured
   if (r.fatigue === 0 && !r.injured && r.condition >= 100) {
     playSfx("warn");
@@ -4582,6 +4860,10 @@ window.useSpaSelected = () => {
 window.dispatchMatch = kind => {
   const r = state.roosters.find(x => x.uid === state.selectedUid);
   if (!r) return;
+  if (r.stage === "CHICK") {
+    playSfx("warn");
+    return showToast("🐥 병아리는 경기에 출전할 수 없습니다. 목장에서 성체로 먼저 육성해 주세요.");
+  }
   if (r.injured || r.fatigue >= 85) {
     playSfx("warn");
     return showToast("❌ 부상 중이거나 과피로 상태입니다. 사료 또는 100P 스파로 회복하세요.");
@@ -4660,17 +4942,19 @@ window.openSelectedDetail = () => { if (state.selectedUid) openRoosterDetailModa
 window.openRoosterDetailModal = uid => {
   const r = state.roosters.find(x => x.uid === uid);
   if (!r) return;
+  const isChick = r.stage === "CHICK";
   const d = calcDerby2nd(r);
   const p = calcPit2nd(r);
   const cond = getCondLabel(r.condition);
   const drawRadarScript = () => setTimeout(() => drawRoosterRadar(r, state.radarMode), 10);
-  document.getElementById("modal-eyebrow").textContent = `ROOSTER PROFILE · ${r.masterId.toUpperCase()} · GEN ${r.gen}`;
-  document.getElementById("modal-title").textContent = `${r.koName} (${r.name})`;
+  document.getElementById("modal-eyebrow").textContent = `ROOSTER PROFILE · ${r.masterId.toUpperCase()} · GEN ${r.gen}${isChick ? ' · CHICK' : ''}`;
+  document.getElementById("modal-title").textContent = `${isChick ? '🐥 ' : ''}${r.koName} (${r.name})`;
   document.getElementById("modal-body").innerHTML = `
     <div style="display:flex;align-items:center;gap:14px;">
-      <div class="rooster-avatar" style="width:72px;height:72px;">${roosterSvgMarkup(r, 64)}</div>
+      <div class="rooster-avatar" style="width:72px;height:72px;">${getRoosterAvatarSvg(r, 64)}</div>
       <div style="flex:1;">
         <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px;">
+          ${isChick ? `<span class="badge badge-gold">🐥 병아리 · 성장 ${r.growthExp}%</span>` : '<span class="badge badge-lime">🐓 성체</span>'}
           <span class="badge ${r.gender === 'ROOSTER' ? 'badge-rust' : 'badge-blue'}">${r.gender === 'ROOSTER' ? '♂ 수컷(ROOSTER)' : '♀ 암컷(HEN)'}</span>
           <span class="badge badge-gold">${r.raceStyle} / ${r.fightStyle}</span>
           <span class="badge ${cond.cls}">${cond.text} (${r.condition})</span>
@@ -4681,6 +4965,15 @@ window.openRoosterDetailModal = uid => {
           <span>보조 색상 <span style="display:inline-block;width:11px;height:11px;border-radius:3px;border:1px solid rgba(255,255,255,0.45);vertical-align:middle;margin:0 3px;background:${r.colorSub};"></span><code style="color:#f3f2eb;">${r.colorSub}</code></span>
           <span>교배 ${r.breedCount}/5회</span>
         </div>
+        ${isChick ? `
+        <div style="margin-top:8px;padding:8px 10px;border-radius:7px;background:rgba(242,190,66,0.1);border:1px solid rgba(242,190,66,0.4);display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+          <span style="font-size:0.75rem;color:#f3d98b;">성체(100%) 성장 전에는 훈련·교배·케어·출전이 제한됩니다.</span>
+          <div style="display:flex;gap:5px;">
+            <button class="btn btn-sm btn-lime" onclick="nurtureChick('${r.uid}','pet');openRoosterDetailModal('${r.uid}')">🖐️ +25%</button>
+            <button class="btn btn-sm" onclick="nurtureChick('${r.uid}','feed');openRoosterDetailModal('${r.uid}')">🌾 +35%</button>
+            <button class="btn btn-sm btn-gold" onclick="nurtureChick('${r.uid}','boost');closeModal()">⚡ 성체 50P</button>
+          </div>
+        </div>` : ''}
       </div>
     </div>
     <div style="display:grid;grid-template-columns:210px 1fr;gap:14px;align-items:center;">
@@ -4763,6 +5056,10 @@ function drawRoosterRadar(r, mode) {
 window.toggleSkill = (uid, sid) => {
   const r = state.roosters.find(x => x.uid === uid);
   if (!r) return;
+  if (r.stage === "CHICK") {
+    playSfx("warn");
+    return showToast("🐥 병아리는 성체 성장 후 전투 기술을 장착할 수 있습니다.");
+  }
   const idx = r.skills.indexOf(sid);
   if (idx >= 0) r.skills.splice(idx, 1);
   else if (r.skills.length < r.skillSlots) r.skills.push(sid);
@@ -4925,40 +5222,73 @@ function renderHUD() {
 
   const sel = state.roosters.find(x => x.uid === state.selectedUid);
   if (sel) {
-    document.getElementById("stage-sel-name").textContent = `${sel.koName} (${sel.gender === 'ROOSTER' ? '♂' : '♀'})`;
-    const c = getCondLabel(sel.condition);
+    const isChick = sel.stage === "CHICK";
+    document.getElementById("stage-sel-name").textContent = `${isChick ? '🐥 ' : ''}${sel.koName} (${sel.gender === 'ROOSTER' ? '♂' : '♀'})`;
     const condEl = document.getElementById("stage-sel-cond");
-    condEl.textContent = `${c.text} ${sel.condition}`;
-    condEl.className = `badge ${c.cls}`;
+    if (isChick) {
+      condEl.textContent = `병아리 · 성장 ${sel.growthExp}%`;
+      condEl.className = "badge badge-gold";
+    } else {
+      const c = getCondLabel(sel.condition);
+      condEl.textContent = `${c.text} ${sel.condition}`;
+      condEl.className = `badge ${c.cls}`;
+    }
+    const ranchDock = document.getElementById("stage-ranch-actions");
+    if (ranchDock) {
+      ranchDock.innerHTML = isChick
+        ? `<button class="btn btn-sm btn-lime" onclick="nurtureChick('${sel.uid}','pet')">🖐️ 쓰다듬기 (+25%)</button>
+           <button class="btn btn-sm" onclick="nurtureChick('${sel.uid}','feed')">🌾 이유식 (+35%)</button>
+           <button class="btn btn-sm btn-gold" onclick="nurtureChick('${sel.uid}','boost')">⚡ 성체 (50P)</button>
+           <button class="btn btn-sm btn-ghost" onclick="openSelectedDetail()">📊 상세</button>`
+        : `<button class="btn btn-sm btn-lime" onclick="petSelectedRooster()">🖐️ 쓰다듬기</button>
+           <button class="btn btn-sm" onclick="giveFreeFeedSelected()">🌾 사료</button>
+           <button class="btn btn-sm btn-ghost" onclick="openSelectedDetail()">📊 상세</button>`;
+    }
   }
 }
 
 function renderHome() {
   document.getElementById("home-roster-count").textContent = `${state.roosters.length}두`;
   document.getElementById("home-roster-grid").innerHTML = state.roosters.map(r => {
+    const isChick = r.stage === "CHICK";
     const cond = getCondLabel(r.condition);
     const fatCls = r.fatigue >= 75 ? "rust" : r.fatigue >= 40 ? "gold" : "lime";
     return `
       <div class="rooster-card ${r.uid === state.selectedUid ? 'selected' : ''}" onclick="selectRooster('${r.uid}')">
         <div class="rooster-card-top">
-          <div class="rooster-avatar">${roosterSvgMarkup(r, 38)}</div>
+          <div class="rooster-avatar">${getRoosterAvatarSvg(r, 38)}</div>
           <div style="flex:1;min-width:0;">
             <div style="display:flex;align-items:center;gap:6px;">
-              <strong style="font-size:0.92rem;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${r.koName}</strong>
+              <strong style="font-size:0.92rem;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${isChick ? '🐥 ' : ''}${r.koName}</strong>
               <span style="font-size:0.72rem;color:var(--text-sub);">${r.gender === 'ROOSTER' ? '♂' : '♀'} · ${r.raceStyle}/${r.fightStyle}</span>
             </div>
-            <div style="display:flex;gap:5px;margin-top:4px;align-items:center;">
-              <span class="badge ${cond.cls}">${cond.text}</span>
+            <div style="display:flex;gap:5px;margin-top:4px;align-items:center;flex-wrap:wrap;">
+              ${isChick
+                ? `<span class="badge badge-gold">🐥 병아리</span><span class="badge badge-lime">성장 ${r.growthExp}%</span>`
+                : `<span class="badge ${cond.cls}">${cond.text}</span>`}
               <span class="badge badge-gold">POT ${r.POT}</span>
-              ${r.injured ? '<span class="badge badge-rust">부상</span>' : ''}
+              ${!isChick && r.injured ? '<span class="badge badge-rust">부상</span>' : ''}
             </div>
           </div>
           <button class="btn btn-sm btn-ghost" onclick="event.stopPropagation();openRoosterDetailModal('${r.uid}')">상세</button>
         </div>
-        <div style="display:flex;align-items:center;gap:8px;font-size:0.72rem;color:var(--text-sub);">
-          <span style="min-width:56px;">피로 ${r.fatigue}%</span>
-          <div class="prog-track" style="flex:1;margin-top:0;"><div class="prog-fill ${fatCls}" style="width:${r.fatigue}%"></div></div>
-        </div>
+        ${isChick ? `
+          <div style="display:flex;align-items:center;gap:8px;font-size:0.72rem;color:var(--gold);">
+            <span style="min-width:56px;">성장 ${r.growthExp}%</span>
+            <div class="prog-track" style="flex:1;margin-top:0;"><div class="prog-fill gold" style="width:${r.growthExp}%"></div></div>
+          </div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:2px;">
+            <button class="btn btn-sm btn-lime" onclick="event.stopPropagation();nurtureChick('${r.uid}','pet')">🖐️ 쓰다듬기</button>
+            <button class="btn btn-sm" onclick="event.stopPropagation();nurtureChick('${r.uid}','feed')">🌾 이유식</button>
+            <button class="btn btn-sm btn-gold" onclick="event.stopPropagation();nurtureChick('${r.uid}','boost')">⚡ 성체 50P</button>
+          </div>
+          <div style="font-size:0.68rem;color:var(--text-sub);">성체(100%) 성장 전: 훈련·교배·케어·출전 불가</div>
+        ` : `
+          <div style="display:flex;align-items:center;gap:8px;font-size:0.72rem;color:var(--text-sub);">
+            <span style="min-width:56px;">피로 ${r.fatigue}%</span>
+            <div class="prog-track" style="flex:1;margin-top:0;"><div class="prog-fill ${fatCls}" style="width:${r.fatigue}%"></div></div>
+          </div>
+        `}
       </div>`;
   }).join("");
 }
@@ -5068,23 +5398,41 @@ function renderHatch() {
 }
 
 function renderTrain() {
-  const optHtml = state.roosters.map(r => `<option value="${r.uid}" ${r.uid===state.selectedUid ? 'selected' : ''}>${r.koName} (피로 ${r.fatigue}% · POT ${r.POT})</option>`).join("");
+  const optHtml = state.roosters.map(r => {
+    const label = r.stage === "CHICK"
+      ? `🐥 ${r.koName} (병아리 · 성장 ${r.growthExp}% · 훈련 불가)`
+      : `${r.koName} (피로 ${r.fatigue}% · POT ${r.POT})`;
+    return `<option value="${r.uid}" ${r.uid===state.selectedUid ? 'selected' : ''}>${label}</option>`;
+  }).join("");
   document.getElementById("train-rooster-select").innerHTML = optHtml;
   document.getElementById("train-cheer-card").style.display = state.cheer.active ? "flex" : "none";
   document.querySelectorAll("[data-train]").forEach(b => b.classList.toggle("active", b.dataset.train === state.trainFilter));
 
-  const activeInfo = Stage3D.getActiveTrainingForSelected();
+  const sel = state.roosters.find(x => x.uid === state.selectedUid);
+  const isChick = sel?.stage === "CHICK";
+  const activeInfo = isChick ? null : Stage3D.getActiveTrainingForSelected();
   const activeTrId = activeInfo?.trId || null;
   if (state.activeTab === "tab-train") {
     const activeTrObj = activeTrId ? TRAINING_LIST.find(x => x.id === activeTrId) : null;
-    document.getElementById("stage-pill").textContent = activeTrObj ? `🏋️ ${activeTrObj.name} 진행 중` : "🏋️ 훈련";
+    document.getElementById("stage-pill").textContent = isChick
+      ? "🐥 병아리 (훈련 불가)"
+      : (activeTrObj ? `🏋️ ${activeTrObj.name} 진행 중` : "🏋️ 훈련");
   }
 
+  const lockBanner = isChick ? `
+    <div class="action-row" id="train-chick-banner" style="border-color:var(--gold);background:rgba(242,190,66,0.10);">
+      <div>
+        <div style="font-weight:800;font-size:0.86rem;color:var(--gold);">🐥 병아리 단계 — 훈련 불가 (성장 ${sel.growthExp}%)</div>
+        <div style="font-size:0.74rem;color:var(--text-sub);">목장에서 성체(100%)로 육성해야 훈련에 참여할 수 있습니다.</div>
+      </div>
+      <button class="btn btn-sm btn-gold" onclick="switchTab('tab-home')">🏠 목장에서 육성</button>
+    </div>` : "";
+
   const filtered = state.trainFilter === "ALL" ? TRAINING_LIST : TRAINING_LIST.filter(tr => tr.mode === state.trainFilter);
-  document.getElementById("training-grid").innerHTML = filtered.map(tr => {
+  document.getElementById("training-grid").innerHTML = lockBanner + filtered.map(tr => {
     const isRunning = activeTrId === tr.id;
     return `
-    <div class="action-row" style="padding:10px 12px;${isRunning ? 'border-color:var(--lime);background:rgba(184,233,50,0.08);' : ''}">
+    <div class="action-row" style="padding:10px 12px;${isRunning ? 'border-color:var(--lime);background:rgba(184,233,50,0.08);' : ''}${isChick ? 'opacity:0.52;' : ''}">
       <div style="min-width:0;">
         <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
           <strong style="color:#fff;font-size:0.9rem;">${tr.name}</strong>
@@ -5093,21 +5441,25 @@ function renderTrain() {
         </div>
       </div>
       <div style="display:flex;gap:6px;flex-shrink:0;">
-        <button class="btn btn-sm btn-lime" onclick="startTraining('${tr.id}', false)">무료</button>
-        <button class="btn btn-sm btn-gold" onclick="startTraining('${tr.id}', true)">⚡ ${tr.vipP}P</button>
+        <button class="btn btn-sm btn-lime" ${isChick ? 'disabled' : ''} onclick="startTraining('${tr.id}', false)">무료</button>
+        <button class="btn btn-sm btn-gold" ${isChick ? 'disabled' : ''} onclick="startTraining('${tr.id}', true)">⚡ ${tr.vipP}P</button>
       </div>
     </div>`;
   }).join("");
 }
 
 function renderBreeding() {
-  const sires = state.roosters.filter(r => r.gender === "ROOSTER");
-  const dams = state.roosters.filter(r => r.gender === "HEN");
+  const sires = state.roosters.filter(r => r.gender === "ROOSTER" && r.stage !== "CHICK");
+  const dams = state.roosters.filter(r => r.gender === "HEN" && r.stage !== "CHICK");
   const sSel = document.getElementById("breed-sire");
   const dSel = document.getElementById("breed-dam");
   const prevS = sSel.value, prevD = dSel.value;
-  sSel.innerHTML = sires.map(r => `<option value="${r.uid}">${r.koName} (POT ${r.POT})</option>`).join("");
-  dSel.innerHTML = dams.map(r => `<option value="${r.uid}">${r.koName} (POT ${r.POT})</option>`).join("");
+  sSel.innerHTML = sires.length
+    ? sires.map(r => `<option value="${r.uid}">${r.koName} (POT ${r.POT})</option>`).join("")
+    : `<option value="">성체 수컷 없음</option>`;
+  dSel.innerHTML = dams.length
+    ? dams.map(r => `<option value="${r.uid}">${r.koName} (POT ${r.POT})</option>`).join("")
+    : `<option value="">성체 암컷 없음</option>`;
   if (sires.some(r => r.uid === prevS)) sSel.value = prevS;
   if (dams.some(r => r.uid === prevD)) dSel.value = prevD;
 
@@ -5115,35 +5467,78 @@ function renderBreeding() {
   const dam = dams.find(r => r.uid === dSel.value);
   document.getElementById("breed-sire-info").innerHTML = sire
     ? `POT <strong>${sire.POT}</strong> · 교배 ${sire.breedCount}/5${sire.breedCdSec > 0 ? ' · 쿨다운' : ''}`
-    : "수컷 없음";
+    : "교배 가능한 성체 수컷 없음";
   document.getElementById("breed-dam-info").innerHTML = dam
     ? `POT <strong>${dam.POT}</strong> · 교배 ${dam.breedCount}/5${dam.breedCdSec > 0 ? ' · 쿨다운' : ''}`
-    : "암컷 없음";
+    : "교배 가능한 성체 암컷 없음";
 
   const hasCd = (sire && sire.breedCdSec > 0) || (dam && dam.breedCdSec > 0);
   document.getElementById("btn-breed-cd-skip").style.display = hasCd ? "inline-flex" : "none";
+  const breedBtn = document.getElementById("btn-breed-execute");
+  if (breedBtn) breedBtn.disabled = !(sire && dam);
+
+  const chickCnt = state.roosters.filter(r => r.stage === "CHICK").length;
+  const chickNotice = document.getElementById("breed-chick-notice");
+  if (chickNotice) {
+    if (chickCnt > 0) {
+      chickNotice.style.display = "flex";
+      chickNotice.innerHTML = `<span>🐥 병아리 ${chickCnt}마리는 성체 성장 전까지 교배 대상에서 제외됩니다.</span>
+        <button class="btn btn-sm btn-gold" onclick="switchTab('tab-home')">🏠 목장에서 육성</button>`;
+    } else {
+      chickNotice.style.display = "none";
+    }
+  }
 
   if (sire && dam) {
     const expPot = Math.min(100, Math.round(Math.max(sire.POT, dam.POT) * 1.05));
     document.getElementById("breed-preview-title").textContent = `${sire.koName} × ${dam.koName} ➔ 예상 POT ${expPot}`;
   } else {
-    document.getElementById("breed-preview-title").textContent = "교배할 수컷과 암컷을 선택하세요";
+    document.getElementById("breed-preview-title").textContent = "교배할 성체 수컷과 암컷을 선택하세요";
   }
 }
 
 function renderCare() {
-  document.getElementById("care-rooster-select").innerHTML = state.roosters.map(r => `<option value="${r.uid}" ${r.uid===state.selectedUid ? 'selected' : ''}>${r.koName} (피로 ${r.fatigue}% · ${r.injured ? '부상' : '정상'})</option>`).join("");
+  document.getElementById("care-rooster-select").innerHTML = state.roosters.map(r => {
+    const label = r.stage === "CHICK"
+      ? `🐥 ${r.koName} (병아리 · 성장 ${r.growthExp}% · 케어/출전 불가)`
+      : `${r.koName} (피로 ${r.fatigue}% · ${r.injured ? '부상' : '정상'})`;
+    return `<option value="${r.uid}" ${r.uid===state.selectedUid ? 'selected' : ''}>${label}</option>`;
+  }).join("");
   document.querySelectorAll("[data-care]").forEach(b => b.classList.toggle("active", b.dataset.care === state.careSubTab));
   document.getElementById("care-pane-recover").style.display = state.careSubTab === "recover" ? "flex" : "none";
   document.getElementById("care-pane-match").style.display = state.careSubTab === "match" ? "flex" : "none";
 
   const r = state.roosters.find(x => x.uid === state.selectedUid);
   if (!r) return;
+  const isChick = r.stage === "CHICK";
+
+  const banner = document.getElementById("care-chick-banner");
+  if (banner) {
+    if (isChick) {
+      banner.style.display = "flex";
+      banner.innerHTML = `
+        <div>
+          <div style="font-weight:800;font-size:0.86rem;color:var(--gold);">🐥 병아리 단계 — 케어·경기 출전 불가 (성장 ${r.growthExp}%)</div>
+          <div style="font-size:0.74rem;color:var(--text-sub);">목장에서 성체(100%)로 육성해야 회복 케어 및 경기 출전이 해금됩니다.</div>
+        </div>
+        <button class="btn btn-sm btn-gold" onclick="switchTab('tab-home')">🏠 목장에서 육성</button>`;
+    } else {
+      banner.style.display = "none";
+    }
+  }
+
   const stub = document.getElementById("care-stub");
-  stub.className = `ticket-stub ${r.injured || r.fatigue >= 70 ? 'rust' : 'lime'}`;
-  document.getElementById("care-fat-num").textContent = `${r.fatigue}%`;
+  stub.className = `ticket-stub ${isChick ? 'gold' : (r.injured || r.fatigue >= 70 ? 'rust' : 'lime')}`;
+  const stubTop = stub.querySelector(".stub-top");
+  if (stubTop) stubTop.textContent = isChick ? "성장" : "피로";
+  document.getElementById("care-fat-num").textContent = isChick ? `${r.growthExp}%` : `${r.fatigue}%`;
   const cond = getCondLabel(r.condition);
-  document.getElementById("care-status-body").innerHTML = `
+  document.getElementById("care-status-body").innerHTML = isChick ? `
+    <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;">
+      <strong style="font-size:0.95rem;color:#fff;">🐥 ${r.koName} (병아리)</strong>
+      <span class="badge badge-gold">성체 성장 후 해금</span>
+    </div>
+    <div class="prog-track"><div class="prog-fill gold" style="width:${r.growthExp}%"></div></div>` : `
     <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;">
       <strong style="font-size:0.95rem;color:#fff;">${r.koName}</strong>
       <div style="display:flex;gap:5px;">
@@ -5155,11 +5550,22 @@ function renderCare() {
     <div class="prog-track"><div class="prog-fill ${r.fatigue >= 70 ? 'rust' : 'lime'}" style="width:${r.fatigue}%"></div></div>`;
 
   const restBtn = document.getElementById("btn-toggle-rest");
-  if (restBtn) restBtn.textContent = r.resting ? "휴식 해제" : "휴식 (무료)";
+  if (restBtn) {
+    restBtn.textContent = r.resting ? "휴식 해제" : "휴식 (무료)";
+    restBtn.disabled = isChick;
+  }
 
   const remFeed = Math.max(0, 3 - state.freeFeedUsedToday);
   document.getElementById("care-feed-quota").textContent = `피로 -20 · 컨디션 +10 (오늘 잔여 ${remFeed}/3)`;
-  document.getElementById("btn-free-feed").disabled = remFeed <= 0;
+  const feedBtn = document.getElementById("btn-free-feed");
+  if (feedBtn) feedBtn.disabled = isChick || remFeed <= 0;
+
+  const spaBtn = document.getElementById("btn-use-spa");
+  if (spaBtn) spaBtn.disabled = isChick;
+  const derbyBtn = document.getElementById("btn-dispatch-derby");
+  if (derbyBtn) derbyBtn.disabled = isChick;
+  const pitBtn = document.getElementById("btn-dispatch-pit");
+  if (pitBtn) pitBtn.disabled = isChick;
 }
 
 function renderAll() {
@@ -5188,6 +5594,17 @@ setInterval(() => {
     }
   });
   state.roosters.forEach(r => {
+    if (r.stage === "CHICK") {
+      // 목장에서 시간이 흐르면 3초당 +1% 자연 성장 (99%에서 멈추어 성체 변신은 육성 조작으로 체감)
+      r._growTick = (r._growTick || 0) + 1;
+      if (r._growTick >= 12) {
+        r._growTick = 0;
+        if (r.growthExp < 99) {
+          r.growthExp = Math.min(99, r.growthExp + 1);
+          dirty = true;
+        }
+      }
+    }
     if (r.status === "TRAINING" && r.trainJob) {
       r.trainJob.remainSec = Math.max(0, r.trainJob.remainSec - Math.max(1, Math.round(dt / 4)));
       if (r.trainJob.remainSec === 0) {
@@ -5241,15 +5658,21 @@ window.__stage3dDebug = () => ({
   trainPropPresent: !!Stage3D.trainPropGroup,
   vfxParticleCount: Stage3D.vfxParticles.length,
   roosterCount: Stage3D.roosterActors.size,
-  roosters: Array.from(Stage3D.roosterActors.entries()).map(([uid, a]) => ({
-    uid,
-    role: a.ai?.role || "",
-    mode: a.ai?.mode || "",
-    clip: a.activeClip || "",
-    x: Number(a.group.position.x.toFixed(3)),
-    y: Number(a.group.position.y.toFixed(3)),
-    z: Number(a.group.position.z.toFixed(3))
-  }))
+  roosters: Array.from(Stage3D.roosterActors.entries()).map(([uid, a]) => {
+    const rd = state.roosters.find(x => x.uid === uid);
+    return {
+      uid,
+      stage: rd?.stage || "ADULT",
+      growthExp: rd?.growthExp ?? 100,
+      isChickMesh: !!a.chickRig,
+      role: a.ai?.role || "",
+      mode: a.ai?.mode || "",
+      clip: a.activeClip || "",
+      x: Number(a.group.position.x.toFixed(3)),
+      y: Number(a.group.position.y.toFixed(3)),
+      z: Number(a.group.position.z.toFixed(3))
+    };
+  })
 });
 </script>
 </body>
