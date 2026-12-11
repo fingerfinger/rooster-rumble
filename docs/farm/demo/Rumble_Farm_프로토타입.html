@@ -3,10 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>RUMBLE FARM · VIP Lounge 3D Prototype</title>
+<title>ROOSTER · RUMBLE / FARM</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;1,700;1,800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
 <script type="importmap">
 {
@@ -18,26 +18,31 @@
 </script>
 <style>
 :root {
-  --bg-canvas: #101210;
-  --bg-panel: #1a1c17;
-  --bg-panel-2: #21241e;
-  --bg-slate: #16191f;
-  --border: #2e3229;
-  --border-strong: #43483b;
-  --stub-khaki: #9e8f67;
-  --stub-text: #141510;
-  --lime: #b8e932;
-  --lime-hover: #c9f255;
-  --gold: #f2be42;
-  --gold-hover: #ffd15c;
-  --rust: #e05328;
-  --crimson: #d9383a;
-  --cobalt: #2a6df4;
-  --text-main: #f3f2eb;
-  --text-sub: #a6aa9e;
-  --text-muted: #70746a;
-  --font-display: 'Barlow Condensed', 'DIN Condensed', 'Arial Narrow', 'Pretendard', sans-serif;
-  --font-body: 'Pretendard', 'Segoe UI', -apple-system, sans-serif;
+  --bg-canvas: #0a0c08;
+  --bg-surface: #11140e;
+  --bg-panel: #151912;
+  --bg-panel-2: #1b2017;
+  --bg-recessed: #0c0f0a;
+  --bg-slate: #131710;
+  --border: rgba(212, 244, 121, 0.12);
+  --border-subtle: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(212, 244, 121, 0.28);
+  --stub-khaki: #1a1f15;
+  --stub-text: #d4f479;
+  --lime: #d4f479;
+  --lime-hover: #e3fb9c;
+  --lime-muted: rgba(212, 244, 121, 0.11);
+  --gold: #e8d284;
+  --gold-hover: #f3e09d;
+  --rust: #e8624b;
+  --crimson: #ef5350;
+  --cobalt: #5c9cff;
+  --text-main: #f4f6ee;
+  --text-sub: #949c8c;
+  --text-muted: #5a6153;
+  --font-display: 'Space Grotesk', 'Pretendard', -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  --font-body: 'Pretendard', 'Space Grotesk', -apple-system, sans-serif;
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -48,19 +53,19 @@ html, body {
   font-family: var(--font-body);
   overflow: hidden;
   user-select: none;
+  -webkit-font-smoothing: antialiased;
 }
 
-/* Tactile dark architectural grid + warm amber corner ambient glow (Derby Race + Pit TV synthesis) */
+/* Subtle Rumble Pit Obsidian-Olive Spotlight Vignette */
 body::before {
   content: '';
   position: fixed; inset: 0; pointer-events: none; z-index: 0;
-  background-image:
-    radial-gradient(circle at 88% 8%, rgba(224, 83, 40, 0.16) 0%, rgba(242, 190, 66, 0.06) 28%, transparent 56%),
-    radial-gradient(circle at 12% 90%, rgba(184, 233, 50, 0.06) 0%, transparent 45%),
-    linear-gradient(to right, rgba(255,255,255,0.025) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255,255,255,0.025) 1px, transparent 1px);
-  background-size: 100% 100%, 100% 100%, 36px 36px, 36px 36px;
+  background:
+    radial-gradient(ellipse 68% 44% at 32% 0%, rgba(212, 244, 121, 0.045), transparent 68%),
+    radial-gradient(ellipse 55% 40% at 88% 12%, rgba(232, 210, 132, 0.03), transparent 62%);
 }
+
+.ui-ico { width: 14px; height: 14px; display: inline-block; vertical-align: -2px; flex-shrink: 0; }
 
 .app-shell {
   position: relative; z-index: 1;
@@ -68,176 +73,209 @@ body::before {
   width: 100vw; height: 100vh;
 }
 
-/* ==================== TOP HUD BAR (Live MVP Reference) ==================== */
+/* ==================== TOP HUD BAR (Rumble Pit Commercial Header) ==================== */
 .top-hud {
-  height: 54px; flex-shrink: 0;
-  background: rgba(16, 18, 16, 0.94);
-  border-bottom: 1px solid var(--border);
-  backdrop-filter: blur(12px);
+  height: 58px; flex-shrink: 0;
+  background: rgba(11, 13, 9, 0.94);
+  border-bottom: 1px solid var(--border-subtle);
+  backdrop-filter: blur(14px);
   display: flex; align-items: center; justify-content: space-between;
-  padding: 0 16px; gap: 12px;
+  padding: 0 22px; gap: 16px;
 }
 
 .hud-brand {
-  display: flex; align-items: center; gap: 8px; flex-shrink: 0;
+  display: flex; align-items: center; gap: 10px; flex-shrink: 0;
 }
-.brand-crest {
-  width: 30px; height: 30px; border-radius: 7px;
-  background: #1c1e19; border: 1px solid var(--border-strong);
-  display: flex; align-items: center; justify-content: center;
-  box-shadow: 0 0 12px rgba(224, 83, 40, 0.25);
+.brand-wordmark {
+  display: flex; flex-direction: column; line-height: 1;
 }
-.brand-titles { display: flex; align-items: center; gap: 7px; line-height: 1; }
-.brand-main {
-  font-family: var(--font-display); font-size: 1.15rem; font-weight: 800;
-  letter-spacing: 0.04em; color: #fff; text-transform: uppercase; white-space: nowrap;
+.brand-top {
+  font-family: var(--font-display); font-size: 1.08rem; font-weight: 700;
+  letter-spacing: 0.04em; color: #fff; text-transform: uppercase;
+}
+.brand-sub {
+  font-family: var(--font-mono); font-size: 0.58rem; font-weight: 700;
+  letter-spacing: 0.22em; color: var(--lime); text-transform: uppercase; margin-top: 3px;
+}
+.brand-tier {
+  font-family: var(--font-mono); font-size: 0.62rem; font-weight: 700;
+  letter-spacing: 0.1em; color: var(--gold);
+  padding: 3px 7px; border-radius: 5px;
+  border: 1px solid rgba(232, 210, 132, 0.28); background: rgba(232, 210, 132, 0.06);
 }
 
 .hud-nav {
-  display: flex; align-items: center; gap: 4px; flex-wrap: nowrap;
+  display: flex; align-items: center; gap: 22px; flex-wrap: nowrap; height: 100%;
 }
 .nav-tab {
-  position: relative;
-  display: inline-flex; align-items: center; gap: 5px;
-  padding: 7px 11px; border-radius: 6px; border: 1px solid transparent;
+  position: relative; height: 100%;
+  display: inline-flex; align-items: center; gap: 7px;
+  padding: 0 4px; border: none; border-bottom: 2px solid transparent;
   background: transparent; color: var(--text-sub);
-  font-family: var(--font-display); font-size: 0.88rem; font-weight: 700;
-  letter-spacing: 0.03em; cursor: pointer;
-  transition: all 0.15s ease; white-space: nowrap; flex-shrink: 0;
+  font-family: var(--font-display); font-size: 0.9rem; font-weight: 600;
+  letter-spacing: 0.01em; cursor: pointer;
+  transition: color 0.15s ease, border-color 0.15s ease; white-space: nowrap; flex-shrink: 0;
 }
-.nav-tab:hover { color: #fff; background: rgba(255,255,255,0.04); }
+.nav-tab:hover { color: #fff; }
 .nav-tab.active {
   color: var(--lime);
-  background: rgba(184, 233, 50, 0.1);
-  border-color: rgba(184, 233, 50, 0.35);
+  border-bottom-color: var(--lime);
 }
 .nav-tab .tab-badge {
-  font-family: var(--font-body); font-size: 0.68rem; font-weight: 700;
-  padding: 1px 6px; border-radius: 99px;
-  background: rgba(255,255,255,0.08); color: var(--text-main);
+  font-family: var(--font-mono); font-size: 0.66rem; font-weight: 700;
+  padding: 1px 6px; border-radius: 4px;
+  background: rgba(255,255,255,0.07); color: var(--text-sub);
 }
-.nav-tab.active .tab-badge { background: rgba(184, 233, 50, 0.22); color: var(--lime); }
+.nav-tab.active .tab-badge { background: var(--lime-muted); color: var(--lime); }
 
 .hud-wallet {
-  display: flex; align-items: center; gap: 8px; flex-shrink: 0;
+  display: flex; align-items: center; gap: 10px; flex-shrink: 0;
+}
+.wallet-strip {
+  display: flex; align-items: center; gap: 12px;
+  padding: 5px 12px; border-radius: 8px;
+  background: var(--bg-recessed); border: 1px solid var(--border-subtle);
 }
 .bal-pill {
-  display: inline-flex; align-items: center; gap: 6px;
-  padding: 5px 10px; border-radius: 6px;
-  background: var(--bg-panel); border: 1px solid var(--border); white-space: nowrap;
+  display: flex; flex-direction: column; align-items: flex-end; line-height: 1.05; white-space: nowrap;
 }
-.bal-label { font-family: var(--font-display); font-size: 0.7rem; font-weight: 700; letter-spacing: 0.06em; color: var(--text-muted); }
-.bal-val { font-family: var(--font-display); font-size: 0.96rem; font-weight: 800; font-variant-numeric: tabular-nums; }
+.bal-label {
+  font-family: var(--font-mono); font-size: 0.56rem; font-weight: 700;
+  letter-spacing: 0.12em; color: var(--text-muted); text-transform: uppercase;
+}
+.bal-val {
+  font-family: var(--font-mono); font-size: 0.94rem; font-weight: 700;
+  font-variant-numeric: tabular-nums; margin-top: 2px;
+}
 .bal-val.points { color: var(--gold); }
 .bal-val.cash { color: var(--lime); }
+.bal-sep { width: 1px; height: 22px; background: var(--border-subtle); }
 
 .hud-btn {
-  display: inline-flex; align-items: center; gap: 4px;
-  padding: 6px 10px; border-radius: 6px; border: 1px solid var(--border-strong);
-  background: var(--bg-panel-2); color: var(--text-main);
-  font-size: 0.76rem; font-weight: 700; cursor: pointer; transition: all 0.15s; white-space: nowrap; flex-shrink: 0;
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  height: 34px; padding: 0 12px; border-radius: 8px; border: 1px solid var(--border-subtle);
+  background: var(--bg-panel); color: var(--text-main);
+  font-family: var(--font-display); font-size: 0.78rem; font-weight: 700;
+  cursor: pointer; transition: all 0.15s; white-space: nowrap; flex-shrink: 0;
 }
-.hud-btn:hover { border-color: var(--gold); color: var(--gold); }
+.hud-btn:hover { border-color: var(--border-strong); color: var(--lime); background: var(--bg-panel-2); }
+.hud-btn.icon-sq { width: 34px; padding: 0; }
 .hud-btn.exchange {
-  background: rgba(184, 233, 50, 0.12); border-color: rgba(184, 233, 50, 0.45); color: var(--lime);
+  background: var(--lime-muted); border-color: rgba(212, 244, 121, 0.34); color: var(--lime);
 }
-.hud-btn.exchange:hover { background: var(--lime); color: #111; }
+.hud-btn.exchange:hover { background: var(--lime); color: #0a0c08; border-color: var(--lime); }
 
-/* ==================== MAIN 2-COLUMN VIP TABLET WORKSPACE ==================== */
+/* ==================== MAIN 2-COLUMN WORKSPACE ==================== */
 .workspace {
   flex: 1; min-height: 0;
-  display: grid; grid-template-columns: 1fr 440px;
-  gap: 14px; padding: 12px 16px;
+  display: grid; grid-template-columns: 1fr 436px;
+  gap: 16px; padding: 14px 20px 16px;
 }
 
-/* LEFT: LIVE 3D PADDOCK STAGE */
+/* LEFT: LIVE 3D STAGE */
 .stage-card {
   position: relative; display: flex; flex-direction: column; min-width: 0;
-  background: #141712; border: 1px solid var(--border-strong);
-  border-radius: 10px; overflow: hidden;
-  box-shadow: 0 18px 40px rgba(0,0,0,0.55);
+  background: #0d100b; border: 1px solid var(--border);
+  border-radius: 14px; overflow: hidden;
+  box-shadow: 0 22px 48px rgba(0, 0, 0, 0.62);
+}
+.stage-card::after {
+  content: ''; position: absolute; inset: 0; pointer-events: none; z-index: 4;
+  background:
+    linear-gradient(to bottom, rgba(10,12,8,0.42) 0%, transparent 16%),
+    linear-gradient(to top, rgba(10,12,8,0.52) 0%, transparent 20%);
 }
 .stage-top-strip {
-  position: absolute; top: 10px; left: 10px; right: 10px; z-index: 10;
+  position: absolute; top: 12px; left: 12px; right: 12px; z-index: 10;
   display: flex; align-items: center; justify-content: space-between; pointer-events: none;
 }
 .stage-pill {
   pointer-events: auto;
-  background: rgba(16, 18, 16, 0.82); border: 1px solid var(--border-strong);
-  backdrop-filter: blur(8px); border-radius: 99px; padding: 5px 12px;
-  font-family: var(--font-display); font-size: 0.84rem; font-weight: 700;
-  letter-spacing: 0.04em; color: #fff;
+  display: inline-flex; align-items: center; gap: 7px;
+  background: rgba(12, 15, 10, 0.84); border: 1px solid var(--border);
+  backdrop-filter: blur(12px); border-radius: 8px; padding: 6px 12px;
+  font-family: var(--font-mono); font-size: 0.72rem; font-weight: 700;
+  letter-spacing: 0.1em; color: var(--text-main); text-transform: uppercase;
+}
+.stage-pill::before {
+  content: ''; width: 6px; height: 6px; border-radius: 50%;
+  background: var(--lime); box-shadow: 0 0 8px rgba(212, 244, 121, 0.75);
 }
 .stage-cam-box {
   pointer-events: auto;
-  background: rgba(16, 18, 16, 0.82); border: 1px solid var(--border-strong);
-  backdrop-filter: blur(8px); border-radius: 7px; padding: 4px;
-  display: flex; align-items: center; gap: 4px;
+  background: rgba(12, 15, 10, 0.84); border: 1px solid var(--border-subtle);
+  backdrop-filter: blur(12px); border-radius: 8px; padding: 3px;
+  display: flex; align-items: center; gap: 3px;
 }
 .eyebrow {
-  font-family: var(--font-display); font-size: 0.7rem; font-weight: 700;
-  letter-spacing: 0.12em; text-transform: uppercase; color: var(--rust);
+  font-family: var(--font-mono); font-size: 0.66rem; font-weight: 700;
+  letter-spacing: 0.14em; text-transform: uppercase; color: var(--text-sub);
 }
 .eyebrow.gold { color: var(--gold); }
 .eyebrow.lime { color: var(--lime); }
 
 .cam-pill {
-  padding: 4px 9px; border-radius: 5px; border: 1px solid transparent;
-  background: transparent; color: var(--text-sub); font-size: 0.74rem; font-weight: 700; cursor: pointer;
+  display: inline-flex; align-items: center; gap: 5px;
+  padding: 5px 10px; border-radius: 6px; border: 1px solid transparent;
+  background: transparent; color: var(--text-sub);
+  font-family: var(--font-display); font-size: 0.74rem; font-weight: 600; cursor: pointer;
+  transition: all 0.15s;
 }
-.cam-pill:hover, .cam-pill.active { border-color: rgba(184,233,50,0.45); color: var(--lime); background: rgba(184,233,50,0.12); }
+.cam-pill:hover, .cam-pill.active {
+  border-color: rgba(212, 244, 121, 0.35); color: var(--lime); background: var(--lime-muted);
+}
 
 #webgl-mount {
   width: 100%; flex: 1; min-height: 0; position: relative;
-  background: radial-gradient(circle at 50% 42%, #24291f 0%, #11130f 75%);
+  background: radial-gradient(circle at 50% 42%, #191e14 0%, #0b0d09 78%);
 }
 #webgl-mount canvas { width: 100% !important; height: 100% !important; display: block; outline: none; }
 
-/* 2D Fallback stage if headless WebGL is disabled */
+/* 2D Fallback stage if WebGL is unavailable */
 .fallback-stage {
   position: absolute; inset: 0; display: none; flex-direction: column;
   align-items: center; justify-content: center; padding: 56px 20px 68px;
-  background: radial-gradient(ellipse at 50% 60%, rgba(184,233,50,0.08), rgba(16,18,16,0.96) 70%);
+  background: radial-gradient(ellipse at 50% 60%, rgba(212, 244, 121, 0.06), rgba(10, 12, 8, 0.96) 70%);
 }
 .fallback-stage.active { display: flex; }
-.fallback-roosters { display: flex; gap: 14px; flex-wrap: wrap; justify-content: center; }
+.fallback-roosters { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; }
 .fallback-chick-btn {
   display: flex; flex-direction: column; align-items: center; gap: 6px;
-  padding: 10px 14px; border-radius: 10px;
-  background: rgba(26,28,23,0.92); border: 1px solid var(--border-strong);
-  color: var(--text-main); cursor: pointer; transition: transform 0.15s;
+  padding: 12px 14px; border-radius: 10px;
+  background: var(--bg-panel); border: 1px solid var(--border);
+  color: var(--text-main); cursor: pointer; transition: all 0.15s;
 }
-.fallback-chick-btn:hover { transform: translateY(-3px); border-color: var(--gold); }
+.fallback-chick-btn:hover { transform: translateY(-2px); border-color: var(--lime); }
 
-/* Floating interaction bubbles, VFX overlays & newborn hatch reveal card */
+/* Floating bubbles, VFX & hatch reveal card */
 .stage-bubbles {
   position: absolute; inset: 0; pointer-events: none; z-index: 8; overflow: hidden;
 }
 .float-bubble {
-  position: absolute; padding: 4px 10px; border-radius: 99px;
-  background: rgba(16,18,16,0.9); border: 1px solid var(--gold);
-  color: var(--gold); font-size: 0.76rem; font-weight: 800;
+  position: absolute; padding: 5px 12px; border-radius: 6px;
+  background: rgba(12, 15, 10, 0.92); border: 1px solid var(--border-strong);
+  color: var(--lime); font-family: var(--font-mono); font-size: 0.74rem; font-weight: 700;
   animation: floatUp 1.5s ease-out forwards;
 }
 @keyframes floatUp {
-  0% { opacity: 0; transform: translate(-50%, 6px) scale(0.9); }
+  0% { opacity: 0; transform: translate(-50%, 6px) scale(0.92); }
   20% { opacity: 1; transform: translate(-50%, 0) scale(1); }
-  100% { opacity: 0; transform: translate(-50%, -44px) scale(0.95); }
+  100% { opacity: 0; transform: translate(-50%, -44px) scale(0.96); }
 }
 
 .stage-fx-flash {
   position: absolute; inset: 0; pointer-events: none; z-index: 7; opacity: 0;
 }
 .stage-fx-flash.fx-gold {
-  background: radial-gradient(circle at 50% 48%, rgba(255,214,90,0.48) 0%, rgba(242,190,66,0.16) 42%, transparent 74%);
+  background: radial-gradient(circle at 50% 48%, rgba(232, 210, 132, 0.36) 0%, rgba(232, 210, 132, 0.10) 42%, transparent 74%);
   animation: stageFlash 0.72s ease-out forwards;
 }
 .stage-fx-flash.fx-lime {
-  background: radial-gradient(circle at 50% 48%, rgba(184,233,50,0.42) 0%, rgba(120,210,45,0.14) 42%, transparent 74%);
+  background: radial-gradient(circle at 50% 48%, rgba(212, 244, 121, 0.34) 0%, rgba(212, 244, 121, 0.10) 42%, transparent 74%);
   animation: stageFlash 0.68s ease-out forwards;
 }
 .stage-fx-flash.fx-blue {
-  background: radial-gradient(circle at 50% 48%, rgba(82,168,255,0.44) 0%, rgba(42,109,244,0.15) 42%, transparent 74%);
+  background: radial-gradient(circle at 50% 48%, rgba(92, 156, 255, 0.36) 0%, rgba(92, 156, 255, 0.10) 42%, transparent 74%);
   animation: stageFlash 0.68s ease-out forwards;
 }
 @keyframes stageFlash {
@@ -247,26 +285,26 @@ body::before {
 }
 
 .stage-fx-banner {
-  position: absolute; top: 52px; left: 50%; transform: translate(-50%, -8px); z-index: 12;
+  position: absolute; top: 54px; left: 50%; transform: translate(-50%, -8px); z-index: 12;
   pointer-events: none; opacity: 0; white-space: nowrap;
-  padding: 6px 14px; border-radius: 99px;
-  background: rgba(16, 20, 26, 0.92); border: 1px solid var(--gold);
-  box-shadow: 0 8px 24px rgba(0,0,0,0.55), 0 0 18px rgba(242,190,66,0.28);
-  color: #fff; font-size: 0.82rem; font-weight: 800; letter-spacing: 0.02em;
+  padding: 7px 16px; border-radius: 8px;
+  background: rgba(12, 15, 10, 0.94); border: 1px solid rgba(232, 210, 132, 0.55);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.65);
+  color: var(--gold); font-family: var(--font-display); font-size: 0.82rem; font-weight: 700; letter-spacing: 0.02em;
   transition: opacity 0.22s ease, transform 0.22s ease;
 }
 .stage-fx-banner.show { opacity: 1; transform: translate(-50%, 0); }
-.stage-fx-banner.lime { border-color: var(--lime); color: var(--lime); box-shadow: 0 8px 24px rgba(0,0,0,0.55), 0 0 18px rgba(184,233,50,0.28); }
-.stage-fx-banner.blue { border-color: #60a5fa; color: #93c5fd; box-shadow: 0 8px 24px rgba(0,0,0,0.55), 0 0 18px rgba(96,165,250,0.28); }
+.stage-fx-banner.lime { border-color: rgba(212, 244, 121, 0.55); color: var(--lime); }
+.stage-fx-banner.blue { border-color: rgba(92, 156, 255, 0.55); color: #93c5fd; }
 
 .stage-reveal-card {
-  position: absolute; bottom: 60px; left: 50%; transform: translateX(-50%); z-index: 11;
-  width: min(440px, calc(100% - 28px));
+  position: absolute; bottom: 64px; left: 50%; transform: translateX(-50%); z-index: 11;
+  width: min(460px, calc(100% - 28px));
   display: flex; align-items: center; justify-content: space-between; gap: 12px;
-  padding: 10px 14px; border-radius: 10px;
-  background: rgba(14, 18, 22, 0.94); border: 1.5px solid var(--lime);
-  box-shadow: 0 12px 32px rgba(0,0,0,0.72), 0 0 24px rgba(184,233,50,0.22);
-  backdrop-filter: blur(10px);
+  padding: 12px 14px; border-radius: 12px;
+  background: rgba(13, 16, 11, 0.95); border: 1px solid rgba(212, 244, 121, 0.45);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.78);
+  backdrop-filter: blur(14px);
   animation: revealPop 0.34s cubic-bezier(0.22, 1.28, 0.36, 1) forwards;
 }
 @keyframes revealPop {
@@ -275,253 +313,288 @@ body::before {
 }
 
 .stage-bottom-bar {
-  position: absolute; bottom: 10px; left: 10px; right: 10px; z-index: 10;
+  position: absolute; bottom: 12px; left: 12px; right: 12px; z-index: 10;
   display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: nowrap;
-  background: rgba(16, 18, 16, 0.9); border: 1px solid var(--border-strong);
-  backdrop-filter: blur(8px); border-radius: 8px; padding: 7px 10px;
+  background: rgba(13, 16, 11, 0.88); border: 1px solid var(--border);
+  backdrop-filter: blur(16px); border-radius: 11px; padding: 8px 12px;
 }
 .stage-bar-mode { display: flex; align-items: center; justify-content: space-between; width: 100%; gap: 10px; min-width: 0; }
-.stage-zone-info { display: flex; align-items: center; gap: 6px; min-width: 0; flex-wrap: nowrap; }
-.stage-zone-title { font-weight: 800; font-size: 0.84rem; color: var(--gold); white-space: nowrap; }
-.sel-switcher { display: flex; align-items: center; gap: 6px; min-width: 0; flex-shrink: 1; }
+.stage-zone-info { display: flex; align-items: center; gap: 8px; min-width: 0; flex-wrap: nowrap; }
+.stage-zone-title { font-family: var(--font-display); font-weight: 700; font-size: 0.86rem; color: var(--text-main); white-space: nowrap; }
+.sel-switcher { display: flex; align-items: center; gap: 7px; min-width: 0; flex-shrink: 1; }
 .icon-step-btn {
-  width: 24px; height: 24px; border-radius: 5px; border: 1px solid var(--border-strong);
-  background: var(--bg-panel-2); color: var(--text-main); font-weight: 800; cursor: pointer; flex-shrink: 0;
-  display: inline-flex; align-items: center; justify-content: center;
+  width: 26px; height: 26px; border-radius: 6px; border: 1px solid var(--border-subtle);
+  background: var(--bg-panel-2); color: var(--text-sub); font-weight: 700; cursor: pointer; flex-shrink: 0;
+  display: inline-flex; align-items: center; justify-content: center; transition: all 0.15s;
 }
 .icon-step-btn:hover { border-color: var(--lime); color: var(--lime); }
 .sel-switcher .name {
-  font-weight: 800; font-size: 0.84rem; color: var(--gold);
+  font-family: var(--font-display); font-weight: 700; font-size: 0.88rem; color: var(--text-main);
   white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
 }
 .action-dock { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
 
-/* ==================== RIGHT: FOCUSED ACTION CONSOLE ==================== */
+/* ==================== RIGHT: COMMERCIAL ACTION CONSOLE ==================== */
 .panel-scroll {
-  min-height: 0; min-width: 0; overflow-y: auto; padding-right: 4px;
-  display: flex; flex-direction: column; gap: 10px;
+  min-height: 0; min-width: 0; overflow-y: auto; padding-right: 2px;
+  display: flex; flex-direction: column; gap: 12px;
 }
-.panel-scroll::-webkit-scrollbar { width: 5px; }
-.panel-scroll::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 99px; }
+.panel-scroll::-webkit-scrollbar { width: 4px; }
+.panel-scroll::-webkit-scrollbar-thumb { background: rgba(212, 244, 121, 0.18); border-radius: 99px; }
 
-.tab-view { display: none; flex-direction: column; gap: 10px; min-width: 0; }
+.tab-view { display: none; flex-direction: column; gap: 12px; min-width: 0; }
 .tab-view.active { display: flex; }
 
 .panel-head {
   display: flex; align-items: center; justify-content: space-between; gap: 10px;
-  padding-bottom: 10px; border-bottom: 1px solid var(--border);
+  padding-bottom: 10px; border-bottom: 1px solid var(--border-subtle);
 }
-.panel-title-wrap { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.panel-title-wrap { display: flex; align-items: center; gap: 10px; min-width: 0; }
 .panel-title {
-  font-family: var(--font-display); font-size: 1.4rem; font-weight: 800;
-  letter-spacing: 0.02em; color: #fff; line-height: 1; white-space: nowrap;
+  font-family: var(--font-display); font-size: 1.08rem; font-weight: 700;
+  letter-spacing: 0.08em; text-transform: uppercase; color: var(--lime); line-height: 1; white-space: nowrap;
 }
 
 .seg-bar {
-  display: flex; gap: 4px; padding: 4px;
-  background: var(--bg-panel); border: 1px solid var(--border); border-radius: 8px;
+  display: flex; gap: 4px; padding: 3px;
+  background: var(--bg-recessed); border: 1px solid var(--border-subtle); border-radius: 9px;
 }
 .seg-btn {
-  flex: 1; padding: 6px 8px; border-radius: 6px; border: none;
+  flex: 1; padding: 7px 10px; border-radius: 6px; border: none;
   background: transparent; color: var(--text-sub);
-  font-size: 0.78rem; font-weight: 700; cursor: pointer; transition: all 0.15s; white-space: nowrap;
+  font-family: var(--font-display); font-size: 0.78rem; font-weight: 600; cursor: pointer; transition: all 0.15s; white-space: nowrap;
 }
 .seg-btn:hover { color: #fff; }
-.seg-btn.active { background: var(--bg-panel-2); color: var(--lime); box-shadow: inset 0 0 0 1px rgba(184,233,50,0.35); }
+.seg-btn.active { background: var(--bg-panel-2); color: var(--lime); box-shadow: inset 0 0 0 1px rgba(212, 244, 121, 0.28); }
 
 .action-row {
-  display: flex; align-items: center; justify-content: space-between; gap: 10px;
-  padding: 12px 14px; border-radius: 8px;
-  background: var(--bg-panel); border: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 13px 15px; border-radius: 10px;
+  background: var(--bg-panel); border: 1px solid var(--border-subtle);
+  transition: border-color 0.15s, background 0.15s;
 }
-.action-row:hover { border-color: var(--border-strong); }
+.action-row:hover { border-color: var(--border); background: var(--bg-panel-2); }
 
-/* Ticket Card with khakhi stub (Derby Race pattern) */
+/* Rumble Pit Match-Row Style Card (replaces paper ticket stub) */
 .ticket-card {
   display: flex; align-items: stretch;
-  background: var(--bg-panel); border: 1px solid var(--border);
-  border-radius: 8px; overflow: hidden;
+  background: var(--bg-panel); border: 1px solid var(--border-subtle);
+  border-radius: 10px; overflow: hidden;
   transition: border-color 0.15s;
 }
 .ticket-card:hover { border-color: var(--border-strong); }
 .ticket-stub {
-  width: 66px; flex-shrink: 0;
-  background: var(--stub-khaki); color: var(--stub-text);
+  width: 64px; flex-shrink: 0;
+  background: var(--bg-recessed); color: var(--lime);
   display: flex; flex-direction: column; align-items: center; justify-content: center;
-  padding: 8px 4px; text-align: center;
-  border-right: 2px dashed var(--bg-canvas);
+  padding: 10px 6px; text-align: center;
+  border-right: 1px solid var(--border-subtle);
 }
-.ticket-stub.gold { background: var(--gold); color: #111; }
-.ticket-stub.lime { background: var(--lime); color: #111; }
-.ticket-stub.rust { background: var(--rust); color: #fff; }
-.stub-top { font-family: var(--font-display); font-size: 0.65rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; opacity: 0.8; }
-.stub-num { font-family: var(--font-display); font-size: 1.55rem; font-weight: 800; line-height: 1; margin-top: 2px; font-variant-numeric: tabular-nums; }
+.ticket-stub.gold { color: var(--gold); background: rgba(232, 210, 132, 0.05); }
+.ticket-stub.lime { color: var(--lime); background: rgba(212, 244, 121, 0.05); }
+.ticket-stub.rust { color: var(--crimson); background: rgba(239, 83, 80, 0.06); }
+.stub-top { font-family: var(--font-mono); font-size: 0.58rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; opacity: 0.72; }
+.stub-num { font-family: var(--font-mono); font-size: 1.35rem; font-weight: 700; line-height: 1.05; margin-top: 3px; font-variant-numeric: tabular-nums; }
 .ticket-body { flex: 1; padding: 12px 14px; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
 
-/* Broadcast Dark Card (Rumble Pit TV pattern) */
+/* Broadcast Dark Card */
 .bc-card {
-  background: var(--bg-slate); border: 1px solid #282d38;
-  border-radius: 9px; padding: 14px;
+  background: var(--bg-panel); border: 1px solid var(--border-subtle);
+  border-radius: 10px; padding: 15px;
 }
 .bc-card-head {
   display: flex; align-items: center; justify-content: space-between; gap: 8px;
   margin-bottom: 10px;
 }
-.bc-title { font-family: var(--font-display); font-size: 1.15rem; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase; color: #fff; }
+.bc-title { font-family: var(--font-display); font-size: 1.05rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: #fff; }
 
-/* Buttons & Chips */
+/* Commercial Buttons & Chips */
 .btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 6px;
-  padding: 8px 14px; border-radius: 6px; border: 1px solid var(--border-strong);
+  padding: 8px 14px; border-radius: 8px; border: 1px solid var(--border-subtle);
   background: var(--bg-panel-2); color: var(--text-main);
-  font-size: 0.82rem; font-weight: 700; cursor: pointer; transition: all 0.15s;
+  font-family: var(--font-display); font-size: 0.8rem; font-weight: 600; cursor: pointer; transition: all 0.15s;
   font-variant-numeric: tabular-nums; white-space: nowrap; flex-shrink: 0;
 }
-.btn:hover:not(:disabled) { border-color: var(--text-main); transform: translateY(-1px); }
-.btn:disabled { opacity: 0.42; cursor: not-allowed; }
-.btn-lime { background: var(--lime); color: #111; border-color: var(--lime); }
-.btn-lime:hover:not(:disabled) { background: var(--lime-hover); border-color: var(--lime-hover); }
-.btn-gold { background: var(--gold); color: #111; border-color: var(--gold); }
-.btn-gold:hover:not(:disabled) { background: var(--gold-hover); border-color: var(--gold-hover); }
-.btn-rust { background: var(--rust); color: #fff; border-color: var(--rust); }
-.btn-ghost { background: transparent; border-color: var(--border-strong); color: var(--text-sub); }
-.btn-sm { padding: 5px 10px; font-size: 0.75rem; }
+.btn:hover:not(:disabled) { border-color: var(--border-strong); color: #fff; background: #22281d; }
+.btn:disabled { opacity: 0.36; cursor: not-allowed; }
+.btn-lime { background: var(--lime); color: #0a0c08; border-color: var(--lime); font-weight: 700; }
+.btn-lime:hover:not(:disabled) { background: var(--lime-hover); border-color: var(--lime-hover); color: #0a0c08; }
+.btn-gold { background: rgba(232, 210, 132, 0.12); color: var(--gold); border-color: rgba(232, 210, 132, 0.36); font-weight: 700; }
+.btn-gold:hover:not(:disabled) { background: var(--gold); color: #0a0c08; border-color: var(--gold); }
+.btn-rust { background: rgba(239, 83, 80, 0.12); color: #ff8a80; border-color: rgba(239, 83, 80, 0.36); font-weight: 700; }
+.btn-rust:hover:not(:disabled) { background: var(--crimson); color: #fff; border-color: var(--crimson); }
+.btn-ghost { background: transparent; border-color: var(--border-subtle); color: var(--text-sub); }
+.btn-ghost:hover:not(:disabled) { border-color: var(--border-strong); color: var(--lime); background: rgba(212, 244, 121, 0.05); }
+.btn-sm { padding: 6px 11px; font-size: 0.74rem; border-radius: 7px; }
 
-/* Badges & Condition Tags */
+/* Hairline Badges */
 .badge {
   display: inline-flex; align-items: center; gap: 4px;
-  padding: 2px 7px; border-radius: 4px;
-  font-size: 0.7rem; font-weight: 700; letter-spacing: 0.03em;
+  padding: 2px 7px; border-radius: 5px;
+  font-family: var(--font-mono); font-size: 0.66rem; font-weight: 700; letter-spacing: 0.03em;
   border: 1px solid transparent;
 }
-.badge-lime { background: rgba(184, 233, 50, 0.12); color: var(--lime); border-color: rgba(184, 233, 50, 0.4); }
-.badge-gold { background: rgba(242, 190, 66, 0.14); color: var(--gold); border-color: rgba(242, 190, 66, 0.45); }
-.badge-rust { background: rgba(224, 83, 40, 0.15); color: #ff8661; border-color: rgba(224, 83, 40, 0.45); }
-.badge-blue { background: rgba(42, 109, 244, 0.16); color: #7eb0ff; border-color: rgba(42, 109, 244, 0.45); }
-.badge-muted { background: rgba(255,255,255,0.06); color: var(--text-sub); border-color: var(--border-strong); }
+.badge-lime { background: var(--lime-muted); color: var(--lime); border-color: rgba(212, 244, 121, 0.28); }
+.badge-gold { background: rgba(232, 210, 132, 0.10); color: var(--gold); border-color: rgba(232, 210, 132, 0.28); }
+.badge-rust { background: rgba(239, 83, 80, 0.12); color: #ff8a80; border-color: rgba(239, 83, 80, 0.30); }
+.badge-blue { background: rgba(92, 156, 255, 0.12); color: #8cbcff; border-color: rgba(92, 156, 255, 0.30); }
+.badge-muted { background: rgba(255,255,255,0.05); color: var(--text-sub); border-color: var(--border-subtle); }
 
-/* Rooster Selection List (Clean 1-column) */
-.roster-grid {
-  display: flex; flex-direction: column; gap: 8px;
-}
+/* Rooster Selection List */
+.roster-grid { display: flex; flex-direction: column; gap: 8px; }
 .rooster-card {
-  position: relative; display: flex; flex-direction: column; gap: 7px;
-  padding: 10px 12px; border-radius: 8px;
-  background: var(--bg-panel); border: 1px solid var(--border);
+  position: relative; display: flex; flex-direction: column; gap: 8px;
+  padding: 11px 13px; border-radius: 10px;
+  background: var(--bg-panel); border: 1px solid var(--border-subtle);
   cursor: pointer; transition: all 0.15s;
 }
-.rooster-card:hover { border-color: var(--stub-khaki); background: var(--bg-panel-2); }
+.rooster-card:hover { border-color: var(--border); background: var(--bg-panel-2); }
 .rooster-card.selected {
-  border-color: var(--lime);
-  box-shadow: 0 0 0 1px var(--lime), 0 8px 20px rgba(184, 233, 50, 0.12);
+  border-color: rgba(212, 244, 121, 0.6);
+  background: linear-gradient(90deg, rgba(212, 244, 121, 0.06) 0%, var(--bg-panel) 55%);
+  box-shadow: inset 3px 0 0 var(--lime);
 }
-.rooster-card-top { display: flex; align-items: center; gap: 10px; }
+.rooster-card-top { display: flex; align-items: center; gap: 11px; }
 .rooster-avatar {
-  width: 44px; height: 44px; border-radius: 8px; flex-shrink: 0;
-  background: radial-gradient(circle at 50% 40%, #2a2e25, #121410);
-  border: 1px solid var(--border-strong);
+  width: 44px; height: 44px; border-radius: 9px; flex-shrink: 0;
+  background: radial-gradient(circle at 50% 35%, #23291d, #0d100a);
+  border: 1px solid var(--border-subtle);
   display: flex; align-items: center; justify-content: center; overflow: hidden;
 }
-.info-icon-btn {
-  position: absolute; top: 9px; right: 9px;
-  width: 22px; height: 22px; border-radius: 50%;
-  background: rgba(255,255,255,0.07); border: 1px solid var(--border-strong);
-  color: var(--text-sub); font-size: 0.72rem; font-weight: 800; cursor: pointer;
-  display: flex; align-items: center; justify-content: center;
-}
-.info-icon-btn:hover { border-color: var(--gold); color: var(--gold); }
 
-.stat-mini-bars { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; font-size: 0.72rem; color: var(--text-sub); }
-.prog-track { height: 6px; background: #101210; border-radius: 99px; overflow: hidden; border: 1px solid #262922; margin-top: 3px; }
+.prog-track { height: 4px; background: var(--bg-recessed); border-radius: 99px; overflow: hidden; border: 1px solid rgba(255,255,255,0.05); margin-top: 3px; }
 .prog-fill { height: 100%; border-radius: 99px; transition: width 0.25s; }
 .prog-fill.lime { background: var(--lime); }
 .prog-fill.gold { background: var(--gold); }
-.prog-fill.rust { background: var(--rust); }
+.prog-fill.rust { background: var(--crimson); }
 
-/* Breeding Corner Spotlight VS Grid (Rumble Pit TV pattern) */
+/* Breeding Corner Spotlight VS Grid (Rumble Pit Slip Pattern) */
 .vs-grid {
-  display: grid; grid-template-columns: 1fr 62px 1fr; gap: 10px; align-items: stretch;
+  display: grid; grid-template-columns: 1fr 44px 1fr; gap: 8px; align-items: stretch;
 }
 .corner-box {
-  padding: 12px; border-radius: 9px; border: 1px solid #2b303a;
-  display: flex; flex-direction: column; gap: 8px;
+  padding: 12px; border-radius: 12px; border: 1px solid var(--border-subtle);
+  display: flex; flex-direction: column; gap: 8px; align-items: center; text-align: center;
 }
 .corner-box.red {
-  background: radial-gradient(circle at 50% 20%, rgba(217, 56, 58, 0.24), #15181e 72%);
+  background: radial-gradient(ellipse at 50% 18%, rgba(239, 83, 80, 0.22), #121510 74%);
   border-top: 2px solid var(--crimson);
 }
 .corner-box.blue {
-  background: radial-gradient(circle at 50% 20%, rgba(42, 109, 244, 0.24), #15181e 72%);
+  background: radial-gradient(ellipse at 50% 18%, rgba(92, 156, 255, 0.22), #121510 74%);
   border-top: 2px solid var(--cobalt);
+}
+.corner-avatar-ring {
+  width: 58px; height: 58px; border-radius: 12px;
+  display: flex; align-items: center; justify-content: center;
+  background: rgba(10, 12, 8, 0.55); border: 1px solid rgba(255,255,255,0.09);
 }
 .vs-badge {
   display: flex; flex-direction: column; align-items: center; justify-content: center;
-  font-family: var(--font-display); font-size: 1.9rem; font-weight: 800; font-style: italic;
-  color: var(--gold); text-shadow: 0 2px 14px rgba(242,190,66,0.4);
+  font-family: var(--font-display); font-size: 1.45rem; font-weight: 700; font-style: italic;
+  color: var(--text-sub);
 }
 
-/* Form / Select dark controls */
+/* Dark Form Controls */
 select.vip-select, input.vip-input {
-  width: 100%; padding: 8px 10px; border-radius: 6px;
-  background: #101210; border: 1px solid var(--border-strong); color: #fff;
-  font-family: var(--font-body); font-size: 0.82rem; font-weight: 600;
+  width: 100%; padding: 8px 10px; border-radius: 8px;
+  background: var(--bg-recessed); border: 1px solid var(--border-subtle); color: #fff;
+  font-family: var(--font-body); font-size: 0.8rem; font-weight: 600;
+  outline: none; transition: border-color 0.15s;
 }
+select.vip-select:focus, input.vip-input:focus { border-color: var(--lime); }
 
-/* Hatch Slots (Clean 1-column) */
 .slots-grid { display: flex; flex-direction: column; gap: 10px; }
 
 /* Training Cheer Gauge */
 .cheer-track {
-  position: relative; height: 20px; border-radius: 99px;
-  background: #0d0f0d; border: 1px solid var(--border-strong); overflow: hidden;
+  position: relative; height: 18px; border-radius: 99px;
+  background: var(--bg-recessed); border: 1px solid var(--border-subtle); overflow: hidden;
 }
 .cheer-sweet {
   position: absolute; top: 0; bottom: 0; left: 38%; width: 24%;
-  background: rgba(184, 233, 50, 0.26); border-left: 2px solid var(--lime); border-right: 2px solid var(--lime);
+  background: rgba(212, 244, 121, 0.22); border-left: 2px solid var(--lime); border-right: 2px solid var(--lime);
 }
 .cheer-needle {
-  position: absolute; top: 1px; bottom: 1px; width: 6px; border-radius: 3px;
+  position: absolute; top: 2px; bottom: 2px; width: 5px; border-radius: 3px;
   background: var(--gold); box-shadow: 0 0 8px var(--gold);
 }
 
-/* Modals (Settings Ticket & Stat Breakdown & Internal Exchange) */
+/* Modals (Rumble Pit Bet-Slip Commercial Pattern) */
 .modal-backdrop {
   position: fixed; inset: 0; z-index: 100;
-  background: rgba(8, 10, 12, 0.78); backdrop-filter: blur(5px);
+  background: rgba(7, 9, 6, 0.82); backdrop-filter: blur(8px);
   display: none; align-items: center; justify-content: center; padding: 18px;
 }
 .modal-backdrop.open { display: flex; }
 .vip-modal {
-  width: 100%; max-width: 660px; max-height: 90vh; overflow-y: auto;
-  background: #171a20; border: 1px solid #323846; border-radius: 10px;
-  box-shadow: 0 24px 60px rgba(0,0,0,0.7);
+  width: 100%; max-width: 620px; max-height: 90vh; overflow-y: auto;
+  background: #121610; border: 1px solid var(--border-strong); border-radius: 16px;
+  box-shadow: 0 28px 72px rgba(0, 0, 0, 0.82);
 }
 .vip-modal-head {
   display: flex; align-items: center; justify-content: space-between;
-  padding: 14px 18px; border-bottom: 1px solid #262b35;
+  padding: 18px 22px 14px; border-bottom: 1px solid var(--border-subtle);
 }
-.vip-modal-body { padding: 16px 18px; display: flex; flex-direction: column; gap: 12px; }
-
-/* Derby-style parchment Settings ticket */
-.parchment-ticket {
-  background: #ebe6da; color: #1a1c17; border-radius: 6px; padding: 16px;
-  border-top: 4px dashed #171a20; border-bottom: 4px dashed #171a20;
-  display: flex; flex-direction: column; gap: 12px;
+.vip-modal-body { padding: 18px 22px 22px; display: flex; flex-direction: column; gap: 14px; }
+.modal-close-btn {
+  width: 36px; height: 36px; border-radius: 8px;
+  border: 1px solid rgba(212, 244, 121, 0.55); background: transparent;
+  color: var(--text-main); cursor: pointer; display: inline-flex; align-items: center; justify-content: center;
+  transition: all 0.15s;
 }
+.modal-close-btn:hover { background: var(--lime-muted); color: var(--lime); border-color: var(--lime); }
 
-/* Stats rows (Rumble Pit TV step_24_shot_2 style) */
-.stat-row-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px 20px; }
+/* Dark Commercial Settings List (replaces Derby parchment paper ticket) */
+.settings-panel {
+  background: var(--bg-recessed); border: 1px solid var(--border-subtle);
+  border-radius: 12px; overflow: hidden;
+  display: flex; flex-direction: column;
+}
+.settings-row {
+  display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px;
+  padding: 13px 15px; border-bottom: 1px solid var(--border-subtle);
+}
+.settings-row:last-child { border-bottom: none; }
+.settings-label { display: flex; align-items: center; gap: 8px; font-size: 0.84rem; font-weight: 600; color: var(--text-main); }
+
+/* Stake / Exchange Recessed Input Box */
+.stake-box {
+  display: flex; align-items: center; gap: 10px;
+  background: var(--bg-recessed); border: 1px solid var(--border-subtle);
+  border-radius: 10px; padding: 6px 14px;
+}
+.stake-box:focus-within { border-color: var(--lime); }
+.stake-box input.vip-input {
+  border: none; background: transparent; padding: 6px 0;
+  font-family: var(--font-mono); font-size: 1.25rem; font-weight: 700; color: #fff;
+}
+.stake-unit {
+  font-family: var(--font-mono); font-size: 0.82rem; font-weight: 700; color: var(--text-sub);
+  padding-left: 12px; border-left: 1px solid var(--border-subtle); white-space: nowrap;
+}
+.chip-grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.chip-btn {
+  padding: 8px; border-radius: 8px; border: 1px solid var(--border-subtle);
+  background: var(--bg-panel); color: var(--text-main);
+  font-family: var(--font-mono); font-size: 0.78rem; font-weight: 700; cursor: pointer; transition: all 0.15s;
+}
+.chip-btn:hover { border-color: var(--lime); color: var(--lime); background: var(--bg-panel-2); }
+
+/* Stats rows (Rumble Pit TV style) */
+.stat-row-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px 18px; }
 .stat-kv {
   display: flex; align-items: center; justify-content: space-between;
-  padding: 6px 0; border-bottom: 1px solid #282d37; font-size: 0.85rem;
+  padding: 6px 0; border-bottom: 1px solid var(--border-subtle); font-size: 0.8rem;
 }
 .stat-kv .k { color: var(--text-sub); }
-.stat-kv .v { font-family: var(--font-display); font-size: 1.05rem; font-weight: 800; color: var(--gold); font-variant-numeric: tabular-nums; }
+.stat-kv .v { font-family: var(--font-mono); font-size: 0.92rem; font-weight: 700; color: var(--lime); font-variant-numeric: tabular-nums; }
 
 /* API / Demo Guide Drawer */
 .drawer-panel {
-  position: fixed; top: 60px; right: 0; bottom: 0; width: 420px; z-index: 80;
-  background: #14171c; border-left: 1px solid #2d3340;
+  position: fixed; top: 58px; right: 0; bottom: 0; width: 420px; z-index: 80;
+  background: #10140d; border-left: 1px solid var(--border);
   transform: translateX(100%); transition: transform 0.22s ease;
   display: flex; flex-direction: column;
 }
@@ -530,9 +603,9 @@ select.vip-select, input.vip-input {
 /* Toast */
 .toast-bar {
   position: fixed; bottom: 20px; right: 20px; z-index: 150;
-  padding: 10px 16px; border-radius: 8px;
-  background: #1d211a; border: 1px solid var(--lime); color: #fff;
-  font-size: 0.84rem; font-weight: 700; box-shadow: 0 10px 28px rgba(0,0,0,0.6);
+  padding: 10px 16px; border-radius: 9px;
+  background: rgba(15, 18, 12, 0.96); border: 1px solid var(--border-strong); color: var(--text-main);
+  font-size: 0.82rem; font-weight: 600; box-shadow: 0 14px 36px rgba(0, 0, 0, 0.72);
   opacity: 0; transform: translateY(12px); pointer-events: none; transition: all 0.2s;
 }
 .toast-bar.show { opacity: 1; transform: translateY(0); }
@@ -550,40 +623,38 @@ select.vip-select, input.vip-input {
   <!-- TOP HUD BAR -->
   <header class="top-hud">
     <div class="hud-brand">
-      <div class="brand-crest" aria-hidden="true">
-        <svg width="20" height="20" viewBox="0 0 32 32" fill="none">
-          <path d="M12 4L15 8L19 3L20 9L25 7L22 13L27 16L22 20L24 27L16 25L9 28L10 21L5 17L10 13L8 7L12 4Z" fill="#e05328"/>
-          <path d="M22 14L29 15L23 18Z" fill="#f2be42"/>
-          <circle cx="19" cy="13" r="1.8" fill="#101210"/>
-          <path d="M16 20L19 25L14 24Z" fill="#d9383a"/>
-        </svg>
+      <div class="brand-wordmark">
+        <span class="brand-top">ROOSTER</span>
+        <span class="brand-sub">RUMBLE / FARM</span>
       </div>
-      <div class="brand-titles">
-        <span class="brand-main">RUMBLE FARM</span>
-        <span class="badge badge-gold">VIP</span>
-      </div>
+      <span class="brand-tier">VIP</span>
     </div>
 
     <nav class="hud-nav" aria-label="VIP Farm Navigation">
-      <button class="nav-tab active" data-tab="tab-home" onclick="switchTab('tab-home')">🏠 <span data-i18n="navHome">RANCH</span></button>
-      <button class="nav-tab" data-tab="tab-gacha" onclick="switchTab('tab-gacha')">🥚 <span data-i18n="navGacha">GACHA</span> <span class="tab-badge" id="badge-eggs">0</span></button>
-      <button class="nav-tab" data-tab="tab-hatch" onclick="switchTab('tab-hatch')">🐣 <span data-i18n="navHatch">HATCHERY</span> <span class="tab-badge" id="badge-slots">0/2</span></button>
-      <button class="nav-tab" data-tab="tab-train" onclick="switchTab('tab-train')">🏋️ <span data-i18n="navTrain">TRAIN</span></button>
-      <button class="nav-tab" data-tab="tab-breed" onclick="switchTab('tab-breed')">💕 <span data-i18n="navBreed">BREED</span></button>
-      <button class="nav-tab" data-tab="tab-care" onclick="switchTab('tab-care')">♨️ <span data-i18n="navCare">CARE</span></button>
+      <button class="nav-tab active" data-tab="tab-home" onclick="switchTab('tab-home')"><span data-i18n="navHome">Ranch</span></button>
+      <button class="nav-tab" data-tab="tab-gacha" onclick="switchTab('tab-gacha')"><span data-i18n="navGacha">Gacha</span> <span class="tab-badge" id="badge-eggs">0</span></button>
+      <button class="nav-tab" data-tab="tab-hatch" onclick="switchTab('tab-hatch')"><span data-i18n="navHatch">Hatchery</span> <span class="tab-badge" id="badge-slots">0/2</span></button>
+      <button class="nav-tab" data-tab="tab-train" onclick="switchTab('tab-train')"><span data-i18n="navTrain">Train</span></button>
+      <button class="nav-tab" data-tab="tab-breed" onclick="switchTab('tab-breed')"><span data-i18n="navBreed">Breed</span></button>
+      <button class="nav-tab" data-tab="tab-care" onclick="switchTab('tab-care')"><span data-i18n="navCare">Care</span></button>
     </nav>
 
     <div class="hud-wallet">
-      <div class="bal-pill" title="Points for top-up, exchange & purchases (1P = $0.01)">
-        <span class="bal-label">P</span>
-        <span class="bal-val points" id="hud-points">10,000 P</span>
+      <div class="wallet-strip">
+        <div class="bal-pill" title="Points for top-up, exchange & purchases (1P = $0.01)">
+          <span class="bal-label">VIP POINTS</span>
+          <span class="bal-val points" id="hud-points">10,000 P</span>
+        </div>
+        <div class="bal-sep"></div>
+        <div class="bal-pill" title="Withdrawable match reward Cashable balance">
+          <span class="bal-label">TT09 · CASHABLE</span>
+          <span class="bal-val cash" id="hud-cashable">3,500 C</span>
+        </div>
       </div>
-      <div class="bal-pill" title="Withdrawable match reward Cashable balance">
-        <span class="bal-label">C</span>
-        <span class="bal-val cash" id="hud-cashable">3,500 C</span>
-      </div>
-      <button class="hud-btn exchange" onclick="openExchangeModal()">⇄ <span data-i18n="btnExchange">EXCHANGE</span></button>
-      <button class="hud-btn" onclick="openSettingsModal()" aria-label="Settings & Demo Tools" title="Settings & Demo Tools">⚙</button>
+      <button class="hud-btn exchange" onclick="openExchangeModal()"><span data-i18n="btnExchange">Exchange</span> ↗</button>
+      <button class="hud-btn icon-sq" onclick="openSettingsModal()" aria-label="Settings & Demo Tools" title="Settings & Demo Tools">
+        <svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.79 1 1.44 1.07H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+      </button>
     </div>
   </header>
 
@@ -592,10 +663,12 @@ select.vip-select, input.vip-input {
     <!-- LEFT: REAL 3D CHICKEN GLB STAGE -->
     <section class="stage-card" aria-label="VIP 3D Rumble Farm Stage">
       <div class="stage-top-strip">
-        <div class="stage-pill" id="stage-pill">🏠 RANCH</div>
+        <div class="stage-pill" id="stage-pill">RANCH</div>
         <div class="stage-cam-box">
-          <button class="cam-pill" id="btn-cam-toggle" onclick="toggleCameraPreset()">🔍 Zoom</button>
-          <button class="cam-pill" onclick="resetCamera()" title="Reset Camera">⟳</button>
+          <button class="cam-pill" id="btn-cam-toggle" onclick="toggleCameraPreset()">Zoom</button>
+          <button class="cam-pill" onclick="resetCamera()" title="Reset Camera" aria-label="Reset Camera">
+            <svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+          </button>
         </div>
       </div>
 
@@ -620,56 +693,56 @@ select.vip-select, input.vip-input {
             <button class="icon-step-btn" onclick="cycleSelectedRooster(1)" aria-label="Next Rooster">›</button>
           </div>
           <div class="action-dock" id="stage-ranch-actions">
-            <button class="btn btn-sm btn-lime" onclick="petSelectedRooster()">🖐️ Pet</button>
-            <button class="btn btn-sm" onclick="giveFreeFeedSelected()">🌾 Feed</button>
-            <button class="btn btn-sm btn-ghost" onclick="openSelectedDetail()">📊 Detail</button>
+            <button class="btn btn-sm btn-lime" onclick="petSelectedRooster()">Pet</button>
+            <button class="btn btn-sm" onclick="giveFreeFeedSelected()">Feed</button>
+            <button class="btn btn-sm btn-ghost" onclick="openSelectedDetail()">Detail</button>
           </div>
         </div>
         <div class="stage-bar-mode" id="stage-bar-gacha" style="display:none;">
           <div class="stage-zone-info">
-            <span class="stage-zone-title" data-i18n="stageGachaZone">🥚 VIP Egg Sanctuary</span>
+            <span class="stage-zone-title" data-i18n="stageGachaZone">VIP Egg Sanctuary</span>
             <span class="badge badge-gold" id="stage-gacha-pity">Pity 0/10</span>
             <span class="badge badge-lime" id="stage-gacha-inv">Eggs 0</span>
           </div>
           <div class="action-dock">
-            <button class="btn btn-sm btn-gold" data-i18n="stageGachaPull1" onclick="pullGacha(1)">🎲 1x (100P)</button>
-            <button class="btn btn-sm btn-lime" data-i18n="stageGachaPull10" onclick="pullGacha(10)">✨ 10x (1,000P)</button>
+            <button class="btn btn-sm btn-gold" data-i18n="stageGachaPull1" onclick="pullGacha(1)">1x · 100P</button>
+            <button class="btn btn-sm btn-lime" data-i18n="stageGachaPull10" onclick="pullGacha(10)">10x · 1,000P ↗</button>
           </div>
         </div>
         <div class="stage-bar-mode" id="stage-bar-hatch" style="display:none;">
           <div class="stage-zone-info">
-            <span class="stage-zone-title" data-i18n="stageHatchZone">🐣 Smart Hatchery</span>
+            <span class="stage-zone-title" data-i18n="stageHatchZone">Smart Hatchery</span>
             <span class="badge badge-lime" id="stage-hatch-summary">Active 0/2</span>
             <span class="badge badge-muted" id="stage-hatch-wait">Queue 0</span>
           </div>
           <div class="action-dock">
-            <button class="btn btn-sm btn-gold" id="stage-btn-mg" data-i18n="stageBtnMg" onclick="startHatchMinigame()">✋ Tap Egg</button>
-            <button class="btn btn-sm btn-ghost" data-i18n="stageBtnGoGacha" onclick="switchTab('tab-gacha')">🥚 Egg Gacha</button>
+            <button class="btn btn-sm btn-gold" id="stage-btn-mg" data-i18n="stageBtnMg" onclick="startHatchMinigame()">Tap Egg</button>
+            <button class="btn btn-sm btn-ghost" data-i18n="stageBtnGoGacha" onclick="switchTab('tab-gacha')">Egg Gacha ↗</button>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- RIGHT: FOCUSED 1-PURPOSE ACTION CONSOLE -->
+    <!-- RIGHT: COMMERCIAL ACTION CONSOLE -->
     <section class="panel-scroll">
       <!-- 1. HOME / ROSTER -->
       <div class="tab-view active" id="tab-home">
         <div class="panel-head">
           <div class="panel-title-wrap">
-            <h1 class="panel-title" data-i18n="homeTitle">Roster</h1>
+            <h1 class="panel-title" data-i18n="homeTitle">ROSTER</h1>
             <span class="badge badge-lime" id="home-roster-count">4</span>
           </div>
-          <button class="btn btn-sm btn-gold" data-i18n="btnGoGacha" onclick="switchTab('tab-gacha')">🥚 Get Eggs</button>
+          <button class="btn btn-sm btn-gold" data-i18n="btnGoGacha" onclick="switchTab('tab-gacha')">Get Eggs ↗</button>
         </div>
 
         <div class="roster-grid" id="home-roster-grid"></div>
       </div>
 
-      <!-- 2. EGG GACHA (SUB-TABS: DRAW / DIRECT / INVENTORY) -->
+      <!-- 2. EGG GACHA -->
       <div class="tab-view" id="tab-gacha">
         <div class="panel-head">
           <div class="panel-title-wrap">
-            <h1 class="panel-title" data-i18n="gachaTitle">VIP Egg Gacha</h1>
+            <h1 class="panel-title" data-i18n="gachaTitle">VIP EGG GACHA</h1>
           </div>
           <span class="badge badge-gold" id="gacha-pity-txt">Pity 0 / 10</span>
         </div>
@@ -682,14 +755,14 @@ select.vip-select, input.vip-input {
 
         <div id="gacha-pane-draw" style="display:flex;flex-direction:column;gap:10px;">
           <div class="bc-card">
-            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
               <span style="font-size:0.8rem;font-weight:700;color:var(--text-sub);" data-i18n="gachaPityTitle">Legendary Pity Gauge</span>
-              <span style="font-size:0.78rem;color:var(--gold);font-weight:800;" data-i18n="gachaPitySub">100% Legendary at 10</span>
+              <span style="font-family:var(--font-mono);font-size:0.74rem;color:var(--gold);font-weight:700;" data-i18n="gachaPitySub">100% Legendary at 10</span>
             </div>
             <div class="prog-track"><div class="prog-fill gold" id="gacha-pity-bar" style="width:0%"></div></div>
-            <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px;">
-              <button class="btn btn-gold" data-i18n="gachaBtn1" onclick="pullGacha(1)">🎲 1x · 100P</button>
-              <button class="btn btn-lime" data-i18n="gachaBtn10" onclick="pullGacha(10)">✨ 10x · 1,000P</button>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px;">
+              <button class="btn btn-gold" data-i18n="gachaBtn1" onclick="pullGacha(1)">Draw 1x · 100P</button>
+              <button class="btn btn-lime" data-i18n="gachaBtn10" onclick="pullGacha(10)">Draw 10x · 1,000P ↗</button>
             </div>
           </div>
           <div class="bc-card" id="gacha-last-result" style="display:none;"></div>
@@ -698,17 +771,17 @@ select.vip-select, input.vip-input {
         <div id="gacha-pane-direct" style="display:none;flex-direction:column;gap:8px;">
           <div class="action-row">
             <div>
-              <div style="font-weight:800;color:#7eb0ff;" data-i18n="gachaSupTitle">Superior (20 Types)</div>
-              <div style="font-size:0.75rem;color:var(--text-sub);" data-i18n="gachaSupDesc">POT 46~60 · 1h Hatch</div>
+              <div style="font-weight:700;color:#8cbcff;" data-i18n="gachaSupTitle">Superior (20 Types)</div>
+              <div style="font-size:0.74rem;color:var(--text-sub);" data-i18n="gachaSupDesc">POT 46~60 · 1h Hatch</div>
             </div>
-            <button class="btn btn-gold btn-sm" data-i18n="gachaSupBuy" onclick="buyDirectEgg('PAID_T1')">Buy 100P</button>
+            <button class="btn btn-gold btn-sm" data-i18n="gachaSupBuy" onclick="buyDirectEgg('PAID_T1')">Buy · 100P</button>
           </div>
           <div class="action-row">
             <div>
-              <div style="font-weight:800;color:var(--gold);" data-i18n="gachaRareTitle">Rare (10 Types)</div>
-              <div style="font-size:0.75rem;color:var(--text-sub);" data-i18n="gachaRareDesc">POT 61~75 · 3h Hatch</div>
+              <div style="font-weight:700;color:var(--gold);" data-i18n="gachaRareTitle">Rare (10 Types)</div>
+              <div style="font-size:0.74rem;color:var(--text-sub);" data-i18n="gachaRareDesc">POT 61~75 · 3h Hatch</div>
             </div>
-            <button class="btn btn-gold btn-sm" data-i18n="gachaRareBuy" onclick="buyDirectEgg('PAID_T2')">Buy 300P</button>
+            <button class="btn btn-gold btn-sm" data-i18n="gachaRareBuy" onclick="buyDirectEgg('PAID_T2')">Buy · 300P</button>
           </div>
         </div>
 
@@ -717,24 +790,24 @@ select.vip-select, input.vip-input {
         </div>
       </div>
 
-      <!-- 3. HATCHERY (PROGRESSIVE MINIGAME + DIRECT SLOT ACTIONS) -->
+      <!-- 3. HATCHERY -->
       <div class="tab-view" id="tab-hatch">
         <div class="panel-head">
           <div class="panel-title-wrap">
-            <h1 class="panel-title" data-i18n="hatchTitle">Hatchery</h1>
+            <h1 class="panel-title" data-i18n="hatchTitle">HATCHERY</h1>
             <span class="badge badge-lime" id="hatch-slot-title">2/4 Slots</span>
           </div>
-          <button class="btn btn-sm btn-gold" id="btn-expand-slot" data-i18n="btnExpandSlot" onclick="expandHatchSlot()">+ Expand Slot (500P)</button>
+          <button class="btn btn-sm btn-gold" id="btn-expand-slot" data-i18n="btnExpandSlot" onclick="expandHatchSlot()">+ Expand Slot · 500P</button>
         </div>
 
         <div class="ticket-card" id="hatch-mg-card" style="display:none;">
           <div class="ticket-stub lime"><span class="stub-top">TAP</span><span class="stub-num" id="mg-taps-num">0</span></div>
           <div class="ticket-body">
             <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
-              <strong style="color:#fff;" data-i18n="mgTitle">✋ 10s Egg Tap (-5~20%)</strong>
-              <span style="font-family:var(--font-display);font-size:1rem;font-weight:800;color:var(--gold);" id="mg-timer">10.0s · 0</span>
+              <strong style="color:#fff;" data-i18n="mgTitle">10s Egg Tap (-5~20%)</strong>
+              <span style="font-family:var(--font-mono);font-size:0.9rem;font-weight:700;color:var(--gold);" id="mg-timer">10.0s · 0</span>
             </div>
-            <button class="btn btn-gold" id="btn-mg-tap" data-i18n="mgTapBtn" onclick="tapHatchMinigame()">🥚 Tap Rapidly to Speed Up!</button>
+            <button class="btn btn-lime" id="btn-mg-tap" data-i18n="mgTapBtn" onclick="tapHatchMinigame()">Tap Rapidly to Speed Up</button>
           </div>
         </div>
 
@@ -746,13 +819,13 @@ select.vip-select, input.vip-input {
         </div>
       </div>
 
-      <!-- 4. TRAINING (FILTER CHIPS + COMPACT ACTION ROWS) -->
+      <!-- 4. TRAINING -->
       <div class="tab-view" id="tab-train">
         <div class="panel-head">
           <div class="panel-title-wrap">
-            <h1 class="panel-title" data-i18n="trainTitle">Training</h1>
+            <h1 class="panel-title" data-i18n="trainTitle">TRAINING</h1>
           </div>
-          <select class="vip-select" id="train-rooster-select" style="width:205px;" onchange="selectRooster(this.value)"></select>
+          <select class="vip-select" id="train-rooster-select" style="width:215px;" onchange="selectRooster(this.value)"></select>
         </div>
 
         <div class="seg-bar">
@@ -762,13 +835,13 @@ select.vip-select, input.vip-input {
           <button class="seg-btn" data-train="ALL" data-i18n="trainFilterAll" onclick="setTrainFilter('ALL')">All</button>
         </div>
 
-        <!-- Interactive Cheer Gauge (only while free training is active) -->
+        <!-- Interactive Cheer Gauge -->
         <div class="ticket-card" id="train-cheer-card" style="display:none;">
           <div class="ticket-stub lime"><span class="stub-top">CHEER</span><span class="stub-num">+2</span></div>
           <div class="ticket-body">
             <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
-              <strong style="color:#fff;font-size:0.86rem;" data-i18n="cheerTitle">🥁 Hit the Green Zone to Cheer</strong>
-              <button class="btn btn-sm btn-lime" data-i18n="cheerHitBtn" onclick="hitTrainCheer()">👏 Cheer!</button>
+              <strong style="color:#fff;font-size:0.84rem;" data-i18n="cheerTitle">Hit the Green Zone to Cheer</strong>
+              <button class="btn btn-sm btn-lime" data-i18n="cheerHitBtn" onclick="hitTrainCheer()">Cheer ↗</button>
             </div>
             <div class="cheer-track">
               <div class="cheer-sweet"></div>
@@ -780,46 +853,48 @@ select.vip-select, input.vip-input {
         <div id="training-grid" style="display:flex;flex-direction:column;gap:8px;"></div>
       </div>
 
-      <!-- 5. BREEDING (COMPACT SIRE x DAM + CONDITIONAL COOLDOWN SKIP) -->
+      <!-- 5. BREEDING -->
       <div class="tab-view" id="tab-breed">
         <div class="panel-head">
           <div class="panel-title-wrap">
-            <h1 class="panel-title" data-i18n="breedTitle">Breeding</h1>
+            <h1 class="panel-title" data-i18n="breedTitle">BREEDING</h1>
           </div>
           <span class="badge badge-gold">300P</span>
         </div>
 
         <div class="vs-grid">
           <div class="corner-box red">
-            <div class="eyebrow" style="color:#ff7e80;" data-i18n="breedSireLabel">SIRE · ♂</div>
+            <div class="eyebrow" style="color:#ff7e80;" data-i18n="breedSireLabel">RED CORNER · SIRE ♂</div>
+            <div class="corner-avatar-ring" id="breed-sire-avatar"></div>
             <select class="vip-select" id="breed-sire" onchange="renderBreeding()"></select>
-            <div id="breed-sire-info" style="font-size:0.75rem;color:var(--text-sub);"></div>
+            <div id="breed-sire-info" style="font-family:var(--font-mono);font-size:0.7rem;color:var(--text-sub);"></div>
           </div>
-          <div class="vs-badge">×</div>
+          <div class="vs-badge">VS</div>
           <div class="corner-box blue">
-            <div class="eyebrow" style="color:#85b2ff;" data-i18n="breedDamLabel">DAM · ♀</div>
+            <div class="eyebrow" style="color:#8cbcff;" data-i18n="breedDamLabel">BLUE CORNER · DAM ♀</div>
+            <div class="corner-avatar-ring" id="breed-dam-avatar"></div>
             <select class="vip-select" id="breed-dam" onchange="renderBreeding()"></select>
-            <div id="breed-dam-info" style="font-size:0.75rem;color:var(--text-sub);"></div>
+            <div id="breed-dam-info" style="font-family:var(--font-mono);font-size:0.7rem;color:var(--text-sub);"></div>
           </div>
         </div>
 
         <div class="action-row" style="flex-direction:column;align-items:stretch;gap:10px;">
-          <div style="font-weight:800;font-size:0.9rem;color:#fff;" id="breed-preview-title">Select adult Sire & Dam</div>
+          <div style="font-weight:700;font-size:0.88rem;color:#fff;" id="breed-preview-title">Select adult Sire & Dam</div>
           <div style="display:flex;gap:8px;">
-            <button class="btn btn-gold" id="btn-breed-execute" data-i18n="breedExecBtn" style="flex:1;" onclick="executeBreeding()">💕 Start Breeding (300P)</button>
-            <button class="btn btn-rust" id="btn-breed-cd-skip" data-i18n="breedCdSkipBtn" style="display:none;" onclick="skipBreedingCooldown()">⚡ Skip Cooldown (100P)</button>
+            <button class="btn btn-lime" id="btn-breed-execute" data-i18n="breedExecBtn" style="flex:1;" onclick="executeBreeding()">Start Breeding · 300P ↗</button>
+            <button class="btn btn-rust" id="btn-breed-cd-skip" data-i18n="breedCdSkipBtn" style="display:none;" onclick="skipBreedingCooldown()">Skip Cooldown · 100P</button>
           </div>
-          <div id="breed-chick-notice" style="display:none;align-items:center;justify-content:space-between;gap:8px;padding:8px 10px;border-radius:6px;background:rgba(242,190,66,0.1);border:1px solid rgba(242,190,66,0.4);font-size:0.76rem;color:#f3d98b;"></div>
+          <div id="breed-chick-notice" style="display:none;align-items:center;justify-content:space-between;gap:8px;padding:8px 10px;border-radius:8px;background:rgba(232,210,132,0.08);border:1px solid rgba(232,210,132,0.32);font-size:0.74rem;color:var(--gold);"></div>
         </div>
       </div>
 
-      <!-- 6. CARE & DISPATCH (SUB-TABS: RECOVER / MATCH) -->
+      <!-- 6. CARE & DISPATCH -->
       <div class="tab-view" id="tab-care">
         <div class="panel-head">
           <div class="panel-title-wrap">
-            <h1 class="panel-title" data-i18n="careTitle">Care & Match</h1>
+            <h1 class="panel-title" data-i18n="careTitle">CARE &amp; MATCH</h1>
           </div>
-          <select class="vip-select" id="care-rooster-select" style="width:205px;" onchange="selectRooster(this.value)"></select>
+          <select class="vip-select" id="care-rooster-select" style="width:215px;" onchange="selectRooster(this.value)"></select>
         </div>
 
         <div class="seg-bar">
@@ -827,7 +902,7 @@ select.vip-select, input.vip-input {
           <button class="seg-btn" data-care="match" data-i18n="careTabMatch" onclick="setCareSubTab('match')">Match Dispatch</button>
         </div>
 
-        <div class="action-row" id="care-chick-banner" style="display:none;border-color:var(--gold);background:rgba(242,190,66,0.10);"></div>
+        <div class="action-row" id="care-chick-banner" style="display:none;border-color:rgba(232,210,132,0.45);background:rgba(232,210,132,0.07);"></div>
 
         <div id="care-pane-recover" style="display:flex;flex-direction:column;gap:8px;">
           <div class="ticket-card">
@@ -836,41 +911,41 @@ select.vip-select, input.vip-input {
           </div>
           <div class="action-row">
             <div>
-              <div style="font-weight:800;font-size:0.88rem;color:#fff;" data-i18n="careRestTitle">🛏️ Coop Rest</div>
-              <div style="font-size:0.74rem;color:var(--text-sub);" data-i18n="careRestDesc">Passive hourly fatigue recovery</div>
+              <div style="font-weight:700;font-size:0.86rem;color:#fff;" data-i18n="careRestTitle">Coop Rest</div>
+              <div style="font-size:0.73rem;color:var(--text-sub);" data-i18n="careRestDesc">Passive hourly fatigue recovery</div>
             </div>
             <button class="btn btn-sm btn-lime" id="btn-toggle-rest" onclick="toggleRestSelected()">Rest (Free)</button>
           </div>
           <div class="action-row">
             <div>
-              <div style="font-weight:800;font-size:0.88rem;color:#fff;" data-i18n="careFeedTitle">🌾 Nutrient Feed</div>
-              <div style="font-size:0.74rem;color:var(--text-sub);" id="care-feed-quota">Fatigue -20 · Condition +10 (Left 3/3)</div>
+              <div style="font-weight:700;font-size:0.86rem;color:#fff;" data-i18n="careFeedTitle">Nutrient Feed</div>
+              <div style="font-size:0.73rem;color:var(--text-sub);" id="care-feed-quota">Fatigue -20 · Condition +10 (Left 3/3)</div>
             </div>
             <button class="btn btn-sm btn-lime" id="btn-free-feed" data-i18n="careFeedBtn" onclick="giveFreeFeedSelected()">Feed (Free)</button>
           </div>
           <div class="action-row">
             <div>
-              <div style="font-weight:800;font-size:0.88rem;color:var(--gold);" data-i18n="careSpaTitle">♨️ Hot Spring Spa</div>
-              <div style="font-size:0.74rem;color:var(--text-sub);" data-i18n="careSpaDesc">Fatigue 0 · Heal Injury · Condition 100</div>
+              <div style="font-weight:700;font-size:0.86rem;color:var(--gold);" data-i18n="careSpaTitle">Hot Spring Spa</div>
+              <div style="font-size:0.73rem;color:var(--text-sub);" data-i18n="careSpaDesc">Fatigue 0 · Heal Injury · Condition 100</div>
             </div>
-            <button class="btn btn-sm btn-gold" id="btn-use-spa" data-i18n="careSpaBtn" onclick="useSpaSelected()">Use (100P)</button>
+            <button class="btn btn-sm btn-gold" id="btn-use-spa" data-i18n="careSpaBtn" onclick="useSpaSelected()">Spa · 100P</button>
           </div>
         </div>
 
         <div id="care-pane-match" style="display:none;flex-direction:column;gap:8px;">
           <div class="action-row">
             <div>
-              <div style="font-weight:800;font-size:0.9rem;color:var(--lime);" data-i18n="matchDerbyTitle">🏁 Enter Derby Race</div>
-              <div style="font-size:0.74rem;color:var(--text-sub);" data-i18n="matchDerbyDesc">Reward +150~400 Cashable · Fatigue +25</div>
+              <div style="font-weight:700;font-size:0.88rem;color:var(--lime);" data-i18n="matchDerbyTitle">Enter Derby Race</div>
+              <div style="font-size:0.73rem;color:var(--text-sub);" data-i18n="matchDerbyDesc">Reward +150~400 Cashable · Fatigue +25</div>
             </div>
-            <button class="btn btn-sm btn-lime" id="btn-dispatch-derby" data-i18n="matchEnterBtn" onclick="dispatchMatch('derby')">Enter</button>
+            <button class="btn btn-sm btn-lime" id="btn-dispatch-derby" data-i18n="matchEnterBtn" onclick="dispatchMatch('derby')">Enter ↗</button>
           </div>
           <div class="action-row">
             <div>
-              <div style="font-weight:800;font-size:0.9rem;color:#ff8661;" data-i18n="matchPitTitle">🥊 Enter Rumble Pit</div>
-              <div style="font-size:0.74rem;color:var(--text-sub);" data-i18n="matchPitDesc">Reward +200~500 Cashable · Fatigue +25</div>
+              <div style="font-weight:700;font-size:0.88rem;color:#ff8a80;" data-i18n="matchPitTitle">Enter Rumble Pit</div>
+              <div style="font-size:0.73rem;color:var(--text-sub);" data-i18n="matchPitDesc">Reward +200~500 Cashable · Fatigue +25</div>
             </div>
-            <button class="btn btn-sm btn-rust" id="btn-dispatch-pit" data-i18n="matchEnterBtn" onclick="dispatchMatch('pit')">Enter</button>
+            <button class="btn btn-sm btn-rust" id="btn-dispatch-pit" data-i18n="matchEnterBtn" onclick="dispatchMatch('pit')">Enter ↗</button>
           </div>
         </div>
       </div>
@@ -883,10 +958,12 @@ select.vip-select, input.vip-input {
   <div class="vip-modal" id="vip-modal-card">
     <div class="vip-modal-head">
       <div>
-        <div class="eyebrow gold" id="modal-eyebrow">DETAILS</div>
-        <h2 id="modal-title" style="font-family:var(--font-display);font-size:1.45rem;font-weight:800;letter-spacing:0.03em;color:#fff;">TITLE</h2>
+        <div class="eyebrow lime" id="modal-eyebrow">RUMBLE FARM VIP</div>
+        <h2 id="modal-title" style="font-family:var(--font-display);font-size:1.35rem;font-weight:700;letter-spacing:0.01em;color:#fff;margin-top:2px;">TITLE</h2>
       </div>
-      <button class="hud-btn" onclick="closeModal()">✕</button>
+      <button class="modal-close-btn" onclick="closeModal()" aria-label="Close">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
+      </button>
     </div>
     <div class="vip-modal-body" id="modal-body"></div>
   </div>
@@ -897,9 +974,11 @@ select.vip-select, input.vip-input {
   <div class="vip-modal-head">
     <div>
       <div class="eyebrow lime">VIP SERVER-AUTHORITATIVE LOG</div>
-      <div style="font-family:var(--font-display);font-size:1.15rem;font-weight:800;" data-i18n="apiDrawerTitle">Live Server Log &amp; VIP Guide</div>
+      <div style="font-family:var(--font-display);font-size:1.05rem;font-weight:700;" data-i18n="apiDrawerTitle">Live Server Log &amp; VIP Guide</div>
     </div>
-    <button class="hud-btn" onclick="toggleApiDrawer()">✕</button>
+    <button class="modal-close-btn" onclick="toggleApiDrawer()" aria-label="Close">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
+    </button>
   </div>
   <div id="api-drawer-guide" style="padding:12px 16px;font-size:0.76rem;color:var(--text-sub);border-bottom:1px solid #262b35;line-height:1.5;">
     • <strong>Isolated VIP DB</strong>: Mobile-only currencies (Gold/Gem/Feed), Ads, Free Eggs, Market &amp; Quests are hidden.<br>
@@ -1518,12 +1597,12 @@ const Stage3D = {
         this.lights.rim.intensity = 0.72;
       }
     } else {
-      this.scene.background.setHex(0x131611);
-      this.scene.fog.color.setHex(0x131611);
+      this.scene.background.setHex(0x0b0e09);
+      this.scene.fog.color.setHex(0x0b0e09);
       this.scene.fog.density = 0.032;
       if (this.lights.hemi) {
         this.lights.hemi.color.setHex(0xffeed6);
-        this.lights.hemi.groundColor.setHex(0x26291e);
+        this.lights.hemi.groundColor.setHex(0x202419);
         this.lights.hemi.intensity = 1.15;
       }
       if (this.lights.sun) {
@@ -1531,7 +1610,7 @@ const Stage3D = {
         this.lights.sun.intensity = 2.2;
       }
       if (this.lights.rim) {
-        this.lights.rim.color.setHex(0xb8e932);
+        this.lights.rim.color.setHex(0xd4f479);
         this.lights.rim.intensity = 0.55;
       }
     }
@@ -2605,11 +2684,12 @@ const Stage3D = {
     });
 
     if (typeof triggerStageFx === "function") {
+      const nm = typeof rName === "function" ? rName(rooster) : (state.lang === "ko" ? rooster.koName : rooster.name);
       triggerStageFx(
         isPaid ? "gold" : "lime",
         isPaid
-          ? `⚡ 즉시 부화 (-50P) · 🐣 ${rooster.koName} (POT ${rooster.POT})`
-          : `🐣 부화 완료! ${rooster.koName} (POT ${rooster.POT}) 탄생!`
+          ? L(`Instant Hatch (-50P) · ${nm} (POT ${rooster.POT})`, `즉시 부화 (-50P) · ${nm} (POT ${rooster.POT})`)
+          : L(`Hatched · ${nm} (POT ${rooster.POT})`, `부화 완료 · ${nm} (POT ${rooster.POT}) 탄생`)
       );
     }
 
@@ -2658,29 +2738,29 @@ const Stage3D = {
       this.renderer?.render(this.scene, this.camera);
     }
 
-    // 3. 부화 결과 오버레이 카드 표시 (병아리 전용 안내)
+    // 3. 부화 결과 오버레이 카드 표시 (상용 럼블핏 다크 글래스 스타일)
     const card = document.getElementById("stage-reveal-card");
     if (card) {
       const tLabel = rooster.tierCode === "PAID_T3" ? "LEGENDARY" : rooster.tierCode === "PAID_T2" ? "RARE" : "SUPERIOR";
       const tCls = rooster.tierCode === "PAID_T3" ? "badge-gold" : rooster.tierCode === "PAID_T2" ? "badge-blue" : "badge-lime";
       card.innerHTML = `
-        <div style="display:flex;align-items:center;gap:10px;min-width:0;">
-          <div class="rooster-avatar" style="width:48px;height:48px;flex-shrink:0;">${chickSvgMarkup(rooster, 42, true)}</div>
+        <div style="display:flex;align-items:center;gap:12px;min-width:0;">
+          <div class="rooster-avatar" style="width:50px;height:50px;flex-shrink:0;">${chickSvgMarkup(rooster, 44, true)}</div>
           <div style="min-width:0;">
             <div style="display:flex;align-items:center;gap:5px;flex-wrap:wrap;">
               <span class="badge ${tCls}">${tLabel}</span>
-              <span class="badge badge-lime">${L('🐥 Newborn Chick', '🐥 갓 부화한 병아리')}</span>
+              <span class="badge badge-lime">${L('NEWBORN CHICK', '갓 부화한 병아리')}</span>
               <span class="badge badge-gold">POT ${rooster.POT}</span>
             </div>
-            <div style="font-weight:800;font-size:0.94rem;color:#fff;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">
+            <div style="font-weight:700;font-size:0.94rem;color:#fff;margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">
               ${rName(rooster)} (${rooster.gender === 'ROOSTER' ? '♂' : '♀'}) · ${styleLabel(rooster)}
             </div>
-            <div style="font-size:0.70rem;color:var(--text-sub);">${eggName ? `🥚 ${eggName} · ` : ''}${L('Grow to Adult in Ranch to unlock Train, Breed, Care & Match', '목장에서 육성해 성체 성장 시 훈련·교배·케어·출전 해금')}</div>
+            <div style="font-size:0.70rem;color:var(--text-sub);margin-top:1px;">${eggName ? `${eggName} · ` : ''}${L('Grow to Adult in Ranch to unlock Train, Breed, Care & Match', '목장에서 육성해 성체 성장 시 훈련·교배·케어·출전 해금')}</div>
           </div>
         </div>
         <div style="display:flex;gap:6px;flex-shrink:0;">
-          <button class="btn btn-sm btn-ghost" onclick="openRoosterDetailModal('${rooster.uid}')">${L('📊 Detail', '📊 상세')}</button>
-          <button class="btn btn-sm btn-lime" onclick="dismissHatchReveal()">${L('✓ OK', '✓ 확인')}</button>
+          <button class="btn btn-sm btn-ghost" onclick="openRoosterDetailModal('${rooster.uid}')">${L('Detail', '상세')}</button>
+          <button class="btn btn-sm btn-lime" onclick="dismissHatchReveal()">${L('Confirm', '확인')}</button>
         </div>`;
       card.style.display = "flex";
     }
@@ -2690,14 +2770,14 @@ const Stage3D = {
     const actor = this.roosterActors.get(uid);
     const p = actor ? { x: actor.group.position.x, y: actor.group.position.y + 0.08, z: actor.group.position.z } : { x: 0, y: 0.08, z: 0 };
     this.spawnLightPillar3D(p, { color: 0xffd269, radius: 0.85, height: 4.6, duration: 1.1 });
-    this.spawnShockwave3D(p, { color: 0xf2be42, maxScale: 3.1, duration: 0.8 });
-    this.spawnShockwave3D(p, { color: 0xb8e932, maxScale: 3.6, duration: 0.95, delay: 0.1 });
-    this.spawnBurst3D({ x: p.x, y: p.y + 0.6, z: p.z }, { color: 0xffd269, accent: 0xb8e932, count: 34, speed: 3.1, scale: 0.072, life: 1.0 });
+    this.spawnShockwave3D(p, { color: 0xe8d284, maxScale: 3.1, duration: 0.8 });
+    this.spawnShockwave3D(p, { color: 0xd4f479, maxScale: 3.6, duration: 0.95, delay: 0.1 });
+    this.spawnBurst3D({ x: p.x, y: p.y + 0.6, z: p.z }, { color: 0xe8d284, accent: 0xd4f479, count: 34, speed: 3.1, scale: 0.072, life: 1.0 });
     this.addCameraShake(0.06, 0.26);
     if (typeof triggerStageFx === "function") {
       const r = state.roosters.find(x => x.uid === uid);
       const nm = r ? rName(r) : L('Rooster', '선수');
-      triggerStageFx("gold", L(`🐓 ${nm} matured to Adult! Train · Breed · Care · Match unlocked`, `🐓 ${nm} 성체 성장 완료! 훈련·교배·케어·출전 해금`));
+      triggerStageFx("gold", L(`${nm} matured to Adult · Train, Breed, Care & Match unlocked`, `${nm} 성체 성장 완료 · 훈련·교배·케어·출전 해금`));
     }
   },
 
@@ -2705,33 +2785,33 @@ const Stage3D = {
     const coords = this.getBayCoords();
     const p = coords[slotIdx] || { x: 0, y: 0.14, z: 0 };
     this.spawnLightPillar3D(p, { color: 0x62d69b, radius: 0.72, height: 4.2, duration: 1.0 });
-    this.spawnShockwave3D(p, { color: 0xf2be42, maxScale: 2.8, duration: 0.75 });
-    this.spawnShockwave3D(p, { color: 0x62d69b, maxScale: 3.4, duration: 0.9, delay: 0.1 });
-    this.spawnBurst3D({ x: p.x, y: 0.55, z: p.z }, { color: 0xf2be42, accent: 0x62d69b, count: 32, speed: 2.9, scale: 0.075 });
+    this.spawnShockwave3D(p, { color: 0xe8d284, maxScale: 2.8, duration: 0.75 });
+    this.spawnShockwave3D(p, { color: 0xd4f479, maxScale: 3.4, duration: 0.9, delay: 0.1 });
+    this.spawnBurst3D({ x: p.x, y: 0.55, z: p.z }, { color: 0xe8d284, accent: 0xd4f479, count: 32, speed: 2.9, scale: 0.075 });
     this.addCameraShake(0.06, 0.25);
     if (typeof triggerStageFx === "function") {
-      triggerStageFx("gold", L(`🔓 Hatch Bay #${slotIdx + 1} Unlocked! (-500P)`, `🔓 부화 베이 #${slotIdx + 1} 개방 완료! (-500P)`));
+      triggerStageFx("gold", L(`Hatch Bay #${slotIdx + 1} Unlocked · -500P`, `부화 베이 #${slotIdx + 1} 개방 완료 · -500P`));
     }
   },
 
   triggerHatchReadyFx(slotIdx) {
     const coords = this.getBayCoords();
     const p = coords[slotIdx] || { x: 0, y: 0.14, z: 0 };
-    this.spawnLightPillar3D(p, { color: 0xb8e932, radius: 0.75, height: 4.0, duration: 1.1 });
-    this.spawnShockwave3D(p, { color: 0xb8e932, maxScale: 2.6, duration: 0.8 });
-    this.spawnBurst3D({ x: p.x, y: 0.62, z: p.z }, { color: 0xb8e932, accent: 0xffd269, count: 26, speed: 2.4, scale: 0.068 });
+    this.spawnLightPillar3D(p, { color: 0xd4f479, radius: 0.75, height: 4.0, duration: 1.1 });
+    this.spawnShockwave3D(p, { color: 0xd4f479, maxScale: 2.6, duration: 0.8 });
+    this.spawnBurst3D({ x: p.x, y: 0.62, z: p.z }, { color: 0xd4f479, accent: 0xe8d284, count: 26, speed: 2.4, scale: 0.068 });
     if (typeof triggerStageFx === "function") {
-      triggerStageFx("lime", L(`🐣 BAY 0${slotIdx + 1} Ready! Click Claim to hatch`, `🐣 BAY 0${slotIdx + 1} 부화 완료! 수령을 눌러 닭을 확인하세요`));
+      triggerStageFx("lime", L(`BAY 0${slotIdx + 1} Ready · Click Claim to hatch`, `BAY 0${slotIdx + 1} 부화 완료 · 수령을 눌러 확인하세요`));
     }
   },
 
   triggerMinigameFinishFx(slotIdx, pct) {
     const coords = this.getBayCoords();
     const p = coords[slotIdx] || { x: 0, y: 0.14, z: 0 };
-    this.spawnShockwave3D(p, { color: 0xb8e932, maxScale: 2.4, duration: 0.65 });
-    this.spawnBurst3D({ x: p.x, y: 0.62, z: p.z }, { color: 0xb8e932, accent: 0xffffff, count: 20, speed: 2.3, scale: 0.06 });
+    this.spawnShockwave3D(p, { color: 0xd4f479, maxScale: 2.4, duration: 0.65 });
+    this.spawnBurst3D({ x: p.x, y: 0.62, z: p.z }, { color: 0xd4f479, accent: 0xffffff, count: 20, speed: 2.3, scale: 0.06 });
     if (typeof triggerStageFx === "function") {
-      triggerStageFx("lime", L(`✋ Egg Tap Done! Hatch time -${pct}% (0P)`, `✋ 알 깨기 완료! 부화 시간 -${pct}% 단축 (0P)`));
+      triggerStageFx("lime", L(`Egg Tap Done · Hatch time -${pct}% (0P)`, `알 깨기 완료 · 부화 시간 -${pct}% 단축 (0P)`));
     }
   },
 
@@ -2773,10 +2853,10 @@ const Stage3D = {
       if (typeof triggerStageFx === "function") {
         const flashKind = tierCode === "PAID_T3" || count >= 10 ? "gold" : (tierCode === "PAID_T2" ? "blue" : "lime");
         const bannerText = direct
-          ? L(`🛒 Direct Egg Purchased (-${cost.toLocaleString()}P)`, `🛒 확정 구매 완료 (-${cost.toLocaleString()}P)`)
+          ? L(`Direct Egg Purchased · -${cost.toLocaleString()}P`, `확정 구매 완료 · -${cost.toLocaleString()}P`)
           : (legCnt > 0
-            ? L(`🌟 ${count}x Gacha incl. ${legCnt} Legendary! (-${cost.toLocaleString()}P)`, `🌟 전설 ${legCnt}개 포함 ${count}연 가차! (-${cost.toLocaleString()}P)`)
-            : L(`✨ VIP ${count}x Gacha Complete! (-${cost.toLocaleString()}P)`, `✨ VIP 가차 ${count}회 완료! (-${cost.toLocaleString()}P)`));
+            ? L(`${count}x Gacha incl. ${legCnt} Legendary · -${cost.toLocaleString()}P`, `전설 ${legCnt}개 포함 ${count}연 가차 · -${cost.toLocaleString()}P`)
+            : L(`VIP ${count}x Gacha Complete · -${cost.toLocaleString()}P`, `VIP 가차 ${count}회 완료 · -${cost.toLocaleString()}P`));
         triggerStageFx(flashKind, bannerText);
       }
     }
@@ -4260,27 +4340,27 @@ const Stage3D = {
     const box = document.getElementById("fallback-roosters");
     if (!box) return;
     if (state.activeTab === "tab-gacha") {
-      box.innerHTML = `<div style="padding:16px 20px;background:rgba(20,24,33,0.92);border:1px solid var(--gold);border-radius:10px;text-align:center;">
-        <div style="font-size:1.6rem;">🥚</div>
-        <div style="font-weight:800;color:var(--gold);margin-top:4px;">${L('VIP Egg Sanctuary', 'VIP 알 성소')}</div>
-        <div style="font-size:0.75rem;color:var(--text-sub);margin-top:4px;">${L(`Pity ${state.pity}/10 · Eggs ${state.eggs.length}`, `천장 ${state.pity}/10 · 보유 알 ${state.eggs.length}개`)}</div>
+      box.innerHTML = `<div style="padding:16px 22px;background:rgba(17,20,14,0.94);border:1px solid var(--gold);border-radius:10px;text-align:center;">
+        <div class="eyebrow gold">VIP EGG SANCTUARY</div>
+        <div style="font-weight:700;color:#fff;margin-top:4px;">${L('Royal Fabergé Vault', '로열 파베르제 알 성소')}</div>
+        <div style="font-family:var(--font-mono);font-size:0.74rem;color:var(--text-sub);margin-top:4px;">${L(`Pity ${state.pity}/10 · Eggs ${state.eggs.length}`, `천장 ${state.pity}/10 · 보유 알 ${state.eggs.length}개`)}</div>
       </div>`;
       return;
     }
     if (state.activeTab === "tab-hatch") {
       const used = state.hatchSlots.filter((s, i) => i < state.slotCount && s).length;
-      box.innerHTML = `<div style="padding:16px 20px;background:rgba(20,24,33,0.92);border:1px solid var(--lime);border-radius:10px;text-align:center;">
-        <div style="font-size:1.6rem;">🐣</div>
-        <div style="font-weight:800;color:var(--lime);margin-top:4px;">${L('VIP Smart Hatchery', 'VIP 스마트 부화실')}</div>
-        <div style="font-size:0.75rem;color:var(--text-sub);margin-top:4px;">${L(`Bays ${used}/${state.slotCount} · Queue ${state.eggs.length}`, `가동 베이 ${used}/${state.slotCount} · 대기 알 ${state.eggs.length}개`)}</div>
+      box.innerHTML = `<div style="padding:16px 22px;background:rgba(17,20,14,0.94);border:1px solid var(--lime);border-radius:10px;text-align:center;">
+        <div class="eyebrow lime">SMART HATCHERY</div>
+        <div style="font-weight:700;color:#fff;margin-top:4px;">${L('VIP Incubator Chamber', 'VIP 스마트 부화실')}</div>
+        <div style="font-family:var(--font-mono);font-size:0.74rem;color:var(--text-sub);margin-top:4px;">${L(`Bays ${used}/${state.slotCount} · Queue ${state.eggs.length}`, `가동 베이 ${used}/${state.slotCount} · 대기 알 ${state.eggs.length}개`)}</div>
       </div>`;
       return;
     }
     box.innerHTML = state.roosters.slice(0, 6).map(r => `
       <button class="fallback-chick-btn" onclick="interactWithRooster3D('${r.uid}')">
         ${getRoosterAvatarSvg(r, 46)}
-        <span style="font-weight:800;font-size:0.78rem;color:${r.uid===state.selectedUid ? 'var(--lime)' : '#fff'};">${r.stage === 'CHICK' ? '🐥 ' : ''}${rName(r)}</span>
-        <span style="font-size:0.68rem;color:var(--text-sub);">${r.stage === 'CHICK' ? L(`Chick · Growth ${r.growthExp}%`, `병아리 · 성장 ${r.growthExp}%`) : styleLabel(r)}</span>
+        <span style="font-weight:700;font-size:0.78rem;color:${r.uid===state.selectedUid ? 'var(--lime)' : '#fff'};">${rName(r)}</span>
+        <span style="font-family:var(--font-mono);font-size:0.66rem;color:var(--text-sub);">${r.stage === 'CHICK' ? L(`CHICK · ${r.growthExp}%`, `병아리 · ${r.growthExp}%`) : styleLabel(r)}</span>
       </button>`).join("");
   }
 };
@@ -4319,21 +4399,21 @@ window.dismissHatchReveal = () => {
 
 function getStagePillText(tabId) {
   const pillMap = isEn() ? {
-    "tab-home": "🏠 RANCH",
-    "tab-gacha": "🥚 VIP EGG SANCTUARY",
-    "tab-hatch": "🐣 SMART HATCHERY",
-    "tab-train": "🏋️ TRAINING",
-    "tab-breed": "💕 BREEDING",
-    "tab-care":  "♨️ CARE"
+    "tab-home": "RANCH",
+    "tab-gacha": "VIP EGG SANCTUARY",
+    "tab-hatch": "SMART HATCHERY",
+    "tab-train": "TRAINING",
+    "tab-breed": "BREEDING",
+    "tab-care":  "CARE & MATCH"
   } : {
-    "tab-home": "🏠 목장",
-    "tab-gacha": "🥚 VIP 알 성소",
-    "tab-hatch": "🐣 스마트 부화실",
-    "tab-train": "🏋️ 훈련",
-    "tab-breed": "💕 교배",
-    "tab-care":  "♨️ 케어"
+    "tab-home": "목장",
+    "tab-gacha": "VIP 알 성소",
+    "tab-hatch": "스마트 부화실",
+    "tab-train": "훈련",
+    "tab-breed": "교배",
+    "tab-care":  "케어"
   };
-  return pillMap[tabId] || (isEn() ? "🏠 RANCH" : "🏠 목장");
+  return pillMap[tabId] || (isEn() ? "RANCH" : "목장");
 }
 
 // ==================== GLOBAL INTERACTIONS & VIP BUSINESS LOGIC ====================
@@ -4348,7 +4428,7 @@ window.switchTab = function(tabId) {
   Stage3D.camPreset = "paddock";
   const camBtn = document.getElementById("btn-cam-toggle");
   if (camBtn) {
-    camBtn.textContent = L("🔍 Zoom", "🔍 확대");
+    camBtn.textContent = L("Zoom", "확대");
     camBtn.classList.remove("active");
   }
   Stage3D.syncScene();
@@ -4375,7 +4455,7 @@ window.setCameraPreset = preset => {
   Stage3D.setCamera(preset);
   const btn = document.getElementById("btn-cam-toggle");
   if (btn) {
-    btn.textContent = preset === "close" ? L("🔎 Full", "🔎 전체") : L("🔍 Zoom", "🔍 확대");
+    btn.textContent = preset === "close" ? L("Full View", "전체") : L("Zoom", "확대");
     btn.classList.toggle("active", preset === "close");
   }
 };
@@ -4404,15 +4484,15 @@ function petRooster(r) {
   Stage3D.playRoosterAnim(r.uid, "Idle_Shake", 1600);
   if (used >= 3) {
     playSfx("click");
-    spawnBubble(`💖 ${rName(r)}!`);
+    spawnBubble(`${rName(r)}`);
     showToast(L(`${rName(r)}: Daily pet bonus limit (3/3) reached.`, `${r.koName}: 일일 쓰다듬기 보너스(3/3)를 모두 받았습니다.`));
   } else {
     state.petCountTodayByUid[r.uid] = used + 1;
     r.condition = Math.min(100, r.condition + 2);
     playSfx("fanfare");
-    spawnBubble(L(`💕 +2 Cond (${used+1}/3)`, `💕 +2 컨디션 (${used+1}/3)`));
+    spawnBubble(L(`+2 COND (${used+1}/3)`, `+2 컨디션 (${used+1}/3)`));
     logApi("POST /api/v1/vip/farm/pet", `${rName(r)} Pet (Cond ➔ ${r.condition}, Daily ${used+1}/3)`);
-    showToast(L(`💕 Petted ${rName(r)}! Condition +2`, `💕 ${r.koName} 쓰다듬기! 컨디션 +2`));
+    showToast(L(`Petted ${rName(r)} · Condition +2`, `${r.koName} 쓰다듬기 · 컨디션 +2`));
   }
   renderAll();
 }
@@ -4426,9 +4506,9 @@ function promoteChickToAdult(r) {
   Stage3D.triggerGrowToAdultFx(r.uid);
   Stage3D.playRoosterAnim(r.uid, "Idle_Shake", 2000);
   playSfx("legendary");
-  spawnBubble(L(`🐓 ${rName(r)} Grown to Adult!`, `🐓 ${r.koName} 성체 성장 완료!`));
+  spawnBubble(L(`${rName(r)} MATURED TO ADULT`, `${r.koName} 성체 성장 완료`));
   logApi("POST /api/v1/vip/farm/chick/mature", `${rName(r)} Chick ➔ Adult Matured`);
-  showToast(L(`🐓 Congrats! ${rName(r)} matured into an Adult! Training, Breeding, Care & Matches unlocked.`, `🐓 축하합니다! ${r.koName}이(가) 성체로 성장했습니다! 이제 훈련·교배·케어·경기 출전이 가능합니다.`));
+  showToast(L(`${rName(r)} matured into an Adult! Training, Breeding, Care & Matches unlocked.`, `${r.koName}이(가) 성체로 성장했습니다! 이제 훈련·교배·케어·경기 출전이 가능합니다.`));
   renderAll();
 }
 
@@ -4443,20 +4523,20 @@ window.nurtureChick = (uid, kind) => {
     r.growthExp = Math.min(100, r.growthExp + 25);
     Stage3D.playRoosterAnim(r.uid, "Idle_Shake", 1500);
     playSfx("fanfare");
-    spawnBubble(L(`🐥 ${rName(r)} Pet! Growth ${r.growthExp}%`, `🐥 ${r.koName} 쓰다듬기! 성장 ${r.growthExp}%`));
+    spawnBubble(L(`${rName(r)} · GROWTH ${r.growthExp}%`, `${r.koName} · 성장 ${r.growthExp}%`));
     logApi("POST /api/v1/vip/farm/chick/nurture", `${rName(r)} Chick Pet (0P, Growth ${r.growthExp}%)`);
-    showToast(L(`🐥 Petted ${rName(r)}! Growth +25% (${r.growthExp}%)`, `🐥 ${r.koName} 쓰다듬기! 성장도 +25% (현재 ${r.growthExp}%)`));
+    showToast(L(`Petted ${rName(r)} · Growth +25% (${r.growthExp}%)`, `${r.koName} 쓰다듬기 · 성장도 +25% (현재 ${r.growthExp}%)`));
   } else if (kind === "feed") {
     r.growthExp = Math.min(100, r.growthExp + 35);
     Stage3D.playRoosterAnim(r.uid, "Idle_Peck", 1600);
     playSfx("fanfare");
-    spawnBubble(L(`🌾 ${rName(r)} Chick Feed! Growth ${r.growthExp}%`, `🌾 ${r.koName} 이유식! 성장 ${r.growthExp}%`));
+    spawnBubble(L(`${rName(r)} · GROWTH ${r.growthExp}%`, `${r.koName} · 성장 ${r.growthExp}%`));
     logApi("POST /api/v1/vip/farm/chick/nurture", `${rName(r)} Chick Starter Feed (0P, Growth ${r.growthExp}%)`);
-    showToast(L(`🌾 Fed ${rName(r)} Chick Feed! Growth +35% (${r.growthExp}%)`, `🌾 ${r.koName} 병아리 이유식 급여! 성장도 +35% (현재 ${r.growthExp}%)`));
+    showToast(L(`Fed ${rName(r)} Chick Feed · Growth +35% (${r.growthExp}%)`, `${r.koName} 병아리 이유식 급여 · 성장도 +35% (현재 ${r.growthExp}%)`));
   } else if (kind === "boost") {
     if (state.vipPoints < 50) {
       playSfx("warn");
-      return showToast(L("❌ Instant Grow requires 50 Points.", "❌ 성체 즉시 성장에는 50 Points가 필요합니다."));
+      return showToast(L("Instant Grow requires 50 Points.", "성체 즉시 성장에는 50 Points가 필요합니다."));
     }
     state.vipPoints -= 50;
     r.growthExp = 100;
@@ -4482,7 +4562,7 @@ window.interactWithRooster3D = uid => {
     playSfx("click");
     Stage3D.syncScene();
     renderAll();
-    spawnBubble(L(`✓ Selected ${rName(r)}`, `✓ ${r.koName} 선택`));
+    spawnBubble(L(`SELECTED · ${rName(r)}`, `선택 · ${r.koName}`));
     return;
   }
   petRooster(r);
@@ -4492,7 +4572,7 @@ window.topupVipPoints = amount => {
   state.vipPoints += amount;
   playSfx("coin");
   logApi("POST /api/v1/vip/points/topup", `+${amount.toLocaleString()} P Topped Up (Balance ${state.vipPoints.toLocaleString()} P)`);
-  showToast(L(`🪙 Topped up +${amount.toLocaleString()} VIP Points ($${(amount/100).toFixed(2)})`, `🪙 VIP Points +${amount.toLocaleString()} P ($${(amount/100).toFixed(2)}) 충전 완료`));
+  showToast(L(`Topped up +${amount.toLocaleString()} VIP Points ($${(amount/100).toFixed(2)})`, `VIP Points +${amount.toLocaleString()} P ($${(amount/100).toFixed(2)}) 충전 완료`));
   renderHUD();
 };
 
@@ -4508,7 +4588,7 @@ window.pullGacha = count => {
   const cost = count * 100;
   if (state.vipPoints < cost) {
     playSfx("warn");
-    return showToast(L("❌ Not enough VIP Points. Top up +5,000P or Exchange Cashable.", "❌ VIP Points가 부족합니다. 상단 +5,000P 충전 또는 Cashable 환전을 이용하세요."));
+    return showToast(L("Insufficient VIP Points. Top up +5,000P or Exchange Cashable.", "VIP Points가 부족합니다. 상단 +5,000P 충전 또는 Cashable 환전을 이용하세요."));
   }
   state.vipPoints -= cost;
   const pulled = [];
@@ -4533,9 +4613,9 @@ window.pullGacha = count => {
   const bestTier = legCnt > 0 ? "PAID_T3" : rareCnt > 0 ? "PAID_T2" : "PAID_T1";
   playSfx(legCnt > 0 ? "legendary" : "paid");
   Stage3D.triggerGachaReveal(bestTier, { count, isPaid: true, cost, legCnt });
-  spawnBubble(legCnt > 0 ? L(`🌟 ${legCnt} Legendary Egg!`, `🌟 전설 알 ${legCnt}개 등장!`) : L(`🥚 Got ${count} Egg(s)!`, `🥚 알 ${count}개 획득!`));
+  spawnBubble(legCnt > 0 ? L(`${legCnt} LEGENDARY EGG`, `전설 알 ${legCnt}개 등장`) : L(`+${count} EGG(S)`, `알 ${count}개 획득`));
   logApi("POST /api/v1/vip/farm/gacha", `${count}x Gacha (-${cost}P) ➔ Leg ${legCnt}, Rare ${rareCnt}, Sup ${count - legCnt - rareCnt}`);
-  showToast(L(`🥚 Got ${count} egg(s)! (Legendary ${legCnt} · Rare ${rareCnt})`, `🥚 알 ${count}개 획득! (전설 ${legCnt} · 희귀 ${rareCnt})`));
+  showToast(L(`Acquired ${count} egg(s) · Legendary ${legCnt} · Rare ${rareCnt}`, `알 ${count}개 획득 · 전설 ${legCnt} · 희귀 ${rareCnt}`));
   renderAll();
 };
 
@@ -4544,7 +4624,7 @@ window.buyDirectEgg = tierCode => {
   const cost = tierCode === "PAID_T2" ? 300 : 100;
   if (state.vipPoints < cost) {
     playSfx("warn");
-    return showToast(L("❌ Not enough VIP Points.", "❌ VIP Points가 부족합니다."));
+    return showToast(L("Insufficient VIP Points.", "VIP Points가 부족합니다."));
   }
   state.vipPoints -= cost;
   const egg = { ...pool[Math.floor(Math.random() * pool.length)], eggUid: nextUid("EGG") };
@@ -4552,9 +4632,9 @@ window.buyDirectEgg = tierCode => {
   state.lastGachaPull = [egg];
   playSfx("paid");
   Stage3D.triggerGachaReveal(tierCode, { count: 1, isPaid: true, cost, direct: true });
-  spawnBubble(L(`🛒 Got ${egg.name}!`, `🛒 ${egg.name} 획득!`));
+  spawnBubble(L(`${egg.name}`, `${egg.name} 획득`));
   logApi("POST /api/v1/vip/farm/egg-buy", `${egg.name} (${tierCode}) Direct Buy (-${cost}P)`);
-  showToast(L(`🛒 Purchased ${egg.name} (${egg.tier})!`, `🛒 ${egg.name} (${egg.tier}) 구매 완료!`));
+  showToast(L(`Purchased ${egg.name} (${egg.tier})`, `${egg.name} (${egg.tier}) 구매 완료`));
   renderAll();
 };
 
@@ -4575,20 +4655,20 @@ window.placeEggInSlot = (eggUid, slotIdx) => {
 
 window.expandHatchSlot = () => {
   if (state.slotCount >= 4) return showToast(L("Already expanded to max 4 slots.", "최대 4슬롯까지 확장 완료되었습니다."));
-  if (state.vipPoints < 500) { playSfx("warn"); return showToast(L("❌ Slot expansion requires 500 Points.", "❌ 500 Points가 필요합니다.")); }
+  if (state.vipPoints < 500) { playSfx("warn"); return showToast(L("Slot expansion requires 500 Points.", "500 Points가 필요합니다.")); }
   state.vipPoints -= 500;
   state.slotCount += 1;
   playSfx("unlock");
   Stage3D.triggerBayUnlockFx(state.slotCount - 1);
   logApi("POST /api/v1/vip/farm/hatch/expand", `Expanded slots to ${state.slotCount} (-500P)`);
-  showToast(L(`➕ Hatch Bay #${state.slotCount} Unlocked (-500P)`, `➕ 부화 슬롯 #${state.slotCount} 개방 완료 (-500P)`));
+  showToast(L(`Hatch Bay #${state.slotCount} Unlocked (-500P)`, `부화 슬롯 #${state.slotCount} 개방 완료 (-500P)`));
   renderAll();
 };
 
 window.fastHatch = slotIdx => {
   const s = state.hatchSlots[slotIdx];
   if (!s || s.done) return;
-  if (state.vipPoints < 50) { playSfx("warn"); return showToast(L("❌ Instant Hatch requires 50 Points.", "❌ 즉시 부화에는 50 Points가 필요합니다.")); }
+  if (state.vipPoints < 50) { playSfx("warn"); return showToast(L("Instant Hatch requires 50 Points.", "즉시 부화에는 50 Points가 필요합니다.")); }
   state.vipPoints -= 50;
   s.remainSec = 0;
   s.done = true;
@@ -4607,7 +4687,7 @@ window.claimHatchedEgg = (slotIdx, opts = {}) => {
   state.selectedUid = newborn.uid;
   state.hatchSlots[slotIdx] = null;
   playSfx(opts.isPaid ? "legendary" : "hatchDone");
-  spawnBubble(L(`🐥 ${rName(newborn)} Chick Hatched! (POT ${pot})`, `🐥 ${newborn.koName} 병아리 탄생! (POT ${pot})`));
+  spawnBubble(L(`${rName(newborn)} CHICK HATCHED (POT ${pot})`, `${newborn.koName} 병아리 탄생 (POT ${pot})`));
   Stage3D.syncScene();
   if (state.activeTab === "tab-hatch") {
     Stage3D.showHatchReveal(newborn, slotIdx, { isPaid: !!opts.isPaid, eggName: s.egg.name });
@@ -4615,7 +4695,7 @@ window.claimHatchedEgg = (slotIdx, opts = {}) => {
     Stage3D.playRoosterAnim(newborn.uid, "Idle_Shake", 1800);
   }
   logApi("POST /api/v1/vip/farm/hatch/claim", `${rName(newborn)} [${newborn.gender}] Chick Hatched (POT ${pot}, ${s.egg.code})`);
-  showToast(L(`🐣 Congrats! ${rName(newborn)} Chick (POT ${pot}) hatched! Raise to Adult in Ranch.`, `🐣 축하합니다! ${newborn.koName} 병아리(POT ${pot}) 부화! 목장에서 성체로 육성해 주세요.`));
+  showToast(L(`${rName(newborn)} Chick (POT ${pot}) hatched! Raise to Adult in Ranch.`, `${newborn.koName} 병아리(POT ${pot}) 부화! 목장에서 성체로 육성해 주세요.`));
   renderAll();
 };
 
@@ -4655,7 +4735,7 @@ function finishMinigame() {
   if (becameDone) Stage3D.triggerHatchReadyFx(mg.slotIdx);
   else Stage3D.triggerMinigameFinishFx(mg.slotIdx, pct);
   logApi("POST /api/v1/vip/farm/hatch/minigame", `${mg.taps} taps ➔ Hatch time -${pct}%`);
-  showToast(L(`✋ Tap complete! ${mg.taps} taps reduced hatch time by -${pct}% (0P)`, `✋ 알 깨기 완료! ${mg.taps}회 터치로 부화 시간 -${pct}% 단축 (0P)`));
+  showToast(L(`Tap complete · ${mg.taps} taps reduced hatch time by -${pct}% (0P)`, `알 깨기 완료 · ${mg.taps}회 터치로 부화 시간 -${pct}% 단축 (0P)`));
   renderAll();
 }
 
@@ -4666,23 +4746,23 @@ window.startTraining = (trId, isPaid) => {
   if (!r || !tr) return;
   if (r.stage === "CHICK") {
     playSfx("warn");
-    return showToast(L("🐥 Chicks cannot train yet. Raise to Adult in the Ranch first.", "🐥 병아리는 훈련할 수 없습니다. 목장에서 성체로 먼저 육성해 주세요."));
+    return showToast(L("Chicks cannot train yet. Raise to Adult in the Ranch first.", "병아리는 훈련할 수 없습니다. 목장에서 성체로 먼저 육성해 주세요."));
   }
   if (r.injured || r.fatigue >= 80 || r.status !== "IDLE") {
     playSfx("warn");
-    return showToast(L("❌ Rooster must be IDLE, uninjured, and Fatigue < 80.", "❌ 대기(IDLE) · 미부상 · 피로 80 미만 상태에서만 훈련 가능합니다."));
+    return showToast(L("Rooster must be IDLE, uninjured, and Fatigue < 80.", "대기(IDLE) · 미부상 · 피로 80 미만 상태에서만 훈련 가능합니다."));
   }
   if (isPaid) {
-    if (state.vipPoints < tr.vipP) { playSfx("warn"); return showToast(L(`❌ Rapid training requires ${tr.vipP}P.`, `❌ 급속 훈련에 ${tr.vipP}P가 필요합니다.`)); }
+    if (state.vipPoints < tr.vipP) { playSfx("warn"); return showToast(L(`Rapid training requires ${tr.vipP}P.`, `급속 훈련에 ${tr.vipP}P가 필요합니다.`)); }
     state.vipPoints -= tr.vipP;
     applyTrainingReward(r, tr, true, 0);
     playSfx("paid");
     Stage3D.trainDemo = { uid: r.uid, trId, isPaid: true, until: performance.now() + 5000 };
     Stage3D.syncTrainingProp();
-    Stage3D.spawnLightPillar3D({ x: 0, y: 0, z: 0 }, { color: 0xffd269, radius: 0.9, height: 4.2, duration: 0.95 });
-    Stage3D.spawnShockwave3D({ x: 0, y: 0.08, z: 0 }, { color: 0xffca3a, maxScale: 3.0, duration: 0.8 });
-    Stage3D.spawnBurst3D({ x: 0, y: 0.65, z: 0 }, { color: 0xffca3a, accent: 0xb8e932, count: 28, speed: 2.8 });
-    triggerStageFx("gold", L(`⚡ ${trName(tr)} Rapid Drill Complete! (-${tr.vipP}P)`, `⚡ ${tr.name} 급속 특훈 완료! (-${tr.vipP}P)`));
+    Stage3D.spawnLightPillar3D({ x: 0, y: 0, z: 0 }, { color: 0xe8d284, radius: 0.9, height: 4.2, duration: 0.95 });
+    Stage3D.spawnShockwave3D({ x: 0, y: 0.08, z: 0 }, { color: 0xe8d284, maxScale: 3.0, duration: 0.8 });
+    Stage3D.spawnBurst3D({ x: 0, y: 0.65, z: 0 }, { color: 0xe8d284, accent: 0xd4f479, count: 28, speed: 2.8 });
+    triggerStageFx("gold", L(`${trName(tr)} Rapid Drill Complete · -${tr.vipP}P`, `${tr.name} 급속 특훈 완료 · -${tr.vipP}P`));
     renderAll();
     return;
   }
@@ -4696,9 +4776,9 @@ window.startTraining = (trId, isPaid) => {
   const actor = Stage3D.roosterActors.get(r.uid);
   if (actor) actor.ai.overrideUntil = 0;
   Stage3D.syncTrainingProp();
-  triggerStageFx("lime", L(`🏋️ ${trName(tr)} In Progress!`, `🏋️ ${tr.name} 훈련 중!`));
+  triggerStageFx("lime", L(`${trName(tr)} In Progress`, `${tr.name} 훈련 중`));
   logApi("POST /api/v1/vip/farm/train", `${rName(r)} ${trName(tr)} Started (VIP Free 0P)`);
-  showToast(L(`🏋️ ${trName(tr)} started (0P) · Tap Cheer for bonus!`, `🏋️ ${tr.name} 개시 (VIP 무료 0P) · 전용 훈련 모션 & 리듬 응원!`));
+  showToast(L(`${trName(tr)} started (0P) · Tap Cheer for bonus`, `${tr.name} 개시 (VIP 무료 0P) · 전용 훈련 모션 & 리듬 응원`));
   renderAll();
 };
 
@@ -4744,9 +4824,9 @@ function applyTrainingReward(r, tr, isPaid, cheerBonus) {
   r.trainJob = null;
   if (state.cheer.uid === r.uid) state.cheer.active = false;
   Stage3D.syncTrainingProp();
-  spawnBubble(`🏋️ ${gains.join(", ")}`);
+  spawnBubble(`${gains.join(", ")}`);
   logApi("TRAIN COMPLETE", `${rName(r)} ${trName(tr)} (${isPaid ? `Boost -${tr.vipP}P` : "Free 0P"}) ➔ ${gains.join(", ")}`);
-  showToast(L(`✅ ${rName(r)} Training complete! ${gains.join(", ")}`, `✅ ${r.koName} 훈련 완료! ${gains.join(", ")}`));
+  showToast(L(`${rName(r)} Training complete · ${gains.join(", ")}`, `${r.koName} 훈련 완료 · ${gains.join(", ")}`));
 }
 
 // VIP ②: Paid Breeding (300P) & Cooldown Skip (100P)
@@ -4757,12 +4837,12 @@ window.executeBreeding = () => {
   const dam = state.roosters.find(x => x.uid === dUid);
   if (!sire || !dam || sire.uid === dam.uid) { playSfx("warn"); return showToast(L("Select different adult Sire and Dam.", "서로 다른 성체 수컷과 암컷을 선택하세요.")); }
   if (sire.stage === "CHICK" || dam.stage === "CHICK") {
-    playSfx("warn"); return showToast(L("🐥 Chicks cannot breed yet. Raise to Adult first.", "🐥 병아리는 교배할 수 없습니다. 성체로 성장시킨 후 이용해 주세요."));
+    playSfx("warn"); return showToast(L("Chicks cannot breed yet. Raise to Adult first.", "병아리는 교배할 수 없습니다. 성체로 성장시킨 후 이용해 주세요."));
   }
   if (sire.breedCount >= 5 || dam.breedCount >= 5 || sire.breedCdSec > 0 || dam.breedCdSec > 0) {
-    playSfx("warn"); return showToast(L("❌ Check lifetime breed limit (5) or cooldown (skip for 100P).", "❌ 생애 교배 한도(5회) 또는 쿨다운을 확인하세요 (우측 버튼으로 100P 해제 가능)."));
+    playSfx("warn"); return showToast(L("Check lifetime breed limit (5) or cooldown (skip for 100P).", "생애 교배 한도(5회) 또는 쿨다운을 확인하세요 (우측 버튼으로 100P 해제 가능)."));
   }
-  if (state.vipPoints < 300) { playSfx("warn"); return showToast(L("❌ Breeding requires 300 Points.", "❌ 유료 교배에는 300 Points가 필요합니다.")); }
+  if (state.vipPoints < 300) { playSfx("warn"); return showToast(L("Breeding requires 300 Points.", "유료 교배에는 300 Points가 필요합니다.")); }
   state.vipPoints -= 300;
   sire.breedCount += 1; dam.breedCount += 1;
   sire.breedCdSec = 86400; dam.breedCdSec = 86400;
@@ -4794,9 +4874,9 @@ window.executeBreeding = () => {
   playSfx("fanfare");
   Stage3D.syncScene();
   Stage3D.playRoosterAnim(child.uid, "Idle_Shake", 1800);
-  spawnBubble(L(`🐥 Gen-2 ${rName(child)} Chick Born (POT ${childPot})!`, `🐥 2세대 ${child.koName} 병아리 탄생 (POT ${childPot})!`));
+  spawnBubble(L(`GEN-2 ${rName(child)} CHICK (POT ${childPot})`, `2세대 ${child.koName} 병아리 (POT ${childPot})`));
   logApi("POST /api/v1/vip/farm/breed", `${rName(sire)}×${rName(dam)} (-300P) ➔ ${rName(child)} Chick (POT ${childPot}, Gen ${child.gen})`);
-  showToast(L(`💕 Bred Gen-2 ${rName(child)} Chick (POT ${childPot})! Raise in Ranch.`, `💕 교배 성공! 2세대 ${child.koName} 병아리(POT ${childPot}) 탄생! 목장에서 육성하세요.`));
+  showToast(L(`Bred Gen-2 ${rName(child)} Chick (POT ${childPot})! Raise in Ranch.`, `교배 성공! 2세대 ${child.koName} 병아리(POT ${childPot}) 탄생! 목장에서 육성하세요.`));
   renderAll();
 };
 
@@ -4805,12 +4885,12 @@ window.skipBreedingCooldown = () => {
   const dUid = document.getElementById("breed-dam")?.value;
   const targets = [state.roosters.find(x => x.uid === sUid), state.roosters.find(x => x.uid === dUid)].filter(r => r && r.breedCdSec > 0);
   if (targets.length === 0) return showToast(L("No parent currently on breeding cooldown.", "현재 쿨다운 대기 중인 교배 부모 닭이 없습니다."));
-  if (state.vipPoints < 100) { playSfx("warn"); return showToast(L("❌ Cooldown skip requires 100 Points.", "❌ 쿨다운 해제에 100 Points가 필요합니다.")); }
+  if (state.vipPoints < 100) { playSfx("warn"); return showToast(L("Cooldown skip requires 100 Points.", "쿨다운 해제에 100 Points가 필요합니다.")); }
   state.vipPoints -= 100;
   targets.forEach(r => { r.breedCdSec = 0; });
   playSfx("coin");
   logApi("POST /api/v1/vip/farm/breed/cooldown-skip", `Breeding Cooldown Skipped (-100P)`);
-  showToast(L("⚡ Breeding cooldown cleared (-100P)", "⚡ 교배 쿨다운 즉시 해제 완료 (-100P)"));
+  showToast(L("Breeding cooldown cleared (-100P)", "교배 쿨다운 즉시 해제 완료 (-100P)"));
   renderAll();
 };
 
@@ -4820,12 +4900,12 @@ window.toggleRestSelected = () => {
   if (!r) return;
   if (r.stage === "CHICK") {
     playSfx("warn");
-    return showToast(L("🐥 Chicks cannot use Coop Rest until grown to Adult.", "🐥 병아리는 성체 성장 전까지 닭장 휴식 케어를 이용할 수 없습니다."));
+    return showToast(L("Chicks cannot use Coop Rest until grown to Adult.", "병아리는 성체 성장 전까지 닭장 휴식 케어를 이용할 수 없습니다."));
   }
   r.resting = !r.resting;
   r.status = r.resting ? "RESTING" : "IDLE";
   playSfx("click");
-  showToast(r.resting ? L(`🛏️ ${rName(r)} Coop Rest started (0P)`, `🛏️ ${r.koName} 닭장 자연 휴식 시작 (0P)`) : L(`☀ ${rName(r)} Rest ended`, `☀ ${r.koName} 휴식 종료`));
+  showToast(r.resting ? L(`${rName(r)} Coop Rest started (0P)`, `${r.koName} 닭장 자연 휴식 시작 (0P)`) : L(`${rName(r)} Rest ended`, `${r.koName} 휴식 종료`));
   renderAll();
 };
 
@@ -4833,20 +4913,20 @@ function giveFreeFeed(r) {
   if (!r) return;
   if (r.stage === "CHICK") {
     playSfx("warn");
-    return showToast(L("🐥 Chicks cannot eat adult feed. Use Chick Feed in the Ranch.", "🐥 병아리는 성체용 사료·케어가 불가합니다. 목장의 병아리 이유식을 이용해 주세요."));
+    return showToast(L("Chicks cannot eat adult feed. Use Chick Feed in the Ranch.", "병아리는 성체용 사료·케어가 불가합니다. 목장의 병아리 이유식을 이용해 주세요."));
   }
   if (state.freeFeedUsedToday >= 3) {
     playSfx("warn");
-    return showToast(L("❌ Daily free nutrient feed limit (3/3) reached.", "❌ VIP 영양 사료 일일 무료 한도(3/3)를 모두 사용했습니다."));
+    return showToast(L("Daily free nutrient feed limit (3/3) reached.", "VIP 영양 사료 일일 무료 한도(3/3)를 모두 사용했습니다."));
   }
   state.freeFeedUsedToday += 1;
   r.fatigue = Math.max(0, r.fatigue - 20);
   r.condition = Math.min(100, r.condition + 10);
   playSfx("fanfare");
   Stage3D.playRoosterAnim(r.uid, "Idle_Peck", 1800);
-  spawnBubble(L(`🌾 Fat-20 · Cond+10 (0P)`, `🌾 피로-20 · 컨디션+10 (0P)`));
+  spawnBubble(L(`FAT -20 · COND +10 (0P)`, `피로 -20 · 컨디션 +10 (0P)`));
   logApi("POST /api/v1/vip/farm/feed-free", `${rName(r)} Free Feed (0P, Daily ${state.freeFeedUsedToday}/3)`);
-  showToast(L(`🌾 Fed ${rName(r)}! Fatigue -20, Cond +10 (0P, ${state.freeFeedUsedToday}/3)`, `🌾 ${r.koName} VIP 영양 사료 급여! 피로 -20, 컨디션 +10 (0P, ${state.freeFeedUsedToday}/3)`));
+  showToast(L(`Fed ${rName(r)} · Fatigue -20, Cond +10 (0P, ${state.freeFeedUsedToday}/3)`, `${r.koName} VIP 영양 사료 급여 · 피로 -20, 컨디션 +10 (0P, ${state.freeFeedUsedToday}/3)`));
   renderAll();
 }
 window.giveFreeFeedSelected = () => {
@@ -4859,15 +4939,15 @@ window.useSpaSelected = () => {
   if (!r) return;
   if (r.stage === "CHICK") {
     playSfx("warn");
-    return showToast(L("🐥 Chicks cannot use Hot Spring Spa until Adult.", "🐥 병아리는 성체 성장 전까지 온천 스파를 이용할 수 없습니다."));
+    return showToast(L("Chicks cannot use Hot Spring Spa until Adult.", "병아리는 성체 성장 전까지 온천 스파를 이용할 수 없습니다."));
   }
   // Security rule: block duplicate 100P payment when already at full condition & 0 fatigue & uninjured
   if (r.fatigue === 0 && !r.injured && r.condition >= 100) {
     playSfx("warn");
     logApi("400 BLOCKED /api/v1/vip/farm/spa", `${rName(r)} Full Condition Duplicate Blocked`);
-    return showToast(L("🛡️ Already at Fatigue 0 · Healthy · Cond 100 (100P duplicate blocked).", "🛡️ 이미 피로 0 · 미부상 · 컨디션 100 최상 상태입니다 (100P 중복 결제 차단)."));
+    return showToast(L("Already at Fatigue 0 · Healthy · Cond 100 (100P duplicate blocked).", "이미 피로 0 · 미부상 · 컨디션 100 최상 상태입니다 (100P 중복 결제 차단)."));
   }
-  if (state.vipPoints < 100) { playSfx("warn"); return showToast(L("❌ Spa requires 100 Points.", "❌ 스파 이용에는 100 Points가 필요합니다.")); }
+  if (state.vipPoints < 100) { playSfx("warn"); return showToast(L("Spa requires 100 Points.", "스파 이용에는 100 Points가 필요합니다.")); }
   state.vipPoints -= 100;
   r.fatigue = 0;
   r.injured = false;
@@ -4876,9 +4956,9 @@ window.useSpaSelected = () => {
   r.status = "IDLE";
   playSfx("spa");
   Stage3D.playRoosterAnim(r.uid, "Idle_Shake", 2000);
-  spawnBubble(L("♨️ Spa Done! Full Recovery", "♨️ 스파 완충! 피로 0 · 부상 완치"));
+  spawnBubble(L("SPA COMPLETE · FULL RECOVERY", "스파 완충 · 피로 0 · 부상 완치"));
   logApi("POST /api/v1/vip/farm/spa", `${rName(r)} Premium Spa (-100P) ➔ Fatigue0/Cured/Cond100`);
-  showToast(L(`♨️ ${rName(r)} Hot Spring Spa complete! (-100P)`, `♨️ ${r.koName} 프리미엄 스파 완료! (-100P)`));
+  showToast(L(`${rName(r)} Hot Spring Spa complete (-100P)`, `${r.koName} 프리미엄 스파 완료 (-100P)`));
   renderAll();
 };
 
@@ -4887,11 +4967,11 @@ window.dispatchMatch = kind => {
   if (!r) return;
   if (r.stage === "CHICK") {
     playSfx("warn");
-    return showToast(L("🐥 Chicks cannot enter matches. Raise to Adult in the Ranch first.", "🐥 병아리는 경기에 출전할 수 없습니다. 목장에서 성체로 먼저 육성해 주세요."));
+    return showToast(L("Chicks cannot enter matches. Raise to Adult in the Ranch first.", "병아리는 경기에 출전할 수 없습니다. 목장에서 성체로 먼저 육성해 주세요."));
   }
   if (r.injured || r.fatigue >= 85) {
     playSfx("warn");
-    return showToast(L("❌ Injured or exhausted. Recover with Feed or 100P Spa first.", "❌ 부상 중이거나 과피로 상태입니다. 사료 또는 100P 스파로 회복하세요."));
+    return showToast(L("Injured or exhausted. Recover with Feed or 100P Spa first.", "부상 중이거나 과피로 상태입니다. 사료 또는 100P 스파로 회복하세요."));
   }
   const winCash = kind === "pit" ? (200 + Math.floor(Math.random() * 301)) : (150 + Math.floor(Math.random() * 251));
   r.fatigue = Math.min(100, r.fatigue + 25);
@@ -4900,69 +4980,87 @@ window.dispatchMatch = kind => {
   state.vipCashable += winCash;
   playSfx("fanfare");
   Stage3D.playRoosterAnim(r.uid, "Sprint_Flap", 2200);
-  spawnBubble(`🏆 +${winCash}P Cashable${inj ? L(" (Injured!)", " (부상!)") : ""}`);
+  spawnBubble(`+${winCash} C${inj ? L(" · INJURED", " · 부상") : ""}`);
   logApi(`POST /api/v1/vip/${kind}/settle`, `${rName(r)} Match Win +${winCash}P Cashable (Fatigue +25${inj ? ", Injured" : ""})`);
-  showToast(L(`🏆 ${kind === "pit" ? "Rumble Pit" : "Derby Race"} Win! +${winCash} Cashable${inj ? " · Injured!" : ""}`, `🏆 ${kind === "pit" ? "Rumble Pit" : "Derby Race"} 적중! Cashable +${winCash} P 획득${inj ? " · 부상 주의!" : ""}`));
+  showToast(L(`${kind === "pit" ? "Rumble Pit" : "Derby Race"} Win · +${winCash} Cashable${inj ? " · Injured!" : ""}`, `${kind === "pit" ? "Rumble Pit" : "Derby Race"} 적중 · Cashable +${winCash} P 획득${inj ? " · 부상 주의!" : ""}`));
   renderAll();
 };
 
-// ==================== INTERNAL EXCHANGE MODAL (CASHABLE -> POINTS ONLY) ====================
+// ==================== INTERNAL EXCHANGE MODAL (RUMBLE PIT BET SLIP PATTERN) ====================
+window.updateExchPreview = () => {
+  const v = Math.max(0, Math.min(state.vipCashable, Math.floor(Number(document.getElementById("exch-input")?.value || 0))));
+  const out = document.getElementById("exch-payout-val");
+  if (out) out.textContent = `${v.toLocaleString()} P`;
+};
 window.openExchangeModal = () => {
-  document.getElementById("modal-eyebrow").textContent = "VIP LOUNGE · INTERNAL WALLET EXCHANGE";
-  document.getElementById("modal-title").textContent = L("CASHABLE ➔ POINTS ONE-WAY EXCHANGE", "CASHABLE ➔ POINTS 단방향 내부 환전");
+  const defAmt = Math.min(500, state.vipCashable);
+  document.getElementById("modal-eyebrow").textContent = "VIP LOUNGE · INTERNAL WALLET";
+  document.getElementById("modal-title").textContent = L("Cashable ➔ Points Exchange", "Cashable ➔ Points 내부 환전");
   document.getElementById("modal-body").innerHTML = `
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
-      <div class="bal-box" style="align-items:flex-start;padding:12px;">
-        <span class="bal-label">${L('CURRENT CASHABLE (Withdrawable)', 'CURRENT CASHABLE (전환 가능)')}</span>
-        <span class="bal-val cash" style="font-size:1.4rem;">${state.vipCashable.toLocaleString()} P <span class="bal-usd">($${(state.vipCashable/100).toFixed(2)})</span></span>
+      <div class="bc-card" style="padding:12px 14px;">
+        <div class="eyebrow">${L('AVAILABLE CASHABLE', '전환 가능 CASHABLE')}</div>
+        <div style="font-family:var(--font-mono);font-size:1.3rem;font-weight:700;color:var(--lime);margin-top:4px;">
+          ${state.vipCashable.toLocaleString()} C <span style="font-size:0.75rem;color:var(--text-sub);font-weight:500;">($${(state.vipCashable/100).toFixed(2)})</span>
+        </div>
       </div>
-      <div class="bal-box" style="align-items:flex-start;padding:12px;">
-        <span class="bal-label">${L('CURRENT POINTS (Spend / Bet)', 'CURRENT POINTS (구매/베팅용)')}</span>
-        <span class="bal-val points" style="font-size:1.4rem;">${state.vipPoints.toLocaleString()} P <span class="bal-usd">($${(state.vipPoints/100).toFixed(2)})</span></span>
+      <div class="bc-card" style="padding:12px 14px;">
+        <div class="eyebrow">${L('CURRENT POINTS', '보유 POINTS')}</div>
+        <div style="font-family:var(--font-mono);font-size:1.3rem;font-weight:700;color:var(--gold);margin-top:4px;">
+          ${state.vipPoints.toLocaleString()} P <span style="font-size:0.75rem;color:var(--text-sub);font-weight:500;">($${(state.vipPoints/100).toFixed(2)})</span>
+        </div>
       </div>
-    </div>
-    <div style="font-size:0.8rem;color:var(--text-sub);background:#101210;padding:10px 12px;border-radius:6px;border:1px solid var(--border);">
-      ${L('• Per US VIP Lounge policy, only <strong>1:1</strong> one-way <code>Cashable ➔ Points</code> exchange is allowed (irreversible).', '• 미국 VIP 라운지 규정상 <strong>1:1 비율</strong>로 <code>Cashable ➔ Points</code> 단방향 전환만 지원됩니다 (역전환 불가).')}
     </div>
     <div>
-      <label style="font-size:0.78rem;font-weight:700;color:var(--text-sub);display:block;margin-bottom:6px;">${L('Cashable Amount to Convert (Points)', '전환할 Cashable 금액 (Points)')}</label>
-      <input id="exch-input" class="vip-input" type="number" min="1" max="${state.vipCashable}" value="${Math.min(500, state.vipCashable)}">
-      <div style="display:flex;gap:8px;margin-top:8px;">
-        <button class="btn btn-sm" onclick="setExchVal(500)">+500 P</button>
-        <button class="btn btn-sm" onclick="setExchVal(1000)">+1,000 P</button>
-        <button class="btn btn-sm" onclick="setExchVal(2500)">+2,500 P</button>
-        <button class="btn btn-sm btn-lime" onclick="setExchVal(${state.vipCashable})">MAX</button>
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;">
+        <label style="font-size:0.78rem;font-weight:700;color:var(--text-main);">${L('Amount to Convert', '전환 금액')}</label>
+        <span style="font-family:var(--font-mono);font-size:0.72rem;color:var(--text-sub);">${L(`Available balance ${state.vipCashable.toLocaleString()} C`, `전환 가능 잔액 ${state.vipCashable.toLocaleString()} C`)}</span>
+      </div>
+      <div class="stake-box">
+        <input id="exch-input" class="vip-input" type="number" min="1" max="${state.vipCashable}" value="${defAmt}" oninput="updateExchPreview()">
+        <span class="stake-unit">C ➔ P</span>
+      </div>
+      <div class="chip-grid-4" style="margin-top:8px;">
+        <button class="chip-btn" onclick="setExchVal(500)">500</button>
+        <button class="chip-btn" onclick="setExchVal(1000)">1,000</button>
+        <button class="chip-btn" onclick="setExchVal(2500)">2,500</button>
+        <button class="chip-btn" onclick="setExchVal(${state.vipCashable})">MAX</button>
+      </div>
+      <div style="font-size:0.72rem;color:var(--text-sub);margin-top:8px;">
+        ${L('Rate 1:1 · One-way Cashable ➔ Points conversion only (irreversible per VIP Lounge policy).', '1:1 고정 비율 · Cashable ➔ Points 단방향 전환만 지원됩니다 (역전환 불가).')}
       </div>
     </div>
-    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:6px;">
-      <button class="btn btn-sm btn-gold" onclick="topupVipPoints(5000)">${L('+5,000P Test Top-up', '+5,000P 테스트 충전')}</button>
-      <div style="display:flex;gap:8px;">
-        <button class="btn btn-ghost" onclick="closeModal()">${L('Cancel', '취소')}</button>
-        <button class="btn btn-lime" onclick="executeExchange()">${L('⇄ Confirm Exchange (1:1)', '⇄ 내부 환전 확정 (1:1)')}</button>
-      </div>
+    <div style="display:flex;align-items:center;justify-content:space-between;padding:12px 0;border-top:1px solid var(--border-subtle);border-bottom:1px solid var(--border-subtle);">
+      <span style="font-size:0.86rem;font-weight:700;color:var(--text-main);">${L('Points Received', '전환 수령 Points')}</span>
+      <span id="exch-payout-val" style="font-family:var(--font-mono);font-size:1.25rem;font-weight:700;color:var(--lime);">${defAmt.toLocaleString()} P</span>
+    </div>
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:2px;">
+      <button class="btn btn-gold btn-sm" onclick="topupVipPoints(5000)">${L('+5,000P Test Top-up', '+5,000P 테스트 충전')}</button>
+      <button class="btn btn-lime" style="flex:1;" onclick="executeExchange()">${L('Confirm Exchange ↗', '내부 환전 확정 ↗')}</button>
     </div>`;
   document.getElementById("modal-backdrop").classList.add("open");
 };
 window.setExchVal = val => {
   const el = document.getElementById("exch-input");
   if (el) el.value = Math.min(state.vipCashable, val);
+  updateExchPreview();
 };
 window.executeExchange = () => {
   const amt = Math.floor(Number(document.getElementById("exch-input")?.value || 0));
   if (amt <= 0 || amt > state.vipCashable) {
     playSfx("warn");
-    return showToast(L("❌ Enter an amount within your Cashable balance.", "❌ 전환 가능한 Cashable 잔액 범위 내에서 입력하세요."));
+    return showToast(L("Enter an amount within your Cashable balance.", "전환 가능한 Cashable 잔액 범위 내에서 입력하세요."));
   }
   state.vipCashable -= amt;
   state.vipPoints += amt;
   playSfx("coin");
   logApi("POST /api/v1/vip/wallet/exchange", `Cashable ${amt}P ➔ Points ${amt}P (1:1 One-Way)`);
-  showToast(L(`⇄ Converted ${amt.toLocaleString()} Cashable ➔ Points!`, `⇄ Cashable ${amt.toLocaleString()} P ➔ Points 전환 완료!`));
+  showToast(L(`Converted ${amt.toLocaleString()} Cashable ➔ Points`, `Cashable ${amt.toLocaleString()} P ➔ Points 전환 완료`));
   closeModal();
   renderAll();
 };
 
-// ==================== DETAIL MODAL & SETTINGS TICKET ====================
+// ==================== DETAIL MODAL & SETTINGS ====================
 window.openSelectedDetail = () => { if (state.selectedUid) openRoosterDetailModal(state.selectedUid); };
 window.openRoosterDetailModal = uid => {
   const r = state.roosters.find(x => x.uid === uid);
@@ -4973,36 +5071,36 @@ window.openRoosterDetailModal = uid => {
   const cond = getCondLabel(r.condition);
   const drawRadarScript = () => setTimeout(() => drawRoosterRadar(r, state.radarMode), 10);
   document.getElementById("modal-eyebrow").textContent = `ROOSTER PROFILE · ${r.masterId.toUpperCase()} · GEN ${r.gen}${isChick ? ' · CHICK' : ''}`;
-  document.getElementById("modal-title").textContent = `${isChick ? '🐥 ' : ''}${rName(r)} (${isEn() ? r.koName : r.name})`;
+  document.getElementById("modal-title").textContent = `${rName(r)} (${isEn() ? r.koName : r.name})`;
   document.getElementById("modal-body").innerHTML = `
     <div style="display:flex;align-items:center;gap:14px;">
       <div class="rooster-avatar" style="width:72px;height:72px;">${getRoosterAvatarSvg(r, 64)}</div>
       <div style="flex:1;">
         <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px;">
-          ${isChick ? `<span class="badge badge-gold">${L(`🐥 Chick · Growth ${r.growthExp}%`, `🐥 병아리 · 성장 ${r.growthExp}%`)}</span>` : `<span class="badge badge-lime">${L('🐓 Adult', '🐓 성체')}</span>`}
-          <span class="badge ${r.gender === 'ROOSTER' ? 'badge-rust' : 'badge-blue'}">${r.gender === 'ROOSTER' ? L('♂ Male (ROOSTER)', '♂ 수컷(ROOSTER)') : L('♀ Female (HEN)', '♀ 암컷(HEN)')}</span>
+          ${isChick ? `<span class="badge badge-gold">${L(`CHICK · ${r.growthExp}%`, `병아리 · 성장 ${r.growthExp}%`)}</span>` : `<span class="badge badge-lime">${L('ADULT', '성체')}</span>`}
+          <span class="badge ${r.gender === 'ROOSTER' ? 'badge-rust' : 'badge-blue'}">${r.gender === 'ROOSTER' ? L('♂ ROOSTER', '♂ 수컷') : L('♀ HEN', '♀ 암컷')}</span>
           <span class="badge badge-gold">${styleLabel(r)}</span>
-          <span class="badge ${cond.cls}">${cond.text} (${r.condition})</span>
+          <span class="badge ${cond.cls}">${cond.text} ${r.condition}</span>
           <span class="badge badge-muted">POT ${r.POT}</span>
         </div>
-        <div style="font-size:0.78rem;color:var(--text-sub);display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
-          <span>${L('Primary Color', '기본 색상')} <span style="display:inline-block;width:11px;height:11px;border-radius:3px;border:1px solid rgba(255,255,255,0.45);vertical-align:middle;margin:0 3px;background:${r.colorBase};"></span><code style="color:#f3f2eb;">${r.colorBase}</code></span>
-          <span>${L('Sub Color', '보조 색상')} <span style="display:inline-block;width:11px;height:11px;border-radius:3px;border:1px solid rgba(255,255,255,0.45);vertical-align:middle;margin:0 3px;background:${r.colorSub};"></span><code style="color:#f3f2eb;">${r.colorSub}</code></span>
-          <span>${L(`Breeds ${r.breedCount}/5`, `교배 ${r.breedCount}/5회`)}</span>
+        <div style="font-size:0.76rem;color:var(--text-sub);display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-family:var(--font-mono);">
+          <span>${L('PRIMARY', '기본')} <span style="display:inline-block;width:10px;height:10px;border-radius:3px;border:1px solid rgba(255,255,255,0.4);vertical-align:middle;margin:0 3px;background:${r.colorBase};"></span><code style="color:#f4f6ee;">${r.colorBase}</code></span>
+          <span>${L('SUB', '보조')} <span style="display:inline-block;width:10px;height:10px;border-radius:3px;border:1px solid rgba(255,255,255,0.4);vertical-align:middle;margin:0 3px;background:${r.colorSub};"></span><code style="color:#f4f6ee;">${r.colorSub}</code></span>
+          <span>${L(`BREEDS ${r.breedCount}/5`, `교배 ${r.breedCount}/5회`)}</span>
         </div>
         ${isChick ? `
-        <div style="margin-top:8px;padding:8px 10px;border-radius:7px;background:rgba(242,190,66,0.1);border:1px solid rgba(242,190,66,0.4);display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
-          <span style="font-size:0.75rem;color:#f3d98b;">${L('Train, Breed, Care & Matches unlock upon reaching Adult (100%).', '성체(100%) 성장 전에는 훈련·교배·케어·출전이 제한됩니다.')}</span>
+        <div style="margin-top:8px;padding:8px 10px;border-radius:8px;background:rgba(232,210,132,0.08);border:1px solid rgba(232,210,132,0.32);display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+          <span style="font-size:0.74rem;color:var(--gold);">${L('Train, Breed, Care & Matches unlock upon reaching Adult (100%).', '성체(100%) 성장 전에는 훈련·교배·케어·출전이 제한됩니다.')}</span>
           <div style="display:flex;gap:5px;">
-            <button class="btn btn-sm btn-lime" onclick="nurtureChick('${r.uid}','pet');openRoosterDetailModal('${r.uid}')">🖐️ +25%</button>
-            <button class="btn btn-sm" onclick="nurtureChick('${r.uid}','feed');openRoosterDetailModal('${r.uid}')">🌾 +35%</button>
-            <button class="btn btn-sm btn-gold" onclick="nurtureChick('${r.uid}','boost');closeModal()">${L('⚡ Adult 50P', '⚡ 성체 50P')}</button>
+            <button class="btn btn-sm btn-lime" onclick="nurtureChick('${r.uid}','pet');openRoosterDetailModal('${r.uid}')">${L('Pet +25%', '쓰다듬기 +25%')}</button>
+            <button class="btn btn-sm" onclick="nurtureChick('${r.uid}','feed');openRoosterDetailModal('${r.uid}')">${L('Feed +35%', '이유식 +35%')}</button>
+            <button class="btn btn-sm btn-gold" onclick="nurtureChick('${r.uid}','boost');closeModal()">${L('Adult · 50P', '성체 · 50P')}</button>
           </div>
         </div>` : ''}
       </div>
     </div>
-    <div style="display:grid;grid-template-columns:210px 1fr;gap:14px;align-items:center;">
-      <div style="display:flex;flex-direction:column;align-items:center;gap:6px;background:#101210;border:1px solid var(--border);border-radius:8px;padding:10px;">
+    <div style="display:grid;grid-template-columns:206px 1fr;gap:14px;align-items:center;">
+      <div style="display:flex;flex-direction:column;align-items:center;gap:8px;background:var(--bg-recessed);border:1px solid var(--border-subtle);border-radius:10px;padding:10px;">
         <div style="display:flex;gap:4px;">
           <button class="btn btn-sm ${state.radarMode==='base'?'btn-lime':'btn-ghost'}" onclick="state.radarMode='base';openRoosterDetailModal('${r.uid}')">${L('Base', '1차')}</button>
           <button class="btn btn-sm ${state.radarMode==='derby'?'btn-lime':'btn-ghost'}" onclick="state.radarMode='derby';openRoosterDetailModal('${r.uid}')">${L('Derby', '경주')}</button>
@@ -5015,7 +5113,7 @@ window.openRoosterDetailModal = uid => {
         <div class="stat-row-grid">
           <div class="stat-kv"><span class="k">STR / DEX / VIT</span><span class="v">${r.STR} / ${r.DEX} / ${r.VIT}</span></div>
           <div class="stat-kv"><span class="k">MEN / LCK / POT</span><span class="v">${r.MEN} / ${r.LCK} / ${r.POT}</span></div>
-          <div class="stat-kv"><span class="k">${L('Derby 6-Stat Sum (Runtime)', 'Derby 6스탯 합계 (런타임 산출)')}</span><span class="v">${d.total}</span></div>
+          <div class="stat-kv"><span class="k">${L('Derby 6-Stat Sum', 'Derby 6스탯 합계')}</span><span class="v">${d.total}</span></div>
           <div class="stat-kv"><span class="k">SPD / STA / STM</span><span class="v">${d.SPD} / ${d.STA} / ${d.STM}</span></div>
           <div class="stat-kv"><span class="k">FOC / TMP / GUT</span><span class="v">${d.FOC} / ${d.TMP} / ${d.GUT}</span></div>
           <div class="stat-kv"><span class="k">Pit POW / DEF / HP</span><span class="v">${p.POW} / ${p.DEF} / ${p.HP}</span></div>
@@ -5025,7 +5123,7 @@ window.openRoosterDetailModal = uid => {
       </div>
     </div>
     <div>
-      <div class="eyebrow gold" style="margin-bottom:6px;">${L(`EQUIPPED 9 PIT SKILLS (${r.skills.length} / ${r.skillSlots} SLOTS)`, `보유 9대 전투 기술 (${r.skills.length} / ${r.skillSlots} 슬롯)`)}</div>
+      <div class="eyebrow lime" style="margin-bottom:6px;">${L(`EQUIPPED 9 PIT SKILLS (${r.skills.length} / ${r.skillSlots} SLOTS)`, `보유 9대 전투 기술 (${r.skills.length} / ${r.skillSlots} 슬롯)`)}</div>
       <div style="display:flex;gap:6px;flex-wrap:wrap;">
         ${PIT_SKILLS_9.map(s => {
           const has = r.skills.includes(s.id);
@@ -5057,7 +5155,7 @@ function drawRoosterRadar(r, mode) {
       const x = cx + Math.cos(a)*rad*scale, y = cy + Math.sin(a)*rad*scale;
       idx === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
     });
-    ctx.closePath(); ctx.strokeStyle = "rgba(255,255,255,0.12)"; ctx.stroke();
+    ctx.closePath(); ctx.strokeStyle = "rgba(255,255,255,0.10)"; ctx.stroke();
   });
   // Data polygon
   ctx.beginPath();
@@ -5068,10 +5166,10 @@ function drawRoosterRadar(r, mode) {
     idx === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
   });
   ctx.closePath();
-  ctx.fillStyle = mode === "pit" ? "rgba(224,83,40,0.3)" : mode === "derby" ? "rgba(184,233,50,0.28)" : "rgba(242,190,66,0.28)";
-  ctx.strokeStyle = mode === "pit" ? "#e05328" : mode === "derby" ? "#b8e932" : "#f2be42";
+  ctx.fillStyle = mode === "pit" ? "rgba(239,83,80,0.26)" : mode === "derby" ? "rgba(212,244,121,0.24)" : "rgba(232,210,132,0.24)";
+  ctx.strokeStyle = mode === "pit" ? "#ef5350" : mode === "derby" ? "#d4f479" : "#e8d284";
   ctx.lineWidth = 2; ctx.fill(); ctx.stroke();
-  ctx.fillStyle = "#f3f2eb"; ctx.font = "bold 10px Pretendard, sans-serif"; ctx.textAlign = "center";
+  ctx.fillStyle = "#d8ddd0"; ctx.font = "600 9.5px 'JetBrains Mono', monospace"; ctx.textAlign = "center";
   pairs.forEach(([k, v], idx) => {
     const a = -Math.PI/2 + (idx/6)*Math.PI*2;
     ctx.fillText(`${k} ${v}`, cx + Math.cos(a)*(rad+16), cy + Math.sin(a)*(rad+16)+3);
@@ -5083,7 +5181,7 @@ window.toggleSkill = (uid, sid) => {
   if (!r) return;
   if (r.stage === "CHICK") {
     playSfx("warn");
-    return showToast(L("🐥 Chicks can equip Pit skills after maturing to Adult.", "🐥 병아리는 성체 성장 후 전투 기술을 장착할 수 있습니다."));
+    return showToast(L("Chicks can equip Pit skills after maturing to Adult.", "병아리는 성체 성장 후 전투 기술을 장착할 수 있습니다."));
   }
   const idx = r.skills.indexOf(sid);
   if (idx >= 0) r.skills.splice(idx, 1);
@@ -5095,16 +5193,16 @@ window.toggleSkill = (uid, sid) => {
 
 window.openMasterModal = () => {
   document.getElementById("modal-eyebrow").textContent = "VIP ROSTER ARCHIVE · 30 ROOSTERS";
-  document.getElementById("modal-title").textContent = L("Recruit from 30 Master Roosters (Free Demo)", "30두 마스터 선수 영입 (시연용 무료)");
+  document.getElementById("modal-title").textContent = L("Recruit from 30 Master Roosters (Demo)", "30두 마스터 선수 영입 (시연용 무료)");
   document.getElementById("modal-body").innerHTML = `
     <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:8px;max-height:56vh;overflow-y:auto;">
       ${MASTER_ROOSTERS_30.map(m => `
-        <div style="display:flex;align-items:center;justify-content:space-between;padding:8px 10px;background:#101210;border:1px solid var(--border);border-radius:7px;gap:8px;">
+        <div style="display:flex;align-items:center;justify-content:space-between;padding:8px 10px;background:var(--bg-recessed);border:1px solid var(--border-subtle);border-radius:9px;gap:8px;">
           <div style="display:flex;align-items:center;gap:8px;">
             ${roosterSvgMarkup(m, 34)}
             <div>
-              <div style="font-weight:800;font-size:0.84rem;color:#fff;">#${m.no} ${rName(m)}</div>
-              <div style="font-size:0.7rem;color:var(--text-sub);">${styleLabel(m)} · POT ${m.POT}</div>
+              <div style="font-weight:700;font-size:0.82rem;color:#fff;">#${m.no} ${rName(m)}</div>
+              <div style="font-family:var(--font-mono);font-size:0.68rem;color:var(--text-sub);">${styleLabel(m)} · POT ${m.POT}</div>
             </div>
           </div>
           <button class="btn btn-sm btn-lime" onclick="recruitMaster(${m.no})">${L('Recruit', '영입')}</button>
@@ -5122,87 +5220,85 @@ window.recruitMaster = no => {
   Stage3D.syncScene();
   closeModal();
   renderAll();
-  showToast(L(`🐓 #${src.no} ${rName(src)} joined VIP Ranch!`, `🐓 #${src.no} ${src.koName} VIP 목장 합류!`));
+  showToast(L(`#${src.no} ${rName(src)} joined VIP Ranch`, `#${src.no} ${src.koName} VIP 목장 합류`));
 };
 
 window.openSettingsModal = () => {
-  document.getElementById("modal-eyebrow").textContent = "VIP LOUNGE MENU";
+  document.getElementById("modal-eyebrow").textContent = "VIP LOUNGE SETTINGS";
   document.getElementById("modal-title").textContent = L("Settings & Demo Tools", "설정 및 시연 도구");
   document.getElementById("modal-body").innerHTML = `
     <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;">
-      <button class="btn btn-gold" onclick="topupVipPoints(5000)">${L('🪙 +5,000P Top-up', '🪙 +5,000P 충전')}</button>
-      <button class="btn btn-lime" onclick="openMasterModal()">${L('📜 Recruit 30 Roosters', '📜 30두 선수 영입')}</button>
-      <button class="btn" onclick="closeModal();toggleApiDrawer()">${L('📋 Server Verify Log', '📋 서버 검증 로그')}</button>
+      <button class="btn btn-gold" onclick="topupVipPoints(5000)">${L('+5,000P Top-up', '+5,000P 충전')}</button>
+      <button class="btn btn-lime" onclick="openMasterModal()">${L('Recruit 30 Roosters', '30두 선수 영입')}</button>
+      <button class="btn" onclick="closeModal();toggleApiDrawer()">${L('Server Verify Log', '서버 검증 로그')}</button>
     </div>
-    <div class="parchment-ticket">
-      <div style="display:flex;align-items:center;justify-content:space-between;">
-        <strong>${L('🌐 Language (TT09 · VIP Seat 09)', '🌐 표시 언어 (TT09 · VIP Seat 09)')}</strong>
+    <div class="settings-panel">
+      <div class="settings-row">
+        <span class="settings-label">${L('Language (TT09 · VIP Seat 09)', '표시 언어 (TT09 · VIP Seat 09)')}</span>
         <div style="display:flex;gap:6px;">
-          <button class="btn btn-sm ${state.lang==='en' ? 'btn-lime' : ''}" onclick="setLang('en');openSettingsModal();">English</button>
-          <button class="btn btn-sm ${state.lang==='ko' ? 'btn-lime' : ''}" onclick="setLang('ko');openSettingsModal();">한국어</button>
+          <button class="btn btn-sm ${state.lang==='en' ? 'btn-lime' : 'btn-ghost'}" onclick="setLang('en');openSettingsModal();">English</button>
+          <button class="btn btn-sm ${state.lang==='ko' ? 'btn-lime' : 'btn-ghost'}" onclick="setLang('ko');openSettingsModal();">한국어</button>
         </div>
       </div>
-      <div style="display:flex;align-items:center;justify-content:space-between;">
-        <strong>${L('🔊 WebAudio Sound Effects', '🔊 WebAudio 효과음 피드백')}</strong>
-        <button class="btn btn-sm ${state.audioOn ? 'btn-lime' : 'btn-rust'}" onclick="state.audioOn=!state.audioOn;openSettingsModal();">${state.audioOn ? L('ON (Active)', 'ON (활성)') : L('OFF (Muted)', 'OFF (음소거)')}</button>
+      <div class="settings-row">
+        <span class="settings-label">${L('WebAudio Sound Effects', 'WebAudio 효과음 피드백')}</span>
+        <button class="btn btn-sm ${state.audioOn ? 'btn-lime' : 'btn-rust'}" onclick="state.audioOn=!state.audioOn;openSettingsModal();">${state.audioOn ? L('ON · Active', 'ON · 활성') : L('OFF · Muted', 'OFF · 음소거')}</button>
       </div>
-      <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;">
-        <strong>${L('⏱ Simulation Timer Speed', '⏱ 시뮬레이션 타이머 배속')}</strong>
+      <div class="settings-row">
+        <span class="settings-label">${L('Simulation Timer Speed', '시뮬레이션 타이머 배속')}</span>
         <div style="display:flex;gap:6px;">
-          ${[1, 10, 60, 9999].map(sp => `<button class="btn btn-sm ${state.speed===sp ? 'btn-gold' : ''}" onclick="state.speed=${sp};openSettingsModal();">${sp>=9999 ? L('Instant', '즉시') : sp+'×'}</button>`).join("")}
+          ${[1, 10, 60, 9999].map(sp => `<button class="btn btn-sm ${state.speed===sp ? 'btn-gold' : 'btn-ghost'}" onclick="state.speed=${sp};openSettingsModal();">${sp>=9999 ? L('Instant', '즉시') : sp+'×'}</button>`).join("")}
         </div>
       </div>
-      <div style="display:flex;align-items:center;justify-content:space-between;">
-        <strong>${L('🔄 Reset Demo State', '🔄 시연 데이터 초기화')}</strong>
+      <div class="settings-row">
+        <span class="settings-label">${L('Reset Demo State', '시연 데이터 초기화')}</span>
         <button class="btn btn-sm btn-rust" onclick="resetDemoState()">${L('Reset to Initial', '초기 상태로 리셋')}</button>
       </div>
     </div>
-    <div style="display:flex;justify-content:flex-end;">
-      <button class="btn btn-lime" onclick="closeModal()">${L('Close', '닫기')}</button>
-    </div>`;
+    <button class="btn btn-lime" style="width:100%;" onclick="closeModal()">${L('Close', '닫기')}</button>`;
   document.getElementById("modal-backdrop").classList.add("open");
 };
 
 const I18N = {
   ko: {
     navHome:"목장", navGacha:"알 가차", navHatch:"부화장", navTrain:"훈련", navBreed:"교배", navCare:"케어", btnExchange:"환전",
-    stageGachaZone:"🥚 VIP 알 성소", stageGachaPull1:"🎲 1회 (100P)", stageGachaPull10:"✨ 10연 (1,000P)",
-    stageHatchZone:"🐣 스마트 부화실", stageBtnMg:"✋ 알 깨기", stageBtnGoGacha:"🥚 알 뽑기",
-    homeTitle:"보유 선수", btnGoGacha:"🥚 알 뽑기",
+    stageGachaZone:"VIP 알 성소", stageGachaPull1:"1회 · 100P", stageGachaPull10:"10연 · 1,000P ↗",
+    stageHatchZone:"스마트 부화실", stageBtnMg:"알 깨기", stageBtnGoGacha:"알 뽑기 ↗",
+    homeTitle:"보유 선수", btnGoGacha:"알 뽑기 ↗",
     gachaTitle:"유료 알 가차", gachaTabDraw:"뽑기", gachaTabDirect:"확정 구매", gachaTabInvLabel:"보유 알",
-    gachaPityTitle:"전설 확정 천장 게이지", gachaPitySub:"10회 시 전설 100%", gachaBtn1:"🎲 1회 · 100P", gachaBtn10:"✨ 10연 · 1,000P",
-    gachaSupTitle:"Superior 20종", gachaSupDesc:"POT 46~60 · 부화 1시간", gachaSupBuy:"100P 구매",
-    gachaRareTitle:"Rare 10종", gachaRareDesc:"POT 61~75 · 부화 3시간", gachaRareBuy:"300P 구매",
-    hatchTitle:"부화장", btnExpandSlot:"+ 슬롯 확장 (500P)", mgTitle:"✋ 10초 알 깨기 (-5~20%)", mgTapBtn:"🥚 연타해서 시간 단축!", hatchWaitTitle:"대기 알 안치",
+    gachaPityTitle:"전설 확정 천장 게이지", gachaPitySub:"10회 시 전설 100%", gachaBtn1:"1회 · 100P", gachaBtn10:"10연 · 1,000P ↗",
+    gachaSupTitle:"Superior 20종", gachaSupDesc:"POT 46~60 · 부화 1시간", gachaSupBuy:"구매 · 100P",
+    gachaRareTitle:"Rare 10종", gachaRareDesc:"POT 61~75 · 부화 3시간", gachaRareBuy:"구매 · 300P",
+    hatchTitle:"부화장", btnExpandSlot:"+ 슬롯 확장 · 500P", mgTitle:"10초 알 깨기 (-5~20%)", mgTapBtn:"연타해서 시간 단축", hatchWaitTitle:"대기 알 안치",
     trainTitle:"훈련장", trainFilterDerby:"경주", trainFilterPit:"격투", trainFilterCommon:"공통", trainFilterAll:"전체",
-    cheerTitle:"🥁 초록 존에 맞춰 응원하기", cheerHitBtn:"👏 응원!",
-    breedTitle:"교배실", breedSireLabel:"수컷 · ♂", breedDamLabel:"암컷 · ♀", breedExecBtn:"💕 교배 시작 (300P)", breedCdSkipBtn:"⚡ 쿨다운 해제 (100P)",
-    careTitle:"케어", careTabRecover:"회복 케어", careTabMatch:"경기 출전",
-    careRestTitle:"🛏️ 닭장 휴식", careRestDesc:"시간당 피로 자연 회복", careFeedTitle:"🌾 영양 사료", careFeedBtn:"급여 (무료)",
-    careSpaTitle:"♨️ 온천 스파", careSpaDesc:"피로 0 · 부상 완치 · 컨디션 100", careSpaBtn:"이용 (100P)",
-    matchDerbyTitle:"🏁 Derby Race 출전", matchDerbyDesc:"수익 +150~400 Cashable · 피로 +25",
-    matchPitTitle:"🥊 Rumble Pit 출전", matchPitDesc:"수익 +200~500 Cashable · 피로 +25",
-    matchEnterBtn:"출전", apiDrawerTitle:"실시간 서버 검증 로그 & VIP 가이드"
+    cheerTitle:"초록 존에 맞춰 응원하기", cheerHitBtn:"응원 ↗",
+    breedTitle:"교배실", breedSireLabel:"RED CORNER · 수컷 ♂", breedDamLabel:"BLUE CORNER · 암컷 ♀", breedExecBtn:"교배 시작 · 300P ↗", breedCdSkipBtn:"쿨다운 해제 · 100P",
+    careTitle:"케어 & 출전", careTabRecover:"회복 케어", careTabMatch:"경기 출전",
+    careRestTitle:"닭장 휴식", careRestDesc:"시간당 피로 자연 회복", careFeedTitle:"영양 사료", careFeedBtn:"급여 (무료)",
+    careSpaTitle:"온천 스파", careSpaDesc:"피로 0 · 부상 완치 · 컨디션 100", careSpaBtn:"스파 · 100P",
+    matchDerbyTitle:"Derby Race 출전", matchDerbyDesc:"수익 +150~400 Cashable · 피로 +25",
+    matchPitTitle:"Rumble Pit 출전", matchPitDesc:"수익 +200~500 Cashable · 피로 +25",
+    matchEnterBtn:"출전 ↗", apiDrawerTitle:"실시간 서버 검증 로그 & VIP 가이드"
   },
   en: {
-    navHome:"RANCH", navGacha:"GACHA", navHatch:"HATCHERY", navTrain:"TRAIN", navBreed:"BREED", navCare:"CARE", btnExchange:"EXCHANGE",
-    stageGachaZone:"🥚 VIP Egg Sanctuary", stageGachaPull1:"🎲 1x (100P)", stageGachaPull10:"✨ 10x (1,000P)",
-    stageHatchZone:"🐣 Smart Hatchery", stageBtnMg:"✋ Tap Egg", stageBtnGoGacha:"🥚 Egg Gacha",
-    homeTitle:"Roster", btnGoGacha:"🥚 Get Eggs",
-    gachaTitle:"VIP Egg Gacha", gachaTabDraw:"Draw", gachaTabDirect:"Direct Buy", gachaTabInvLabel:"My Eggs",
-    gachaPityTitle:"Legendary Pity Gauge", gachaPitySub:"100% Legendary at 10", gachaBtn1:"🎲 1x · 100P", gachaBtn10:"✨ 10x · 1,000P",
-    gachaSupTitle:"Superior (20 Types)", gachaSupDesc:"POT 46~60 · 1h Hatch", gachaSupBuy:"Buy 100P",
-    gachaRareTitle:"Rare (10 Types)", gachaRareDesc:"POT 61~75 · 3h Hatch", gachaRareBuy:"Buy 300P",
-    hatchTitle:"Hatchery", btnExpandSlot:"+ Expand Slot (500P)", mgTitle:"✋ 10s Egg Tap (-5~20%)", mgTapBtn:"🥚 Tap Rapidly to Speed Up!", hatchWaitTitle:"Incubate Waiting Eggs",
-    trainTitle:"Training", trainFilterDerby:"Derby", trainFilterPit:"Pit", trainFilterCommon:"Common", trainFilterAll:"All",
-    cheerTitle:"🥁 Hit the Green Zone to Cheer", cheerHitBtn:"👏 Cheer!",
-    breedTitle:"Breeding", breedSireLabel:"SIRE · ♂", breedDamLabel:"DAM · ♀", breedExecBtn:"💕 Start Breeding (300P)", breedCdSkipBtn:"⚡ Skip Cooldown (100P)",
-    careTitle:"Care & Match", careTabRecover:"Recovery Care", careTabMatch:"Match Dispatch",
-    careRestTitle:"🛏️ Coop Rest", careRestDesc:"Passive hourly fatigue recovery", careFeedTitle:"🌾 Nutrient Feed", careFeedBtn:"Feed (Free)",
-    careSpaTitle:"♨️ Hot Spring Spa", careSpaDesc:"Fatigue 0 · Heal Injury · Condition 100", careSpaBtn:"Use (100P)",
-    matchDerbyTitle:"🏁 Enter Derby Race", matchDerbyDesc:"Reward +150~400 Cashable · Fatigue +25",
-    matchPitTitle:"🥊 Enter Rumble Pit", matchPitDesc:"Reward +200~500 Cashable · Fatigue +25",
-    matchEnterBtn:"Enter", apiDrawerTitle:"Live Server Log & VIP Guide"
+    navHome:"Ranch", navGacha:"Gacha", navHatch:"Hatchery", navTrain:"Train", navBreed:"Breed", navCare:"Care", btnExchange:"Exchange",
+    stageGachaZone:"VIP Egg Sanctuary", stageGachaPull1:"1x · 100P", stageGachaPull10:"10x · 1,000P ↗",
+    stageHatchZone:"Smart Hatchery", stageBtnMg:"Tap Egg", stageBtnGoGacha:"Egg Gacha ↗",
+    homeTitle:"ROSTER", btnGoGacha:"Get Eggs ↗",
+    gachaTitle:"VIP EGG GACHA", gachaTabDraw:"Draw", gachaTabDirect:"Direct Buy", gachaTabInvLabel:"My Eggs",
+    gachaPityTitle:"Legendary Pity Gauge", gachaPitySub:"100% Legendary at 10", gachaBtn1:"Draw 1x · 100P", gachaBtn10:"Draw 10x · 1,000P ↗",
+    gachaSupTitle:"Superior (20 Types)", gachaSupDesc:"POT 46~60 · 1h Hatch", gachaSupBuy:"Buy · 100P",
+    gachaRareTitle:"Rare (10 Types)", gachaRareDesc:"POT 61~75 · 3h Hatch", gachaRareBuy:"Buy · 300P",
+    hatchTitle:"HATCHERY", btnExpandSlot:"+ Expand Slot · 500P", mgTitle:"10s Egg Tap (-5~20%)", mgTapBtn:"Tap Rapidly to Speed Up", hatchWaitTitle:"Incubate Waiting Eggs",
+    trainTitle:"TRAINING", trainFilterDerby:"Derby", trainFilterPit:"Pit", trainFilterCommon:"Common", trainFilterAll:"All",
+    cheerTitle:"Hit the Green Zone to Cheer", cheerHitBtn:"Cheer ↗",
+    breedTitle:"BREEDING", breedSireLabel:"RED CORNER · SIRE ♂", breedDamLabel:"BLUE CORNER · DAM ♀", breedExecBtn:"Start Breeding · 300P ↗", breedCdSkipBtn:"Skip Cooldown · 100P",
+    careTitle:"CARE & MATCH", careTabRecover:"Recovery Care", careTabMatch:"Match Dispatch",
+    careRestTitle:"Coop Rest", careRestDesc:"Passive hourly fatigue recovery", careFeedTitle:"Nutrient Feed", careFeedBtn:"Feed (Free)",
+    careSpaTitle:"Hot Spring Spa", careSpaDesc:"Fatigue 0 · Heal Injury · Condition 100", careSpaBtn:"Spa · 100P",
+    matchDerbyTitle:"Enter Derby Race", matchDerbyDesc:"Reward +150~400 Cashable · Fatigue +25",
+    matchPitTitle:"Enter Rumble Pit", matchPitDesc:"Reward +200~500 Cashable · Fatigue +25",
+    matchEnterBtn:"Enter ↗", apiDrawerTitle:"Live Server Log & VIP Guide"
   }
 };
 window.setLang = lang => {
@@ -5214,7 +5310,7 @@ window.setLang = lang => {
     if (dict[k]) el.textContent = dict[k];
   });
   const camBtn = document.getElementById("btn-cam-toggle");
-  if (camBtn) camBtn.textContent = Stage3D.camPreset === "close" ? L("🔎 Full", "🔎 전체") : L("🔍 Zoom", "🔍 확대");
+  if (camBtn) camBtn.textContent = Stage3D.camPreset === "close" ? L("Full View", "전체") : L("Zoom", "확대");
   const pillEl = document.getElementById("stage-pill");
   if (pillEl) pillEl.textContent = getStagePillText(state.activeTab);
   const guideEl = document.getElementById("api-drawer-guide");
@@ -5268,7 +5364,7 @@ window.resetDemoState = () => {
   closeModal();
   Stage3D.syncScene();
   renderAll();
-  showToast(L("🔄 VIP Lounge demo state reset.", "🔄 VIP 라운지 데모 상태가 초기화되었습니다."));
+  showToast(L("VIP Lounge demo state reset.", "VIP 라운지 데모 상태가 초기화되었습니다."));
 };
 
 // ==================== RENDERING ====================
@@ -5306,10 +5402,10 @@ function renderHUD() {
   const sel = state.roosters.find(x => x.uid === state.selectedUid);
   if (sel) {
     const isChick = sel.stage === "CHICK";
-    document.getElementById("stage-sel-name").textContent = `${isChick ? '🐥 ' : ''}${rName(sel)} (${sel.gender === 'ROOSTER' ? '♂' : '♀'})`;
+    document.getElementById("stage-sel-name").textContent = `${rName(sel)} (${sel.gender === 'ROOSTER' ? '♂' : '♀'})`;
     const condEl = document.getElementById("stage-sel-cond");
     if (isChick) {
-      condEl.textContent = L(`Chick · Growth ${sel.growthExp}%`, `병아리 · 성장 ${sel.growthExp}%`);
+      condEl.textContent = L(`CHICK · ${sel.growthExp}%`, `병아리 · 성장 ${sel.growthExp}%`);
       condEl.className = "badge badge-gold";
     } else {
       const c = getCondLabel(sel.condition);
@@ -5319,13 +5415,13 @@ function renderHUD() {
     const ranchDock = document.getElementById("stage-ranch-actions");
     if (ranchDock) {
       ranchDock.innerHTML = isChick
-        ? `<button class="btn btn-sm btn-lime" onclick="nurtureChick('${sel.uid}','pet')">${L('🖐️ Pet (+25%)', '🖐️ 쓰다듬기 (+25%)')}</button>
-           <button class="btn btn-sm" onclick="nurtureChick('${sel.uid}','feed')">${L('🌾 Feed (+35%)', '🌾 이유식 (+35%)')}</button>
-           <button class="btn btn-sm btn-gold" onclick="nurtureChick('${sel.uid}','boost')">${L('⚡ Adult (50P)', '⚡ 성체 (50P)')}</button>
-           <button class="btn btn-sm btn-ghost" onclick="openSelectedDetail()">${L('📊 Detail', '📊 상세')}</button>`
-        : `<button class="btn btn-sm btn-lime" onclick="petSelectedRooster()">${L('🖐️ Pet', '🖐️ 쓰다듬기')}</button>
-           <button class="btn btn-sm" onclick="giveFreeFeedSelected()">${L('🌾 Feed', '🌾 사료')}</button>
-           <button class="btn btn-sm btn-ghost" onclick="openSelectedDetail()">${L('📊 Detail', '📊 상세')}</button>`;
+        ? `<button class="btn btn-sm btn-lime" onclick="nurtureChick('${sel.uid}','pet')">${L('Pet (+25%)', '쓰다듬기 (+25%)')}</button>
+           <button class="btn btn-sm" onclick="nurtureChick('${sel.uid}','feed')">${L('Feed (+35%)', '이유식 (+35%)')}</button>
+           <button class="btn btn-sm btn-gold" onclick="nurtureChick('${sel.uid}','boost')">${L('Adult · 50P', '성체 · 50P')}</button>
+           <button class="btn btn-sm btn-ghost" onclick="openSelectedDetail()">${L('Detail', '상세')}</button>`
+        : `<button class="btn btn-sm btn-lime" onclick="petSelectedRooster()">${L('Pet', '쓰다듬기')}</button>
+           <button class="btn btn-sm" onclick="giveFreeFeedSelected()">${L('Feed', '사료')}</button>
+           <button class="btn btn-sm btn-ghost" onclick="openSelectedDetail()">${L('Detail', '상세')}</button>`;
     }
   }
 }
@@ -5342,33 +5438,33 @@ function renderHome() {
           <div class="rooster-avatar">${getRoosterAvatarSvg(r, 38)}</div>
           <div style="flex:1;min-width:0;">
             <div style="display:flex;align-items:center;gap:6px;">
-              <strong style="font-size:0.92rem;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${isChick ? '🐥 ' : ''}${rName(r)}</strong>
-              <span style="font-size:0.72rem;color:var(--text-sub);">${r.gender === 'ROOSTER' ? '♂' : '♀'} · ${styleLabel(r)}</span>
+              <strong style="font-size:0.9rem;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${rName(r)}</strong>
+              <span style="font-family:var(--font-mono);font-size:0.68rem;color:var(--text-sub);">${r.gender === 'ROOSTER' ? '♂' : '♀'} · ${styleLabel(r)}</span>
             </div>
             <div style="display:flex;gap:5px;margin-top:4px;align-items:center;flex-wrap:wrap;">
               ${isChick
-                ? `<span class="badge badge-gold">${L('🐥 Chick', '🐥 병아리')}</span><span class="badge badge-lime">${L(`Growth ${r.growthExp}%`, `성장 ${r.growthExp}%`)}</span>`
+                ? `<span class="badge badge-gold">${L('CHICK', '병아리')}</span><span class="badge badge-lime">${L(`GROWTH ${r.growthExp}%`, `성장 ${r.growthExp}%`)}</span>`
                 : `<span class="badge ${cond.cls}">${cond.text}</span>`}
               <span class="badge badge-gold">POT ${r.POT}</span>
-              ${!isChick && r.injured ? `<span class="badge badge-rust">${L('Injured', '부상')}</span>` : ''}
+              ${!isChick && r.injured ? `<span class="badge badge-rust">${L('INJURED', '부상')}</span>` : ''}
             </div>
           </div>
           <button class="btn btn-sm btn-ghost" onclick="event.stopPropagation();openRoosterDetailModal('${r.uid}')">${L('Detail', '상세')}</button>
         </div>
         ${isChick ? `
-          <div style="display:flex;align-items:center;gap:8px;font-size:0.72rem;color:var(--gold);">
-            <span style="min-width:66px;">${L(`Growth ${r.growthExp}%`, `성장 ${r.growthExp}%`)}</span>
+          <div style="display:flex;align-items:center;gap:8px;font-family:var(--font-mono);font-size:0.68rem;color:var(--gold);">
+            <span style="min-width:74px;">${L(`GROWTH ${r.growthExp}%`, `성장 ${r.growthExp}%`)}</span>
             <div class="prog-track" style="flex:1;margin-top:0;"><div class="prog-fill gold" style="width:${r.growthExp}%"></div></div>
           </div>
           <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:2px;">
-            <button class="btn btn-sm btn-lime" onclick="event.stopPropagation();nurtureChick('${r.uid}','pet')">${L('🖐️ Pet', '🖐️ 쓰다듬기')}</button>
-            <button class="btn btn-sm" onclick="event.stopPropagation();nurtureChick('${r.uid}','feed')">${L('🌾 Chick Feed', '🌾 이유식')}</button>
-            <button class="btn btn-sm btn-gold" onclick="event.stopPropagation();nurtureChick('${r.uid}','boost')">${L('⚡ Adult 50P', '⚡ 성체 50P')}</button>
+            <button class="btn btn-sm btn-lime" onclick="event.stopPropagation();nurtureChick('${r.uid}','pet')">${L('Pet +25%', '쓰다듬기 +25%')}</button>
+            <button class="btn btn-sm" onclick="event.stopPropagation();nurtureChick('${r.uid}','feed')">${L('Feed +35%', '이유식 +35%')}</button>
+            <button class="btn btn-sm btn-gold" onclick="event.stopPropagation();nurtureChick('${r.uid}','boost')">${L('Adult · 50P', '성체 · 50P')}</button>
           </div>
           <div style="font-size:0.68rem;color:var(--text-sub);">${L('Locked before Adult (100%): Train · Breed · Care · Match', '성체(100%) 성장 전: 훈련·교배·케어·출전 불가')}</div>
         ` : `
-          <div style="display:flex;align-items:center;gap:8px;font-size:0.72rem;color:var(--text-sub);">
-            <span style="min-width:66px;">${L(`Fatigue ${r.fatigue}%`, `피로 ${r.fatigue}%`)}</span>
+          <div style="display:flex;align-items:center;gap:8px;font-family:var(--font-mono);font-size:0.68rem;color:var(--text-sub);">
+            <span style="min-width:74px;">${L(`FATIGUE ${r.fatigue}%`, `피로 ${r.fatigue}%`)}</span>
             <div class="prog-track" style="flex:1;margin-top:0;"><div class="prog-fill ${fatCls}" style="width:${r.fatigue}%"></div></div>
           </div>
         `}
@@ -5390,11 +5486,11 @@ function renderGacha() {
   if (state.lastGachaPull.length) {
     resBox.style.display = "block";
     resBox.innerHTML = `
-      <div style="font-size:0.78rem;font-weight:700;color:var(--text-sub);margin-bottom:6px;">${L(`Latest Pull (${state.lastGachaPull.length})`, `최근 획득 (${state.lastGachaPull.length}개)`)}</div>
+      <div class="eyebrow" style="margin-bottom:8px;">${L(`LATEST PULL (${state.lastGachaPull.length})`, `최근 획득 (${state.lastGachaPull.length}개)`)}</div>
       <div style="display:flex;gap:6px;flex-wrap:wrap;">
         ${state.lastGachaPull.slice(0, 6).map(e => {
           const cls = e.code === "PAID_T3" ? "badge-gold" : e.code === "PAID_T2" ? "badge-blue" : "badge-lime";
-          return `<span class="badge ${cls}">🥚 ${e.name}</span>`;
+          return `<span class="badge ${cls}">${e.name}</span>`;
         }).join("")}
         ${state.lastGachaPull.length > 6 ? `<span class="badge badge-muted">+${state.lastGachaPull.length - 6}</span>` : ""}
       </div>`;
@@ -5404,18 +5500,18 @@ function renderGacha() {
 
   const list = document.getElementById("egg-inventory-list");
   if (!state.eggs.length) {
-    list.innerHTML = `<div style="color:var(--text-muted);font-size:0.8rem;padding:12px;text-align:center;">${L('No eggs in inventory.', '보유 중인 알이 없습니다.')}</div>`;
+    list.innerHTML = `<div style="color:var(--text-muted);font-size:0.8rem;padding:14px;text-align:center;">${L('No eggs in inventory.', '보유 중인 알이 없습니다.')}</div>`;
     return;
   }
   list.innerHTML = state.eggs.map(e => {
     const tCls = e.code === "PAID_T3" ? "badge-gold" : e.code === "PAID_T2" ? "badge-blue" : "badge-lime";
     return `
-      <div class="action-row" style="padding:9px 12px;">
+      <div class="action-row" style="padding:10px 14px;">
         <div>
-          <div style="font-weight:800;font-size:0.84rem;color:#fff;">🥚 ${e.name}</div>
-          <div style="display:flex;gap:5px;margin-top:3px;"><span class="badge ${tCls}">${e.tier}</span><span class="badge badge-muted">POT ${e.potMin}~${e.potMax}</span></div>
+          <div style="font-weight:700;font-size:0.84rem;color:#fff;">${e.name}</div>
+          <div style="display:flex;gap:5px;margin-top:4px;"><span class="badge ${tCls}">${e.tier}</span><span class="badge badge-muted">POT ${e.potMin}~${e.potMax}</span></div>
         </div>
-        <button class="btn btn-sm btn-lime" onclick="placeEggFirst('${e.eggUid}')">${L('Incubate', '안치')}</button>
+        <button class="btn btn-sm btn-lime" onclick="placeEggFirst('${e.eggUid}')">${L('Incubate ↗', '안치 ↗')}</button>
       </div>`;
   }).join("");
 }
@@ -5437,7 +5533,7 @@ function renderHatch() {
     if (!s) {
       return `<div class="action-row" style="border-style:dashed;">
         <div>
-          <div style="font-weight:800;font-size:0.86rem;color:var(--lime);">${L(`Empty Slot #${i+1}`, `빈 슬롯 #${i+1}`)}</div>
+          <div style="font-weight:700;font-size:0.86rem;color:var(--lime);">${L(`Empty Bay #${i+1}`, `빈 슬롯 #${i+1}`)}</div>
           <div style="font-size:0.74rem;color:var(--text-sub);">${state.eggs.length ? L('Select a waiting egg below to incubate', '아래 대기 알을 클릭해 안치하세요') : L('Draw eggs in the Gacha tab', '알 가차 탭에서 알을 획득하세요')}</div>
         </div>
         ${state.eggs.length ? `<button class="btn btn-sm btn-lime" onclick="placeEggInSlot('${state.eggs[0].eggUid}', ${i})">${L('Place 1st Egg', '첫 알 안치')}</button>` : ''}
@@ -5450,17 +5546,17 @@ function renderHatch() {
       <div class="ticket-stub ${s.done ? 'lime' : 'gold'}"><span class="stub-top">BAY</span><span class="stub-num">0${i+1}</span></div>
       <div class="ticket-body">
         <div style="display:flex;justify-content:space-between;align-items:center;">
-          <strong style="color:#fff;">🥚 ${s.egg.name}</strong>
-          <span style="font-family:var(--font-display);font-size:0.95rem;font-weight:800;color:${s.done ? 'var(--lime)' : 'var(--gold)'};">
-            ${s.done ? L("Ready to Claim!", "부화 완료!") : `${mm}:${ss} (${pct}%)`}
+          <strong style="color:#fff;font-size:0.86rem;">${s.egg.name}</strong>
+          <span style="font-family:var(--font-mono);font-size:0.84rem;font-weight:700;color:${s.done ? 'var(--lime)' : 'var(--gold)'};">
+            ${s.done ? L("READY", "부화 완료") : `${mm}:${ss} · ${pct}%`}
           </span>
         </div>
         <div class="prog-track"><div class="prog-fill ${s.done ? 'lime' : 'gold'}" style="width:${pct}%"></div></div>
         <div style="display:flex;gap:6px;margin-top:2px;">
           ${s.done
-            ? `<button class="btn btn-lime btn-sm" onclick="claimHatchedEgg(${i})">${L('🐣 Claim', '🐣 부화 수령')}</button>`
-            : `<button class="btn btn-lime btn-sm" onclick="startHatchMinigame(${i})">${L('✋ Tap (Free)', '✋ 깨기 (무료)')}</button>
-               <button class="btn btn-gold btn-sm" onclick="fastHatch(${i})">${L('⚡ Instant (50P)', '⚡ 즉시 (50P)')}</button>`}
+            ? `<button class="btn btn-lime btn-sm" onclick="claimHatchedEgg(${i})">${L('Claim ↗', '부화 수령 ↗')}</button>`
+            : `<button class="btn btn-sm" onclick="startHatchMinigame(${i})">${L('Tap (Free)', '깨기 (무료)')}</button>
+               <button class="btn btn-gold btn-sm" onclick="fastHatch(${i})">${L('Instant · 50P', '즉시 · 50P')}</button>`}
         </div>
       </div>
     </div>`;
@@ -5472,7 +5568,7 @@ function renderHatch() {
     pickWrap.style.display = "none";
   } else {
     pickWrap.style.display = "block";
-    picker.innerHTML = state.eggs.map(e => `<button class="btn btn-sm btn-lime" onclick="placeEggFirst('${e.eggUid}')">${L(`🥚 Incubate ${e.name}`, `🥚 ${e.name} 안치`)}</button>`).join("");
+    picker.innerHTML = state.eggs.map(e => `<button class="btn btn-sm btn-lime" onclick="placeEggFirst('${e.eggUid}')">${L(`Incubate ${e.name}`, `${e.name} 안치`)}</button>`).join("");
   }
 
   if (state.activeTab === "tab-hatch" && Stage3D.supported && Stage3D.computeHatchSig() !== Stage3D.lastHatchSig) {
@@ -5483,7 +5579,7 @@ function renderHatch() {
 function renderTrain() {
   const optHtml = state.roosters.map(r => {
     const label = r.stage === "CHICK"
-      ? L(`🐥 ${rName(r)} (Chick · ${r.growthExp}% · Locked)`, `🐥 ${r.koName} (병아리 · 성장 ${r.growthExp}% · 훈련 불가)`)
+      ? L(`${rName(r)} (Chick · ${r.growthExp}% · Locked)`, `${r.koName} (병아리 · 성장 ${r.growthExp}% · 훈련 불가)`)
       : L(`${rName(r)} (Fatigue ${r.fatigue}% · POT ${r.POT})`, `${r.koName} (피로 ${r.fatigue}% · POT ${r.POT})`);
     return `<option value="${r.uid}" ${r.uid===state.selectedUid ? 'selected' : ''}>${label}</option>`;
   }).join("");
@@ -5498,34 +5594,34 @@ function renderTrain() {
   if (state.activeTab === "tab-train") {
     const activeTrObj = activeTrId ? TRAINING_LIST.find(x => x.id === activeTrId) : null;
     document.getElementById("stage-pill").textContent = isChick
-      ? L("🐥 Chick (Locked)", "🐥 병아리 (훈련 불가)")
-      : (activeTrObj ? L(`🏋️ ${trName(activeTrObj)} Active`, `🏋️ ${activeTrObj.name} 진행 중`) : L("🏋️ TRAINING", "🏋️ 훈련"));
+      ? L("CHICK (LOCKED)", "병아리 (훈련 불가)")
+      : (activeTrObj ? L(`${trName(activeTrObj)} · ACTIVE`, `${activeTrObj.name} 진행 중`) : L("TRAINING", "훈련"));
   }
 
   const lockBanner = isChick ? `
-    <div class="action-row" id="train-chick-banner" style="border-color:var(--gold);background:rgba(242,190,66,0.10);">
+    <div class="action-row" id="train-chick-banner" style="border-color:rgba(232,210,132,0.45);background:rgba(232,210,132,0.07);">
       <div>
-        <div style="font-weight:800;font-size:0.86rem;color:var(--gold);">${L(`🐥 Chick Stage — Training Locked (Growth ${sel.growthExp}%)`, `🐥 병아리 단계 — 훈련 불가 (성장 ${sel.growthExp}%)`)}</div>
-        <div style="font-size:0.74rem;color:var(--text-sub);">${L('Grow to Adult (100%) in the Ranch to unlock training.', '목장에서 성체(100%)로 육성해야 훈련에 참여할 수 있습니다.')}</div>
+        <div style="font-weight:700;font-size:0.84rem;color:var(--gold);">${L(`Chick Stage — Training Locked (Growth ${sel.growthExp}%)`, `병아리 단계 — 훈련 불가 (성장 ${sel.growthExp}%)`)}</div>
+        <div style="font-size:0.73rem;color:var(--text-sub);margin-top:2px;">${L('Grow to Adult (100%) in the Ranch to unlock training.', '목장에서 성체(100%)로 육성해야 훈련에 참여할 수 있습니다.')}</div>
       </div>
-      <button class="btn btn-sm btn-gold" onclick="switchTab('tab-home')">${L('🏠 Raise in Ranch', '🏠 목장에서 육성')}</button>
+      <button class="btn btn-sm btn-lime" onclick="switchTab('tab-home')">${L('Raise in Ranch ↗', '목장에서 육성 ↗')}</button>
     </div>` : "";
 
   const filtered = state.trainFilter === "ALL" ? TRAINING_LIST : TRAINING_LIST.filter(tr => tr.mode === state.trainFilter);
   document.getElementById("training-grid").innerHTML = lockBanner + filtered.map(tr => {
     const isRunning = activeTrId === tr.id;
     return `
-    <div class="action-row" style="padding:10px 12px;${isRunning ? 'border-color:var(--lime);background:rgba(184,233,50,0.08);' : ''}${isChick ? 'opacity:0.52;' : ''}">
+    <div class="action-row" style="padding:11px 14px;${isRunning ? 'border-color:var(--lime);background:rgba(212,244,121,0.07);' : ''}${isChick ? 'opacity:0.46;' : ''}">
       <div style="min-width:0;">
         <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
-          <strong style="color:#fff;font-size:0.9rem;">${trName(tr)}</strong>
+          <strong style="color:#fff;font-size:0.86rem;">${trName(tr)}</strong>
           <span class="badge badge-lime">${trTarget(tr)}</span>
-          ${isRunning ? `<span class="badge badge-gold">${L('🔥 Active', '🔥 모션 진행 중')}</span>` : ''}
+          ${isRunning ? `<span class="badge badge-gold">${L('ACTIVE', '진행 중')}</span>` : ''}
         </div>
       </div>
       <div style="display:flex;gap:6px;flex-shrink:0;">
         <button class="btn btn-sm btn-lime" ${isChick ? 'disabled' : ''} onclick="startTraining('${tr.id}', false)">${L('Free', '무료')}</button>
-        <button class="btn btn-sm btn-gold" ${isChick ? 'disabled' : ''} onclick="startTraining('${tr.id}', true)">⚡ ${tr.vipP}P</button>
+        <button class="btn btn-sm btn-gold" ${isChick ? 'disabled' : ''} onclick="startTraining('${tr.id}', true)">${tr.vipP}P ↗</button>
       </div>
     </div>`;
   }).join("");
@@ -5548,12 +5644,18 @@ function renderBreeding() {
 
   const sire = sires.find(r => r.uid === sSel.value);
   const dam = dams.find(r => r.uid === dSel.value);
+
+  const sAv = document.getElementById("breed-sire-avatar");
+  const dAv = document.getElementById("breed-dam-avatar");
+  if (sAv) sAv.innerHTML = sire ? roosterSvgMarkup(sire, 48) : `<span style="color:var(--text-muted);font-size:0.7rem;">-</span>`;
+  if (dAv) dAv.innerHTML = dam ? roosterSvgMarkup(dam, 48) : `<span style="color:var(--text-muted);font-size:0.7rem;">-</span>`;
+
   document.getElementById("breed-sire-info").innerHTML = sire
-    ? `POT <strong>${sire.POT}</strong> · ${L(`Breeds ${sire.breedCount}/5${sire.breedCdSec > 0 ? ' · Cooldown' : ''}`, `교배 ${sire.breedCount}/5${sire.breedCdSec > 0 ? ' · 쿨다운' : ''}`)}`
-    : L("No eligible adult Sire", "교배 가능한 성체 수컷 없음");
+    ? `POT <strong style="color:#fff;">${sire.POT}</strong> · ${L(`${sire.breedCount}/5${sire.breedCdSec > 0 ? ' · CD' : ''}`, `교배 ${sire.breedCount}/5${sire.breedCdSec > 0 ? ' · 쿨다운' : ''}`)}`
+    : L("No eligible adult Sire", "성체 수컷 없음");
   document.getElementById("breed-dam-info").innerHTML = dam
-    ? `POT <strong>${dam.POT}</strong> · ${L(`Breeds ${dam.breedCount}/5${dam.breedCdSec > 0 ? ' · Cooldown' : ''}`, `교배 ${dam.breedCount}/5${dam.breedCdSec > 0 ? ' · 쿨다운' : ''}`)}`
-    : L("No eligible adult Dam", "교배 가능한 성체 암컷 없음");
+    ? `POT <strong style="color:#fff;">${dam.POT}</strong> · ${L(`${dam.breedCount}/5${dam.breedCdSec > 0 ? ' · CD' : ''}`, `교배 ${dam.breedCount}/5${dam.breedCdSec > 0 ? ' · 쿨다운' : ''}`)}`
+    : L("No eligible adult Dam", "성체 암컷 없음");
 
   const hasCd = (sire && sire.breedCdSec > 0) || (dam && dam.breedCdSec > 0);
   document.getElementById("btn-breed-cd-skip").style.display = hasCd ? "inline-flex" : "none";
@@ -5565,8 +5667,8 @@ function renderBreeding() {
   if (chickNotice) {
     if (chickCnt > 0) {
       chickNotice.style.display = "flex";
-      chickNotice.innerHTML = `<span>${L(`🐥 ${chickCnt} chick(s) excluded until grown to Adult.`, `🐥 병아리 ${chickCnt}마리는 성체 성장 전까지 교배 대상에서 제외됩니다.`)}</span>
-        <button class="btn btn-sm btn-gold" onclick="switchTab('tab-home')">${L('🏠 Raise in Ranch', '🏠 목장에서 육성')}</button>`;
+      chickNotice.innerHTML = `<span>${L(`${chickCnt} chick(s) excluded until grown to Adult.`, `병아리 ${chickCnt}마리는 성체 성장 전까지 교배 대상에서 제외됩니다.`)}</span>
+        <button class="btn btn-sm btn-lime" onclick="switchTab('tab-home')">${L('Raise in Ranch ↗', '목장에서 육성 ↗')}</button>`;
     } else {
       chickNotice.style.display = "none";
     }
@@ -5583,7 +5685,7 @@ function renderBreeding() {
 function renderCare() {
   document.getElementById("care-rooster-select").innerHTML = state.roosters.map(r => {
     const label = r.stage === "CHICK"
-      ? L(`🐥 ${rName(r)} (Chick · ${r.growthExp}% · Locked)`, `🐥 ${r.koName} (병아리 · 성장 ${r.growthExp}% · 케어/출전 불가)`)
+      ? L(`${rName(r)} (Chick · ${r.growthExp}% · Locked)`, `${r.koName} (병아리 · 성장 ${r.growthExp}% · 케어/출전 불가)`)
       : L(`${rName(r)} (Fatigue ${r.fatigue}% · ${r.injured ? 'Injured' : 'Healthy'})`, `${r.koName} (피로 ${r.fatigue}% · ${r.injured ? '부상' : '정상'})`);
     return `<option value="${r.uid}" ${r.uid===state.selectedUid ? 'selected' : ''}>${label}</option>`;
   }).join("");
@@ -5601,10 +5703,10 @@ function renderCare() {
       banner.style.display = "flex";
       banner.innerHTML = `
         <div>
-          <div style="font-weight:800;font-size:0.86rem;color:var(--gold);">${L(`🐥 Chick Stage — Care & Match Locked (Growth ${r.growthExp}%)`, `🐥 병아리 단계 — 케어·경기 출전 불가 (성장 ${r.growthExp}%)`)}</div>
-          <div style="font-size:0.74rem;color:var(--text-sub);">${L('Grow to Adult (100%) in the Ranch to unlock Care & Matches.', '목장에서 성체(100%)로 육성해야 회복 케어 및 경기 출전이 해금됩니다.')}</div>
+          <div style="font-weight:700;font-size:0.84rem;color:var(--gold);">${L(`Chick Stage — Care & Match Locked (Growth ${r.growthExp}%)`, `병아리 단계 — 케어·경기 출전 불가 (성장 ${r.growthExp}%)`)}</div>
+          <div style="font-size:0.73rem;color:var(--text-sub);margin-top:2px;">${L('Grow to Adult (100%) in the Ranch to unlock Care & Matches.', '목장에서 성체(100%)로 육성해야 회복 케어 및 경기 출전이 해금됩니다.')}</div>
         </div>
-        <button class="btn btn-sm btn-gold" onclick="switchTab('tab-home')">${L('🏠 Raise in Ranch', '🏠 목장에서 육성')}</button>`;
+        <button class="btn btn-sm btn-lime" onclick="switchTab('tab-home')">${L('Raise in Ranch ↗', '목장에서 육성 ↗')}</button>`;
     } else {
       banner.style.display = "none";
     }
@@ -5618,16 +5720,16 @@ function renderCare() {
   const cond = getCondLabel(r.condition);
   document.getElementById("care-status-body").innerHTML = isChick ? `
     <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;">
-      <strong style="font-size:0.95rem;color:#fff;">🐥 ${rName(r)} (${L('Chick', '병아리')})</strong>
+      <strong style="font-size:0.9rem;color:#fff;">${rName(r)} (${L('Chick', '병아리')})</strong>
       <span class="badge badge-gold">${L('Unlocks at Adult', '성체 성장 후 해금')}</span>
     </div>
     <div class="prog-track"><div class="prog-fill gold" style="width:${r.growthExp}%"></div></div>` : `
     <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;">
-      <strong style="font-size:0.95rem;color:#fff;">${rName(r)}</strong>
+      <strong style="font-size:0.9rem;color:#fff;">${rName(r)}</strong>
       <div style="display:flex;gap:5px;">
         <span class="badge ${cond.cls}">${cond.text} ${r.condition}</span>
-        <span class="badge ${r.injured ? 'badge-rust' : 'badge-lime'}">${r.injured ? L('Injured', '부상') : L('Healthy', '정상')}</span>
-        ${r.resting ? `<span class="badge badge-muted">${L('Resting', '휴식중')}</span>` : ''}
+        <span class="badge ${r.injured ? 'badge-rust' : 'badge-lime'}">${r.injured ? L('INJURED', '부상') : L('HEALTHY', '정상')}</span>
+        ${r.resting ? `<span class="badge badge-muted">${L('RESTING', '휴식중')}</span>` : ''}
       </div>
     </div>
     <div class="prog-track"><div class="prog-fill ${r.fatigue >= 70 ? 'rust' : 'lime'}" style="width:${r.fatigue}%"></div></div>`;
