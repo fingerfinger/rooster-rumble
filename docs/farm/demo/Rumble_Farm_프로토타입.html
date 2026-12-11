@@ -1079,6 +1079,26 @@ function roosterSvgMarkup(r, size = 44) {
   </svg>`;
 }
 
+// SVG Newborn Fluffy Chick Portrait (with cracked Faberge shell beneath)
+function chickSvgMarkup(r, size = 44) {
+  const b = r?.colorBase || "#ffd24d";
+  const s = r?.colorSub || "#fff1a8";
+  return `<svg width="${size}" height="${size}" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+    <circle cx="32" cy="36" r="15" fill="#ffe066" stroke="#101210" stroke-width="2"/>
+    <ellipse cx="32" cy="40" rx="10" ry="8" fill="${s}" opacity="0.55"/>
+    <circle cx="32" cy="22" r="12" fill="#ffe680" stroke="#101210" stroke-width="2"/>
+    <path d="M28 11 C29 6 33 6 34 11 C36 7 39 9 37 13 Z" fill="${b}" stroke="#101210" stroke-width="1.5"/>
+    <ellipse cx="18" cy="35" rx="6" ry="4" transform="rotate(-24 18 35)" fill="${b}" stroke="#101210" stroke-width="1.8"/>
+    <ellipse cx="46" cy="35" rx="6" ry="4" transform="rotate(24 46 35)" fill="${b}" stroke="#101210" stroke-width="1.8"/>
+    <circle cx="27" cy="21" r="2.6" fill="#101210"/>
+    <circle cx="37" cy="21" r="2.6" fill="#101210"/>
+    <circle cx="26.2" cy="20.1" r="0.9" fill="#fff"/>
+    <circle cx="36.2" cy="20.1" r="0.9" fill="#fff"/>
+    <path d="M29 24 L35 24 L32 29 Z" fill="#ff9824" stroke="#101210" stroke-width="1.5"/>
+    <path d="M16 44 L22 49 L27 44 L32 50 L37 44 L42 49 L48 44 L45 56 C38 60 26 60 19 56 Z" fill="#f2be42" stroke="#101210" stroke-width="2"/>
+  </svg>`;
+}
+
 // ==================== WEBAUDIO FEEDBACK ====================
 let audioCtx = null;
 function playSfx(kind) {
@@ -1157,6 +1177,7 @@ const Stage3D = {
   pointer: new THREE.Vector2(),
   glbs: { chicken: null, hay: null, sky: null },
   texCache: new Map(),
+  eggMatCache: new Map(),
   texLoader: new THREE.TextureLoader(),
   roosterActors: new Map(), // uid -> { group, mixer, actions, activeAction, roosterId }
   ranchBaseGroup: new THREE.Group(),
@@ -1503,6 +1524,392 @@ const Stage3D = {
     return { color: 0x9be236, emissive: 0x224606, accent: 0xc8f77c };
   },
 
+  // 러시아 파베르제 달걀 공예 참조 등급별 에나멜·금세공 텍스처(512x256)
+  getEggPatternMaterial(tierCode = "PAID_T1") {
+    const key = tierCode || "PAID_T1";
+    if (this.eggMatCache.has(key)) return this.eggMatCache.get(key);
+
+    const W = 512, H = 256;
+    const cv = document.createElement("canvas");
+    cv.width = W; cv.height = H;
+    const ctx = cv.getContext("2d");
+
+    // 1. 등급별 에나멜 바탕 그라데이션 & 기요셰 웨이브
+    const bgGrad = ctx.createLinearGradient(0, 0, 0, H);
+    if (key === "PAID_T3") {
+      // 전설: 임페리얼 로열 골드 & 크림슨 에나멜
+      bgGrad.addColorStop(0, "#ffe89e");
+      bgGrad.addColorStop(0.24, "#e8a825");
+      bgGrad.addColorStop(0.50, "#991b2e");
+      bgGrad.addColorStop(0.76, "#e8a825");
+      bgGrad.addColorStop(1, "#a66c0a");
+    } else if (key === "PAID_T2") {
+      // 희귀: 로열 사파이어 블루 에나멜
+      bgGrad.addColorStop(0, "#8cc8ff");
+      bgGrad.addColorStop(0.26, "#1f68c9");
+      bgGrad.addColorStop(0.50, "#103b82");
+      bgGrad.addColorStop(0.74, "#1f68c9");
+      bgGrad.addColorStop(1, "#0d2b61");
+    } else {
+      // 상급: 에메랄드 라임 에나멜
+      bgGrad.addColorStop(0, "#cff78d");
+      bgGrad.addColorStop(0.28, "#6ab825");
+      bgGrad.addColorStop(0.50, "#3a7818");
+      bgGrad.addColorStop(0.74, "#6ab825");
+      bgGrad.addColorStop(1, "#27520e");
+    }
+    ctx.fillStyle = bgGrad;
+    ctx.fillRect(0, 0, W, H);
+
+    // 은은한 기요셰 미세 물결(Rare / Legendary)
+    if (key !== "PAID_T1") {
+      ctx.strokeStyle = key === "PAID_T3" ? "rgba(255, 240, 175, 0.22)" : "rgba(200, 232, 255, 0.20)";
+      ctx.lineWidth = 1.6;
+      for (let row = 32; row <= H - 32; row += 16) {
+        ctx.beginPath();
+        for (let x = 0; x <= W; x += 8) {
+          const y = row + Math.sin((x / W) * Math.PI * 16 + row * 0.4) * 5.5;
+          x === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+        }
+        ctx.stroke();
+      }
+    }
+
+    // 2. 상·하단 캡 장식
+    ctx.fillStyle = key === "PAID_T3" ? "#ffd86b" : key === "PAID_T2" ? "#e4cfa0" : "#d9c27e";
+    ctx.fillRect(0, 0, W, 24);
+    ctx.fillRect(0, H - 24, W, 24);
+
+    if (key === "PAID_T3") {
+      // 전설: 교차 황금 격자 리본(Diamond Lattice)
+      ctx.strokeStyle = "#ffd966";
+      ctx.lineWidth = 3.2;
+      const reps = 8;
+      for (let i = -reps; i <= reps * 2; i++) {
+        ctx.beginPath();
+        ctx.moveTo((i / reps) * W, 24);
+        ctx.lineTo(((i + 2) / reps) * W, H - 24);
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.moveTo((i / reps) * W, 24);
+        ctx.lineTo(((i - 2) / reps) * W, H - 24);
+        ctx.stroke();
+      }
+      // 교차점 작은 보석 점
+      ctx.fillStyle = "#fff6d1";
+      for (let k = 0; k < 16; k++) {
+        const cx = ((k + 0.5) / 16) * W;
+        [H * 0.30, H * 0.70].forEach(cy => {
+          ctx.beginPath();
+          ctx.arc(cx, cy, 3.2, 0, Math.PI * 2);
+          ctx.fill();
+        });
+      }
+    } else if (key === "PAID_T2") {
+      // 희귀: 아치형 스캘럽 리본 + 실버/골드 세공
+      ctx.strokeStyle = "#f2d279";
+      ctx.lineWidth = 3.5;
+      for (const yOff of [H * 0.29, H * 0.71]) {
+        ctx.beginPath();
+        for (let i = 0; i < 8; i++) {
+          const sx = (i / 8) * W;
+          const mx = ((i + 0.5) / 8) * W;
+          const ex = ((i + 1) / 8) * W;
+          ctx.moveTo(sx, yOff);
+          ctx.quadraticCurveTo(mx, yOff + (yOff < H * 0.5 ? -22 : 22), ex, yOff);
+        }
+        ctx.stroke();
+      }
+    }
+
+    // 3. 중앙 적도 금세공 벨트 + 진주(Pearl) 테두리
+    const bandHalf = key === "PAID_T3" ? 26 : key === "PAID_T2" ? 20 : 14;
+    ctx.fillStyle = key === "PAID_T3" ? "#7a0c1e" : key === "PAID_T2" ? "#0a224d" : "#224a10";
+    ctx.fillRect(0, H * 0.5 - bandHalf, W, bandHalf * 2);
+
+    ctx.strokeStyle = key === "PAID_T3" ? "#ffe380" : key === "PAID_T2" ? "#f2cf72" : "#e3c978";
+    ctx.lineWidth = key === "PAID_T3" ? 4.5 : 3.2;
+    [H * 0.5 - bandHalf, H * 0.5 + bandHalf].forEach(lineY => {
+      ctx.beginPath();
+      ctx.moveTo(0, lineY);
+      ctx.lineTo(W, lineY);
+      ctx.stroke();
+    });
+
+    // 진주 도트 (Rare & Legendary)
+    if (key !== "PAID_T1") {
+      const pearlCount = key === "PAID_T3" ? 32 : 24;
+      ctx.fillStyle = "#fff9e6";
+      for (let i = 0; i < pearlCount; i++) {
+        const px = ((i + 0.5) / pearlCount) * W;
+        [H * 0.5 - bandHalf - 7, H * 0.5 + bandHalf + 7].forEach(py => {
+          ctx.beginPath();
+          ctx.arc(px, py, key === "PAID_T3" ? 3.2 : 2.5, 0, Math.PI * 2);
+          ctx.fill();
+        });
+      }
+    }
+
+    // 4. 심플 중앙 메달리온 / 기하 문양
+    const medCount = key === "PAID_T3" ? 6 : key === "PAID_T2" ? 6 : 8;
+    for (let i = 0; i < medCount; i++) {
+      const mx = ((i + 0.5) / medCount) * W;
+      const my = H * 0.5;
+      ctx.save();
+      ctx.translate(mx, my);
+      if (key === "PAID_T3") {
+        // 루비/골드 마름모 메달리온 + 4각 별 인레이
+        ctx.fillStyle = "#ffd966";
+        ctx.beginPath();
+        ctx.moveTo(0, -18); ctx.lineTo(18, 0); ctx.lineTo(0, 18); ctx.lineTo(-18, 0); ctx.closePath();
+        ctx.fill();
+        ctx.fillStyle = "#e62e4d";
+        ctx.beginPath();
+        ctx.moveTo(0, -12); ctx.lineTo(12, 0); ctx.lineTo(0, 12); ctx.lineTo(-12, 0); ctx.closePath();
+        ctx.fill();
+        ctx.fillStyle = "#ffffff";
+        ctx.beginPath();
+        ctx.arc(0, 0, 3.6, 0, Math.PI * 2);
+        ctx.fill();
+      } else if (key === "PAID_T2") {
+        // 사파이어 오벌 보석 + 골드 프레임
+        ctx.fillStyle = "#f2d279";
+        ctx.beginPath();
+        ctx.ellipse(0, 0, 13, 15, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = "#5cb4ff";
+        ctx.beginPath();
+        ctx.ellipse(0, 0, 8, 10, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = "#ffffff";
+        ctx.beginPath();
+        ctx.arc(-2, -3, 2.2, 0, Math.PI * 2);
+        ctx.fill();
+      } else {
+        // 상급: 미니멀 골드 마름모 기하 문양
+        ctx.fillStyle = "#f2d279";
+        ctx.beginPath();
+        ctx.moveTo(0, -9); ctx.lineTo(9, 0); ctx.lineTo(0, 9); ctx.lineTo(-9, 0); ctx.closePath();
+        ctx.fill();
+        ctx.fillStyle = "#a3ed47";
+        ctx.beginPath();
+        ctx.arc(0, 0, 3.2, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.restore();
+    }
+
+    const tex = new THREE.CanvasTexture(cv);
+    tex.colorSpace = THREE.SRGBColorSpace;
+    tex.wrapS = THREE.RepeatWrapping;
+    tex.wrapT = THREE.ClampToEdgeWrapping;
+
+    const pal = this.getEggTierPalette(key);
+    const mat = new THREE.MeshStandardMaterial({
+      map: tex,
+      emissive: pal.emissive,
+      emissiveIntensity: key === "PAID_T3" ? 0.36 : 0.25,
+      roughness: key === "PAID_T3" ? 0.20 : 0.28,
+      metalness: key === "PAID_T3" ? 0.45 : key === "PAID_T2" ? 0.35 : 0.24
+    });
+    this.eggMatCache.set(key, mat);
+    return mat;
+  },
+
+  createFabergeEggMesh(tierCode = "PAID_T1", radius = 0.42, opts = {}) {
+    const key = tierCode || "PAID_T1";
+    const grp = new THREE.Group();
+
+    const eggSphere = new THREE.Mesh(
+      new THREE.SphereGeometry(radius, 28, 22),
+      this.getEggPatternMaterial(key)
+    );
+    eggSphere.scale.set(0.84, 1.20, 0.84);
+    eggSphere.castShadow = true;
+    eggSphere.name = "eggBody";
+    grp.add(eggSphere);
+
+    // 희귀 & 전설 전용: 적도 금속 세공 클라스프 링
+    const claspMat = new THREE.MeshStandardMaterial({
+      color: 0xf7d060, emissive: 0x5c3d04, emissiveIntensity: 0.45, roughness: 0.22, metalness: 0.82
+    });
+    const claspRing = new THREE.Mesh(
+      new THREE.TorusGeometry(radius * 0.855, radius * 0.032, 10, 36),
+      claspMat
+    );
+    claspRing.rotation.x = Math.PI / 2;
+    claspRing.name = "ornamentT2";
+    claspRing.visible = (key === "PAID_T2" || key === "PAID_T3");
+    grp.add(claspRing);
+
+    // 전설 전용: 상단 황실 왕관 피니얼 + 세로 골드 아크 2줄
+    const crownGroup = new THREE.Group();
+    crownGroup.name = "ornamentT3";
+    const crownBase = new THREE.Mesh(
+      new THREE.CylinderGeometry(radius * 0.19, radius * 0.24, radius * 0.14, 16),
+      claspMat
+    );
+    crownBase.position.y = radius * 1.19;
+    crownGroup.add(crownBase);
+    for (let k = 0; k < 4; k++) {
+      const a = (k / 4) * Math.PI * 2;
+      const tip = new THREE.Mesh(new THREE.ConeGeometry(radius * 0.065, radius * 0.13, 8), claspMat);
+      tip.position.set(Math.cos(a) * radius * 0.15, radius * 1.29, Math.sin(a) * radius * 0.15);
+      crownGroup.add(tip);
+    }
+    const jewel = new THREE.Mesh(
+      new THREE.OctahedronGeometry(radius * 0.095, 0),
+      new THREE.MeshStandardMaterial({ color: 0xff3b5c, emissive: 0x80091e, emissiveIntensity: 0.85, roughness: 0.18 })
+    );
+    jewel.position.y = radius * 1.36;
+    crownGroup.add(jewel);
+    [0, Math.PI * 0.5].forEach(ry => {
+      const arc = new THREE.Mesh(
+        new THREE.TorusGeometry(radius * 0.855, radius * 0.022, 8, 36),
+        claspMat
+      );
+      arc.scale.set(1, 1.42, 1);
+      arc.rotation.y = ry;
+      crownGroup.add(arc);
+    });
+    crownGroup.visible = (key === "PAID_T3");
+    grp.add(crownGroup);
+
+    if (opts.tagName) grp.name = opts.tagName;
+    if (opts.isHeroEgg) {
+      grp.traverse(o => { o.userData.gachaHeroEgg = true; });
+    }
+    return grp;
+  },
+
+  updateFabergeEggTier(eggGroup, tierCode) {
+    if (!eggGroup) return;
+    const key = tierCode || "PAID_T1";
+    const body = eggGroup.getObjectByName("eggBody");
+    if (body) body.material = this.getEggPatternMaterial(key);
+    const t2 = eggGroup.getObjectByName("ornamentT2");
+    if (t2) t2.visible = (key === "PAID_T2" || key === "PAID_T3");
+    const t3 = eggGroup.getObjectByName("ornamentT3");
+    if (t3) t3.visible = (key === "PAID_T3");
+  },
+
+  // 막 부화한 약병아리(병아리) 3D 캐릭터 + 깨진 파베르제 알껍질
+  createNewbornChickMesh(rooster, tierCode = "PAID_T1") {
+    const root = new THREE.Group();
+    const downYellow = new THREE.Color("#ffe06b");
+    const geneticCol = new THREE.Color(rooster?.colorBase || "#ffd24d");
+    const bodyCol = downYellow.clone().lerp(geneticCol, 0.36);
+    const wingCol = downYellow.clone().lerp(new THREE.Color(rooster?.colorSub || "#f5b832"), 0.55);
+
+    const bodyMat = new THREE.MeshStandardMaterial({ color: bodyCol, roughness: 0.72 });
+    const bellyMat = new THREE.MeshStandardMaterial({ color: 0xfff3ba, roughness: 0.78 });
+    const wingMat = new THREE.MeshStandardMaterial({ color: wingCol, roughness: 0.7 });
+    const crestMat = new THREE.MeshStandardMaterial({ color: rooster?.colorBase || "#e05328", roughness: 0.55 });
+    const orangeMat = new THREE.MeshStandardMaterial({ color: 0xff9424, roughness: 0.42 });
+    const eyeMat = new THREE.MeshStandardMaterial({ color: 0x111318, roughness: 0.15 });
+    const gleamMat = new THREE.MeshBasicMaterial({ color: 0xffffff });
+
+    // 깨진 파베르제 하반구 껍질 (병아리 발치 뒤쪽)
+    const shellHalf = new THREE.Mesh(
+      new THREE.SphereGeometry(0.36, 24, 14, 0, Math.PI * 2, Math.PI * 0.46, Math.PI * 0.54),
+      this.getEggPatternMaterial(tierCode)
+    );
+    shellHalf.scale.set(0.95, 1.05, 0.95);
+    shellHalf.position.set(0, 0.25, -0.05);
+    shellHalf.rotation.x = 0.24;
+    shellHalf.castShadow = true;
+    root.add(shellHalf);
+
+    const shellInner = new THREE.Mesh(
+      new THREE.SphereGeometry(0.342, 20, 12, 0, Math.PI * 2, Math.PI * 0.46, Math.PI * 0.54),
+      new THREE.MeshStandardMaterial({ color: 0xf7eed7, roughness: 0.85, side: THREE.BackSide })
+    );
+    shellInner.scale.set(0.95, 1.05, 0.95);
+    shellInner.position.copy(shellHalf.position);
+    shellInner.rotation.copy(shellHalf.rotation);
+    root.add(shellInner);
+
+    // 고정된 작은 주황색 다리 2개
+    [-0.085, 0.085].forEach(lx => {
+      const leg = new THREE.Mesh(new THREE.CylinderGeometry(0.02, 0.022, 0.18, 8), orangeMat);
+      leg.position.set(lx, 0.09, 0.02);
+      const foot = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.02, 0.09), orangeMat);
+      foot.position.set(lx, 0.015, 0.045);
+      root.add(leg, foot);
+    });
+
+    // 움직이는 몸통 그룹 (발 위)
+    const bodyGroup = new THREE.Group();
+    bodyGroup.position.set(0, 0.16, 0);
+
+    const torso = new THREE.Mesh(new THREE.SphereGeometry(0.24, 18, 16), bodyMat);
+    torso.scale.set(0.96, 0.94, 1.08);
+    torso.position.set(0, 0.18, 0);
+    torso.castShadow = true;
+    bodyGroup.add(torso);
+
+    const belly = new THREE.Mesh(new THREE.SphereGeometry(0.18, 14, 12), bellyMat);
+    belly.position.set(0, 0.16, 0.085);
+    bodyGroup.add(belly);
+
+    const tailTuft = new THREE.Mesh(new THREE.ConeGeometry(0.085, 0.16, 10), wingMat);
+    tailTuft.rotation.x = -0.75;
+    tailTuft.position.set(0, 0.25, -0.23);
+    bodyGroup.add(tailTuft);
+
+    // 파닥이는 아기 날개 좌/우 피벗
+    const makeWing = side => {
+      const pivot = new THREE.Group();
+      pivot.position.set(side * 0.21, 0.22, 0);
+      const wingMesh = new THREE.Mesh(new THREE.SphereGeometry(0.11, 12, 10), wingMat);
+      wingMesh.scale.set(0.55, 0.72, 1.15);
+      wingMesh.position.set(side * 0.04, -0.02, -0.02);
+      wingMesh.castShadow = true;
+      pivot.add(wingMesh);
+      return pivot;
+    };
+    const leftWing = makeWing(-1);
+    const rightWing = makeWing(1);
+    bodyGroup.add(leftWing, rightWing);
+
+    // 큰 둥근 약병아리 머리 그룹
+    const headGroup = new THREE.Group();
+    headGroup.position.set(0, 0.40, 0.06);
+
+    const head = new THREE.Mesh(new THREE.SphereGeometry(0.19, 18, 16), bodyMat);
+    head.castShadow = true;
+    headGroup.add(head);
+
+    // 작은 3알 새싹 볏
+    [[-0.02, 0.19, 0.02, 0.036], [0.0, 0.215, 0.0, 0.044], [0.02, 0.19, -0.02, 0.034]].forEach(([cx, cy, cz, cr]) => {
+      const sprout = new THREE.Mesh(new THREE.SphereGeometry(cr, 10, 8), crestMat);
+      sprout.position.set(cx, cy, cz);
+      headGroup.add(sprout);
+    });
+
+    // 크고 반짝이는 검은 눈 + 흰 캐치라이트
+    [-1, 1].forEach(side => {
+      const eye = new THREE.Mesh(new THREE.SphereGeometry(0.036, 10, 10), eyeMat);
+      eye.position.set(side * 0.095, 0.03, 0.155);
+      const gleam = new THREE.Mesh(new THREE.SphereGeometry(0.012, 6, 6), gleamMat);
+      gleam.position.set(side * 0.088, 0.045, 0.186);
+      headGroup.add(eye, gleam);
+    });
+
+    // 작은 삼각 부리 (상/하 분리 -> 삐약 모션 가능)
+    const beakTop = new THREE.Mesh(new THREE.ConeGeometry(0.042, 0.085, 8), orangeMat);
+    beakTop.rotation.x = Math.PI * 0.5;
+    beakTop.position.set(0, 0.005, 0.205);
+    const beakBot = new THREE.Mesh(new THREE.ConeGeometry(0.032, 0.065, 8), orangeMat);
+    beakBot.rotation.x = Math.PI * 0.52;
+    beakBot.position.set(0, -0.022, 0.195);
+    headGroup.add(beakTop, beakBot);
+
+    bodyGroup.add(headGroup);
+    root.add(bodyGroup);
+    return { root, bodyGroup, headGroup, leftWing, rightWing, beakBot };
+  },
+
   computeHatchSig() {
     const slots = (typeof state !== "undefined" && state.hatchSlots) ? state.hatchSlots : [];
     const cnt = (typeof state !== "undefined") ? state.slotCount : 2;
@@ -1586,19 +1993,11 @@ const Stage3D = {
     backLight.position.set(0, 2.2, -3.0);
     vault.add(backLight);
 
-    // 4. 중앙 히어로 알 + 궤도 링 + 쇼크웨이브 링
-    const pal = this.getEggTierPalette(this.gachaFx.tierCode || "PAID_T3");
-    const heroEgg = new THREE.Mesh(
-      new THREE.SphereGeometry(0.48, 28, 22),
-      new THREE.MeshStandardMaterial({
-        color: pal.color, emissive: pal.emissive, emissiveIntensity: 0.7, roughness: 0.22, metalness: 0.48
-      })
-    );
-    heroEgg.scale.set(0.84, 1.22, 0.84);
+    // 4. 중앙 히어로 알 (러시아 파베르제 문양) + 궤도 링 + 쇼크웨이브 링
+    const initTier = this.gachaFx.tierCode || "PAID_T3";
+    const pal = this.getEggTierPalette(initTier);
+    const heroEgg = this.createFabergeEggMesh(initTier, 0.48, { tagName: "heroEgg", isHeroEgg: true });
     heroEgg.position.set(0, 1.18, 0);
-    heroEgg.castShadow = true;
-    heroEgg.name = "heroEgg";
-    heroEgg.userData.gachaHeroEgg = true;
     vault.add(heroEgg);
     this.gachaFx.heroEgg = heroEgg;
 
@@ -1624,7 +2023,7 @@ const Stage3D = {
     vault.add(ringMesh);
     this.gachaFx.ringMesh = ringMesh;
 
-    // 5. 후방 3등급 알 쇼케이스 기둥 (Superior / Legendary / Rare)
+    // 5. 후방 3등급 파베르제 알 쇼케이스 기둥 (Superior / Legendary / Rare)
     const showcaseSpecs = [
       { x: -2.35, z: -1.65, h: 0.72, tier: "PAID_T1", phase: 0.0 },
       { x:  0.00, z: -2.55, h: 1.72, tier: "PAID_T3", phase: 1.6 },
@@ -1646,15 +2045,8 @@ const Stage3D = {
       capRing.position.set(sp.x, sp.h + 0.01, sp.z);
       vault.add(capRing);
 
-      const sEgg = new THREE.Mesh(
-        new THREE.SphereGeometry(0.24, 20, 16),
-        new THREE.MeshStandardMaterial({
-          color: spPal.color, emissive: spPal.emissive, emissiveIntensity: 0.75, roughness: 0.24, metalness: 0.45
-        })
-      );
-      sEgg.scale.set(0.84, 1.20, 0.84);
+      const sEgg = this.createFabergeEggMesh(sp.tier, 0.25);
       sEgg.position.set(sp.x, sp.h + 0.38, sp.z);
-      sEgg.castShadow = true;
       vault.add(sEgg);
       this.gachaFx.pillars.push({ mesh: sEgg, baseY: sp.h + 0.38, phase: sp.phase });
     });
@@ -1873,17 +2265,8 @@ const Stage3D = {
         lockCap.position.y = 0.22;
         bayGroup.add(lockCap);
       } else if (isActive) {
-        const ePal = this.getEggTierPalette(slot.egg.code);
-        eggMesh = new THREE.Mesh(
-          new THREE.SphereGeometry(0.32, 24, 18),
-          new THREE.MeshStandardMaterial({
-            color: ePal.color, emissive: ePal.emissive,
-            emissiveIntensity: isDone ? 0.95 : 0.55, roughness: 0.25, metalness: 0.38
-          })
-        );
-        eggMesh.scale.set(0.84, 1.18, 0.84);
+        eggMesh = this.createFabergeEggMesh(slot.egg.code, 0.32);
         eggMesh.position.y = 0.56;
-        eggMesh.castShadow = true;
         bayGroup.add(eggMesh);
 
         if (!isDone) {
@@ -2109,7 +2492,7 @@ const Stage3D = {
       );
     }
 
-    // 2. 중앙 쇼케이스 포디움 + 부화된 실제 3D 닭 캐릭터 (1마리, GLB 미로드 시 프로시저럴 3D 폴백)
+    // 2. 중앙 쇼케이스 포디움 + 막 부화한 3D 약병아리(병아리) 캐릭터 & 깨진 파베르제 알껍질
     if (this.supported) {
       const podMat = new THREE.MeshStandardMaterial({ color: 0x1b212c, roughness: 0.38, metalness: 0.45 });
       const pod = new THREE.Mesh(new THREE.CylinderGeometry(0.88, 1.02, 0.14, 32), podMat);
@@ -2133,72 +2516,45 @@ const Stage3D = {
       spot.position.set(0, 2.5, 1.2);
       this.revealGroup.add(spot);
 
-      let modelNode = null;
-      let mixer = null;
-      const actions = {};
-      if (this.glbs.chicken) {
-        const clone = SkeletonUtils.clone(this.glbs.chicken.scene);
-        const pbrMat = this.getPbrMaterial(rooster.masterId, rooster.colorBase);
-        clone.traverse(obj => {
-          if (obj.isMesh) {
-            obj.material = pbrMat;
-            obj.castShadow = true;
-            obj.receiveShadow = true;
-            obj.frustumCulled = false;
-          }
-        });
-        mixer = new THREE.AnimationMixer(clone);
-        this.glbs.chicken.animations.forEach(clip => {
-          actions[clip.name] = mixer.clipAction(clip);
-        });
-        modelNode = clone;
-      } else {
-        modelNode = this.createProceduralRooster(rooster);
-      }
-
-      const grp = new THREE.Group();
-      grp.add(modelNode);
+      const chickRig = this.createNewbornChickMesh(rooster, rooster.tierCode);
+      const grp = chickRig.root;
       grp.position.set(0, 0.17, 0.28);
       grp.rotation.y = 0.12;
-      grp.scale.setScalar(0.25);
+      grp.scale.setScalar(0.28);
       this.revealGroup.add(grp);
-
-      const actorProxy = { group: grp, mixer, actions, active: null, activeClip: "" };
-      if (mixer) this.switchActorAnim(actorProxy, "Race_Fly", 1.15, 0.12);
 
       this.hatchReveal = {
         uid: rooster.uid,
         rooster,
+        isChick: true,
         group: grp,
-        mixer,
-        actions,
-        actorProxy,
+        chick: chickRig,
+        mixer: null,
         ringMesh: glowRing,
-        elapsed: 0,
-        phase: 0
+        elapsed: 0
       };
       this.setCamera(this.camPreset);
       this.renderer?.render(this.scene, this.camera);
     }
 
-    // 3. 부화 결과 오버레이 카드 표시
+    // 3. 부화 결과 오버레이 카드 표시 (약병아리 전용 안내)
     const card = document.getElementById("stage-reveal-card");
     if (card) {
       const tLabel = rooster.tierCode === "PAID_T3" ? "LEGENDARY" : rooster.tierCode === "PAID_T2" ? "RARE" : "SUPERIOR";
       const tCls = rooster.tierCode === "PAID_T3" ? "badge-gold" : rooster.tierCode === "PAID_T2" ? "badge-blue" : "badge-lime";
       card.innerHTML = `
         <div style="display:flex;align-items:center;gap:10px;min-width:0;">
-          <div class="rooster-avatar" style="width:48px;height:48px;flex-shrink:0;">${roosterSvgMarkup(rooster, 42)}</div>
+          <div class="rooster-avatar" style="width:48px;height:48px;flex-shrink:0;">${chickSvgMarkup(rooster, 42)}</div>
           <div style="min-width:0;">
             <div style="display:flex;align-items:center;gap:5px;flex-wrap:wrap;">
               <span class="badge ${tCls}">${tLabel}</span>
-              <span class="badge badge-lime">🐣 부화 완료</span>
+              <span class="badge badge-lime">🐣 갓 부화한 병아리</span>
               <span class="badge badge-gold">POT ${rooster.POT}</span>
             </div>
             <div style="font-weight:800;font-size:0.94rem;color:#fff;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">
               ${rooster.koName} (${rooster.gender === 'ROOSTER' ? '♂' : '♀'}) · ${rooster.raceStyle}/${rooster.fightStyle}
             </div>
-            ${eggName ? `<div style="font-size:0.70rem;color:var(--text-sub);">🥚 ${eggName}</div>` : ''}
+            <div style="font-size:0.70rem;color:var(--text-sub);">${eggName ? `🥚 ${eggName} · ` : ''}목장 합류 시 성체 출전 가능</div>
           </div>
         </div>
         <div style="display:flex;gap:6px;flex-shrink:0;">
@@ -2248,10 +2604,7 @@ const Stage3D = {
     this.gachaFx.tierCode = tierCode || "PAID_T3";
     this.gachaFx.burstTime = isPaid ? 1.8 : 1.5;
     const pal = this.getEggTierPalette(this.gachaFx.tierCode);
-    if (this.gachaFx.heroEgg?.material) {
-      this.gachaFx.heroEgg.material.color.setHex(pal.color);
-      this.gachaFx.heroEgg.material.emissive.setHex(pal.emissive);
-    }
+    this.updateFabergeEggTier(this.gachaFx.heroEgg, this.gachaFx.tierCode);
     if (this.gachaFx.haloRing?.material) {
       this.gachaFx.haloRing.material.color.setHex(pal.accent);
       this.gachaFx.haloRing.material.emissive.setHex(pal.color);
@@ -2813,8 +3166,8 @@ const Stage3D = {
     }
   },
 
-  pickValidTarget(minR, maxR, avoidCamEggRay = false) {
-    for (let tries = 0; tries < 24; tries++) {
+  pickValidTarget(minR, maxR, avoidCamEggRay = false, excludeUid = null) {
+    for (let tries = 0; tries < 28; tries++) {
       const ang = Math.random() * Math.PI * 2;
       const rad = minR + Math.random() * Math.max(0.1, maxR - minR);
       const x = Math.cos(ang) * rad;
@@ -2825,6 +3178,17 @@ const Stage3D = {
         const perp = Math.abs(x * 5.4 - z * 4.5) / 7.03;
         if (perp < 0.88) continue;
       }
+      let crowded = false;
+      for (const [uid, other] of this.roosterActors.entries()) {
+        if (excludeUid && uid === excludeUid) continue;
+        if (Math.hypot(x - other.group.position.x, z - other.group.position.z) < 1.42) {
+          crowded = true; break;
+        }
+        if (other.ai?.target && Math.hypot(x - other.ai.target.x, z - other.ai.target.z) < 1.15) {
+          crowded = true; break;
+        }
+      }
+      if (crowded) continue;
       return { x, z };
     }
     return { x: minR, z: 0 };
@@ -2966,12 +3330,13 @@ const Stage3D = {
       : (role === "ROAM_OUTER_SPA" ? 2.20
       : (role === "ROAM_OUTER_TRAIN" ? 2.05 : 2.00)));
     const avoidRay = (role === "ROAM_OUTER_EGG");
+    const myUid = actor.group.userData?.roosterUid || null;
     const r = Math.random();
     const trainingBoost = roosterData?.status === "TRAINING";
 
     if (trainingBoost || r < 0.34) {
       ai.mode = "STRUT";
-      const wp = this.pickValidTarget(minR, 3.55, avoidRay);
+      const wp = this.pickValidTarget(minR, 3.55, avoidRay, myUid);
       ai.target.set(wp.x, 0, wp.z);
       ai.speed = trainingBoost ? 0.92 : (0.52 + Math.random() * 0.20);
       ai.timer = 3.2 + Math.random() * 2.2;
@@ -3002,14 +3367,14 @@ const Stage3D = {
       this.switchActorAnim(actor, "Idle_Shake", 0.88);
     } else if (r < 0.97) {
       ai.mode = "TROT";
-      const wp = this.pickValidTarget(minR, 3.55, avoidRay);
+      const wp = this.pickValidTarget(minR, 3.55, avoidRay, myUid);
       ai.target.set(wp.x, 0, wp.z);
       ai.speed = 1.05 + Math.random() * 0.20;
       ai.timer = 2.2 + Math.random() * 1.0;
       this.switchActorAnim(actor, "Run", 0.72);
     } else {
       ai.mode = "FLAP_HOP";
-      const wp = this.pickValidTarget(minR, 3.45, avoidRay);
+      const wp = this.pickValidTarget(minR, 3.45, avoidRay, myUid);
       ai.target.set(wp.x, 0, wp.z);
       ai.speed = 0.45;
       ai.hopDur = 0.65;
@@ -3057,11 +3422,54 @@ const Stage3D = {
       const dist = Math.hypot(dx, dz);
 
       if (ai.speed > 0.01 && dist > 0.14) {
-        const step = Math.min(dist, ai.speed * dt);
-        grp.position.x += (dx / dist) * step;
-        grp.position.z += (dz / dist) * step;
-        const targetYaw = Math.atan2(dx, dz);
-        grp.rotation.y = this.lerpAngle(grp.rotation.y, targetYaw, Math.min(1, dt * 3.8));
+        // 전방 닭 감지 시 조향 우회(steering) 또는 일시 정지·양보 (정지 닭 밀림/미끄러짐 방지)
+        let dirX = dx / dist;
+        let dirZ = dz / dist;
+        let steerX = 0, steerZ = 0;
+        let shouldYield = false;
+
+        for (const other of actors) {
+          if (other === actor || other.ai.role === "SPA_RELAX") continue;
+          const odx = other.group.position.x - grp.position.x;
+          const odz = other.group.position.z - grp.position.z;
+          const odist = Math.hypot(odx, odz);
+          if (odist > 0.001 && odist < 1.48) {
+            const nx = odx / odist;
+            const nz = odz / odist;
+            const forwardDot = dirX * nx + dirZ * nz;
+            if (odist < 1.04 && forwardDot > 0.36) {
+              shouldYield = true;
+              break;
+            }
+            if (forwardDot > -0.1) {
+              // 접선 방향 우회 벡터 계산
+              const cross = dirX * nz - dirZ * nx;
+              const sign = cross >= 0 ? 1 : -1;
+              const weight = ((1.48 - odist) / 1.48) * 1.55;
+              steerX += sign * nz * weight;
+              steerZ -= sign * nx * weight;
+            }
+          }
+        }
+
+        if (shouldYield) {
+          ai.speed = 0;
+          ai.hopDur = 0;
+          ai.target.copy(grp.position);
+          ai.timer = 1.3 + Math.random() * 1.0;
+          this.switchActorAnim(actor, "Idle_LookAround", 0.85, 0.32);
+        } else {
+          let moveX = dirX + steerX;
+          let moveZ = dirZ + steerZ;
+          const mLen = Math.hypot(moveX, moveZ) || 1;
+          moveX /= mLen;
+          moveZ /= mLen;
+          const step = Math.min(dist, ai.speed * dt);
+          grp.position.x += moveX * step;
+          grp.position.z += moveZ * step;
+          const targetYaw = Math.atan2(moveX, moveZ);
+          grp.rotation.y = this.lerpAngle(grp.rotation.y, targetYaw, Math.min(1, dt * 4.2));
+        }
       } else {
         // 목표 도달 시 부드럽게 정지 후 둘러보기로 휴식
         if (ai.speed > 0.01 && dist <= 0.14) {
@@ -3082,26 +3490,43 @@ const Stage3D = {
       grp.position.y = ai.baseY + hopOffset;
     }
 
-    // 2. Pairwise separation (prevent roosters overlapping each other smoothly)
+    // 2. 비미끄럼 안전 거리 유지: 정지 중인 닭은 절대 밀지 않고, 겹침 시 이동 중인 닭만 후퇴하거나 한 마리가 스스로 걸어 이동
     for (let i = 0; i < actors.length; i++) {
       for (let j = i + 1; j < actors.length; j++) {
         const a = actors[i];
         const b = actors[j];
         if (a.ai.role === "SPA_RELAX" || b.ai.role === "SPA_RELAX") continue;
+        if (a.ai.role === "TRAIN_LAP" || b.ai.role === "TRAIN_LAP") continue;
+        if (a.ai.role === "BREED_PAIR" || b.ai.role === "BREED_PAIR") continue;
         const dx = b.group.position.x - a.group.position.x;
         const dz = b.group.position.z - a.group.position.z;
         const dist = Math.hypot(dx, dz);
-        if (dist > 0.001 && dist < 1.12) {
-          const push = (1.12 - dist) * 0.20;
+        if (dist > 0.001 && dist < 0.94) {
+          const aMoving = a.ai.speed > 0.01;
+          const bMoving = b.ai.speed > 0.01;
           const nx = dx / dist;
           const nz = dz / dist;
-          if (a.ai.role !== "TRAIN_LAP" && a.ai.role !== "BREED_PAIR") {
+          const push = (0.94 - dist) * 0.14;
+          if (aMoving && !bMoving) {
             a.group.position.x -= nx * push;
             a.group.position.z -= nz * push;
-          }
-          if (b.ai.role !== "TRAIN_LAP" && b.ai.role !== "BREED_PAIR") {
+          } else if (bMoving && !aMoving) {
             b.group.position.x += nx * push;
             b.group.position.z += nz * push;
+          } else if (aMoving && bMoving) {
+            a.group.position.x -= nx * push * 0.5;
+            a.group.position.z -= nz * push * 0.5;
+            b.group.position.x += nx * push * 0.5;
+            b.group.position.z += nz * push * 0.5;
+          } else if (dist < 0.84) {
+            // 둘 다 정지해 있는 극히 드문 근접 상태면 한 마리가 걸어서 자리를 비켜줌 (미끄러짐 없음)
+            const myUid = a.group.userData?.roosterUid || null;
+            const wp = this.pickValidTarget(0.5, 3.45, false, myUid);
+            a.ai.mode = "STRUT";
+            a.ai.target.set(wp.x, 0, wp.z);
+            a.ai.speed = 0.52;
+            a.ai.timer = 2.6;
+            this.switchActorAnim(a, "Run", 0.45, 0.35);
           }
         }
       }
@@ -3517,25 +3942,68 @@ const Stage3D = {
       if (this.hatchReveal) {
         const rev = this.hatchReveal;
         rev.elapsed += dt;
-        rev.mixer?.update(dt);
-        if (rev.elapsed < 0.48) {
-          const k = rev.elapsed / 0.48;
-          const s = 0.25 + (1.36 - 0.25) * (1 - Math.pow(1 - k, 3));
+        const e = rev.elapsed;
+        if (e < 0.42) {
+          const k = e / 0.42;
+          const s = 0.28 + (1.35 - 0.28) * (1 - Math.pow(1 - k, 3));
           rev.group.scale.setScalar(s);
         } else {
-          rev.group.scale.setScalar(1.36);
+          rev.group.scale.setScalar(1.35);
         }
-        if (rev.mixer && rev.phase === 0 && rev.elapsed >= 1.6) {
-          rev.phase = 1;
-          this.switchActorAnim(rev.actorProxy, "Sprint_Flap", 1.05, 0.25);
-        } else if (rev.mixer && rev.phase === 1 && rev.elapsed >= 3.0) {
-          rev.phase = 2;
-          this.switchActorAnim(rev.actorProxy, "Idle_Shake", 0.95, 0.32);
-        } else if (rev.mixer && rev.phase === 2 && rev.elapsed >= 5.2) {
-          rev.phase = 3;
-          this.switchActorAnim(rev.actorProxy, "Idle_LookAround", 0.9, 0.35);
+        if (rev.chick) {
+          const { bodyGroup, headGroup, leftWing, rightWing, beakBot } = rev.chick;
+          if (e < 1.35) {
+            // 단계 1: 탄생 환호 깡충 점프 + 아기 날개 파닥 + 부리 삐약 (달리기 모션 없음)
+            const hop = Math.abs(Math.sin(e * 9.5)) * 0.11;
+            const flap = Math.sin(e * 18.0) * 0.62;
+            bodyGroup.position.set(0, 0.16 + hop, 0);
+            bodyGroup.rotation.set(0, 0, Math.sin(e * 8.0) * 0.06);
+            headGroup.rotation.set(-0.08, Math.sin(e * 4.5) * 0.14, 0);
+            leftWing.rotation.z = 0.35 + flap;
+            rightWing.rotation.z = -0.35 - flap;
+            beakBot.rotation.x = Math.PI * 0.52 + Math.abs(Math.sin(e * 14.0)) * 0.32;
+          } else if (e < 3.4) {
+            // 단계 2: 발 고정 호기심 두리번(갸우뚱)
+            const p = e - 1.35;
+            bodyGroup.position.set(0, 0.16 + Math.sin(p * 3.0) * 0.012, 0);
+            bodyGroup.rotation.set(0, Math.sin(p * 1.4) * 0.10, 0);
+            headGroup.rotation.set(Math.sin(p * 2.2) * 0.08, Math.sin(p * 2.1) * 0.48, Math.sin(p * 1.7) * 0.16);
+            leftWing.rotation.z = 0.08 + Math.max(0, Math.sin(p * 6.0)) * 0.22;
+            rightWing.rotation.z = -0.08 - Math.max(0, Math.sin(p * 6.0)) * 0.22;
+            beakBot.rotation.x = Math.PI * 0.52;
+          } else {
+            // 단계 3: 3초 주기 순환 (털기 -> 두리번 -> 바닥 쪼기)
+            const cyc = (e - 3.4) % 4.5;
+            if (cyc < 1.4) {
+              // 보송 털기 & 날갯짓
+              const shake = Math.sin(cyc * 26.0) * 0.13;
+              const flap = Math.sin(cyc * 20.0) * 0.42;
+              bodyGroup.position.set(0, 0.16, 0);
+              bodyGroup.rotation.set(0, 0, shake);
+              headGroup.rotation.set(0, -shake * 0.8, 0);
+              leftWing.rotation.z = 0.24 + flap;
+              rightWing.rotation.z = -0.24 - flap;
+            } else if (cyc < 3.0) {
+              // 두리번 호기심
+              const p = cyc - 1.4;
+              bodyGroup.position.set(0, 0.16 + Math.sin(p * 3.2) * 0.01, 0);
+              bodyGroup.rotation.set(0, Math.sin(p * 1.6) * 0.08, 0);
+              headGroup.rotation.set(0, Math.sin(p * 2.5) * 0.42, Math.sin(p * 1.9) * 0.15);
+              leftWing.rotation.z = 0.06;
+              rightWing.rotation.z = -0.06;
+            } else {
+              // 귀여운 바닥 쪼기(Peck)
+              const peck = Math.pow(Math.max(0, Math.sin((cyc - 3.0) * 8.5)), 2);
+              bodyGroup.position.set(0, 0.16, 0);
+              bodyGroup.rotation.set(peck * 0.22, 0, 0);
+              headGroup.rotation.set(peck * 0.48, 0, 0);
+              leftWing.rotation.z = 0.12 + peck * 0.18;
+              rightWing.rotation.z = -0.12 - peck * 0.18;
+            }
+            beakBot.rotation.x = Math.PI * 0.52 + Math.abs(Math.sin(e * 4.2)) * 0.14;
+          }
         }
-        rev.group.rotation.y = Math.sin(rev.elapsed * 0.85) * 0.32;
+        rev.group.rotation.y = Math.sin(e * 0.65) * 0.18;
         if (rev.ringMesh?.material) {
           rev.ringMesh.material.emissiveIntensity = 0.95 + Math.sin(t * 4.0) * 0.28;
         }
