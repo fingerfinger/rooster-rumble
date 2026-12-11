@@ -1102,6 +1102,89 @@
         "내부환전",
         "v2.0.0"
       ]
+    },
+    {
+      "id": "guide_derby_user_html",
+      "title": "Derby Race 유저 가이드",
+      "category": "docs",
+      "subcat": "docs",
+      "game_mode": "race",
+      "src": "Derby_Race_유저_가이드.html",
+      "dest": "docs/race/docs/Derby_Race_유저_가이드.html",
+      "is_final": true,
+      "badge": "유저가이드",
+      "badge_type": "info",
+      "desc": "실사 스크린샷 기반 Derby Race 초간단 4단계 플레이 가이드",
+      "tags": [
+        "경주",
+        "유저가이드",
+        "스크린샷",
+        "플레이가이드"
+      ]
+    },
+    {
+      "id": "guide_pit_user_html",
+      "title": "Rumble Pit 유저 가이드",
+      "category": "docs",
+      "subcat": "docs",
+      "game_mode": "pit",
+      "src": "Rumble_Pit_유저_가이드.html",
+      "dest": "docs/pit/docs/Rumble_Pit_유저_가이드.html",
+      "is_final": true,
+      "badge": "유저가이드",
+      "badge_type": "info",
+      "desc": "실사 스크린샷 기반 Rumble Pit 초간단 5단계 플레이 가이드",
+      "tags": [
+        "격투",
+        "유저가이드",
+        "스크린샷",
+        "플레이가이드"
+      ]
+    },
+    {
+      "id": "guide_farm_user_html",
+      "title": "Rumble Farm 유저 가이드",
+      "category": "docs",
+      "subcat": "docs",
+      "game_mode": "farm",
+      "src": "Rumble_Farm_유저_가이드.html",
+      "dest": "docs/farm/docs/Rumble_Farm_유저_가이드.html",
+      "is_final": true,
+      "badge": "유저가이드",
+      "badge_type": "info",
+      "desc": "실사 스크린샷 기반 Rumble Farm VIP 6단계 육성·훈련·교배·케어 가이드 (모바일 대응 포함)",
+      "tags": [
+        "농장",
+        "유저가이드",
+        "스크린샷",
+        "모바일",
+        "플레이가이드"
+      ]
+    },
+    {
+      "id": "guide_farm_dev_html",
+      "title": "Rumble Farm 프로토타입 개발·제작 가이드",
+      "category": "docs",
+      "subcat": "docs",
+      "game_mode": "farm",
+      "src": "Rumble_Farm_프로토타입_개발_제작_가이드.html",
+      "dest": "docs/farm/docs/Rumble_Farm_프로토타입_개발_제작_가이드.html",
+      "is_final": true,
+      "badge": "개발가이드",
+      "badge_type": "primary",
+      "desc": "개발 파트 인수인계용 Rumble Farm VIP 프로토타입 아키텍처, 3D/실사 병아리, RUMBLE PIT TV UI·모바일, API·보안 체크리스트",
+      "tags": [
+        "농장",
+        "개발가이드",
+        "인수인계",
+        "Three.js",
+        "API",
+        "v2.0.0"
+      ],
+      "related_doc_ids": [
+        "demo_farm_prototype",
+        "doc_farm_mvp_html"
+      ]
     }
   ]
 }

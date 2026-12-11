@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rumble Farm 프로토타입 개발·제작 가이드 (인수인계용)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<script type="module">
+  import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs';
+  mermaid.initialize({ startOnLoad: true, theme: 'dark', themeVariables: { primaryColor: '#1b2130', primaryBorderColor: '#f5b82e', primaryTextColor: '#f4f6fa', lineColor: '#94a0b8', secondaryColor: '#141821', tertiaryColor: '#0b0d12' } });
+</script>
+<style>
+  :root {
+    --bg: #0b0d12;
+    --panel: #141821;
+    --panel-2: #1b2130;
+    --recessed: #0a0c12;
+    --border: rgba(255, 255, 255, 0.10);
+    --border-gold: rgba(245, 184, 46, 0.35);
+    --gold: #f5b82e;
+    --crimson: #e53935;
+    --cobalt: #2979ff;
+    --text: #f4f6fa;
+    --sub: #94a0b8;
+    --muted: #5c667d;
+    --font-display: 'Barlow Condensed', 'Pretendard', sans-serif;
+    --font-mono: 'JetBrains Mono', monospace;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Pretendard', -apple-system, sans-serif;
+    line-height: 1.62;
+  }
+  .layout {
+    max-width: 1280px; margin: 0 auto;
+    display: grid; grid-template-columns: 260px 1fr; gap: 28px;
+    padding: 28px 22px 64px;
+  }
+  .toc {
+    position: sticky; top: 20px; align-self: start;
+    background: var(--panel); border: 1px solid var(--border); border-radius: 10px;
+    padding: 18px;
+  }
+  .toc-head {
+    font-family: var(--font-display); font-size: 1.15rem; font-weight: 800; letter-spacing: 0.05em;
+    color: var(--gold); margin-bottom: 10px; padding-bottom: 8px; border-bottom: 1px solid var(--border);
+  }
+  .toc ul { list-style: none; display: flex; flex-direction: column; gap: 6px; }
+  .toc a {
+    display: block; padding: 6px 8px; border-radius: 6px; color: var(--sub);
+    text-decoration: none; font-size: 0.84rem; font-weight: 600; transition: all 0.15s;
+  }
+  .toc a:hover { background: var(--panel-2); color: var(--gold); }
+
+  main { display: flex; flex-direction: column; gap: 24px; min-width: 0; }
+  .hero {
+    background: linear-gradient(135deg, #161b26 0%, #10131b 100%);
+    border: 1px solid var(--border-gold); border-radius: 12px; padding: 28px;
+  }
+  .eyebrow {
+    font-family: var(--font-mono); font-size: 0.74rem; font-weight: 700; letter-spacing: 0.12em;
+    color: var(--gold); margin-bottom: 8px;
+  }
+  .hero h1 {
+    font-family: var(--font-display); font-size: 2.3rem; font-weight: 800; letter-spacing: 0.02em; color: #fff;
+  }
+  .meta-grid {
+    display: flex; flex-wrap: wrap; gap: 8px 16px; margin-top: 14px; font-size: 0.84rem; color: var(--sub);
+  }
+  .meta-grid code {
+    font-family: var(--font-mono); background: var(--recessed); padding: 2px 7px; border-radius: 4px; color: var(--gold);
+  }
+
+  section.card {
+    background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 24px;
+    display: flex; flex-direction: column; gap: 14px;
+  }
+  section.card h2 {
+    font-family: var(--font-display); font-size: 1.65rem; font-weight: 800; letter-spacing: 0.03em;
+    color: var(--gold); padding-bottom: 8px; border-bottom: 1px solid var(--border);
+  }
+  section.card h3 { font-size: 1.04rem; font-weight: 700; color: #fff; margin-top: 4px; }
+  p, li { color: var(--sub); font-size: 0.92rem; }
+  ul { padding-left: 18px; display: flex; flex-direction: column; gap: 6px; }
+  strong { color: #fff; }
+  code {
+    font-family: var(--font-mono); font-size: 0.82em;
+    background: var(--recessed); border: 1px solid var(--border);
+    padding: 1px 5px; border-radius: 4px; color: #ffd15c;
+  }
+
+  .tbl-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 8px; }
+  table { width: 100%; border-collapse: collapse; font-size: 0.84rem; text-align: left; }
+  th {
+    background: var(--panel-2); color: #fff; font-weight: 700; padding: 10px 12px;
+    border-bottom: 1px solid var(--border); white-space: nowrap;
+  }
+  td { padding: 9px 12px; border-bottom: 1px solid rgba(255,255,255,0.05); color: var(--sub); vertical-align: top; }
+  tr:last-child td { border-bottom: none; }
+
+  .swatch {
+    display: inline-block; width: 11px; height: 11px; border-radius: 3px;
+    border: 1px solid rgba(255,255,255,0.35); vertical-align: middle; margin-right: 5px;
+  }
+  .callout {
+    background: rgba(245, 184, 46, 0.08); border-left: 3px solid var(--gold);
+    border-radius: 6px; padding: 12px 14px; font-size: 0.88rem; color: var(--text);
+  }
+  .mermaid {
+    background: var(--recessed); border: 1px solid var(--border); border-radius: 8px; padding: 14px; overflow-x: auto;
+  }
+
+  @media (max-width: 960px) {
+    .layout { grid-template-columns: 1fr; padding: 16px 12px 48px; }
+    .toc { position: static; }
+  }
+</style>
+</head>
+<body>
+<div class="layout">
+  <aside class="toc">
+    <div class="toc-head">DEV HANDOFF INDEX</div>
+    <ul>
+      <li><a href="#sec-1">1. 아키텍처 &amp; 이관 원칙</a></li>
+      <li><a href="#sec-2">2. 에셋 &amp; 마스터 CSV 6종</a></li>
+      <li><a href="#sec-3">3. RUMBLE PIT TV UI &amp; 모바일</a></li>
+      <li><a href="#sec-4">4. Stage3D &amp; 실사 병아리 엔진</a></li>
+      <li><a href="#sec-5">5. 상태 머신·단가·유전 공식</a></li>
+      <li><a href="#sec-6">6. API 계약 &amp; 보안 체크리스트</a></li>
+      <li><a href="#sec-7">7. QA 및 검수 기준</a></li>
+    </ul>
+  </aside>
+
+  <main>
+    <header class="hero">
+      <div class="eyebrow">TECHNICAL HANDOFF GUIDE · VIP LOUNGE PROTOTYPE</div>
+      <h1>RUMBLE FARM 프로토타입 개발·제작 가이드</h1>
+      <div class="meta-grid">
+        <span>기준 버전: <code>v1.0.0</code> (MVP <code>v2.0.0</code> 정합)</span>
+        <span>프로토타입: <code>Rumble_Farm_프로토타입.html</code></span>
+        <span>기획 원천: <code>Rumble Farm MVP 구성안.md</code></span>
+        <span>갱신일: <code>2026-12-11</code></span>
+      </div>
+    </header>
+
+    <section class="card" id="sec-1">
+      <h2>1. 아키텍처 &amp; 상용 클라이언트 이관 원칙</h2>
+      <p>본 프로토타입은 외부 서버 없이 시연 가능한 단일 HTML(Three.js r160 기반)로 구현되어 있으며, 상용 개발 파트에서는 UI·상태·3D 렌더러를 모듈화하고 모든 경제·확률 연산을 서버 권위로 이관해야 합니다.</p>
+      <div class="mermaid">
+flowchart LR
+  subgraph Prototype["프로토타입 (단일 HTML)"]
+    P1["Embed JSON (30두/35알)"] --> P2["Client State Engine"]
+    P2 --> P3["Stage3D (GLB + 실사 병아리)"]
+    P2 --> P4["RUMBLE PIT TV UI (PC/Mobile)"]
+  end
+  subgraph Production["상용 권장 구조"]
+    C1["Frontend Client (Three.js/React)"] -->|REST / WSS| S1["VIP Isolated Server (RNG·지갑 락)"]
+    S1 --> DB[("VIP DB: Points / Cashable")]
+    C2["CDN (GLB / WebP PBR / CSV)"] --> C1
+  end
+      </div>
+      <div class="callout">
+        <strong>핵심 이관 포인트:</strong> 프로토타입의 <code>state</code> 및 <code>logApi()</code>는 시연용 가상 모델입니다. 상용에서는 클라이언트가 지갑·POT·유전 결과를 계산하지 않고 서버 확정 스냅샷만 3D 스테이지로 재생해야 합니다.
+      </div>
+    </section>
+
+    <section class="card" id="sec-2">
+      <h2>2. 에셋 파이프라인 &amp; 마스터 CSV 연동</h2>
+      <h3>2.1 3D GLB &amp; PBR 텍스처 경로 해석</h3>
+      <p>루트 배포 경로(<code>derby-race-demos/assets/</code>)와 웹보드 경로(<code>../../race/demo/derby-race-demos/assets/</code>)를 자동 분기하는 <code>RESOLVED_ASSET_BASE</code> 패턴을 사용합니다.</p>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>에셋 구분</th><th>파일명 / 패턴</th><th>적용 방식</th></tr></thead>
+          <tbody>
+            <tr><td><strong>성체 닭 GLB</strong></td><td><code>chicken-DvSN_enJ.glb</code></td><td><code>SkeletonUtils.clone</code> 복제 + 8종 애니메이션 클립 바인딩</td></tr>
+            <tr><td><strong>목장 / 환경 GLB</strong></td><td><code>hay-bale-NskzIi2x.glb</code>, <code>sky-LZWEMdzr.glb</code></td><td>목장 전용 배치 (알 가차·부화장 진입 시 숨김)</td></tr>
+            <tr><td><strong>30두 PBR 세트</strong></td><td><code>&lt;slug&gt;_basecolor / _normal / _metallic_roughness.webp</code></td><td><code>texCache</code> 캐싱 및 <code>getPbrMaterial(masterId, colorBase)</code> 바인딩</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <h3>2.2 연동 마스터 CSV 6종 (<code>data/</code>)</h3>
+      <ul>
+        <li><code>03_roosters_base_stats_1st.csv</code>: 30두 1차 기본 스탯(<code>STR/DEX/VIT/MEN/LCK/POT</code>) + <code>color_base</code>/<code>color_sub</code></li>
+        <li><code>04_roosters_derby_stats_2nd.csv</code> &amp; <code>05_roosters_pit_stats_2nd.csv</code>: 경주/격투 2차 파생 스탯 기준</li>
+        <li><code>06_egg_gacha_master_list_65.csv</code>: 전체 65종 중 VIP 유료 35종(<code>PAID_T1</code> 20 / <code>PAID_T2</code> 10 / <code>PAID_T3</code> 5)</li>
+        <li><code>08_derby_race_style_master.csv</code> &amp; <code>09_rumble_pit_style_master.csv</code>: <code>style_no</code> FK 매핑</li>
+      </ul>
+    </section>
+
+    <section class="card" id="sec-3">
+      <h2>3. RUMBLE PIT TV UI 디자인 시스템 &amp; 모바일 반응형</h2>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>토큰 / 브레이크포인트</th><th>정의 값</th><th>구현 명세</th></tr></thead>
+          <tbody>
+            <tr><td><strong>배경 &amp; 패널</strong></td><td><span class="swatch" style="background:#0b0d12"></span><code>#0b0d12</code> · <span class="swatch" style="background:#141821"></span><code>#141821</code> · <span class="swatch" style="background:#1b2130"></span><code>#1b2130</code></td><td>딥 브로드캐스트 슬레이트 배경 + 좌상단 레드·우상단 블루 스포트라이트 비네트</td></tr>
+            <tr><td><strong>포인트 &amp; CTA</strong></td><td><span class="swatch" style="background:#f5b82e"></span><code>#f5b82e</code> (골드)</td><td><code>[RR]</code> 레드 실드 로고 + 골드 CTA 그라디언트(<code>#ffd15c ➔ #f0ad1c</code>)</td></tr>
+            <tr><td><strong>코너 스포트라이트</strong></td><td><span class="swatch" style="background:#e53935"></span><code>#e53935</code> · <span class="swatch" style="background:#2979ff"></span><code>#2979ff</code></td><td>교배실 RED/BLUE CORNER 카드 + 하단 고대비 화이트 스탯 바(<code>.corner-stat-strip</code>)</td></tr>
+            <tr><td><strong>타이포그래피</strong></td><td><code>Barlow Condensed</code> · <code>JetBrains Mono</code> · <code>Pretendard</code></td><td>영문 대문자 컨덴스드 헤더 + 모노스페이스 <code>tabular-nums</code> 수치</td></tr>
+            <tr><td><strong>Tablet (<code>&lt;=1024px</code>)</strong></td><td>1열 스택 · 2행 HUD</td><td><code>.hud-nav</code> 2행 분리(<code>order: 3; flex-basis: 100%</code>) · 스테이지 높이 <code>400px</code></td></tr>
+            <tr><td><strong>Mobile (<code>&lt;=640px</code>)</strong></td><td>390px 무짤림 2행 HUD</td><td><code>.bal-label</code> 숨김, <code>.nav-tab</code> <code>0.78rem</code> 균등 배치, 로스터 카드 이름 <code>flex-wrap</code></td></tr>
+            <tr><td><strong>다국어 i18n</strong></td><td><code>en</code> 기본 · <code>ko</code> 토글</td><td><code>I18N</code> 사전(<code>[data-i18n]</code>) + 동적 <code>L(en, ko)</code> 헬퍼, <code>setLang()</code> 즉시 전환</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card" id="sec-4">
+      <h2>4. 3D 스테이지 엔진(<code>Stage3D</code>) &amp; 실사 병아리 리깅 규격</h2>
+      <ul>
+        <li><strong>6대 존 격리(<code>applyZoneAtmosphere</code>)</strong>: <code>tab-gacha</code>와 <code>tab-hatch</code> 진입 시 <code>ranchBaseGroup</code> 및 <code>skyObj</code>를 숨겨 알 가차/부화 전용 성소 공간만 렌더링합니다.</li>
+        <li><strong>실사 병아리 모델링(<code>createRealisticChick</code>)</strong>:
+          <ul>
+            <li><code>getChickDownTextures(rooster)</code>가 <code>256×256</code> 솜털 알베도(<code>map</code>)와 방향성 요철(<code>bumpMap</code>)을 캐싱 생성하고, <code>THREE.MeshPhysicalMaterial</code>의 <code>sheen</code> 속성으로 보송한 솜털 광택을 표현합니다.</li>
+            <li>해부학 파트는 <code>{ root, bodyGroup, headGroup, leftWing, rightWing, beakBot, leftLeg, rightLeg }</code> 객체로 반환되므로, 향후 전용 병아리 GLB 에셋 교체 시 동일한 하위 노드 명칭만 유지하면 모든 애니메이션(보행·부화·삐약·성장)이 호환됩니다.</li>
+          </ul>
+        </li>
+        <li><strong>파베르제 알 &amp; VFX</strong>: <code>getEggPatternMaterial(tierCode)</code>로 등급별 에나멜·금세공 패턴 및 3D 왕관 피니얼(<code>ornamentT3</code>)을 적용하고, <code>spawnLightPillar3D</code> / <code>spawnShockwave3D</code> / <code>spawnBurst3D</code>로 유료·완료 이벤트를 연출합니다.</li>
+      </ul>
+    </section>
+
+    <section class="card" id="sec-5">
+      <h2>5. 핵심 상태 머신 · VIP 단가 · 유전/파생 공식</h2>
+      <div class="mermaid">
+stateDiagram-v2
+  [*] --> CHICK: "부화 완료 (growthExp 0%)"
+  CHICK --> CHICK: "Pet +25% / Feed +35% (무료)"
+  CHICK --> ADULT: "100% 도달 또는 즉시 성장 (-50P)"
+  ADULT --> TRAIN_BREED_CARE: "훈련 · 교배(5회) · 스파 · Derby/Pit 출전 해금"
+      </div>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>기능</th><th>무료 정책 (0P)</th><th>유료 단가 (Points)</th><th>핵심 제약 및 공식</th></tr></thead>
+          <tbody>
+            <tr><td><strong>VIP 알 가차</strong></td><td>-</td><td>1회 <code>100P</code> / 10회 <code>1,000P</code></td><td>2단계 확률(<code>20:8:2</code> ➔ 균등), 10회 전설 천장</td></tr>
+            <tr><td><strong>확정 구매</strong></td><td>-</td><td>Superior <code>100P</code> / Rare <code>300P</code></td><td>전설 알 직접 구매 불가, 천장 미가산</td></tr>
+            <tr><td><strong>부화 &amp; 가속</strong></td><td>10초 탭 미니게임 (<code>-5~20%</code>)</td><td>슬롯 확장 <code>500P</code> / 즉시 부화 <code>50P</code></td><td>기본 2베이 ➔ 최대 4베이 확장</td></tr>
+            <tr><td><strong>병아리 육성</strong></td><td>쓰다듬기 <code>+25%</code> / 이유식 <code>+35%</code></td><td>즉시 성체 성장 <code>50P</code></td><td><code>CHICK</code> 상태 시 훈련·교배·케어·출전·기술 장착 차단</td></tr>
+            <tr><td><strong>8종 훈련</strong></td><td>일반 훈련 (응원 보너스 <code>+2</code>)</td><td>급속 특훈 <code>50~100P</code></td><td>1차 스탯 상승 시 <code>calcDerby2nd</code> / <code>calcPit2nd</code> 재계산</td></tr>
+            <tr><td><strong>2세대 교배</strong></td><td>-</td><td>교배 <code>300P</code> / 쿨다운 해제 <code>100P</code></td><td><code>floor((S+D)/2×0.9)+rand(-1..5)</code>, <code>POT=min(100,max×1.05)</code>, 외형 <code>40/40/20%</code></td></tr>
+            <tr><td><strong>케어 &amp; 출전</strong></td><td>휴식 · 영양 사료(일 3회)</td><td>온천 스파 <code>100P</code></td><td>컨디션 100·피로 0 상태 중복 결제 차단 / 경기 보상은 <code>Cashable</code> 지급</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card" id="sec-6">
+      <h2>6. 서버 API 계약 · 동시성 · 보안 체크리스트</h2>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>엔드포인트 (프로토타입 기준)</th><th>상용 백엔드 필수 검증 사항</th></tr></thead>
+          <tbody>
+            <tr><td><code>POST /api/v1/vip/wallet/exchange</code></td><td><code>Cashable ➔ Points</code> 1:1 단방향 원장 트랜잭션만 허용, 역방향 전환 <code>400</code> 거부</td></tr>
+            <tr><td><code>POST /api/v1/vip/farm/gacha</code></td><td>서버 CSPRNG 2단계 추첨, DB 트랜잭션 락 기반 Pity·잔액 동시 차감</td></tr>
+            <tr><td><code>POST /api/v1/vip/farm/chick/nurture</code><br><code>.../grow-instant</code></td><td><code>stage === "CHICK"</code> 검증 및 이미 성체인 대상 <code>50P</code> 중복 과금 방지</td></tr>
+            <tr><td><code>POST /api/v1/vip/farm/train</code><br><code>.../breed</code> · <code>.../settle</code></td><td>성체(<code>ADULT</code>) 여부 + 교배 횟수(<code>&lt;5</code>) + 성별 일치 서버 검증</td></tr>
+            <tr><td><code>POST /api/v1/vip/farm/spa</code></td><td>피로 0·정상·컨디션 100 상태 중복 결제 요청 시 HTTP <code>400</code> 반환 (중복 과금 차단)</td></tr>
+            <tr><td>VIP 제외 기능 전체</td><td>모바일 재화(Gold/Gem), 광고, 무료 알, 유저 알 거래소, 퀘스트/업적 API 진입 시 <code>403 Forbidden</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card" id="sec-7">
+      <h2>7. QA 및 상용 이관 검수 기준표</h2>
+      <ul>
+        <li><strong>콘솔 무결성:</strong> 초기 부팅 ➔ 가차 ➔ 부화(병아리 리빌) ➔ 성체 성장 ➔ 훈련 ➔ 교배 ➔ 케어/출전 ➔ 환전 전 구간 JS/WebGL 콘솔 에러 0건.</li>
+        <li><strong>디바이스 대응:</strong> 데스크톱(1440×810), 태블릿(1024px), 모바일(390×844)에서 영문/한글 모두 상단 메뉴 짤림 및 가로 스크롤(<code>scrollWidth &lt;= innerWidth</code>) 미발생.</li>
+        <li><strong>WebGL 폴백:</strong> GPU 컨텍스트 미지원 시 <code>#fallback-stage</code> 2D 스테이지로 정상 전환.</li>
+      </ul>
+    </section>
+  </main>
+</div>
+</body>
+</html>

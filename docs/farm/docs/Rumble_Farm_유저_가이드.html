@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rumble Farm 유저 가이드 · ROOSTER RUMBLE</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=JetBrains+Mono:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+  :root {
+    --bg: #0b0d12;
+    --panel: #141821;
+    --panel-2: #1b2130;
+    --border: rgba(245, 184, 46, 0.24);
+    --border-subtle: rgba(255, 255, 255, 0.08);
+    --gold: #f5b82e;
+    --red: #e53935;
+    --blue: #2979ff;
+    --text: #f4f6fa;
+    --sub: #94a0b8;
+    --font-display: 'Barlow Condensed', 'Pretendard', sans-serif;
+    --font-mono: 'JetBrains Mono', monospace;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background:
+      radial-gradient(ellipse 52% 45% at 16% 0%, rgba(229, 57, 53, 0.075), transparent 64%),
+      radial-gradient(ellipse 52% 45% at 84% 0%, rgba(41, 121, 255, 0.075), transparent 64%),
+      var(--bg);
+    color: var(--text);
+    font-family: 'Pretendard', -apple-system, sans-serif;
+    line-height: 1.55;
+    padding: 32px 20px 64px;
+  }
+  .wrap { max-width: 980px; margin: 0 auto; display: flex; flex-direction: column; gap: 26px; }
+  .hero {
+    background: var(--panel); border: 1px solid var(--border); border-radius: 10px;
+    padding: 28px 30px; display: flex; flex-direction: column; gap: 10px;
+  }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px; width: fit-content;
+    font-family: var(--font-mono); font-size: 0.75rem; font-weight: 700; letter-spacing: 0.12em;
+    color: var(--gold); background: rgba(245, 184, 46, 0.14);
+    border: 1px solid rgba(245, 184, 46, 0.36); padding: 4px 10px; border-radius: 4px;
+  }
+  .hero h1 {
+    font-family: var(--font-display); font-size: 2.35rem; font-weight: 800; letter-spacing: 0.03em; color: #fff;
+  }
+  .hero h1 span { color: var(--gold); }
+  .hero p { color: var(--sub); font-size: 0.98rem; max-width: 720px; }
+  .quick-flow {
+    display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; margin-top: 6px;
+  }
+  .qf-item {
+    background: rgba(0, 0, 0, 0.32); border: 1px solid var(--border-subtle); border-radius: 7px;
+    padding: 10px;
+  }
+  .qf-num { font-family: var(--font-mono); font-size: 0.68rem; font-weight: 700; color: var(--gold); }
+  .qf-txt { font-weight: 700; font-size: 0.84rem; color: #fff; margin-top: 2px; }
+
+  .step-card {
+    background: var(--panel); border: 1px solid var(--border-subtle); border-radius: 10px;
+    overflow: hidden; box-shadow: 0 18px 42px rgba(0, 0, 0, 0.5);
+  }
+  .step-head {
+    padding: 16px 24px 13px; border-bottom: 1px solid var(--border-subtle);
+    display: flex; align-items: center; gap: 14px; flex-wrap: wrap;
+  }
+  .step-pill {
+    font-family: var(--font-mono); font-size: 0.78rem; font-weight: 700;
+    background: linear-gradient(180deg, #ffd15c, #f0ad1c); color: #0b0d12; padding: 4px 11px; border-radius: 5px;
+  }
+  .step-title { font-family: var(--font-display); font-size: 1.55rem; font-weight: 800; color: #fff; letter-spacing: 0.02em; }
+  .step-body { padding: 20px 24px 24px; display: flex; flex-direction: column; gap: 16px; }
+  .shot-box {
+    border-radius: 8px; overflow: hidden; border: 1px solid rgba(255, 255, 255, 0.12); background: #07090d;
+  }
+  .shot-box img { width: 100%; height: auto; display: block; }
+  .shot-mobile-grid {
+    display: grid; grid-template-columns: 280px 1fr; gap: 18px; align-items: center;
+  }
+  .shot-mobile-grid .shot-box { max-width: 280px; }
+  .points {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px;
+  }
+  .pt {
+    background: var(--panel-2); border: 1px solid var(--border-subtle); border-radius: 8px;
+    padding: 12px 14px; font-size: 0.9rem; color: var(--sub);
+  }
+  .pt strong { display: block; color: #fff; font-size: 0.94rem; margin-bottom: 3px; }
+
+  .tips-box {
+    background: rgba(245, 184, 46, 0.07); border: 1px solid var(--border); border-radius: 10px;
+    padding: 20px 24px; display: flex; flex-direction: column; gap: 10px;
+  }
+  .tips-title { font-family: var(--font-mono); font-size: 0.82rem; font-weight: 700; color: var(--gold); letter-spacing: 0.08em; }
+  .tips-list { list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px; }
+  .tips-list li { background: rgba(0, 0, 0, 0.34); padding: 12px 14px; border-radius: 7px; font-size: 0.88rem; color: var(--text); }
+  .tips-list strong { color: var(--gold); }
+
+  @media (max-width: 760px) {
+    body { padding: 16px 12px 44px; }
+    .hero { padding: 20px 18px; }
+    .hero h1 { font-size: 1.85rem; }
+    .quick-flow { grid-template-columns: repeat(3, 1fr); }
+    .step-head, .step-body { padding: 16px; }
+    .shot-mobile-grid { grid-template-columns: 1fr; }
+    .shot-mobile-grid .shot-box { max-width: 260px; margin: 0 auto; }
+  }
+  code { font-family: var(--font-mono); font-size: 0.84em; background: rgba(255,255,255,0.08); padding: 1px 5px; border-radius: 4px; color: #fff; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <span class="hero-badge">USER GUIDE · RUMBLE FARM VIP</span>
+    <h1><span>RUMBLE FARM</span> 한눈에 보는 플레이 가이드</h1>
+    <p>나만의 챔피언 닭을 알에서 부화시켜 병아리부터 성체까지 키우고, 훈련·교배·케어 후 Derby Race와 Rumble Pit 경기에 출전시켜 보상을 얻으세요!</p>
+    <div class="quick-flow">
+      <div class="qf-item"><div class="qf-num">STEP 01</div><div class="qf-txt">알 뽑기 (Gacha)</div></div>
+      <div class="qf-item"><div class="qf-num">STEP 02</div><div class="qf-txt">부화 (Hatchery)</div></div>
+      <div class="qf-item"><div class="qf-num">STEP 03</div><div class="qf-txt">병아리 ➔ 성체</div></div>
+      <div class="qf-item"><div class="qf-num">STEP 04</div><div class="qf-txt">훈련 (Train)</div></div>
+      <div class="qf-item"><div class="qf-num">STEP 05</div><div class="qf-txt">교배 (Breed)</div></div>
+      <div class="qf-item"><div class="qf-num">STEP 06</div><div class="qf-txt">케어 & 출전</div></div>
+    </div>
+  </header>
+
+  <section class="step-card">
+    <div class="step-head">
+      <span class="step-pill">STEP 01</span>
+      <h2 class="step-title">Gacha 탭에서 파베르제 알 뽑기</h2>
+    </div>
+    <div class="step-body">
+      <div class="shot-box">
+        <img src="../../assets/screenshots/guide_farm_gacha.png" alt="Rumble Farm VIP 알 가차 화면">
+      </div>
+      <div class="points">
+        <div class="pt"><strong>1회(100P) / 10연 뽑기(1,000P)</strong>VIP Points로 상급~전설 등급 알을 뽑을 수 있으며, 10회마다 전설 알이 100% 확정 지급됩니다.</div>
+        <div class="pt"><strong>확정 구매 & 보유 알</strong><code>Direct Buy</code>에서 원하는 등급의 알을 바로 구매하거나 <code>My Eggs</code>에서 보유한 알을 바로 부화실로 보낼 수 있습니다.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="step-card">
+    <div class="step-head">
+      <span class="step-pill">STEP 02</span>
+      <h2 class="step-title">Hatchery(부화장)에서 병아리 부화시키기</h2>
+    </div>
+    <div class="step-body">
+      <div class="shot-box">
+        <img src="../../assets/screenshots/guide_farm_hatch.png" alt="Rumble Farm 부화장 병아리 부화 화면">
+      </div>
+      <div class="points">
+        <div class="pt"><strong>무료 탭 가속 vs 즉시 부화(50P)</strong>부화 베이에 알을 넣고 <code>Tap (Free)</code> 10초 미니게임으로 부화 시간을 줄이거나, <code>Instant · 50P</code>로 바로 부화할 수 있습니다.</div>
+        <div class="pt"><strong>신생 병아리 탄생</strong>부화가 완료되면 깨진 알껍질 속에서 나만의 병아리가 등장합니다. <code>Confirm</code>을 눌러 목장에 합류시키세요.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="step-card">
+    <div class="step-head">
+      <span class="step-pill">STEP 03</span>
+      <h2 class="step-title">Ranch(목장)에서 병아리를 성체로 키우기</h2>
+    </div>
+    <div class="step-body">
+      <div class="shot-box">
+        <img src="../../assets/screenshots/guide_farm_chick_ranch.png" alt="Rumble Farm 목장 병아리 육성 화면">
+      </div>
+      <div class="points">
+        <div class="pt"><strong>성장 100% 달성 필수</strong>막 부화한 병아리는 성체(100%)가 되기 전까지 훈련·교배·케어·출전이 잠겨 있습니다.</div>
+        <div class="pt"><strong>무료 쓰다듬기·이유식 / 즉시 성장</strong>목장에서 <code>Pet +25%</code>, <code>Feed +35%</code>(무료) 또는 <code>Adult · 50P</code> 버튼으로 빠르게 성체로 성장시킬 수 있습니다.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="step-card">
+    <div class="step-head">
+      <span class="step-pill">STEP 04</span>
+      <h2 class="step-title">Train(훈련장)에서 능력치 강화하기</h2>
+    </div>
+    <div class="step-body">
+      <div class="shot-box">
+        <img src="../../assets/screenshots/guide_farm_train.png" alt="Rumble Farm 훈련장 화면">
+      </div>
+      <div class="points">
+        <div class="pt"><strong>경주 / 격투 맞춤 훈련</strong><code>Derby</code>(속도·민첩), <code>Pit</code>(근력·정신·전투기술), <code>Common</code>(체력·행운) 중 원하는 훈련 종목을 고르세요.</div>
+        <div class="pt"><strong>무료 훈련 & 응원 보너스</strong>일반 훈련(<code>Free</code>) 시작 후 응원 바를 맞추면 보너스 스탯(<code>+2</code>)을 얻고, 급할 때는 포인트 급속 훈련(<code>50P~100P</code>)을 쓸 수 있습니다.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="step-card">
+    <div class="step-head">
+      <span class="step-pill">STEP 05</span>
+      <h2 class="step-title">Breed(교배실)에서 2세대 챔프 알 얻기</h2>
+    </div>
+    <div class="step-body">
+      <div class="shot-box">
+        <img src="../../assets/screenshots/guide_farm_breed.png" alt="Rumble Farm 교배실 RED vs BLUE 화면">
+      </div>
+      <div class="points">
+        <div class="pt"><strong>성체 수컷 × 성체 암컷 조합</strong><code>RED CORNER(수컷)</code>과 <code>BLUE CORNER(암컷)</code>을 고르면 예상 잠재력(<code>Est. POT</code>)이 바로 계산됩니다.</div>
+        <div class="pt"><strong>2세대 알 생성 (300P)</strong>성체 닭은 평생 최대 5회까지 교배할 수 있으며, 부모 능력치를 물려받은 2세대 알이 즉시 인벤토리에 들어옵니다.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="step-card">
+    <div class="step-head">
+      <span class="step-pill">STEP 06</span>
+      <h2 class="step-title">Care(케어)로 회복하고 Derby / Pit 출전하기</h2>
+    </div>
+    <div class="step-body">
+      <div class="shot-box">
+        <img src="../../assets/screenshots/guide_farm_care.png" alt="Rumble Farm 케어 및 온천 스파 화면">
+      </div>
+      <div class="points">
+        <div class="pt"><strong>회복 케어 (무료 & 스파)</strong>경기 후 피로가 쌓였다면 <code>Coop Rest</code>(무료 휴식), <code>Nutrient Feed</code>(무료 일 3회), <code>Hot Spring Spa</code>(100P 완치)로 컨디션을 회복하세요.</div>
+        <div class="pt"><strong>경기 출전 & 포인트 환전</strong><code>Match Dispatch</code> 탭에서 Derby Race / Rumble Pit에 출전하면 <code>Cashable</code> 보상을 얻고, 상단 <code>EXCHANGE ↗</code>로 언제든 <code>Points</code>로 전환할 수 있습니다.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="step-card">
+    <div class="step-head">
+      <span class="step-pill">MOBILE &amp; TIP</span>
+      <h2 class="step-title">모바일 환경 및 언어 전환 (English / 한국어)</h2>
+    </div>
+    <div class="step-body">
+      <div class="shot-mobile-grid">
+        <div class="shot-box">
+          <img src="../../assets/screenshots/guide_farm_mobile.png" alt="Rumble Farm 모바일 반응형 화면">
+        </div>
+        <div class="points">
+          <div class="pt"><strong>모바일 최적화 상단 바</strong>스마트폰에서도 6개 핵심 메뉴(<code>Ranch</code>, <code>Gacha</code>, <code>Hatchery</code>, <code>Train</code>, <code>Breed</code>, <code>Care</code>)와 지갑이 한눈에 정리되어 편하게 조작할 수 있습니다.</div>
+          <div class="pt"><strong>한국어 / English 즉시 전환</strong>우측 상단 톱니바퀴(⚙) 설정 창에서 표시 언어를 <code>English</code>와 <code>한국어</code> 중 원하는 대로 바로 바꿀 수 있습니다.</div>
+          <div class="pt"><strong>3D 직접 상호작용</strong>목장 화면 속 닭이나 병아리를 직접 클릭하거나 확대(<code>ZOOM</code>)해서 가까이 살펴볼 수 있습니다.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="tips-box">
+    <div class="tips-title">초보 유저 3초 핵심 팁</div>
+    <ul class="tips-list">
+      <li><strong>부화 직후 목장 확인:</strong> 병아리는 성체(100%)가 되어야 훈련·교배·출전이 열리므로 부화 후 목장에서 먼저 키워 주세요.</li>
+      <li><strong>무료 혜택 먼저 챙기기:</strong> 일반 훈련, 알 깨기 미니게임, 닭장 휴식, 영양 사료(일 3회)는 포인트 없이 무료입니다!</li>
+      <li><strong>상금 환전 <code>EXCHANGE ↗</code>:</strong> 경기에서 딴 <code>Cashable</code> 상금은 상단 <code>EXCHANGE</code> 버튼으로 1:1 비율로 <code>Points</code>로 바꿀 수 있습니다.</li>
+    </ul>
+  </section>
+</div>
+</body>
+</html>

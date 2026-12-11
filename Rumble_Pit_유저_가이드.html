@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rumble Pit 유저 가이드 · ROOSTER RUMBLE</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=JetBrains+Mono:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+  :root {
+    --bg: #0b0d12;
+    --panel: #141821;
+    --panel-2: #1b2130;
+    --border: rgba(245, 184, 46, 0.24);
+    --border-subtle: rgba(255, 255, 255, 0.08);
+    --gold: #f5b82e;
+    --red: #e53935;
+    --blue: #2979ff;
+    --text: #f4f6fa;
+    --sub: #94a0b8;
+    --font-display: 'Barlow Condensed', 'Pretendard', sans-serif;
+    --font-mono: 'JetBrains Mono', monospace;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background:
+      radial-gradient(ellipse 50% 45% at 15% 0%, rgba(229, 57, 53, 0.08), transparent 60%),
+      radial-gradient(ellipse 50% 45% at 85% 0%, rgba(41, 121, 255, 0.08), transparent 60%),
+      var(--bg);
+    color: var(--text);
+    font-family: 'Pretendard', -apple-system, sans-serif;
+    line-height: 1.55;
+    padding: 32px 20px 64px;
+  }
+  .wrap { max-width: 960px; margin: 0 auto; display: flex; flex-direction: column; gap: 28px; }
+  .hero {
+    background: var(--panel); border: 1px solid var(--border); border-radius: 10px;
+    padding: 28px 30px; display: flex; flex-direction: column; gap: 10px;
+  }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px; width: fit-content;
+    font-family: var(--font-mono); font-size: 0.75rem; font-weight: 700; letter-spacing: 0.12em;
+    color: var(--gold); background: rgba(245, 184, 46, 0.14);
+    border: 1px solid rgba(245, 184, 46, 0.36); padding: 4px 10px; border-radius: 4px;
+  }
+  .hero h1 {
+    font-family: var(--font-display); font-size: 2.35rem; font-weight: 800; letter-spacing: 0.03em; color: #fff;
+  }
+  .hero h1 span { color: var(--gold); }
+  .hero p { color: var(--sub); font-size: 0.98rem; max-width: 680px; }
+  .quick-flow {
+    display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin-top: 6px;
+  }
+  .qf-item {
+    background: rgba(0, 0, 0, 0.32); border: 1px solid var(--border-subtle); border-radius: 7px;
+    padding: 11px 12px;
+  }
+  .qf-num { font-family: var(--font-mono); font-size: 0.7rem; font-weight: 700; color: var(--gold); }
+  .qf-txt { font-weight: 700; font-size: 0.88rem; color: #fff; margin-top: 2px; }
+
+  .step-card {
+    background: var(--panel); border: 1px solid var(--border-subtle); border-radius: 10px;
+    overflow: hidden; box-shadow: 0 18px 42px rgba(0, 0, 0, 0.5);
+  }
+  .step-head {
+    padding: 16px 24px 13px; border-bottom: 1px solid var(--border-subtle);
+    display: flex; align-items: center; gap: 14px; flex-wrap: wrap;
+  }
+  .step-pill {
+    font-family: var(--font-mono); font-size: 0.78rem; font-weight: 700;
+    background: linear-gradient(180deg, #ffd15c, #f0ad1c); color: #0b0d12; padding: 4px 11px; border-radius: 5px;
+  }
+  .step-title { font-family: var(--font-display); font-size: 1.55rem; font-weight: 800; color: #fff; letter-spacing: 0.02em; }
+  .step-body { padding: 20px 24px 24px; display: flex; flex-direction: column; gap: 16px; }
+  .shot-box {
+    border-radius: 8px; overflow: hidden; border: 1px solid rgba(255, 255, 255, 0.12); background: #07090d;
+  }
+  .shot-box img { width: 100%; height: auto; display: block; }
+  .points {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px;
+  }
+  .pt {
+    background: var(--panel-2); border: 1px solid var(--border-subtle); border-radius: 8px;
+    padding: 12px 14px; font-size: 0.9rem; color: var(--sub);
+  }
+  .pt strong { display: block; color: #fff; font-size: 0.94rem; margin-bottom: 3px; }
+  .pt.red strong { color: #ff7975; }
+  .pt.blue strong { color: #75a9ff; }
+
+  .tips-box {
+    background: rgba(245, 184, 46, 0.07); border: 1px solid var(--border); border-radius: 10px;
+    padding: 20px 24px; display: flex; flex-direction: column; gap: 10px;
+  }
+  .tips-title { font-family: var(--font-mono); font-size: 0.82rem; font-weight: 700; color: var(--gold); letter-spacing: 0.08em; }
+  .tips-list { list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px; }
+  .tips-list li { background: rgba(0, 0, 0, 0.34); padding: 12px 14px; border-radius: 7px; font-size: 0.88rem; color: var(--text); }
+  .tips-list strong { color: var(--gold); }
+
+  @media (max-width: 720px) {
+    body { padding: 16px 12px 44px; }
+    .hero { padding: 20px 18px; }
+    .hero h1 { font-size: 1.85rem; }
+    .quick-flow { grid-template-columns: repeat(2, 1fr); }
+    .step-head, .step-body { padding: 16px; }
+  }
+  code { font-family: var(--font-mono); font-size: 0.84em; background: rgba(255,255,255,0.08); padding: 1px 5px; border-radius: 4px; color: #fff; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <span class="hero-badge">USER GUIDE · RUMBLE PIT TV</span>
+    <h1><span>RUMBLE PIT</span> 한눈에 보는 플레이 가이드</h1>
+    <p>원형 아레나에서 벌어지는 1:1 리얼 타임 투계 격투! 레드 코너 vs 블루 코너 승자를 예측하고 박진감 넘치는 3라운드 대결을 즐겨 보세요.</p>
+    <div class="quick-flow">
+      <div class="qf-item"><div class="qf-num">STEP 01</div><div class="qf-txt">ID 로그인</div></div>
+      <div class="qf-item"><div class="qf-num">STEP 02</div><div class="qf-txt">대진 & 배당 확인</div></div>
+      <div class="qf-item"><div class="qf-num">STEP 03</div><div class="qf-txt">챔피언 베팅</div></div>
+      <div class="qf-item"><div class="qf-num">STEP 04</div><div class="qf-txt">1:1 격투 관전</div></div>
+      <div class="qf-item"><div class="qf-num">STEP 05</div><div class="qf-txt">KO·판정 정산</div></div>
+    </div>
+  </header>
+
+  <section class="step-card">
+    <div class="step-head">
+      <span class="step-pill">STEP 01</span>
+      <h2 class="step-title">플레이어 ID 입력 후 로비 입장하기</h2>
+    </div>
+    <div class="step-body">
+      <div class="shot-box">
+        <img src="assets/screenshots/guide_pit_entry.png" alt="Rumble Pit TV 입장 화면">
+      </div>
+      <div class="points">
+        <div class="pt"><strong>간편 입장</strong>Player ID(테스트 계정 예: <code>TT09</code>)를 입력하고 <code>Enter</code>를 누르면 보유 잔액과 함께 아레나 로비로 바로 들어갑니다.</div>
+        <div class="pt"><strong>설정 변경</strong>오른쪽 위 <code>Settings</code>에서 언어(English/한국어)와 사운드 ON/OFF를 언제든 바꿀 수 있습니다.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="step-card">
+    <div class="step-head">
+      <span class="step-pill">STEP 02</span>
+      <h2 class="step-title">메인 매치업(RED vs BLUE)과 배당 살펴보기</h2>
+    </div>
+    <div class="step-body">
+      <div class="shot-box">
+        <img src="assets/screenshots/guide_pit_lobby.png" alt="Rumble Pit 매치업 로비 화면">
+      </div>
+      <div class="points">
+        <div class="pt red"><strong>RED CORNER vs BLUE CORNER</strong>양 선수의 이름·격투 스타일(<code>Pace leader</code>, <code>Versatile</code> 등)·배당률(<code>ODDS</code>)을 한눈에 비교할 수 있습니다.</div>
+        <div class="pt"><strong>마감 타이머 & 다음 경기</strong><code>BETS CLOSE IN</code> 안에 <code>PLACE BET ↗</code>를 눌러 베팅하세요. 아래 <code>NEXT UP</code>에서 다음 대진도 미리 볼 수 있습니다.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="step-card">
+    <div class="step-head">
+      <span class="step-pill">STEP 03</span>
+      <h2 class="step-title">베팅 슬립에서 승리할 투계 선택하기</h2>
+    </div>
+    <div class="step-body">
+      <div class="shot-box">
+        <img src="assets/screenshots/guide_pit_betslip.png" alt="Rumble Pit 베팅 슬립 화면">
+      </div>
+      <div class="points">
+        <div class="pt blue"><strong>코너 선택</strong>이길 것 같은 선수의 카드(Red 또는 Blue) 우측 상단 원을 눌러 선택하세요.</div>
+        <div class="pt"><strong>베팅 금액 확정</strong><code>100</code> / <code>500</code> / <code>1,000</code> / <code>MAX</code> 칩으로 금액을 고른 뒤 하단 버튼(<code>Review bet</code>)을 눌러 확정합니다.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="step-card">
+    <div class="step-head">
+      <span class="step-pill">STEP 04</span>
+      <h2 class="step-title">원형 아레나 1:1 격투 생중계 관전</h2>
+    </div>
+    <div class="step-body">
+      <div class="shot-box">
+        <img src="assets/screenshots/guide_pit_fight.png" alt="Rumble Pit 1:1 아레나 격투 화면">
+      </div>
+      <div class="points">
+        <div class="pt"><strong>상단 체력 게이지 & 라운드</strong>양 선수의 실시간 HP와 남은 라운드 시간을 상단 HUD로 확인합니다.</div>
+        <div class="pt"><strong>리플레이 배속 · 카메라 전환</strong><code>1×</code> / <code>2×</code> / <code>5×</code> 재생 속도와 <code>Default</code> / <code>Type 1</code> 시점을 바꿔가며 공방(<code>GUARD</code>, 크리티컬 등)을 즐기세요.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="step-card">
+    <div class="step-head">
+      <span class="step-pill">STEP 05</span>
+      <h2 class="step-title">KO / 판정 승리 확인 및 상금 정산</h2>
+    </div>
+    <div class="step-body">
+      <div class="shot-box">
+        <img src="assets/screenshots/guide_pit_result.png" alt="Rumble Pit 경기 결과 및 정산 화면">
+      </div>
+      <div class="points">
+        <div class="pt"><strong>즉시 KO & 라운드 판정</strong>상대 체력이 0이 되어 쓰러지면 즉시 KO로 경기가 끝나며, 3라운드 종료 시 판정으로 승자가 가려집니다.</div>
+        <div class="pt"><strong>전투 요약 확인</strong>화면 아래에서 우승 코너·결승 방식(<code>KO</code> / 판정)·타격/치명타 횟수를 바로 확인할 수 있습니다.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="tips-box">
+    <div class="tips-title">초보 유저 3초 핵심 팁</div>
+    <ul class="tips-list">
+      <li><strong>상성 아이콘(<code>i</code>) 확인:</strong> 선수 이름 아래 스타일을 클릭하면 공격형·수비형 특성을 미리 볼 수 있습니다.</li>
+      <li><strong>원형 아레나 바닥 다운 = 즉시 종료:</strong> 카운트 없이 쓰러지는 순간 바로 KO 승부가 갈리니 끝까지 눈을 떼지 마세요.</li>
+      <li><strong>다음 경기 미리 확인:</strong> 현재 경기를 놓쳤다면 <code>NEXT UP</code> 목록에서 바로 다음 매치에 베팅할 수 있습니다.</li>
+    </ul>
+  </section>
+</div>
+</body>
+</html>

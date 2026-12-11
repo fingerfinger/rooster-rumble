@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Derby Race 유저 가이드 · ROOSTER RUMBLE</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=JetBrains+Mono:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+  :root {
+    --bg: #0c0e09;
+    --panel: #141810;
+    --panel-2: #1b2016;
+    --border: rgba(184, 233, 50, 0.16);
+    --border-subtle: rgba(255, 255, 255, 0.08);
+    --lime: #b8e932;
+    --gold: #f5b82e;
+    --orange: #f97316;
+    --text: #f4f6ee;
+    --sub: #a3ad99;
+    --font-display: 'Barlow Condensed', 'Pretendard', sans-serif;
+    --font-mono: 'JetBrains Mono', monospace;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: radial-gradient(ellipse 70% 45% at 20% 0%, rgba(184, 233, 50, 0.06), transparent 60%), var(--bg);
+    color: var(--text);
+    font-family: 'Pretendard', -apple-system, sans-serif;
+    line-height: 1.55;
+    padding: 32px 20px 64px;
+  }
+  .wrap { max-width: 960px; margin: 0 auto; display: flex; flex-direction: column; gap: 28px; }
+  .hero {
+    background: var(--panel); border: 1px solid var(--border); border-radius: 14px;
+    padding: 28px 30px; display: flex; flex-direction: column; gap: 10px;
+  }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px; width: fit-content;
+    font-family: var(--font-mono); font-size: 0.75rem; font-weight: 700; letter-spacing: 0.12em;
+    color: var(--lime); background: rgba(184, 233, 50, 0.12);
+    border: 1px solid rgba(184, 233, 50, 0.3); padding: 4px 10px; border-radius: 99px;
+  }
+  .hero h1 {
+    font-family: var(--font-display); font-size: 2.35rem; font-weight: 800; letter-spacing: 0.02em; color: #fff;
+  }
+  .hero h1 span { color: var(--lime); }
+  .hero p { color: var(--sub); font-size: 0.98rem; max-width: 680px; }
+  .quick-flow {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 6px;
+  }
+  .qf-item {
+    background: rgba(0, 0, 0, 0.28); border: 1px solid var(--border-subtle); border-radius: 10px;
+    padding: 12px 14px;
+  }
+  .qf-num { font-family: var(--font-mono); font-size: 0.72rem; font-weight: 700; color: var(--lime); }
+  .qf-txt { font-weight: 700; font-size: 0.92rem; color: #fff; margin-top: 2px; }
+
+  .step-card {
+    background: var(--panel); border: 1px solid var(--border-subtle); border-radius: 14px;
+    overflow: hidden; box-shadow: 0 18px 42px rgba(0, 0, 0, 0.45);
+  }
+  .step-head {
+    padding: 18px 24px 14px; border-bottom: 1px solid var(--border-subtle);
+    display: flex; align-items: center; gap: 14px; flex-wrap: wrap;
+  }
+  .step-pill {
+    font-family: var(--font-mono); font-size: 0.8rem; font-weight: 700;
+    background: var(--lime); color: #0c0e09; padding: 4px 11px; border-radius: 6px;
+  }
+  .step-title { font-family: var(--font-display); font-size: 1.55rem; font-weight: 800; color: #fff; letter-spacing: 0.02em; }
+  .step-body { padding: 20px 24px 24px; display: flex; flex-direction: column; gap: 16px; }
+  .shot-box {
+    border-radius: 10px; overflow: hidden; border: 1px solid rgba(255, 255, 255, 0.12);
+    background: #080906;
+  }
+  .shot-box img { width: 100%; height: auto; display: block; }
+  .points {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px;
+  }
+  .pt {
+    background: var(--panel-2); border: 1px solid var(--border-subtle); border-radius: 10px;
+    padding: 12px 14px; font-size: 0.9rem; color: var(--sub);
+  }
+  .pt strong { display: block; color: #fff; font-size: 0.94rem; margin-bottom: 3px; }
+
+  .tips-box {
+    background: rgba(184, 233, 50, 0.07); border: 1px solid var(--border); border-radius: 14px;
+    padding: 20px 24px; display: flex; flex-direction: column; gap: 10px;
+  }
+  .tips-title { font-family: var(--font-mono); font-size: 0.82rem; font-weight: 700; color: var(--lime); letter-spacing: 0.08em; }
+  .tips-list { list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px; }
+  .tips-list li { background: rgba(0, 0, 0, 0.32); padding: 12px 14px; border-radius: 9px; font-size: 0.88rem; color: var(--text); }
+  .tips-list strong { color: var(--lime); }
+
+  @media (max-width: 700px) {
+    body { padding: 16px 12px 44px; }
+    .hero { padding: 20px 18px; }
+    .hero h1 { font-size: 1.85rem; }
+    .quick-flow { grid-template-columns: repeat(2, 1fr); }
+    .step-head, .step-body { padding: 16px; }
+  }
+  code { font-family: var(--font-mono); font-size: 0.84em; background: rgba(255,255,255,0.08); padding: 1px 5px; border-radius: 4px; color: #fff; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <span class="hero-badge">USER GUIDE · DERBY RACE</span>
+    <h1><span>DERBY RACE</span> 한눈에 보는 플레이 가이드</h1>
+    <p>6마리 투계가 펼치는 실시간 3D 트랙 경주! 베팅부터 중계 관전, 상금 정산까지 4단계만 따라하면 바로 즐길 수 있습니다.</p>
+    <div class="quick-flow">
+      <div class="qf-item"><div class="qf-num">STEP 01</div><div class="qf-txt">경기 선택</div></div>
+      <div class="qf-item"><div class="qf-num">STEP 02</div><div class="qf-txt">승자/복승 베팅</div></div>
+      <div class="qf-item"><div class="qf-num">STEP 03</div><div class="qf-txt">3D 경주 관전</div></div>
+      <div class="qf-item"><div class="qf-num">STEP 04</div><div class="qf-txt">순위 및 정산</div></div>
+    </div>
+  </header>
+
+  <section class="step-card">
+    <div class="step-head">
+      <span class="step-pill">STEP 01</span>
+      <h2 class="step-title">로비에서 진행 중인 경기 고르기</h2>
+    </div>
+    <div class="step-body">
+      <div class="shot-box">
+        <img src="assets/screenshots/derby_lobby_open_betting.png" alt="Derby Race 로비 Open for Betting 화면">
+      </div>
+      <div class="points">
+        <div class="pt"><strong>남은 마감 시간 확인</strong><code>Closes in</code> 빨간 카운트다운이 끝나기 전에 원하는 경기를 눌러 입장하세요.</div>
+        <div class="pt"><strong>직전 결과 참고</strong>아래 <code>LATEST RACE RESULT</code>에서 직전 경기 우승 선수와 기록도 바로 볼 수 있습니다.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="step-card">
+    <div class="step-head">
+      <span class="step-pill">STEP 02</span>
+      <h2 class="step-title">출전 선수 확인 및 베팅하기 (단승 / 복승)</h2>
+    </div>
+    <div class="step-body">
+      <div class="shot-box">
+        <img src="assets/screenshots/guide_derby_betslip.png" alt="Derby Race 베팅 슬립 화면">
+      </div>
+      <div class="points">
+        <div class="pt"><strong>Win (단승식)</strong>1등으로 결승선을 통과할 선수 1마리를 맞히는 방식입니다.</div>
+        <div class="pt"><strong>Quinella (복승식)</strong>순서와 무관하게 1등·2등에 들어올 2마리를 함께 고릅니다.</div>
+        <div class="pt"><strong>금액 입력 & 확정</strong>컨디션(<code>Excellent</code> / <code>Good</code> / <code>Normal</code> / <code>Bad</code>)과 배당률(<code>×2.88</code> 등)을 보고 칩을 눌러 <code>Review bet</code>을 누르세요.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="step-card">
+    <div class="step-head">
+      <span class="step-pill">STEP 03</span>
+      <h2 class="step-title">실시간 3D 경주 생중계 관전</h2>
+    </div>
+    <div class="step-body">
+      <div class="shot-box">
+        <img src="assets/screenshots/derby_live_broadcast.jpg" alt="Derby Race 실시간 3D 경주 중계 화면">
+      </div>
+      <div class="points">
+        <div class="pt"><strong>실시간 선두 추적</strong>트랙 하단 진행 바와 번호 마커로 1위~6위 선두 다툼을 실시간으로 볼 수 있습니다.</div>
+        <div class="pt"><strong>막판 스퍼트 역전</strong>직선 구간 후반에는 주행 스타일과 스태미나에 따라 역전이 자주 발생합니다.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="step-card">
+    <div class="step-head">
+      <span class="step-pill">STEP 04</span>
+      <h2 class="step-title">최종 순위 확인 및 배당금 정산</h2>
+    </div>
+    <div class="step-body">
+      <div class="shot-box">
+        <img src="assets/screenshots/guide_derby_result.png" alt="Derby Race 최종 결과 및 정산 화면">
+      </div>
+      <div class="points">
+        <div class="pt"><strong>공식 순위 & 기록</strong>1위~6위 도착 기록(<code>21.578s</code> 등)과 내 베팅 적중 결과가 즉시 표시됩니다.</div>
+        <div class="pt"><strong>리플레이 다시 보기</strong>놓친 명장면은 상단 <code>Watch replay</code> 버튼으로 언제든 다시 감상할 수 있습니다.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="tips-box">
+    <div class="tips-title">초보 유저 3초 핵심 팁</div>
+    <ul class="tips-list">
+      <li><strong>컨디션 우선 체크:</strong> <code>Excellent</code> · <code>Good</code> 상태인 선수가 막판 스퍼트와 안정성에서 훨씬 유리합니다.</li>
+      <li><strong>마감 전 여유 있게 베팅:</strong> 출발 약 30초 전에는 베팅이 마감되니 <code>Closes in</code> 타이머를 미리 확인하세요.</li>
+      <li><strong>단승 + 복승 동시 공략:</strong> 같은 경기에서도 <code>Win</code>과 <code>Quinella</code>를 함께 걸어 리스크를 나눌 수 있습니다.</li>
+    </ul>
+  </section>
+</div>
+</body>
+</html>

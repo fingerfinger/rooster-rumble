@@ -6,7 +6,7 @@
 <title>ROOSTER · RUMBLE / FARM</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;1,700;1,800&family=JetBrains+Mono:wght@500;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
 <script type="importmap">
 {
@@ -18,31 +18,31 @@
 </script>
 <style>
 :root {
-  --bg-canvas: #0a0c08;
-  --bg-surface: #11140e;
-  --bg-panel: #151912;
-  --bg-panel-2: #1b2017;
-  --bg-recessed: #0c0f0a;
-  --bg-slate: #131710;
-  --border: rgba(212, 244, 121, 0.12);
+  --bg-canvas: #0b0d12;
+  --bg-surface: #11141c;
+  --bg-panel: #141821;
+  --bg-panel-2: #1b2130;
+  --bg-recessed: #0a0c12;
+  --bg-slate: #131722;
+  --border: rgba(255, 255, 255, 0.11);
   --border-subtle: rgba(255, 255, 255, 0.08);
-  --border-strong: rgba(212, 244, 121, 0.28);
-  --stub-khaki: #1a1f15;
-  --stub-text: #d4f479;
-  --lime: #d4f479;
-  --lime-hover: #e3fb9c;
-  --lime-muted: rgba(212, 244, 121, 0.11);
-  --gold: #e8d284;
-  --gold-hover: #f3e09d;
-  --rust: #e8624b;
-  --crimson: #ef5350;
-  --cobalt: #5c9cff;
-  --text-main: #f4f6ee;
-  --text-sub: #949c8c;
-  --text-muted: #5a6153;
-  --font-display: 'Space Grotesk', 'Pretendard', -apple-system, sans-serif;
+  --border-strong: rgba(245, 184, 46, 0.45);
+  --stub-khaki: #181c26;
+  --stub-text: #f5b82e;
+  --lime: #f5b82e;
+  --lime-hover: #ffc94d;
+  --lime-muted: rgba(245, 184, 46, 0.14);
+  --gold: #f5b82e;
+  --gold-hover: #ffc84a;
+  --rust: #e53935;
+  --crimson: #e53935;
+  --cobalt: #2979ff;
+  --text-main: #f4f6fa;
+  --text-sub: #94a0b8;
+  --text-muted: #5c667d;
+  --font-display: 'Barlow Condensed', 'Pretendard', -apple-system, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
-  --font-body: 'Pretendard', 'Space Grotesk', -apple-system, sans-serif;
+  --font-body: 'Pretendard', -apple-system, sans-serif;
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -56,13 +56,14 @@ html, body {
   -webkit-font-smoothing: antialiased;
 }
 
-/* Subtle Rumble Pit Obsidian-Olive Spotlight Vignette */
+/* Rumble Pit TV Deep Slate & Corner Spotlight Vignette */
 body::before {
   content: '';
   position: fixed; inset: 0; pointer-events: none; z-index: 0;
   background:
-    radial-gradient(ellipse 68% 44% at 32% 0%, rgba(212, 244, 121, 0.045), transparent 68%),
-    radial-gradient(ellipse 55% 40% at 88% 12%, rgba(232, 210, 132, 0.03), transparent 62%);
+    radial-gradient(ellipse 52% 45% at 16% 0%, rgba(229, 57, 53, 0.075), transparent 64%),
+    radial-gradient(ellipse 52% 45% at 84% 0%, rgba(41, 121, 255, 0.075), transparent 64%),
+    radial-gradient(ellipse 60% 35% at 50% 0%, rgba(245, 184, 46, 0.05), transparent 60%);
 }
 
 .ui-ico { width: 14px; height: 14px; display: inline-block; vertical-align: -2px; flex-shrink: 0; }
@@ -70,13 +71,13 @@ body::before {
 .app-shell {
   position: relative; z-index: 1;
   display: flex; flex-direction: column;
-  width: 100vw; height: 100vh;
+  width: 100vw; max-width: 100%; height: 100vh;
 }
 
-/* ==================== TOP HUD BAR (Rumble Pit Commercial Header) ==================== */
+/* ==================== TOP HUD BAR (RUMBLE PIT TV Header) ==================== */
 .top-hud {
   height: 58px; flex-shrink: 0;
-  background: rgba(11, 13, 9, 0.94);
+  background: rgba(11, 13, 18, 0.96);
   border-bottom: 1px solid var(--border-subtle);
   backdrop-filter: blur(14px);
   display: flex; align-items: center; justify-content: space-between;
@@ -84,24 +85,28 @@ body::before {
 }
 
 .hud-brand {
-  display: flex; align-items: center; gap: 10px; flex-shrink: 0;
+  display: flex; align-items: center; gap: 9px; flex-shrink: 0;
 }
-.brand-wordmark {
-  display: flex; flex-direction: column; line-height: 1;
+.brand-shield {
+  width: 28px; height: 30px; flex-shrink: 0;
+  background: #d9252d; color: #fff;
+  display: inline-flex; align-items: center; justify-content: center;
+  font-family: var(--font-display); font-size: 0.85rem; font-weight: 800; letter-spacing: 0.02em;
+  clip-path: polygon(10% 0, 90% 0, 100% 18%, 100% 72%, 50% 100%, 0 72%, 0 18%);
+  box-shadow: 0 4px 12px rgba(217, 37, 45, 0.35);
 }
-.brand-top {
-  font-family: var(--font-display); font-size: 1.08rem; font-weight: 700;
-  letter-spacing: 0.04em; color: #fff; text-transform: uppercase;
+.brand-title {
+  display: inline-flex; align-items: baseline; gap: 6px; line-height: 1;
+  font-family: var(--font-display); font-size: 1.24rem; font-weight: 800;
+  letter-spacing: 0.04em; text-transform: uppercase; white-space: nowrap;
 }
-.brand-sub {
-  font-family: var(--font-mono); font-size: 0.58rem; font-weight: 700;
-  letter-spacing: 0.22em; color: var(--lime); text-transform: uppercase; margin-top: 3px;
-}
+.brand-title .white { color: #fff; }
+.brand-title .gold { color: var(--gold); }
 .brand-tier {
-  font-family: var(--font-mono); font-size: 0.62rem; font-weight: 700;
+  font-family: var(--font-mono); font-size: 0.6rem; font-weight: 700;
   letter-spacing: 0.1em; color: var(--gold);
-  padding: 3px 7px; border-radius: 5px;
-  border: 1px solid rgba(232, 210, 132, 0.28); background: rgba(232, 210, 132, 0.06);
+  padding: 2px 6px; border-radius: 4px;
+  border: 1px solid rgba(245, 184, 46, 0.32); background: rgba(245, 184, 46, 0.08);
 }
 
 .hud-nav {
@@ -109,31 +114,31 @@ body::before {
 }
 .nav-tab {
   position: relative; height: 100%;
-  display: inline-flex; align-items: center; gap: 7px;
+  display: inline-flex; align-items: center; gap: 6px;
   padding: 0 4px; border: none; border-bottom: 2px solid transparent;
   background: transparent; color: var(--text-sub);
-  font-family: var(--font-display); font-size: 0.9rem; font-weight: 600;
-  letter-spacing: 0.01em; cursor: pointer;
+  font-family: var(--font-display); font-size: 1.02rem; font-weight: 700;
+  letter-spacing: 0.06em; text-transform: uppercase; cursor: pointer;
   transition: color 0.15s ease, border-color 0.15s ease; white-space: nowrap; flex-shrink: 0;
 }
 .nav-tab:hover { color: #fff; }
 .nav-tab.active {
-  color: var(--lime);
-  border-bottom-color: var(--lime);
+  color: var(--gold);
+  border-bottom-color: var(--gold);
 }
 .nav-tab .tab-badge {
   font-family: var(--font-mono); font-size: 0.66rem; font-weight: 700;
-  padding: 1px 6px; border-radius: 4px;
-  background: rgba(255,255,255,0.07); color: var(--text-sub);
+  padding: 1px 5px; border-radius: 4px;
+  background: rgba(255,255,255,0.08); color: var(--text-sub);
 }
-.nav-tab.active .tab-badge { background: var(--lime-muted); color: var(--lime); }
+.nav-tab.active .tab-badge { background: var(--gold-muted); color: var(--gold); }
 
 .hud-wallet {
-  display: flex; align-items: center; gap: 10px; flex-shrink: 0;
+  display: flex; align-items: center; gap: 8px; flex-shrink: 0;
 }
 .wallet-strip {
-  display: flex; align-items: center; gap: 12px;
-  padding: 5px 12px; border-radius: 8px;
+  display: flex; align-items: center; gap: 11px;
+  padding: 4px 11px; border-radius: 6px;
   background: var(--bg-recessed); border: 1px solid var(--border-subtle);
 }
 .bal-pill {
@@ -141,29 +146,29 @@ body::before {
 }
 .bal-label {
   font-family: var(--font-mono); font-size: 0.56rem; font-weight: 700;
-  letter-spacing: 0.12em; color: var(--text-muted); text-transform: uppercase;
+  letter-spacing: 0.1em; color: var(--text-muted); text-transform: uppercase;
 }
 .bal-val {
   font-family: var(--font-mono); font-size: 0.94rem; font-weight: 700;
   font-variant-numeric: tabular-nums; margin-top: 2px;
 }
 .bal-val.points { color: var(--gold); }
-.bal-val.cash { color: var(--lime); }
+.bal-val.cash { color: #fff; }
 .bal-sep { width: 1px; height: 22px; background: var(--border-subtle); }
 
 .hud-btn {
-  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
-  height: 34px; padding: 0 12px; border-radius: 8px; border: 1px solid var(--border-subtle);
+  display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+  height: 34px; padding: 0 12px; border-radius: 6px; border: 1px solid var(--border-subtle);
   background: var(--bg-panel); color: var(--text-main);
-  font-family: var(--font-display); font-size: 0.78rem; font-weight: 700;
+  font-family: var(--font-display); font-size: 0.88rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase;
   cursor: pointer; transition: all 0.15s; white-space: nowrap; flex-shrink: 0;
 }
-.hud-btn:hover { border-color: var(--border-strong); color: var(--lime); background: var(--bg-panel-2); }
+.hud-btn:hover { border-color: var(--border-strong); color: var(--gold); background: var(--bg-panel-2); }
 .hud-btn.icon-sq { width: 34px; padding: 0; }
 .hud-btn.exchange {
-  background: var(--lime-muted); border-color: rgba(212, 244, 121, 0.34); color: var(--lime);
+  background: rgba(245, 184, 46, 0.14); border-color: rgba(245, 184, 46, 0.42); color: var(--gold);
 }
-.hud-btn.exchange:hover { background: var(--lime); color: #0a0c08; border-color: var(--lime); }
+.hud-btn.exchange:hover { background: var(--gold); color: #0b0d12; border-color: var(--gold); }
 
 /* ==================== MAIN 2-COLUMN WORKSPACE ==================== */
 .workspace {
@@ -175,15 +180,15 @@ body::before {
 /* LEFT: LIVE 3D STAGE */
 .stage-card {
   position: relative; display: flex; flex-direction: column; min-width: 0;
-  background: #0d100b; border: 1px solid var(--border);
-  border-radius: 14px; overflow: hidden;
-  box-shadow: 0 22px 48px rgba(0, 0, 0, 0.62);
+  background: #0d1017; border: 1px solid var(--border);
+  border-radius: 10px; overflow: hidden;
+  box-shadow: 0 22px 48px rgba(0, 0, 0, 0.68);
 }
 .stage-card::after {
   content: ''; position: absolute; inset: 0; pointer-events: none; z-index: 4;
   background:
-    linear-gradient(to bottom, rgba(10,12,8,0.42) 0%, transparent 16%),
-    linear-gradient(to top, rgba(10,12,8,0.52) 0%, transparent 20%);
+    linear-gradient(to bottom, rgba(11,13,18,0.44) 0%, transparent 16%),
+    linear-gradient(to top, rgba(11,13,18,0.56) 0%, transparent 20%);
 }
 .stage-top-strip {
   position: absolute; top: 12px; left: 12px; right: 12px; z-index: 10;
@@ -192,19 +197,19 @@ body::before {
 .stage-pill {
   pointer-events: auto;
   display: inline-flex; align-items: center; gap: 7px;
-  background: rgba(12, 15, 10, 0.84); border: 1px solid var(--border);
-  backdrop-filter: blur(12px); border-radius: 8px; padding: 6px 12px;
+  background: rgba(11, 13, 18, 0.88); border: 1px solid var(--border);
+  backdrop-filter: blur(12px); border-radius: 6px; padding: 5px 11px;
   font-family: var(--font-mono); font-size: 0.72rem; font-weight: 700;
   letter-spacing: 0.1em; color: var(--text-main); text-transform: uppercase;
 }
 .stage-pill::before {
   content: ''; width: 6px; height: 6px; border-radius: 50%;
-  background: var(--lime); box-shadow: 0 0 8px rgba(212, 244, 121, 0.75);
+  background: var(--gold); box-shadow: 0 0 8px rgba(245, 184, 46, 0.8);
 }
 .stage-cam-box {
   pointer-events: auto;
-  background: rgba(12, 15, 10, 0.84); border: 1px solid var(--border-subtle);
-  backdrop-filter: blur(12px); border-radius: 8px; padding: 3px;
+  background: rgba(11, 13, 18, 0.88); border: 1px solid var(--border-subtle);
+  backdrop-filter: blur(12px); border-radius: 6px; padding: 3px;
   display: flex; align-items: center; gap: 3px;
 }
 .eyebrow {
@@ -212,22 +217,22 @@ body::before {
   letter-spacing: 0.14em; text-transform: uppercase; color: var(--text-sub);
 }
 .eyebrow.gold { color: var(--gold); }
-.eyebrow.lime { color: var(--lime); }
+.eyebrow.lime { color: var(--gold); }
 
 .cam-pill {
   display: inline-flex; align-items: center; gap: 5px;
-  padding: 5px 10px; border-radius: 6px; border: 1px solid transparent;
+  padding: 4px 10px; border-radius: 5px; border: 1px solid transparent;
   background: transparent; color: var(--text-sub);
-  font-family: var(--font-display); font-size: 0.74rem; font-weight: 600; cursor: pointer;
+  font-family: var(--font-display); font-size: 0.84rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; cursor: pointer;
   transition: all 0.15s;
 }
 .cam-pill:hover, .cam-pill.active {
-  border-color: rgba(212, 244, 121, 0.35); color: var(--lime); background: var(--lime-muted);
+  border-color: rgba(245, 184, 46, 0.42); color: var(--gold); background: var(--gold-muted);
 }
 
 #webgl-mount {
   width: 100%; flex: 1; min-height: 0; position: relative;
-  background: radial-gradient(circle at 50% 42%, #191e14 0%, #0b0d09 78%);
+  background: radial-gradient(circle at 50% 42%, #171c27 0%, #0b0d12 78%);
 }
 #webgl-mount canvas { width: 100% !important; height: 100% !important; display: block; outline: none; }
 
@@ -235,26 +240,26 @@ body::before {
 .fallback-stage {
   position: absolute; inset: 0; display: none; flex-direction: column;
   align-items: center; justify-content: center; padding: 56px 20px 68px;
-  background: radial-gradient(ellipse at 50% 60%, rgba(212, 244, 121, 0.06), rgba(10, 12, 8, 0.96) 70%);
+  background: radial-gradient(ellipse at 50% 60%, rgba(245, 184, 46, 0.08), rgba(11, 13, 18, 0.96) 70%);
 }
 .fallback-stage.active { display: flex; }
 .fallback-roosters { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; }
 .fallback-chick-btn {
   display: flex; flex-direction: column; align-items: center; gap: 6px;
-  padding: 12px 14px; border-radius: 10px;
+  padding: 12px 14px; border-radius: 8px;
   background: var(--bg-panel); border: 1px solid var(--border);
   color: var(--text-main); cursor: pointer; transition: all 0.15s;
 }
-.fallback-chick-btn:hover { transform: translateY(-2px); border-color: var(--lime); }
+.fallback-chick-btn:hover { transform: translateY(-2px); border-color: var(--gold); }
 
 /* Floating bubbles, VFX & hatch reveal card */
 .stage-bubbles {
   position: absolute; inset: 0; pointer-events: none; z-index: 8; overflow: hidden;
 }
 .float-bubble {
-  position: absolute; padding: 5px 12px; border-radius: 6px;
-  background: rgba(12, 15, 10, 0.92); border: 1px solid var(--border-strong);
-  color: var(--lime); font-family: var(--font-mono); font-size: 0.74rem; font-weight: 700;
+  position: absolute; padding: 5px 12px; border-radius: 5px;
+  background: rgba(11, 13, 18, 0.94); border: 1px solid var(--border-strong);
+  color: var(--gold); font-family: var(--font-mono); font-size: 0.74rem; font-weight: 700;
   animation: floatUp 1.5s ease-out forwards;
 }
 @keyframes floatUp {
@@ -267,15 +272,15 @@ body::before {
   position: absolute; inset: 0; pointer-events: none; z-index: 7; opacity: 0;
 }
 .stage-fx-flash.fx-gold {
-  background: radial-gradient(circle at 50% 48%, rgba(232, 210, 132, 0.36) 0%, rgba(232, 210, 132, 0.10) 42%, transparent 74%);
+  background: radial-gradient(circle at 50% 48%, rgba(245, 184, 46, 0.36) 0%, rgba(245, 184, 46, 0.10) 42%, transparent 74%);
   animation: stageFlash 0.72s ease-out forwards;
 }
 .stage-fx-flash.fx-lime {
-  background: radial-gradient(circle at 50% 48%, rgba(212, 244, 121, 0.34) 0%, rgba(212, 244, 121, 0.10) 42%, transparent 74%);
+  background: radial-gradient(circle at 50% 48%, rgba(56, 189, 248, 0.32) 0%, rgba(245, 184, 46, 0.10) 42%, transparent 74%);
   animation: stageFlash 0.68s ease-out forwards;
 }
 .stage-fx-flash.fx-blue {
-  background: radial-gradient(circle at 50% 48%, rgba(92, 156, 255, 0.36) 0%, rgba(92, 156, 255, 0.10) 42%, transparent 74%);
+  background: radial-gradient(circle at 50% 48%, rgba(41, 121, 255, 0.36) 0%, rgba(41, 121, 255, 0.10) 42%, transparent 74%);
   animation: stageFlash 0.68s ease-out forwards;
 }
 @keyframes stageFlash {
@@ -287,23 +292,23 @@ body::before {
 .stage-fx-banner {
   position: absolute; top: 54px; left: 50%; transform: translate(-50%, -8px); z-index: 12;
   pointer-events: none; opacity: 0; white-space: nowrap;
-  padding: 7px 16px; border-radius: 8px;
-  background: rgba(12, 15, 10, 0.94); border: 1px solid rgba(232, 210, 132, 0.55);
-  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.65);
-  color: var(--gold); font-family: var(--font-display); font-size: 0.82rem; font-weight: 700; letter-spacing: 0.02em;
+  padding: 6px 14px; border-radius: 6px;
+  background: rgba(11, 13, 18, 0.94); border: 1px solid rgba(245, 184, 46, 0.55);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.7);
+  color: var(--gold); font-family: var(--font-display); font-size: 0.95rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase;
   transition: opacity 0.22s ease, transform 0.22s ease;
 }
 .stage-fx-banner.show { opacity: 1; transform: translate(-50%, 0); }
-.stage-fx-banner.lime { border-color: rgba(212, 244, 121, 0.55); color: var(--lime); }
-.stage-fx-banner.blue { border-color: rgba(92, 156, 255, 0.55); color: #93c5fd; }
+.stage-fx-banner.lime { border-color: rgba(245, 184, 46, 0.55); color: var(--gold); }
+.stage-fx-banner.blue { border-color: rgba(41, 121, 255, 0.55); color: #82b1ff; }
 
 .stage-reveal-card {
   position: absolute; bottom: 64px; left: 50%; transform: translateX(-50%); z-index: 11;
   width: min(460px, calc(100% - 28px));
   display: flex; align-items: center; justify-content: space-between; gap: 12px;
-  padding: 12px 14px; border-radius: 12px;
-  background: rgba(13, 16, 11, 0.95); border: 1px solid rgba(212, 244, 121, 0.45);
-  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.78);
+  padding: 12px 14px; border-radius: 8px;
+  background: rgba(18, 21, 29, 0.96); border: 1px solid rgba(245, 184, 46, 0.55);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.82);
   backdrop-filter: blur(14px);
   animation: revealPop 0.34s cubic-bezier(0.22, 1.28, 0.36, 1) forwards;
 }
@@ -315,21 +320,21 @@ body::before {
 .stage-bottom-bar {
   position: absolute; bottom: 12px; left: 12px; right: 12px; z-index: 10;
   display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: nowrap;
-  background: rgba(13, 16, 11, 0.88); border: 1px solid var(--border);
-  backdrop-filter: blur(16px); border-radius: 11px; padding: 8px 12px;
+  background: rgba(11, 13, 18, 0.90); border: 1px solid var(--border);
+  backdrop-filter: blur(16px); border-radius: 8px; padding: 8px 12px;
 }
 .stage-bar-mode { display: flex; align-items: center; justify-content: space-between; width: 100%; gap: 10px; min-width: 0; }
 .stage-zone-info { display: flex; align-items: center; gap: 8px; min-width: 0; flex-wrap: nowrap; }
-.stage-zone-title { font-family: var(--font-display); font-weight: 700; font-size: 0.86rem; color: var(--text-main); white-space: nowrap; }
+.stage-zone-title { font-family: var(--font-display); font-weight: 700; font-size: 0.98rem; letter-spacing: 0.03em; text-transform: uppercase; color: var(--text-main); white-space: nowrap; }
 .sel-switcher { display: flex; align-items: center; gap: 7px; min-width: 0; flex-shrink: 1; }
 .icon-step-btn {
-  width: 26px; height: 26px; border-radius: 6px; border: 1px solid var(--border-subtle);
+  width: 26px; height: 26px; border-radius: 5px; border: 1px solid var(--border-subtle);
   background: var(--bg-panel-2); color: var(--text-sub); font-weight: 700; cursor: pointer; flex-shrink: 0;
   display: inline-flex; align-items: center; justify-content: center; transition: all 0.15s;
 }
-.icon-step-btn:hover { border-color: var(--lime); color: var(--lime); }
+.icon-step-btn:hover { border-color: var(--gold); color: var(--gold); }
 .sel-switcher .name {
-  font-family: var(--font-display); font-weight: 700; font-size: 0.88rem; color: var(--text-main);
+  font-family: var(--font-display); font-weight: 700; font-size: 1rem; letter-spacing: 0.02em; color: var(--text-main);
   white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
 }
 .action-dock { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
@@ -340,7 +345,7 @@ body::before {
   display: flex; flex-direction: column; gap: 12px;
 }
 .panel-scroll::-webkit-scrollbar { width: 4px; }
-.panel-scroll::-webkit-scrollbar-thumb { background: rgba(212, 244, 121, 0.18); border-radius: 99px; }
+.panel-scroll::-webkit-scrollbar-thumb { background: rgba(245, 184, 46, 0.24); border-radius: 99px; }
 
 .tab-view { display: none; flex-direction: column; gap: 12px; min-width: 0; }
 .tab-view.active { display: flex; }
@@ -351,159 +356,169 @@ body::before {
 }
 .panel-title-wrap { display: flex; align-items: center; gap: 10px; min-width: 0; }
 .panel-title {
-  font-family: var(--font-display); font-size: 1.08rem; font-weight: 700;
-  letter-spacing: 0.08em; text-transform: uppercase; color: var(--lime); line-height: 1; white-space: nowrap;
+  font-family: var(--font-display); font-size: 1.25rem; font-weight: 800;
+  letter-spacing: 0.06em; text-transform: uppercase; color: #fff; line-height: 1; white-space: nowrap;
 }
 
 .seg-bar {
   display: flex; gap: 4px; padding: 3px;
-  background: var(--bg-recessed); border: 1px solid var(--border-subtle); border-radius: 9px;
+  background: var(--bg-recessed); border: 1px solid var(--border-subtle); border-radius: 7px;
 }
 .seg-btn {
-  flex: 1; padding: 7px 10px; border-radius: 6px; border: none;
+  flex: 1; padding: 7px 10px; border-radius: 5px; border: none;
   background: transparent; color: var(--text-sub);
-  font-family: var(--font-display); font-size: 0.78rem; font-weight: 600; cursor: pointer; transition: all 0.15s; white-space: nowrap;
+  font-family: var(--font-display); font-size: 0.88rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase;
+  cursor: pointer; transition: all 0.15s; white-space: nowrap;
 }
 .seg-btn:hover { color: #fff; }
-.seg-btn.active { background: var(--bg-panel-2); color: var(--lime); box-shadow: inset 0 0 0 1px rgba(212, 244, 121, 0.28); }
+.seg-btn.active { background: var(--bg-panel-2); color: var(--gold); box-shadow: inset 0 0 0 1px rgba(245, 184, 46, 0.36); }
 
 .action-row {
   display: flex; align-items: center; justify-content: space-between; gap: 12px;
-  padding: 13px 15px; border-radius: 10px;
+  padding: 13px 15px; border-radius: 8px;
   background: var(--bg-panel); border: 1px solid var(--border-subtle);
   transition: border-color 0.15s, background 0.15s;
 }
 .action-row:hover { border-color: var(--border); background: var(--bg-panel-2); }
 
-/* Rumble Pit Match-Row Style Card (replaces paper ticket stub) */
+/* Rumble Pit TV Match-Row Style Card */
 .ticket-card {
   display: flex; align-items: stretch;
   background: var(--bg-panel); border: 1px solid var(--border-subtle);
-  border-radius: 10px; overflow: hidden;
+  border-radius: 8px; overflow: hidden;
   transition: border-color 0.15s;
 }
 .ticket-card:hover { border-color: var(--border-strong); }
 .ticket-stub {
   width: 64px; flex-shrink: 0;
-  background: var(--bg-recessed); color: var(--lime);
+  background: var(--bg-recessed); color: var(--gold);
   display: flex; flex-direction: column; align-items: center; justify-content: center;
   padding: 10px 6px; text-align: center;
   border-right: 1px solid var(--border-subtle);
 }
-.ticket-stub.gold { color: var(--gold); background: rgba(232, 210, 132, 0.05); }
-.ticket-stub.lime { color: var(--lime); background: rgba(212, 244, 121, 0.05); }
-.ticket-stub.rust { color: var(--crimson); background: rgba(239, 83, 80, 0.06); }
+.ticket-stub.gold { color: var(--gold); background: rgba(245, 184, 46, 0.07); }
+.ticket-stub.lime { color: var(--gold); background: rgba(245, 184, 46, 0.09); }
+.ticket-stub.rust { color: var(--crimson); background: rgba(229, 57, 53, 0.08); }
 .stub-top { font-family: var(--font-mono); font-size: 0.58rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; opacity: 0.72; }
-.stub-num { font-family: var(--font-mono); font-size: 1.35rem; font-weight: 700; line-height: 1.05; margin-top: 3px; font-variant-numeric: tabular-nums; }
+.stub-num { font-family: var(--font-mono); font-size: 1.32rem; font-weight: 700; line-height: 1.05; margin-top: 3px; font-variant-numeric: tabular-nums; }
 .ticket-body { flex: 1; padding: 12px 14px; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
 
 /* Broadcast Dark Card */
 .bc-card {
   background: var(--bg-panel); border: 1px solid var(--border-subtle);
-  border-radius: 10px; padding: 15px;
+  border-radius: 8px; padding: 15px;
 }
 .bc-card-head {
   display: flex; align-items: center; justify-content: space-between; gap: 8px;
   margin-bottom: 10px;
 }
-.bc-title { font-family: var(--font-display); font-size: 1.05rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: #fff; }
+.bc-title { font-family: var(--font-display); font-size: 1.15rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: #fff; }
 
-/* Commercial Buttons & Chips */
+/* Commercial Broadcast Buttons & Chips */
 .btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 6px;
-  padding: 8px 14px; border-radius: 8px; border: 1px solid var(--border-subtle);
+  padding: 8px 14px; border-radius: 6px; border: 1px solid var(--border-subtle);
   background: var(--bg-panel-2); color: var(--text-main);
-  font-family: var(--font-display); font-size: 0.8rem; font-weight: 600; cursor: pointer; transition: all 0.15s;
+  font-family: var(--font-display); font-size: 0.9rem; font-weight: 700; letter-spacing: 0.03em; cursor: pointer; transition: all 0.15s;
   font-variant-numeric: tabular-nums; white-space: nowrap; flex-shrink: 0;
 }
-.btn:hover:not(:disabled) { border-color: var(--border-strong); color: #fff; background: #22281d; }
+.btn:hover:not(:disabled) { border-color: var(--border-strong); color: #fff; background: #232a3d; }
 .btn:disabled { opacity: 0.36; cursor: not-allowed; }
-.btn-lime { background: var(--lime); color: #0a0c08; border-color: var(--lime); font-weight: 700; }
-.btn-lime:hover:not(:disabled) { background: var(--lime-hover); border-color: var(--lime-hover); color: #0a0c08; }
-.btn-gold { background: rgba(232, 210, 132, 0.12); color: var(--gold); border-color: rgba(232, 210, 132, 0.36); font-weight: 700; }
-.btn-gold:hover:not(:disabled) { background: var(--gold); color: #0a0c08; border-color: var(--gold); }
-.btn-rust { background: rgba(239, 83, 80, 0.12); color: #ff8a80; border-color: rgba(239, 83, 80, 0.36); font-weight: 700; }
+.btn-lime {
+  background: linear-gradient(180deg, #ffd15c 0%, #f0ad1c 100%);
+  color: #0b0d12; border-color: var(--gold); font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em;
+}
+.btn-lime:hover:not(:disabled) { background: linear-gradient(180deg, #ffdc7a 0%, #f5b82e 100%); border-color: #ffdc7a; color: #0b0d12; }
+.btn-gold { background: rgba(245, 184, 46, 0.12); color: var(--gold); border-color: rgba(245, 184, 46, 0.38); font-weight: 700; }
+.btn-gold:hover:not(:disabled) { background: var(--gold); color: #0b0d12; border-color: var(--gold); }
+.btn-rust { background: rgba(229, 57, 53, 0.14); color: #ff7975; border-color: rgba(229, 57, 53, 0.40); font-weight: 700; }
 .btn-rust:hover:not(:disabled) { background: var(--crimson); color: #fff; border-color: var(--crimson); }
 .btn-ghost { background: transparent; border-color: var(--border-subtle); color: var(--text-sub); }
-.btn-ghost:hover:not(:disabled) { border-color: var(--border-strong); color: var(--lime); background: rgba(212, 244, 121, 0.05); }
-.btn-sm { padding: 6px 11px; font-size: 0.74rem; border-radius: 7px; }
+.btn-ghost:hover:not(:disabled) { border-color: var(--border-strong); color: var(--gold); background: rgba(245, 184, 46, 0.07); }
+.btn-sm { padding: 5px 11px; font-size: 0.82rem; border-radius: 5px; }
 
 /* Hairline Badges */
 .badge {
   display: inline-flex; align-items: center; gap: 4px;
-  padding: 2px 7px; border-radius: 5px;
+  padding: 2px 7px; border-radius: 4px;
   font-family: var(--font-mono); font-size: 0.66rem; font-weight: 700; letter-spacing: 0.03em;
   border: 1px solid transparent;
 }
-.badge-lime { background: var(--lime-muted); color: var(--lime); border-color: rgba(212, 244, 121, 0.28); }
-.badge-gold { background: rgba(232, 210, 132, 0.10); color: var(--gold); border-color: rgba(232, 210, 132, 0.28); }
-.badge-rust { background: rgba(239, 83, 80, 0.12); color: #ff8a80; border-color: rgba(239, 83, 80, 0.30); }
-.badge-blue { background: rgba(92, 156, 255, 0.12); color: #8cbcff; border-color: rgba(92, 156, 255, 0.30); }
-.badge-muted { background: rgba(255,255,255,0.05); color: var(--text-sub); border-color: var(--border-subtle); }
+.badge-lime { background: var(--gold-muted); color: var(--gold); border-color: rgba(245, 184, 46, 0.32); }
+.badge-gold { background: rgba(245, 184, 46, 0.12); color: var(--gold); border-color: rgba(245, 184, 46, 0.32); }
+.badge-rust { background: rgba(229, 57, 53, 0.14); color: #ff8a80; border-color: rgba(229, 57, 53, 0.34); }
+.badge-blue { background: rgba(41, 121, 255, 0.14); color: #82b1ff; border-color: rgba(41, 121, 255, 0.34); }
+.badge-muted { background: rgba(255,255,255,0.06); color: var(--text-sub); border-color: var(--border-subtle); }
 
 /* Rooster Selection List */
 .roster-grid { display: flex; flex-direction: column; gap: 8px; }
 .rooster-card {
   position: relative; display: flex; flex-direction: column; gap: 8px;
-  padding: 11px 13px; border-radius: 10px;
+  padding: 11px 13px; border-radius: 8px;
   background: var(--bg-panel); border: 1px solid var(--border-subtle);
   cursor: pointer; transition: all 0.15s;
 }
 .rooster-card:hover { border-color: var(--border); background: var(--bg-panel-2); }
 .rooster-card.selected {
-  border-color: rgba(212, 244, 121, 0.6);
-  background: linear-gradient(90deg, rgba(212, 244, 121, 0.06) 0%, var(--bg-panel) 55%);
-  box-shadow: inset 3px 0 0 var(--lime);
+  border-color: rgba(245, 184, 46, 0.62);
+  background: linear-gradient(90deg, rgba(245, 184, 46, 0.08) 0%, var(--bg-panel) 55%);
+  box-shadow: inset 3px 0 0 var(--gold);
 }
 .rooster-card-top { display: flex; align-items: center; gap: 11px; }
 .rooster-avatar {
-  width: 44px; height: 44px; border-radius: 9px; flex-shrink: 0;
-  background: radial-gradient(circle at 50% 35%, #23291d, #0d100a);
+  width: 44px; height: 44px; border-radius: 7px; flex-shrink: 0;
+  background: radial-gradient(circle at 50% 35%, #232a3d, #0d1018);
   border: 1px solid var(--border-subtle);
   display: flex; align-items: center; justify-content: center; overflow: hidden;
 }
 
 .prog-track { height: 4px; background: var(--bg-recessed); border-radius: 99px; overflow: hidden; border: 1px solid rgba(255,255,255,0.05); margin-top: 3px; }
 .prog-fill { height: 100%; border-radius: 99px; transition: width 0.25s; }
-.prog-fill.lime { background: var(--lime); }
+.prog-fill.lime { background: var(--gold); }
 .prog-fill.gold { background: var(--gold); }
 .prog-fill.rust { background: var(--crimson); }
 
-/* Breeding Corner Spotlight VS Grid (Rumble Pit Slip Pattern) */
+/* Breeding Corner Spotlight VS Grid (RUMBLE PIT TV Pick-Your-Champion Pattern) */
 .vs-grid {
-  display: grid; grid-template-columns: 1fr 44px 1fr; gap: 8px; align-items: stretch;
+  display: grid; grid-template-columns: 1fr 40px 1fr; gap: 8px; align-items: stretch;
 }
 .corner-box {
-  padding: 12px; border-radius: 12px; border: 1px solid var(--border-subtle);
+  padding: 12px 10px 10px; border-radius: 8px; border: 1px solid var(--border-subtle);
   display: flex; flex-direction: column; gap: 8px; align-items: center; text-align: center;
 }
 .corner-box.red {
-  background: radial-gradient(ellipse at 50% 18%, rgba(239, 83, 80, 0.22), #121510 74%);
+  background: radial-gradient(ellipse at 50% 24%, rgba(229, 57, 53, 0.26), #12151d 76%);
   border-top: 2px solid var(--crimson);
 }
 .corner-box.blue {
-  background: radial-gradient(ellipse at 50% 18%, rgba(92, 156, 255, 0.22), #121510 74%);
+  background: radial-gradient(ellipse at 50% 24%, rgba(41, 121, 255, 0.26), #12151d 76%);
   border-top: 2px solid var(--cobalt);
 }
 .corner-avatar-ring {
-  width: 58px; height: 58px; border-radius: 12px;
+  width: 58px; height: 58px; border-radius: 8px;
   display: flex; align-items: center; justify-content: center;
-  background: rgba(10, 12, 8, 0.55); border: 1px solid rgba(255,255,255,0.09);
+  background: rgba(11, 13, 18, 0.58); border: 1px solid rgba(255,255,255,0.12);
+}
+.corner-stat-strip {
+  width: 100%; display: flex; align-items: center; justify-content: space-between;
+  padding: 5px 8px; border-radius: 5px;
+  background: #f4f6fa; color: #0b0d12;
+  font-family: var(--font-mono); font-size: 0.72rem; font-weight: 800;
 }
 .vs-badge {
   display: flex; flex-direction: column; align-items: center; justify-content: center;
-  font-family: var(--font-display); font-size: 1.45rem; font-weight: 700; font-style: italic;
-  color: var(--text-sub);
+  font-family: var(--font-display); font-size: 1.6rem; font-weight: 800; font-style: italic;
+  color: #cbd5e1; text-shadow: 0 2px 10px rgba(0, 0, 0, 0.7);
 }
 
 /* Dark Form Controls */
 select.vip-select, input.vip-input {
-  width: 100%; padding: 8px 10px; border-radius: 8px;
+  width: 100%; padding: 8px 10px; border-radius: 6px;
   background: var(--bg-recessed); border: 1px solid var(--border-subtle); color: #fff;
   font-family: var(--font-body); font-size: 0.8rem; font-weight: 600;
   outline: none; transition: border-color 0.15s;
 }
-select.vip-select:focus, input.vip-input:focus { border-color: var(--lime); }
+select.vip-select:focus, input.vip-input:focus { border-color: var(--gold); }
 
 .slots-grid { display: flex; flex-direction: column; gap: 10px; }
 
@@ -514,24 +529,24 @@ select.vip-select:focus, input.vip-input:focus { border-color: var(--lime); }
 }
 .cheer-sweet {
   position: absolute; top: 0; bottom: 0; left: 38%; width: 24%;
-  background: rgba(212, 244, 121, 0.22); border-left: 2px solid var(--lime); border-right: 2px solid var(--lime);
+  background: rgba(245, 184, 46, 0.22); border-left: 2px solid var(--gold); border-right: 2px solid var(--gold);
 }
 .cheer-needle {
   position: absolute; top: 2px; bottom: 2px; width: 5px; border-radius: 3px;
-  background: var(--gold); box-shadow: 0 0 8px var(--gold);
+  background: #fff; box-shadow: 0 0 8px var(--gold);
 }
 
-/* Modals (Rumble Pit Bet-Slip Commercial Pattern) */
+/* Modals (RUMBLE PIT TV Bet Slip Commercial Pattern) */
 .modal-backdrop {
   position: fixed; inset: 0; z-index: 100;
-  background: rgba(7, 9, 6, 0.82); backdrop-filter: blur(8px);
+  background: rgba(6, 8, 12, 0.84); backdrop-filter: blur(8px);
   display: none; align-items: center; justify-content: center; padding: 18px;
 }
 .modal-backdrop.open { display: flex; }
 .vip-modal {
   width: 100%; max-width: 620px; max-height: 90vh; overflow-y: auto;
-  background: #121610; border: 1px solid var(--border-strong); border-radius: 16px;
-  box-shadow: 0 28px 72px rgba(0, 0, 0, 0.82);
+  background: #12151d; border: 1px solid #262d3d; border-radius: 8px;
+  box-shadow: 0 28px 72px rgba(0, 0, 0, 0.86);
 }
 .vip-modal-head {
   display: flex; align-items: center; justify-content: space-between;
@@ -539,17 +554,17 @@ select.vip-select:focus, input.vip-input:focus { border-color: var(--lime); }
 }
 .vip-modal-body { padding: 18px 22px 22px; display: flex; flex-direction: column; gap: 14px; }
 .modal-close-btn {
-  width: 36px; height: 36px; border-radius: 8px;
-  border: 1px solid rgba(212, 244, 121, 0.55); background: transparent;
-  color: var(--text-main); cursor: pointer; display: inline-flex; align-items: center; justify-content: center;
+  width: 34px; height: 34px; border-radius: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.14); background: rgba(255, 255, 255, 0.03);
+  color: var(--text-sub); cursor: pointer; display: inline-flex; align-items: center; justify-content: center;
   transition: all 0.15s;
 }
-.modal-close-btn:hover { background: var(--lime-muted); color: var(--lime); border-color: var(--lime); }
+.modal-close-btn:hover { background: var(--gold-muted); color: var(--gold); border-color: var(--gold); }
 
-/* Dark Commercial Settings List (replaces Derby parchment paper ticket) */
+/* Dark Broadcast Settings List */
 .settings-panel {
   background: var(--bg-recessed); border: 1px solid var(--border-subtle);
-  border-radius: 12px; overflow: hidden;
+  border-radius: 8px; overflow: hidden;
   display: flex; flex-direction: column;
 }
 .settings-row {
@@ -562,10 +577,10 @@ select.vip-select:focus, input.vip-input:focus { border-color: var(--lime); }
 /* Stake / Exchange Recessed Input Box */
 .stake-box {
   display: flex; align-items: center; gap: 10px;
-  background: var(--bg-recessed); border: 1px solid var(--border-subtle);
-  border-radius: 10px; padding: 6px 14px;
+  background: var(--bg-recessed); border: 1px solid #272f42;
+  border-radius: 6px; padding: 6px 14px;
 }
-.stake-box:focus-within { border-color: var(--lime); }
+.stake-box:focus-within { border-color: var(--gold); }
 .stake-box input.vip-input {
   border: none; background: transparent; padding: 6px 0;
   font-family: var(--font-mono); font-size: 1.25rem; font-weight: 700; color: #fff;
@@ -576,25 +591,25 @@ select.vip-select:focus, input.vip-input:focus { border-color: var(--lime); }
 }
 .chip-grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
 .chip-btn {
-  padding: 8px; border-radius: 8px; border: 1px solid var(--border-subtle);
-  background: var(--bg-panel); color: var(--text-main);
+  padding: 8px; border-radius: 6px; border: 1px solid #272f42;
+  background: #171c28; color: var(--text-main);
   font-family: var(--font-mono); font-size: 0.78rem; font-weight: 700; cursor: pointer; transition: all 0.15s;
 }
-.chip-btn:hover { border-color: var(--lime); color: var(--lime); background: var(--bg-panel-2); }
+.chip-btn:hover { border-color: var(--gold); color: var(--gold); background: var(--bg-panel-2); }
 
-/* Stats rows (Rumble Pit TV style) */
+/* Stats rows (RUMBLE PIT TV style) */
 .stat-row-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px 18px; }
 .stat-kv {
   display: flex; align-items: center; justify-content: space-between;
   padding: 6px 0; border-bottom: 1px solid var(--border-subtle); font-size: 0.8rem;
 }
 .stat-kv .k { color: var(--text-sub); }
-.stat-kv .v { font-family: var(--font-mono); font-size: 0.92rem; font-weight: 700; color: var(--lime); font-variant-numeric: tabular-nums; }
+.stat-kv .v { font-family: var(--font-mono); font-size: 0.92rem; font-weight: 700; color: var(--gold); font-variant-numeric: tabular-nums; }
 
 /* API / Demo Guide Drawer */
 .drawer-panel {
   position: fixed; top: 58px; right: 0; bottom: 0; width: 420px; z-index: 80;
-  background: #10140d; border-left: 1px solid var(--border);
+  background: #10131b; border-left: 1px solid var(--border);
   transform: translateX(100%); transition: transform 0.22s ease;
   display: flex; flex-direction: column;
 }
@@ -603,8 +618,8 @@ select.vip-select:focus, input.vip-input:focus { border-color: var(--lime); }
 /* Toast */
 .toast-bar {
   position: fixed; bottom: 20px; right: 20px; z-index: 150;
-  padding: 10px 16px; border-radius: 9px;
-  background: rgba(15, 18, 12, 0.96); border: 1px solid var(--border-strong); color: var(--text-main);
+  padding: 10px 16px; border-radius: 6px;
+  background: rgba(14, 17, 24, 0.96); border: 1px solid var(--border-strong); color: var(--text-main);
   font-size: 0.82rem; font-weight: 600; box-shadow: 0 14px 36px rgba(0, 0, 0, 0.72);
   opacity: 0; transform: translateY(12px); pointer-events: none; transition: all 0.2s;
 }
@@ -613,20 +628,67 @@ select.vip-select:focus, input.vip-input:focus { border-color: var(--lime); }
 @media (max-width: 1024px) {
   html, body { overflow: auto; }
   .app-shell { height: auto; min-height: 100vh; }
-  .workspace { grid-template-columns: 1fr; }
-  .stage-card { height: 420px; }
+  .top-hud {
+    height: auto; padding: 10px 14px 0;
+    flex-wrap: wrap; row-gap: 8px; gap: 8px 12px;
+  }
+  .hud-brand { order: 1; }
+  .hud-wallet { order: 2; margin-left: auto; gap: 6px; }
+  .hud-nav {
+    order: 3; flex-basis: 100%;
+    width: calc(100% + 28px); margin: 0 -14px; padding: 0 14px;
+    height: 42px; border-top: 1px solid var(--border-subtle);
+    gap: 18px; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none;
+    justify-content: flex-start;
+  }
+  .hud-nav::-webkit-scrollbar { display: none; }
+  .workspace { grid-template-columns: 1fr; padding: 12px 14px 20px; gap: 12px; }
+  .stage-card { height: 400px; }
+  .drawer-panel { top: 0; width: min(420px, 100vw); }
+}
+
+@media (max-width: 640px) {
+  .top-hud { padding: 8px 12px 0; row-gap: 6px; }
+  .brand-shield { width: 24px; height: 26px; font-size: 0.72rem; }
+  .brand-title { font-size: 1.02rem; gap: 4px; }
+  .brand-tier { font-size: 0.56rem; padding: 2px 5px; }
+  .wallet-strip { padding: 4px 8px; gap: 7px; }
+  .bal-label { display: none; }
+  .bal-val { font-size: 0.82rem; margin-top: 0; }
+  .bal-sep { height: 14px; }
+  .hud-btn { height: 30px; padding: 0 8px; font-size: 0.76rem; }
+  .hud-btn.icon-sq { width: 30px; }
+  .hud-nav {
+    width: calc(100% + 24px); margin: 0 -12px; padding: 0 10px;
+    height: 38px; gap: 2px; justify-content: space-between;
+  }
+  .nav-tab { font-size: 0.78rem; padding: 0 3px; gap: 3px; letter-spacing: 0.01em; }
+  .nav-tab .tab-badge { font-size: 0.56rem; padding: 1px 4px; }
+  .workspace { padding: 10px 10px 18px; gap: 10px; }
+  .stage-card { height: 330px; border-radius: 8px; }
+  .stage-bottom-bar { padding: 6px 8px; bottom: 8px; left: 8px; right: 8px; }
+  .stage-bar-mode { flex-wrap: wrap; gap: 6px; }
+  .action-dock { width: 100%; justify-content: flex-end; flex-wrap: wrap; }
+  .stage-reveal-card { bottom: 92px; padding: 10px; flex-wrap: wrap; }
+  .panel-head { flex-wrap: wrap; gap: 8px; }
+  select.vip-select { max-width: 100%; }
+  .vs-grid { grid-template-columns: 1fr 26px 1fr; gap: 6px; }
+  .corner-box { padding: 8px 6px; }
+  .vs-badge { font-size: 1.15rem; }
+  .vip-modal { max-width: calc(100vw - 20px); border-radius: 8px; }
+  .vip-modal-head, .vip-modal-body { padding: 14px; }
+  .stat-row-grid { grid-template-columns: 1fr; }
+  .toast-bar { left: 12px; right: 12px; bottom: 12px; text-align: center; }
 }
 </style>
 </head>
 <body>
 <div class="app-shell">
-  <!-- TOP HUD BAR -->
+  <!-- TOP HUD BAR (RUMBLE PIT TV STYLE) -->
   <header class="top-hud">
     <div class="hud-brand">
-      <div class="brand-wordmark">
-        <span class="brand-top">ROOSTER</span>
-        <span class="brand-sub">RUMBLE / FARM</span>
-      </div>
+      <span class="brand-shield" aria-hidden="true">RR</span>
+      <span class="brand-title"><span class="white">RUMBLE</span> <span class="gold">FARM</span></span>
       <span class="brand-tier">VIP</span>
     </div>
 
@@ -867,14 +929,14 @@ select.vip-select:focus, input.vip-input:focus { border-color: var(--lime); }
             <div class="eyebrow" style="color:#ff7e80;" data-i18n="breedSireLabel">RED CORNER · SIRE ♂</div>
             <div class="corner-avatar-ring" id="breed-sire-avatar"></div>
             <select class="vip-select" id="breed-sire" onchange="renderBreeding()"></select>
-            <div id="breed-sire-info" style="font-family:var(--font-mono);font-size:0.7rem;color:var(--text-sub);"></div>
+            <div class="corner-stat-strip" id="breed-sire-info"></div>
           </div>
           <div class="vs-badge">VS</div>
           <div class="corner-box blue">
             <div class="eyebrow" style="color:#8cbcff;" data-i18n="breedDamLabel">BLUE CORNER · DAM ♀</div>
             <div class="corner-avatar-ring" id="breed-dam-avatar"></div>
             <select class="vip-select" id="breed-dam" onchange="renderBreeding()"></select>
-            <div id="breed-dam-info" style="font-family:var(--font-mono);font-size:0.7rem;color:var(--text-sub);"></div>
+            <div class="corner-stat-strip" id="breed-dam-info"></div>
           </div>
         </div>
 
@@ -1279,6 +1341,7 @@ const Stage3D = {
   pointer: new THREE.Vector2(),
   glbs: { chicken: null, hay: null, sky: null },
   texCache: new Map(),
+  chickTexCache: new Map(),
   eggMatCache: new Map(),
   texLoader: new THREE.TextureLoader(),
   roosterActors: new Map(), // uid -> { group, mixer, actions, activeAction, roosterId }
@@ -1338,7 +1401,7 @@ const Stage3D = {
       this.lights.sun.castShadow = true;
       this.lights.sun.shadow.mapSize.set(1024, 1024);
       this.scene.add(this.lights.sun);
-      this.lights.rim = new THREE.DirectionalLight(0xb8e932, 0.55);
+      this.lights.rim = new THREE.DirectionalLight(0xf5b82e, 0.55);
       this.lights.rim.position.set(-6, 4, -5);
       this.scene.add(this.lights.rim);
 
@@ -1597,12 +1660,12 @@ const Stage3D = {
         this.lights.rim.intensity = 0.72;
       }
     } else {
-      this.scene.background.setHex(0x0b0e09);
-      this.scene.fog.color.setHex(0x0b0e09);
+      this.scene.background.setHex(0x0c0f16);
+      this.scene.fog.color.setHex(0x0c0f16);
       this.scene.fog.density = 0.032;
       if (this.lights.hemi) {
         this.lights.hemi.color.setHex(0xffeed6);
-        this.lights.hemi.groundColor.setHex(0x202419);
+        this.lights.hemi.groundColor.setHex(0x1b202b);
         this.lights.hemi.intensity = 1.15;
       }
       if (this.lights.sun) {
@@ -1610,7 +1673,7 @@ const Stage3D = {
         this.lights.sun.intensity = 2.2;
       }
       if (this.lights.rim) {
-        this.lights.rim.color.setHex(0xd4f479);
+        this.lights.rim.color.setHex(0xf5b82e);
         this.lights.rim.intensity = 0.55;
       }
     }
@@ -1895,27 +1958,136 @@ const Stage3D = {
     if (t3) t3.visible = (key === "PAID_T3");
   },
 
-  // 실제 병아리에 가까운 조류 해부학 3D 모델 (선택적 깨진 파베르제 알껍질 포함)
+  // 절차적 실사 병아리 솜털 PBR 텍스처(map + bumpMap) 생성 및 캐싱
+  getChickDownTextures(rooster) {
+    const baseHex = rooster?.colorBase || "#e8b44c";
+    const subHex = rooster?.colorSub || "#dfb043";
+    const key = `${baseHex}|${subHex}`;
+    if (this.chickTexCache.has(key)) return this.chickTexCache.get(key);
+
+    const W = 256, H = 256;
+    const warmCream = new THREE.Color("#f6e4b2");
+    const buffTone = new THREE.Color("#ebd089");
+    const genBase = new THREE.Color(baseHex);
+    const genSub = new THREE.Color(subHex);
+    const bodyBase = buffTone.clone().lerp(genBase, 0.16);
+    const backStripe = buffTone.clone().lerp(genSub, 0.28);
+
+    const colCanvas = document.createElement("canvas");
+    colCanvas.width = W; colCanvas.height = H;
+    const cctx = colCanvas.getContext("2d");
+
+    const grad = cctx.createLinearGradient(0, 0, 0, H);
+    grad.addColorStop(0.0, `#${backStripe.getHexString()}`);
+    grad.addColorStop(0.42, `#${bodyBase.getHexString()}`);
+    grad.addColorStop(1.0, `#${warmCream.getHexString()}`);
+    cctx.fillStyle = grad;
+    cctx.fillRect(0, 0, W, H);
+
+    const bumpCanvas = document.createElement("canvas");
+    bumpCanvas.width = W; bumpCanvas.height = H;
+    const bctx = bumpCanvas.getContext("2d");
+    bctx.fillStyle = "#808080";
+    bctx.fillRect(0, 0, W, H);
+
+    // 방향성 미세 솜털 섬유 결 (모근 음영 + 보송한 밝은 솜털 팁)
+    let seed = (baseHex.charCodeAt(1) || 65) * 131 + (subHex.charCodeAt(2) || 77) * 37;
+    const rand = () => { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; };
+
+    for (let i = 0; i < 3400; i++) {
+      const x = rand() * W;
+      const y = rand() * H;
+      const len = 4 + rand() * 8;
+      const ang = (Math.PI * 0.48) + (rand() - 0.5) * 0.65;
+      const dx = Math.cos(ang) * len;
+      const dy = Math.sin(ang) * len;
+      const light = rand() > 0.44;
+
+      cctx.strokeStyle = light ? "rgba(255, 250, 232, 0.24)" : "rgba(155, 118, 62, 0.13)";
+      cctx.lineWidth = 0.8 + rand() * 1.1;
+      cctx.beginPath();
+      cctx.moveTo(x, y);
+      cctx.lineTo(x + dx, y + dy);
+      cctx.stroke();
+
+      const gVal = light ? Math.round(165 + rand() * 85) : Math.round(55 + rand() * 55);
+      bctx.strokeStyle = `rgba(${gVal},${gVal},${gVal},0.48)`;
+      bctx.lineWidth = 1.0 + rand() * 1.1;
+      bctx.beginPath();
+      bctx.moveTo(x, y);
+      bctx.lineTo(x + dx, y + dy);
+      bctx.stroke();
+    }
+
+    const mapTex = new THREE.CanvasTexture(colCanvas);
+    mapTex.colorSpace = THREE.SRGBColorSpace;
+    mapTex.wrapS = mapTex.wrapT = THREE.RepeatWrapping;
+    const bumpTex = new THREE.CanvasTexture(bumpCanvas);
+    bumpTex.wrapS = bumpTex.wrapT = THREE.RepeatWrapping;
+
+    const bundle = { mapTex, bumpTex, bodyBase, backStripe, warmCream };
+    this.chickTexCache.set(key, bundle);
+    return bundle;
+  },
+
+  // 실사 병아리에 가까운 조류 해부학 + 솜털 셰이더 3D 모델 (선택적 깨진 파베르제 알껍질 포함)
   createRealisticChick(rooster, opts = {}) {
     const withShell = !!opts.withShell;
     const tierCode = opts.tierCode || rooster?.tierCode || "PAID_T1";
     const root = new THREE.Group();
 
-    const downYellow = new THREE.Color("#f5d76e");
-    const geneticCol = new THREE.Color(rooster?.colorBase || "#e8b44c");
-    const bodyCol = downYellow.clone().lerp(geneticCol, 0.18);
-    const backCol = downYellow.clone().lerp(geneticCol, 0.34);
-    const wingCol = downYellow.clone().lerp(new THREE.Color(rooster?.colorSub || "#dfb043"), 0.32);
-
-    const bodyMat = new THREE.MeshStandardMaterial({ color: bodyCol, roughness: 0.88, metalness: 0.0 });
-    const bellyMat = new THREE.MeshStandardMaterial({ color: 0xfff3c4, roughness: 0.90, metalness: 0.0 });
-    const backMat = new THREE.MeshStandardMaterial({ color: backCol, roughness: 0.88, metalness: 0.0 });
-    const wingMat = new THREE.MeshStandardMaterial({ color: wingCol, roughness: 0.86, metalness: 0.0 });
-    const combMat = new THREE.MeshStandardMaterial({ color: 0xe37d72, roughness: 0.62, metalness: 0.0 });
-    const beakMat = new THREE.MeshStandardMaterial({ color: 0xe49236, roughness: 0.48, metalness: 0.04 });
-    const legMat = new THREE.MeshStandardMaterial({ color: 0xdf984e, roughness: 0.54, metalness: 0.0 });
-    const lidMat = new THREE.MeshStandardMaterial({ color: 0x5c4028, roughness: 0.7 });
-    const eyeMat = new THREE.MeshStandardMaterial({ color: 0x160f0b, roughness: 0.10, metalness: 0.1 });
+    const tex = this.getChickDownTextures(rooster);
+    const fluffMat = new THREE.MeshPhysicalMaterial({
+      color: 0xffffff,
+      map: tex.mapTex,
+      bumpMap: tex.bumpTex,
+      bumpScale: 0.018,
+      roughness: 0.94,
+      metalness: 0.0,
+      sheen: 0.88,
+      sheenRoughness: 0.72,
+      sheenColor: new THREE.Color("#fff7dc")
+    });
+    const bellyMat = new THREE.MeshPhysicalMaterial({
+      color: tex.warmCream,
+      map: tex.mapTex,
+      bumpMap: tex.bumpTex,
+      bumpScale: 0.014,
+      roughness: 0.95,
+      metalness: 0.0,
+      sheen: 0.92,
+      sheenRoughness: 0.75,
+      sheenColor: new THREE.Color("#ffffff")
+    });
+    const backMat = new THREE.MeshPhysicalMaterial({
+      color: tex.backStripe,
+      map: tex.mapTex,
+      bumpMap: tex.bumpTex,
+      bumpScale: 0.020,
+      roughness: 0.93,
+      metalness: 0.0,
+      sheen: 0.78,
+      sheenRoughness: 0.70,
+      sheenColor: new THREE.Color("#ffeec2")
+    });
+    const wingMat = new THREE.MeshPhysicalMaterial({
+      color: tex.bodyBase.clone().lerp(tex.backStripe, 0.45),
+      map: tex.mapTex,
+      bumpMap: tex.bumpTex,
+      bumpScale: 0.018,
+      roughness: 0.90,
+      metalness: 0.0,
+      sheen: 0.80,
+      sheenRoughness: 0.68,
+      sheenColor: new THREE.Color("#fff4d2")
+    });
+    const combMat = new THREE.MeshStandardMaterial({ color: 0xd88c82, roughness: 0.70, metalness: 0.0 });
+    const beakMat = new THREE.MeshStandardMaterial({ color: 0xd99b5c, roughness: 0.46, metalness: 0.02 });
+    const eggToothMat = new THREE.MeshStandardMaterial({ color: 0xf7f1e1, roughness: 0.35 });
+    const legMat = new THREE.MeshStandardMaterial({ color: 0xd99455, roughness: 0.56, metalness: 0.0 });
+    const clawMat = new THREE.MeshStandardMaterial({ color: 0x9b7454, roughness: 0.45 });
+    const eyeRimMat = new THREE.MeshPhysicalMaterial({ color: 0xe7d29b, roughness: 0.92, sheen: 0.5 });
+    const eyeMat = new THREE.MeshPhysicalMaterial({ color: 0x100b08, roughness: 0.04, metalness: 0.05, clearcoat: 1.0, clearcoatRoughness: 0.04 });
     const gleamMat = new THREE.MeshBasicMaterial({ color: 0xffffff });
 
     // 선택: 깨진 파베르제 알껍질 (부화장 리빌 전용)
@@ -1939,7 +2111,6 @@ const Stage3D = {
       shellInner.rotation.copy(shellHalf.rotation);
       root.add(shellInner);
 
-      // 가장자리 깨진 조각 지그재그
       for (let sIdx = 0; sIdx < 6; sIdx++) {
         const a = (sIdx / 6) * Math.PI * 2 + 0.3;
         const shard = new THREE.Mesh(
@@ -1952,35 +2123,48 @@ const Stage3D = {
       }
     }
 
-    // 조류형 지행성 다리 좌/우 (깃털 허벅지 + 가는 정강이 + 앞3·뒤1 발가락)
+    // 실사 지행성 다리 (깃털 허벅지 ➔ 뒤로 꺾인 발목 관절 ➔ 가느다란 정강이 ➔ 앞3·뒤1 발가락+발톱)
     const buildLeg = side => {
       const legPivot = new THREE.Group();
-      legPivot.position.set(side * 0.068, 0.16, -0.015);
+      legPivot.position.set(side * 0.064, 0.155, -0.012);
 
-      const thigh = new THREE.Mesh(new THREE.ConeGeometry(0.050, 0.095, 10), bodyMat);
-      thigh.rotation.x = Math.PI - 0.18;
-      thigh.position.set(0, -0.032, 0.005);
+      // 솜털로 감싸인 허벅지
+      const thigh = new THREE.Mesh(new THREE.SphereGeometry(0.052, 12, 10), fluffMat);
+      thigh.scale.set(0.86, 1.15, 0.95);
+      thigh.position.set(0, -0.018, 0.002);
       legPivot.add(thigh);
 
-      const shin = new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.010, 0.125, 8), legMat);
-      shin.position.set(0, -0.092, 0.012);
-      shin.rotation.x = 0.18;
-      shin.castShadow = true;
-      legPivot.add(shin);
+      // 무릎~발목 경사 + 가느다란 정강이
+      const upperShin = new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.0095, 0.058, 8), legMat);
+      upperShin.position.set(0, -0.056, -0.008);
+      upperShin.rotation.x = -0.32;
+      legPivot.add(upperShin);
+
+      const lowerShin = new THREE.Mesh(new THREE.CylinderGeometry(0.0095, 0.008, 0.078, 8), legMat);
+      lowerShin.position.set(0, -0.114, 0.004);
+      lowerShin.rotation.x = 0.22;
+      lowerShin.castShadow = true;
+      legPivot.add(lowerShin);
 
       const ankleY = -0.151;
-      const ankleZ = 0.024;
-      [-0.44, 0, 0.44].forEach(ang => {
-        const toeLen = ang === 0 ? 0.072 : 0.058;
-        const toe = new THREE.Mesh(new THREE.CylinderGeometry(0.0065, 0.0045, toeLen, 6), legMat);
+      const ankleZ = 0.018;
+      [-0.46, 0, 0.46].forEach(ang => {
+        const toeLen = ang === 0 ? 0.076 : 0.056;
+        const toe = new THREE.Mesh(new THREE.CylinderGeometry(0.0052, 0.0036, toeLen, 6), legMat);
         toe.rotation.x = Math.PI * 0.5;
         toe.rotation.z = -ang;
         toe.position.set(Math.sin(ang) * toeLen * 0.48, ankleY, ankleZ + Math.cos(ang) * toeLen * 0.48);
         legPivot.add(toe);
+
+        const claw = new THREE.Mesh(new THREE.ConeGeometry(0.0034, 0.014, 5), clawMat);
+        claw.rotation.x = Math.PI * 0.58;
+        claw.rotation.z = -ang;
+        claw.position.set(Math.sin(ang) * (toeLen + 0.004), ankleY - 0.001, ankleZ + Math.cos(ang) * (toeLen + 0.004));
+        legPivot.add(claw);
       });
-      const backToe = new THREE.Mesh(new THREE.CylinderGeometry(0.006, 0.004, 0.036, 6), legMat);
+      const backToe = new THREE.Mesh(new THREE.CylinderGeometry(0.0048, 0.0032, 0.030, 6), legMat);
       backToe.rotation.x = Math.PI * 0.5;
-      backToe.position.set(0, ankleY, ankleZ - 0.018);
+      backToe.position.set(0, ankleY, ankleZ - 0.015);
       legPivot.add(backToe);
 
       return legPivot;
@@ -1991,117 +2175,148 @@ const Stage3D = {
 
     // 움직이는 몸통 그룹
     const bodyGroup = new THREE.Group();
-    bodyGroup.position.set(0, 0.16, 0);
+    bodyGroup.position.set(0, 0.155, 0);
 
-    // 눈물방울형 수평 경사 조류 몸통
-    const torso = new THREE.Mesh(new THREE.SphereGeometry(0.21, 24, 18), bodyMat);
-    torso.scale.set(0.86, 0.84, 1.24);
-    torso.rotation.x = -0.22;
-    torso.position.set(0, 0.135, -0.02);
+    // 실사 1주령 병아리 체형: 둥글고 도톰한 앞가슴 + 완만하게 낮아지는 허리·엉덩이 곡선
+    const torso = new THREE.Mesh(new THREE.SphereGeometry(0.192, 24, 18), fluffMat);
+    torso.scale.set(0.88, 0.82, 1.18);
+    torso.rotation.x = -0.18;
+    torso.position.set(0, 0.125, -0.018);
     torso.castShadow = true;
     torso.receiveShadow = true;
     bodyGroup.add(torso);
 
-    // 크림색 가슴·배 솜털
-    const chest = new THREE.Mesh(new THREE.SphereGeometry(0.16, 18, 14), bellyMat);
-    chest.scale.set(0.88, 0.88, 0.95);
-    chest.position.set(0, 0.115, 0.092);
+    // 부드러운 크림색 가슴-복부 볼륨
+    const chest = new THREE.Mesh(new THREE.SphereGeometry(0.155, 18, 14), bellyMat);
+    chest.scale.set(0.88, 0.90, 0.96);
+    chest.position.set(0, 0.118, 0.082);
     bodyGroup.add(chest);
 
-    // 등 유전 컬러 은은한 솜털 패치
-    const backPatch = new THREE.Mesh(new THREE.SphereGeometry(0.165, 16, 12), backMat);
-    backPatch.scale.set(0.78, 0.46, 0.96);
-    backPatch.rotation.x = -0.26;
-    backPatch.position.set(0, 0.21, -0.035);
+    const rump = new THREE.Mesh(new THREE.SphereGeometry(0.145, 16, 12), fluffMat);
+    rump.scale.set(0.86, 0.78, 1.05);
+    rump.position.set(0, 0.112, -0.115);
+    bodyGroup.add(rump);
+
+    // 등 쪽 자연스러운 유전 패턴 솜털 음영
+    const backPatch = new THREE.Mesh(new THREE.SphereGeometry(0.158, 16, 12), backMat);
+    backPatch.scale.set(0.74, 0.44, 0.96);
+    backPatch.rotation.x = -0.22;
+    backPatch.position.set(0, 0.195, -0.032);
     bodyGroup.add(backPatch);
 
-    // 뒤로 모인 3가닥 꽁지 솜털
+    // 짧고 둥글게 모인 보송한 아기 꽁지 솜털 덩어리
     const tailGroup = new THREE.Group();
-    tailGroup.position.set(0, 0.145, -0.24);
-    [[-0.028, 0.01, -0.22, 0.95], [0, 0.028, 0, 1.15], [0.028, 0.01, 0.22, 0.95]].forEach(([tx, ty, rz, sc]) => {
-      const tuft = new THREE.Mesh(new THREE.ConeGeometry(0.052, 0.14 * sc, 8), wingMat);
-      tuft.rotation.x = -1.24;
-      tuft.rotation.z = rz;
-      tuft.position.set(tx, ty, -0.02);
+    tailGroup.position.set(0, 0.128, -0.225);
+    const tailBase = new THREE.Mesh(new THREE.SphereGeometry(0.068, 12, 10), wingMat);
+    tailBase.scale.set(0.92, 0.78, 1.28);
+    tailBase.rotation.x = 0.28;
+    tailGroup.add(tailBase);
+    [[-0.02, 0.015], [0.02, 0.015], [0, 0.025]].forEach(([tx, ty]) => {
+      const tuft = new THREE.Mesh(new THREE.SphereGeometry(0.038, 10, 8), fluffMat);
+      tuft.scale.set(0.8, 0.75, 1.35);
+      tuft.position.set(tx, ty, -0.045);
       tailGroup.add(tuft);
     });
     bodyGroup.add(tailGroup);
 
-    // 몸통에 자연스럽게 밀착된 아기 날개 좌/우 피벗
+    // 몸통 옆면에 자연스럽게 밀착된 2단 아기 날개 (덮깃 + 미세 끝단)
     const makeWing = side => {
       const pivot = new THREE.Group();
-      pivot.position.set(side * 0.145, 0.155, 0.025);
-      const wingMesh = new THREE.Mesh(new THREE.SphereGeometry(0.105, 16, 12), wingMat);
-      wingMesh.scale.set(0.32, 0.62, 1.38);
-      wingMesh.rotation.set(-0.18, side * -0.14, side * -0.16);
-      wingMesh.position.set(side * 0.022, -0.028, -0.095);
-      wingMesh.castShadow = true;
-      pivot.add(wingMesh);
+      pivot.position.set(side * 0.138, 0.145, 0.025);
+      const covert = new THREE.Mesh(new THREE.SphereGeometry(0.095, 16, 12), wingMat);
+      covert.scale.set(0.32, 0.56, 1.24);
+      covert.rotation.set(-0.14, side * -0.16, side * -0.20);
+      covert.position.set(side * 0.018, -0.022, -0.082);
+      covert.castShadow = true;
+      pivot.add(covert);
+
+      const primary = new THREE.Mesh(new THREE.SphereGeometry(0.062, 12, 10), fluffMat);
+      primary.scale.set(0.26, 0.42, 1.25);
+      primary.rotation.set(-0.18, side * -0.18, side * -0.18);
+      primary.position.set(side * 0.016, -0.042, -0.142);
+      pivot.add(primary);
       return pivot;
     };
     const leftWing = makeWing(-1);
     const rightWing = makeWing(1);
     bodyGroup.add(leftWing, rightWing);
 
-    // 몸통과 머리를 잇는 짧은 솜털 목
-    const neck = new THREE.Mesh(new THREE.CylinderGeometry(0.086, 0.118, 0.12, 14), bodyMat);
-    neck.rotation.x = 0.34;
-    neck.position.set(0, 0.242, 0.096);
+    // 몸통과 머리를 자연스럽게 잇는 솜털 목
+    const neck = new THREE.Mesh(new THREE.SphereGeometry(0.118, 16, 14), fluffMat);
+    neck.scale.set(0.86, 0.94, 0.90);
+    neck.position.set(0, 0.215, 0.092);
     bodyGroup.add(neck);
 
-    // 조류형 타원 머리 그룹
+    // 실제 병아리 비율의 타원형 머리 (몸통 폭의 ~0.62배)
     const headGroup = new THREE.Group();
-    headGroup.position.set(0, 0.295, 0.135);
+    headGroup.position.set(0, 0.272, 0.118);
 
-    const head = new THREE.Mesh(new THREE.SphereGeometry(0.142, 22, 18), bodyMat);
-    head.scale.set(0.92, 0.94, 1.12);
+    const head = new THREE.Mesh(new THREE.SphereGeometry(0.118, 22, 18), fluffMat);
+    head.scale.set(0.92, 0.93, 1.12);
     head.castShadow = true;
     headGroup.add(head);
 
-    // 보송한 양볼 솜털
+    // 보송한 양볼 및 부리 기저부 연결 곡선(lores)
     [-1, 1].forEach(side => {
-      const cheek = new THREE.Mesh(new THREE.SphereGeometry(0.072, 12, 10), bellyMat);
+      const cheek = new THREE.Mesh(new THREE.SphereGeometry(0.062, 12, 10), bellyMat);
       cheek.scale.set(0.85, 0.78, 0.92);
-      cheek.position.set(side * 0.062, -0.028, 0.036);
+      cheek.position.set(side * 0.052, -0.024, 0.032);
       headGroup.add(cheek);
     });
+    const snout = new THREE.Mesh(new THREE.SphereGeometry(0.055, 14, 12), fluffMat);
+    snout.scale.set(0.85, 0.72, 1.10);
+    snout.position.set(0, -0.008, 0.088);
+    headGroup.add(snout);
 
-    // 낮고 작은 아기 볏 능선 (연분홍)
-    [[0, 0.132, 0.055, 0.017], [0, 0.138, 0.025, 0.021], [0, 0.130, -0.005, 0.016]].forEach(([cx, cy, cz, cr]) => {
+    // 신생 병아리용 아주 작고 여린 연분홍 아기 볏 능선
+    [[0, 0.110, 0.042, 0.010], [0, 0.114, 0.018, 0.012], [0, 0.109, -0.004, 0.009]].forEach(([cx, cy, cz, cr]) => {
       const bump = new THREE.Mesh(new THREE.SphereGeometry(cr, 10, 8), combMat);
-      bump.scale.set(0.55, 0.75, 1.25);
+      bump.scale.set(0.48, 0.65, 1.20);
       bump.position.set(cx, cy, cz);
       headGroup.add(bump);
     });
 
-    // 측면 조류 눈 (눈꺼풀 림 + 짙은 흑갈색 홍채 + 흰 캐치라이트)
+    // 측면 조류 눈 (연한 솜털 눈테 + 작고 윤기 있는 흑갈색 구슬 눈 + 캐치라이트)
     [-1, 1].forEach(side => {
       const eyeGroup = new THREE.Group();
-      eyeGroup.position.set(side * 0.106, 0.024, 0.072);
-      eyeGroup.rotation.y = side * 0.62;
+      eyeGroup.position.set(side * 0.089, 0.016, 0.064);
+      eyeGroup.rotation.y = side * 0.68;
 
-      const lid = new THREE.Mesh(new THREE.TorusGeometry(0.0235, 0.0042, 8, 16), lidMat);
-      const eye = new THREE.Mesh(new THREE.SphereGeometry(0.023, 12, 10), eyeMat);
-      eye.scale.set(1.0, 0.94, 0.78);
-      const gleam = new THREE.Mesh(new THREE.SphereGeometry(0.0065, 6, 6), gleamMat);
-      gleam.position.set(side * -0.005, 0.008, 0.016);
-      eyeGroup.add(lid, eye, gleam);
+      const softRim = new THREE.Mesh(new THREE.SphereGeometry(0.0235, 12, 10), eyeRimMat);
+      softRim.scale.set(1.04, 0.96, 0.64);
+      const eye = new THREE.Mesh(new THREE.SphereGeometry(0.0185, 14, 12), eyeMat);
+      eye.scale.set(1.0, 0.96, 0.86);
+      eye.position.z = 0.005;
+      const gleam = new THREE.Mesh(new THREE.SphereGeometry(0.0046, 6, 6), gleamMat);
+      gleam.position.set(side * -0.004, 0.006, 0.019);
+      eyeGroup.add(softRim, eye, gleam);
       headGroup.add(eyeGroup);
     });
 
-    // 뾰족한 2단 병아리 부리 (상/하 분리 -> 삐약 모션 가능)
-    const beakTop = new THREE.Mesh(new THREE.ConeGeometry(0.028, 0.088, 10), beakMat);
-    beakTop.scale.set(0.92, 1.0, 0.68);
-    beakTop.rotation.x = Math.PI * 0.54;
-    beakTop.position.set(0, 0.002, 0.172);
-    headGroup.add(beakTop);
+    // 실사 곡선형 2단 병아리 부리 (기저부 + 아래로 살짝 휜 윗부리 + 미세 난치 + 삐약 아랫부리)
+    const beakUpperBase = new THREE.Mesh(new THREE.ConeGeometry(0.022, 0.046, 10), beakMat);
+    beakUpperBase.scale.set(0.92, 1.0, 0.68);
+    beakUpperBase.rotation.x = Math.PI * 0.50;
+    beakUpperBase.position.set(0, -0.003, 0.132);
+    headGroup.add(beakUpperBase);
+
+    const beakUpperTip = new THREE.Mesh(new THREE.ConeGeometry(0.0125, 0.036, 10), beakMat);
+    beakUpperTip.scale.set(0.86, 1.0, 0.62);
+    beakUpperTip.rotation.x = Math.PI * 0.61;
+    beakUpperTip.position.set(0, -0.008, 0.162);
+    headGroup.add(beakUpperTip);
+
+    const eggTooth = new THREE.Mesh(new THREE.ConeGeometry(0.0035, 0.008, 6), eggToothMat);
+    eggTooth.rotation.x = Math.PI * 0.45;
+    eggTooth.position.set(0, -0.004, 0.171);
+    headGroup.add(eggTooth);
 
     const beakBot = new THREE.Group();
-    beakBot.position.set(0, -0.012, 0.132);
-    const beakBotMesh = new THREE.Mesh(new THREE.ConeGeometry(0.021, 0.068, 10), beakMat);
-    beakBotMesh.scale.set(0.86, 1.0, 0.58);
-    beakBotMesh.rotation.x = Math.PI * 0.5;
-    beakBotMesh.position.set(0, 0, 0.032);
+    beakBot.position.set(0, -0.014, 0.114);
+    const beakBotMesh = new THREE.Mesh(new THREE.ConeGeometry(0.017, 0.052, 10), beakMat);
+    beakBotMesh.scale.set(0.84, 1.0, 0.52);
+    beakBotMesh.rotation.x = Math.PI * 0.50;
+    beakBotMesh.position.set(0, 0, 0.024);
     beakBot.add(beakBotMesh);
     headGroup.add(beakBot);
 
@@ -3949,7 +4164,7 @@ const Stage3D = {
       if (r.uid === state.selectedUid) {
         const halo = new THREE.Mesh(
           isChick ? new THREE.RingGeometry(0.28, 0.35, 24) : new THREE.RingGeometry(0.45, 0.54, 28),
-          new THREE.MeshBasicMaterial({ color: isChick ? 0xf2be42 : 0xb8e932, side: THREE.DoubleSide })
+          new THREE.MeshBasicMaterial({ color: isChick ? 0xf5b82e : 0xf5b82e, side: THREE.DoubleSide })
         );
         halo.rotation.x = -Math.PI / 2;
         halo.position.y = 0.02;
@@ -5166,8 +5381,8 @@ function drawRoosterRadar(r, mode) {
     idx === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
   });
   ctx.closePath();
-  ctx.fillStyle = mode === "pit" ? "rgba(239,83,80,0.26)" : mode === "derby" ? "rgba(212,244,121,0.24)" : "rgba(232,210,132,0.24)";
-  ctx.strokeStyle = mode === "pit" ? "#ef5350" : mode === "derby" ? "#d4f479" : "#e8d284";
+  ctx.fillStyle = mode === "pit" ? "rgba(229,57,53,0.28)" : mode === "derby" ? "rgba(56,189,248,0.24)" : "rgba(245,184,46,0.26)";
+  ctx.strokeStyle = mode === "pit" ? "#e53935" : mode === "derby" ? "#38bdf8" : "#f5b82e";
   ctx.lineWidth = 2; ctx.fill(); ctx.stroke();
   ctx.fillStyle = "#d8ddd0"; ctx.font = "600 9.5px 'JetBrains Mono', monospace"; ctx.textAlign = "center";
   pairs.forEach(([k, v], idx) => {
@@ -5437,8 +5652,8 @@ function renderHome() {
         <div class="rooster-card-top">
           <div class="rooster-avatar">${getRoosterAvatarSvg(r, 38)}</div>
           <div style="flex:1;min-width:0;">
-            <div style="display:flex;align-items:center;gap:6px;">
-              <strong style="font-size:0.9rem;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${rName(r)}</strong>
+            <div style="display:flex;align-items:center;gap:2px 6px;flex-wrap:wrap;">
+              <strong style="font-size:0.9rem;color:#fff;">${rName(r)}</strong>
               <span style="font-family:var(--font-mono);font-size:0.68rem;color:var(--text-sub);">${r.gender === 'ROOSTER' ? '♂' : '♀'} · ${styleLabel(r)}</span>
             </div>
             <div style="display:flex;gap:5px;margin-top:4px;align-items:center;flex-wrap:wrap;">
@@ -5611,7 +5826,7 @@ function renderTrain() {
   document.getElementById("training-grid").innerHTML = lockBanner + filtered.map(tr => {
     const isRunning = activeTrId === tr.id;
     return `
-    <div class="action-row" style="padding:11px 14px;${isRunning ? 'border-color:var(--lime);background:rgba(212,244,121,0.07);' : ''}${isChick ? 'opacity:0.46;' : ''}">
+    <div class="action-row" style="padding:11px 14px;${isRunning ? 'border-color:var(--gold);background:rgba(245,184,46,0.08);' : ''}${isChick ? 'opacity:0.46;' : ''}">
       <div style="min-width:0;">
         <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
           <strong style="color:#fff;font-size:0.86rem;">${trName(tr)}</strong>
@@ -5651,11 +5866,11 @@ function renderBreeding() {
   if (dAv) dAv.innerHTML = dam ? roosterSvgMarkup(dam, 48) : `<span style="color:var(--text-muted);font-size:0.7rem;">-</span>`;
 
   document.getElementById("breed-sire-info").innerHTML = sire
-    ? `POT <strong style="color:#fff;">${sire.POT}</strong> · ${L(`${sire.breedCount}/5${sire.breedCdSec > 0 ? ' · CD' : ''}`, `교배 ${sire.breedCount}/5${sire.breedCdSec > 0 ? ' · 쿨다운' : ''}`)}`
-    : L("No eligible adult Sire", "성체 수컷 없음");
+    ? `<span>POT ${sire.POT}</span><span>${L(`${sire.breedCount}/5${sire.breedCdSec > 0 ? ' · CD' : ''}`, `교배 ${sire.breedCount}/5${sire.breedCdSec > 0 ? ' · 쿨다운' : ''}`)}</span>`
+    : `<span>${L("No Adult", "없음")}</span><span>-</span>`;
   document.getElementById("breed-dam-info").innerHTML = dam
-    ? `POT <strong style="color:#fff;">${dam.POT}</strong> · ${L(`${dam.breedCount}/5${dam.breedCdSec > 0 ? ' · CD' : ''}`, `교배 ${dam.breedCount}/5${dam.breedCdSec > 0 ? ' · 쿨다운' : ''}`)}`
-    : L("No eligible adult Dam", "성체 암컷 없음");
+    ? `<span>POT ${dam.POT}</span><span>${L(`${dam.breedCount}/5${dam.breedCdSec > 0 ? ' · CD' : ''}`, `교배 ${dam.breedCount}/5${dam.breedCdSec > 0 ? ' · 쿨다운' : ''}`)}</span>`
+    : `<span>${L("No Adult", "없음")}</span><span>-</span>`;
 
   const hasCd = (sire && sire.breedCdSec > 0) || (dam && dam.breedCdSec > 0);
   document.getElementById("btn-breed-cd-skip").style.display = hasCd ? "inline-flex" : "none";
