@@ -1,7 +1,7 @@
 {
   "project_title": "ROOSTER RUMBLE 아카이브 & 웹보드",
   "project_subtitle": "프로젝트 최종 확정 산출물 포털",
-  "last_sync": "2026-12-11 13:36:02",
+  "last_sync": "2026-12-11 14:13:32",
   "total_items": 87,
   "menu_sections": [
     {
@@ -1592,9 +1592,9 @@
         "v2.0.0"
       ],
       "exists": true,
-      "file_size": "225.6 KB",
-      "bytes": 231023,
-      "updated_at": "2026-12-11 13:35",
+      "file_size": "226.1 KB",
+      "bytes": 231563,
+      "updated_at": "2026-12-11 14:13",
       "ext": "html",
       "url": "farm/demo/Rumble_Farm_프로토타입.html",
       "is_hidden": false,

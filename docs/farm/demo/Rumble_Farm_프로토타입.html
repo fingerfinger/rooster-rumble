@@ -1310,14 +1310,16 @@ const Stage3D = {
   setCamera(preset) {
     this.camPreset = preset;
     if (!this.supported || !this.camera) return;
+    const prevDamp = this.controls.enableDamping;
+    this.controls.enableDamping = false;
     const tab = (typeof state !== "undefined" && state.activeTab) ? state.activeTab : "tab-home";
     if (tab === "tab-gacha") {
       if (preset === "close") {
-        this.camera.position.set(0, 1.65, 3.25);
-        this.controls.target.set(0, 0.95, 0);
+        this.camera.position.set(0, 1.55, 3.85);
+        this.controls.target.set(0, 1.12, 0);
       } else {
-        this.camera.position.set(0, 2.35, 5.35);
-        this.controls.target.set(0, 0.85, -0.35);
+        this.camera.position.set(0, 2.15, 6.45);
+        this.controls.target.set(0, 1.05, -0.45);
       }
     } else if (tab === "tab-hatch") {
       if (this.hatchReveal) {
@@ -1340,7 +1342,9 @@ const Stage3D = {
       this.camera.position.set(4.5, 3.2, 5.4);
       this.controls.target.set(0, 0.45, 0);
     }
+    this.camera.lookAt(this.controls.target);
     this.controls.update();
+    this.controls.enableDamping = prevDamp;
   },
 
   applyZoneAtmosphere(tab) {
@@ -1536,9 +1540,9 @@ const Stage3D = {
 
     // 5. 후방 3등급 알 쇼케이스 기둥 (Superior / Legendary / Rare)
     const showcaseSpecs = [
-      { x: -2.15, z: -1.75, h: 0.72, tier: "PAID_T1", phase: 0.0 },
-      { x:  0.00, z: -2.55, h: 0.98, tier: "PAID_T3", phase: 1.6 },
-      { x:  2.15, z: -1.75, h: 0.72, tier: "PAID_T2", phase: 3.1 },
+      { x: -2.35, z: -1.65, h: 0.72, tier: "PAID_T1", phase: 0.0 },
+      { x:  0.00, z: -2.55, h: 1.72, tier: "PAID_T3", phase: 1.6 },
+      { x:  2.35, z: -1.65, h: 0.72, tier: "PAID_T2", phase: 3.1 },
     ];
     showcaseSpecs.forEach(sp => {
       const spPal = this.getEggTierPalette(sp.tier);
@@ -1569,11 +1573,14 @@ const Stage3D = {
       this.gachaFx.pillars.push({ mesh: sEgg, baseY: sp.h + 0.38, phase: sp.phase });
     });
 
-    // 6. 성소 외곽 실내 갤러리 기둥 4개
-    const colAngles = [0.66, -0.66, 2.18, -2.18];
-    colAngles.forEach(ang => {
-      const px = Math.cos(ang) * 4.25;
-      const pz = Math.sin(ang) * 4.25;
+    // 6. 성소 외곽 실내 갤러리 기둥 4개 (카메라 정면 시야 확보용 좌우 대칭 후방/측면 배치)
+    const colCoords = [
+      { x: -3.5, z: -2.8 },
+      { x:  3.5, z: -2.8 },
+      { x: -4.1, z: -0.3 },
+      { x:  4.1, z: -0.3 },
+    ];
+    colCoords.forEach(({ x: px, z: pz }) => {
       const pillar = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.22, 3.2, 12), baseMat);
       pillar.position.set(px, 1.6, pz);
       vault.add(pillar);
@@ -3079,7 +3086,6 @@ const Stage3D = {
       return;
     }
     this.buildPropsForTab(state.activeTab);
-    if (!this.glbs.chicken) return;
 
     // Remove existing rooster actors
     for (const actor of this.roosterActors.values()) {
@@ -3088,12 +3094,13 @@ const Stage3D = {
     this.roosterActors.clear();
 
     const tab = state.activeTab;
-    // 알 가차 / 부화장에서는 닭이 등장하지 않는 알 특화 3D 공간만 표시
+    // 알 가차 / 부화장에서는 닭이 등장하지 않는 알 특화 3D 공간만 표시 (GLB 로딩과 무관하게 카메라 즉시 정렬)
     if (tab === "tab-gacha" || tab === "tab-hatch") {
       this.setCamera(this.camPreset);
       this.renderFallbackStage();
       return;
     }
+    if (!this.glbs.chicken) return;
 
     const visibleList = state.roosters.slice(0, 6);
 
@@ -3538,6 +3545,12 @@ window.switchTab = function(tabId) {
     "tab-care":  "♨️ 케어"
   };
   document.getElementById("stage-pill").textContent = pillMap[tabId] || "🏠 목장";
+  Stage3D.camPreset = "paddock";
+  const camBtn = document.getElementById("btn-cam-toggle");
+  if (camBtn) {
+    camBtn.textContent = "🔍 확대";
+    camBtn.classList.remove("active");
+  }
   Stage3D.syncScene();
   renderAll();
 };
