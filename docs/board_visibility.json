@@ -48,7 +48,12 @@
     "auto_유저_플레이_동선_및_플로우_구성안_md",
     "auto_통합_기획방향_md",
     "auto_통합_mvp_전체_게임_플로우차트_md",
-    "demo_farm_prototype"
+    "demo_farm_prototype",
+    "guide_derby_user_html",
+    "guide_pit_user_html",
+    "guide_farm_user_html",
+    "guide_farm_dev_html",
+    "auto_rumble_farm_프로토타입_개발_제작_가이드_md"
   ],
   "pinned_doc_ids": [
     "doc_total_mvp_html",
@@ -56,5 +61,5 @@
     "sb_pit_sfx_html",
     "demo_farm_prototype"
   ],
-  "exported_at": "2026-12-04T05:58:14.000Z"
+  "exported_at": "2026-12-14T07:20:00.000Z"
 }

@@ -24,3 +24,6 @@ __pycache__/
 
 # Audio mastering raw source cache (large WAV/FLAC downloads)
 tools/source_cache/
+
+# Internal confidential meeting notes (never push to GitHub / webboard)
+내부회의록_261211_대표_부장.md
