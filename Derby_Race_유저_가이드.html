@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Derby Race 유저 가이드 · ROOSTER RUMBLE</title>
+<title>Derby Race User Guide · ROOSTER RUMBLE</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=JetBrains+Mono:wght@600;700&display=swap" rel="stylesheet">
@@ -36,12 +36,28 @@
     background: var(--panel); border: 1px solid var(--border); border-radius: 14px;
     padding: 28px 30px; display: flex; flex-direction: column; gap: 10px;
   }
+  .hero-top {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+  }
   .hero-badge {
     display: inline-flex; align-items: center; gap: 8px; width: fit-content;
     font-family: var(--font-mono); font-size: 0.75rem; font-weight: 700; letter-spacing: 0.12em;
     color: var(--lime); background: rgba(184, 233, 50, 0.12);
     border: 1px solid rgba(184, 233, 50, 0.3); padding: 4px 10px; border-radius: 99px;
   }
+  .lang-switch {
+    display: inline-flex; align-items: center; gap: 3px;
+    background: rgba(0, 0, 0, 0.38); border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 8px; padding: 3px;
+  }
+  .lang-btn {
+    border: none; background: transparent; color: var(--sub); cursor: pointer;
+    font-family: var(--font-mono); font-size: 0.75rem; font-weight: 700;
+    padding: 5px 11px; border-radius: 6px; transition: all 0.15s;
+  }
+  .lang-btn:hover { color: #fff; }
+  .lang-btn.active { background: var(--lime); color: #0c0e09; }
+
   .hero h1 {
     font-family: var(--font-display); font-size: 2.35rem; font-weight: 800; letter-spacing: 0.02em; color: #fff;
   }
@@ -107,29 +123,35 @@
 <body>
 <div class="wrap">
   <header class="hero">
-    <span class="hero-badge">USER GUIDE · DERBY RACE</span>
-    <h1><span>DERBY RACE</span> 한눈에 보는 플레이 가이드</h1>
-    <p>6마리 투계가 펼치는 실시간 3D 트랙 경주! 베팅부터 중계 관전, 상금 정산까지 4단계만 따라하면 바로 즐길 수 있습니다.</p>
+    <div class="hero-top">
+      <span class="hero-badge">USER GUIDE · DERBY RACE</span>
+      <div class="lang-switch" role="group" aria-label="Language Switcher">
+        <button type="button" class="lang-btn active" data-lang-btn="en" onclick="setGuideLang('en')">English</button>
+        <button type="button" class="lang-btn" data-lang-btn="ko" onclick="setGuideLang('ko')">한국어</button>
+      </div>
+    </div>
+    <h1 data-i18n="heroTitle"><span>DERBY RACE</span> Quick Play Guide</h1>
+    <p data-i18n="heroDesc">Live 6-rooster 3D track racing! Follow 4 simple steps from picking a race and placing bets to watching the finish and collecting your payout.</p>
     <div class="quick-flow">
-      <div class="qf-item"><div class="qf-num">STEP 01</div><div class="qf-txt">경기 선택</div></div>
-      <div class="qf-item"><div class="qf-num">STEP 02</div><div class="qf-txt">승자/복승 베팅</div></div>
-      <div class="qf-item"><div class="qf-num">STEP 03</div><div class="qf-txt">3D 경주 관전</div></div>
-      <div class="qf-item"><div class="qf-num">STEP 04</div><div class="qf-txt">순위 및 정산</div></div>
+      <div class="qf-item"><div class="qf-num">STEP 01</div><div class="qf-txt" data-i18n="qf1">Pick a Race</div></div>
+      <div class="qf-item"><div class="qf-num">STEP 02</div><div class="qf-txt" data-i18n="qf2">Win / Quinella Bet</div></div>
+      <div class="qf-item"><div class="qf-num">STEP 03</div><div class="qf-txt" data-i18n="qf3">Watch 3D Race</div></div>
+      <div class="qf-item"><div class="qf-num">STEP 04</div><div class="qf-txt" data-i18n="qf4">Results &amp; Payout</div></div>
     </div>
   </header>
 
   <section class="step-card">
     <div class="step-head">
       <span class="step-pill">STEP 01</span>
-      <h2 class="step-title">로비에서 진행 중인 경기 고르기</h2>
+      <h2 class="step-title" data-i18n="s1Title">Choose an Open Race in the Lobby</h2>
     </div>
     <div class="step-body">
       <div class="shot-box">
-        <img src="assets/screenshots/derby_lobby_open_betting.png" alt="Derby Race 로비 Open for Betting 화면">
+        <img src="assets/screenshots/derby_lobby_open_betting.png" alt="Derby Race lobby Open for Betting screen">
       </div>
       <div class="points">
-        <div class="pt"><strong>남은 마감 시간 확인</strong><code>Closes in</code> 빨간 카운트다운이 끝나기 전에 원하는 경기를 눌러 입장하세요.</div>
-        <div class="pt"><strong>직전 결과 참고</strong>아래 <code>LATEST RACE RESULT</code>에서 직전 경기 우승 선수와 기록도 바로 볼 수 있습니다.</div>
+        <div class="pt" data-i18n="s1p1"><strong>Check Closing Countdown</strong>Tap any open race before the red <code>Closes in</code> countdown hits zero.</div>
+        <div class="pt" data-i18n="s1p2"><strong>Review Recent Winners</strong>Check <code>LATEST RACE RESULT</code> below to see recent winning roosters and finish times.</div>
       </div>
     </div>
   </section>
@@ -137,16 +159,16 @@
   <section class="step-card">
     <div class="step-head">
       <span class="step-pill">STEP 02</span>
-      <h2 class="step-title">출전 선수 확인 및 베팅하기 (단승 / 복승)</h2>
+      <h2 class="step-title" data-i18n="s2Title">Check Runners &amp; Place Your Bet (Win / Quinella)</h2>
     </div>
     <div class="step-body">
       <div class="shot-box">
-        <img src="assets/screenshots/guide_derby_betslip.png" alt="Derby Race 베팅 슬립 화면">
+        <img src="assets/screenshots/guide_derby_betslip.png" alt="Derby Race betting slip screen">
       </div>
       <div class="points">
-        <div class="pt"><strong>Win (단승식)</strong>1등으로 결승선을 통과할 선수 1마리를 맞히는 방식입니다.</div>
-        <div class="pt"><strong>Quinella (복승식)</strong>순서와 무관하게 1등·2등에 들어올 2마리를 함께 고릅니다.</div>
-        <div class="pt"><strong>금액 입력 & 확정</strong>컨디션(<code>Excellent</code> / <code>Good</code> / <code>Normal</code> / <code>Bad</code>)과 배당률(<code>×2.88</code> 등)을 보고 칩을 눌러 <code>Review bet</code>을 누르세요.</div>
+        <div class="pt" data-i18n="s2p1"><strong>Win</strong>Pick 1 rooster to finish strictly 1st across the finish line.</div>
+        <div class="pt" data-i18n="s2p2"><strong>Quinella</strong>Pick 2 roosters to finish 1st and 2nd in either order.</div>
+        <div class="pt" data-i18n="s2p3"><strong>Set Stake &amp; Confirm</strong>Compare condition (<code>Excellent</code> / <code>Good</code> / <code>Normal</code> / <code>Bad</code>) and odds (e.g. <code>×2.88</code>), choose a chip, and tap <code>Review bet</code>.</div>
       </div>
     </div>
   </section>
@@ -154,15 +176,15 @@
   <section class="step-card">
     <div class="step-head">
       <span class="step-pill">STEP 03</span>
-      <h2 class="step-title">실시간 3D 경주 생중계 관전</h2>
+      <h2 class="step-title" data-i18n="s3Title">Watch the Live 3D Race Broadcast</h2>
     </div>
     <div class="step-body">
       <div class="shot-box">
-        <img src="assets/screenshots/derby_live_broadcast.jpg" alt="Derby Race 실시간 3D 경주 중계 화면">
+        <img src="assets/screenshots/derby_live_broadcast.jpg" alt="Derby Race live 3D broadcast screen">
       </div>
       <div class="points">
-        <div class="pt"><strong>실시간 선두 추적</strong>트랙 하단 진행 바와 번호 마커로 1위~6위 선두 다툼을 실시간으로 볼 수 있습니다.</div>
-        <div class="pt"><strong>막판 스퍼트 역전</strong>직선 구간 후반에는 주행 스타일과 스태미나에 따라 역전이 자주 발생합니다.</div>
+        <div class="pt" data-i18n="s3p1"><strong>Live Position Tracker</strong>Follow ranks 1st–6th in real time via the numbered markers along the bottom track bar.</div>
+        <div class="pt" data-i18n="s3p2"><strong>Final-Stretch Comebacks</strong>Running style and stamina often trigger dramatic overtakes down the home stretch.</div>
       </div>
     </div>
   </section>
@@ -170,27 +192,97 @@
   <section class="step-card">
     <div class="step-head">
       <span class="step-pill">STEP 04</span>
-      <h2 class="step-title">최종 순위 확인 및 배당금 정산</h2>
+      <h2 class="step-title" data-i18n="s4Title">Check Official Standings &amp; Payouts</h2>
     </div>
     <div class="step-body">
       <div class="shot-box">
-        <img src="assets/screenshots/guide_derby_result.png" alt="Derby Race 최종 결과 및 정산 화면">
+        <img src="assets/screenshots/guide_derby_result.png" alt="Derby Race final standings and payout screen">
       </div>
       <div class="points">
-        <div class="pt"><strong>공식 순위 & 기록</strong>1위~6위 도착 기록(<code>21.578s</code> 등)과 내 베팅 적중 결과가 즉시 표시됩니다.</div>
-        <div class="pt"><strong>리플레이 다시 보기</strong>놓친 명장면은 상단 <code>Watch replay</code> 버튼으로 언제든 다시 감상할 수 있습니다.</div>
+        <div class="pt" data-i18n="s4p1"><strong>Official Order &amp; Times</strong>Finish times for 1st–6th (e.g. <code>21.578s</code>) and your settled payouts appear immediately.</div>
+        <div class="pt" data-i18n="s4p2"><strong>Instant Replay</strong>Missed the finish? Click <code>Watch replay</code> at the top right anytime.</div>
       </div>
     </div>
   </section>
 
   <section class="tips-box">
-    <div class="tips-title">초보 유저 3초 핵심 팁</div>
+    <div class="tips-title" data-i18n="tipsTitle">3-SECOND PRO TIPS</div>
     <ul class="tips-list">
-      <li><strong>컨디션 우선 체크:</strong> <code>Excellent</code> · <code>Good</code> 상태인 선수가 막판 스퍼트와 안정성에서 훨씬 유리합니다.</li>
-      <li><strong>마감 전 여유 있게 베팅:</strong> 출발 약 30초 전에는 베팅이 마감되니 <code>Closes in</code> 타이머를 미리 확인하세요.</li>
-      <li><strong>단승 + 복승 동시 공략:</strong> 같은 경기에서도 <code>Win</code>과 <code>Quinella</code>를 함께 걸어 리스크를 나눌 수 있습니다.</li>
+      <li data-i18n="tip1"><strong>Condition First:</strong> Roosters in <code>Excellent</code> or <code>Good</code> condition hold stronger pace and late-race spurts.</li>
+      <li data-i18n="tip2"><strong>Bet Before Lock:</strong> Betting closes ~30 seconds before race start—keep an eye on the <code>Closes in</code> timer.</li>
+      <li data-i18n="tip3"><strong>Combine Win &amp; Quinella:</strong> You can place both a <code>Win</code> and a <code>Quinella</code> bet on the same race to balance risk.</li>
     </ul>
   </section>
 </div>
+
+<script>
+const I18N = {
+  en: {
+    docTitle: "Derby Race User Guide · ROOSTER RUMBLE",
+    heroTitle: "<span>DERBY RACE</span> Quick Play Guide",
+    heroDesc: "Live 6-rooster 3D track racing! Follow 4 simple steps from picking a race and placing bets to watching the finish and collecting your payout.",
+    qf1: "Pick a Race", qf2: "Win / Quinella Bet", qf3: "Watch 3D Race", qf4: "Results & Payout",
+    s1Title: "Choose an Open Race in the Lobby",
+    s1p1: "<strong>Check Closing Countdown</strong>Tap any open race before the red <code>Closes in</code> countdown hits zero.",
+    s1p2: "<strong>Review Recent Winners</strong>Check <code>LATEST RACE RESULT</code> below to see recent winning roosters and finish times.",
+    s2Title: "Check Runners & Place Your Bet (Win / Quinella)",
+    s2p1: "<strong>Win</strong>Pick 1 rooster to finish strictly 1st across the finish line.",
+    s2p2: "<strong>Quinella</strong>Pick 2 roosters to finish 1st and 2nd in either order.",
+    s2p3: "<strong>Set Stake & Confirm</strong>Compare condition (<code>Excellent</code> / <code>Good</code> / <code>Normal</code> / <code>Bad</code>) and odds (e.g. <code>×2.88</code>), choose a chip, and tap <code>Review bet</code>.",
+    s3Title: "Watch the Live 3D Race Broadcast",
+    s3p1: "<strong>Live Position Tracker</strong>Follow ranks 1st–6th in real time via the numbered markers along the bottom track bar.",
+    s3p2: "<strong>Final-Stretch Comebacks</strong>Running style and stamina often trigger dramatic overtakes down the home stretch.",
+    s4Title: "Check Official Standings & Payouts",
+    s4p1: "<strong>Official Order & Times</strong>Finish times for 1st–6th (e.g. <code>21.578s</code>) and your settled payouts appear immediately.",
+    s4p2: "<strong>Instant Replay</strong>Missed the finish? Click <code>Watch replay</code> at the top right anytime.",
+    tipsTitle: "3-SECOND PRO TIPS",
+    tip1: "<strong>Condition First:</strong> Roosters in <code>Excellent</code> or <code>Good</code> condition hold stronger pace and late-race spurts.",
+    tip2: "<strong>Bet Before Lock:</strong> Betting closes ~30 seconds before race start—keep an eye on the <code>Closes in</code> timer.",
+    tip3: "<strong>Combine Win & Quinella:</strong> You can place both a <code>Win</code> and a <code>Quinella</code> bet on the same race to balance risk."
+  },
+  ko: {
+    docTitle: "Derby Race 유저 가이드 · ROOSTER RUMBLE",
+    heroTitle: "<span>DERBY RACE</span> 한눈에 보는 플레이 가이드",
+    heroDesc: "6마리 투계가 펼치는 실시간 3D 트랙 경주! 베팅부터 중계 관전, 상금 정산까지 4단계만 따라하면 바로 즐길 수 있습니다.",
+    qf1: "경기 선택", qf2: "승자/복승 베팅", qf3: "3D 경주 관전", qf4: "순위 및 정산",
+    s1Title: "로비에서 진행 중인 경기 고르기",
+    s1p1: "<strong>남은 마감 시간 확인</strong><code>Closes in</code> 빨간 카운트다운이 끝나기 전에 원하는 경기를 눌러 입장하세요.",
+    s1p2: "<strong>직전 결과 참고</strong>아래 <code>LATEST RACE RESULT</code>에서 직전 경기 우승 선수와 기록도 바로 볼 수 있습니다.",
+    s2Title: "출전 선수 확인 및 베팅하기 (단승 / 복승)",
+    s2p1: "<strong>Win (단승식)</strong>1등으로 결승선을 통과할 선수 1마리를 맞히는 방식입니다.",
+    s2p2: "<strong>Quinella (복승식)</strong>순서와 무관하게 1등·2등에 들어올 2마리를 함께 고릅니다.",
+    s2p3: "<strong>금액 입력 &amp; 확정</strong>컨디션(<code>Excellent</code> / <code>Good</code> / <code>Normal</code> / <code>Bad</code>)과 배당률(<code>×2.88</code> 등)을 보고 칩을 눌러 <code>Review bet</code>을 누르세요.",
+    s3Title: "실시간 3D 경주 생중계 관전",
+    s3p1: "<strong>실시간 선두 추적</strong>트랙 하단 진행 바와 번호 마커로 1위~6위 선두 다툼을 실시간으로 볼 수 있습니다.",
+    s3p2: "<strong>막판 스퍼트 역전</strong>직선 구간 후반에는 주행 스타일과 스태미나에 따라 역전이 자주 발생합니다.",
+    s4Title: "최종 순위 확인 및 배당금 정산",
+    s4p1: "<strong>공식 순위 &amp; 기록</strong>1위~6위 도착 기록(<code>21.578s</code> 등)과 내 베팅 적중 결과가 즉시 표시됩니다.",
+    s4p2: "<strong>리플레이 다시 보기</strong>놓친 명장면은 상단 <code>Watch replay</code> 버튼으로 언제든 다시 감상할 수 있습니다.",
+    tipsTitle: "초보 유저 3초 핵심 팁",
+    tip1: "<strong>컨디션 우선 체크:</strong> <code>Excellent</code> · <code>Good</code> 상태인 선수가 막판 스퍼트와 안정성에서 훨씬 유리합니다.",
+    tip2: "<strong>마감 전 여유 있게 베팅:</strong> 출발 약 30초 전에는 베팅이 마감되니 <code>Closes in</code> 타이머를 미리 확인하세요.",
+    tip3: "<strong>단승 + 복승 동시 공략:</strong> 같은 경기에서도 <code>Win</code>과 <code>Quinella</code>를 함께 걸어 리스크를 나눌 수 있습니다."
+  }
+};
+
+window.setGuideLang = function(lang) {
+  const code = lang === "ko" ? "ko" : "en";
+  const dict = I18N[code];
+  document.documentElement.lang = code;
+  document.title = dict.docTitle;
+  document.querySelectorAll("[data-i18n]").forEach(el => {
+    const k = el.getAttribute("data-i18n");
+    if (dict[k] !== undefined) el.innerHTML = dict[k];
+  });
+  document.querySelectorAll("[data-lang-btn]").forEach(btn => {
+    btn.classList.toggle("active", btn.getAttribute("data-lang-btn") === code);
+  });
+};
+
+(function initLang() {
+  const q = new URLSearchParams(window.location.search).get("lang");
+  setGuideLang(q === "ko" ? "ko" : "en");
+})();
+</script>
 </body>
 </html>

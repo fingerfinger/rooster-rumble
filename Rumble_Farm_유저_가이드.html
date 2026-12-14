@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Rumble Farm 유저 가이드 · ROOSTER RUMBLE</title>
+<title>Rumble Farm User Guide · ROOSTER RUMBLE</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=JetBrains+Mono:wght@600;700&display=swap" rel="stylesheet">
@@ -39,12 +39,28 @@
     background: var(--panel); border: 1px solid var(--border); border-radius: 10px;
     padding: 28px 30px; display: flex; flex-direction: column; gap: 10px;
   }
+  .hero-top {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+  }
   .hero-badge {
     display: inline-flex; align-items: center; gap: 8px; width: fit-content;
     font-family: var(--font-mono); font-size: 0.75rem; font-weight: 700; letter-spacing: 0.12em;
     color: var(--gold); background: rgba(245, 184, 46, 0.14);
     border: 1px solid rgba(245, 184, 46, 0.36); padding: 4px 10px; border-radius: 4px;
   }
+  .lang-switch {
+    display: inline-flex; align-items: center; gap: 3px;
+    background: rgba(0, 0, 0, 0.38); border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 6px; padding: 3px;
+  }
+  .lang-btn {
+    border: none; background: transparent; color: var(--sub); cursor: pointer;
+    font-family: var(--font-mono); font-size: 0.75rem; font-weight: 700;
+    padding: 5px 11px; border-radius: 4px; transition: all 0.15s;
+  }
+  .lang-btn:hover { color: #fff; }
+  .lang-btn.active { background: var(--gold); color: #0b0d12; }
+
   .hero h1 {
     font-family: var(--font-display); font-size: 2.35rem; font-weight: 800; letter-spacing: 0.03em; color: #fff;
   }
@@ -115,31 +131,37 @@
 <body>
 <div class="wrap">
   <header class="hero">
-    <span class="hero-badge">USER GUIDE · RUMBLE FARM VIP</span>
-    <h1><span>RUMBLE FARM</span> 한눈에 보는 플레이 가이드</h1>
-    <p>나만의 챔피언 닭을 알에서 부화시켜 병아리부터 성체까지 키우고, 훈련·교배·케어 후 Derby Race와 Rumble Pit 경기에 출전시켜 보상을 얻으세요!</p>
+    <div class="hero-top">
+      <span class="hero-badge">USER GUIDE · RUMBLE FARM VIP</span>
+      <div class="lang-switch" role="group" aria-label="Language Switcher">
+        <button type="button" class="lang-btn active" data-lang-btn="en" onclick="setGuideLang('en')">English</button>
+        <button type="button" class="lang-btn" data-lang-btn="ko" onclick="setGuideLang('ko')">한국어</button>
+      </div>
+    </div>
+    <h1 data-i18n="heroTitle"><span>RUMBLE FARM</span> Quick Play Guide</h1>
+    <p data-i18n="heroDesc">Hatch your own champion rooster from an egg, raise it from a chick to an adult, train and breed, and enter Derby Race &amp; Rumble Pit matches for rewards!</p>
     <div class="quick-flow">
-      <div class="qf-item"><div class="qf-num">STEP 01</div><div class="qf-txt">알 뽑기 (Gacha)</div></div>
-      <div class="qf-item"><div class="qf-num">STEP 02</div><div class="qf-txt">부화 (Hatchery)</div></div>
-      <div class="qf-item"><div class="qf-num">STEP 03</div><div class="qf-txt">병아리 ➔ 성체</div></div>
-      <div class="qf-item"><div class="qf-num">STEP 04</div><div class="qf-txt">훈련 (Train)</div></div>
-      <div class="qf-item"><div class="qf-num">STEP 05</div><div class="qf-txt">교배 (Breed)</div></div>
-      <div class="qf-item"><div class="qf-num">STEP 06</div><div class="qf-txt">케어 & 출전</div></div>
+      <div class="qf-item"><div class="qf-num">STEP 01</div><div class="qf-txt" data-i18n="qf1">Egg Gacha</div></div>
+      <div class="qf-item"><div class="qf-num">STEP 02</div><div class="qf-txt" data-i18n="qf2">Hatchery</div></div>
+      <div class="qf-item"><div class="qf-num">STEP 03</div><div class="qf-txt" data-i18n="qf3">Chick ➔ Adult</div></div>
+      <div class="qf-item"><div class="qf-num">STEP 04</div><div class="qf-txt" data-i18n="qf4">Train</div></div>
+      <div class="qf-item"><div class="qf-num">STEP 05</div><div class="qf-txt" data-i18n="qf5">Breed</div></div>
+      <div class="qf-item"><div class="qf-num">STEP 06</div><div class="qf-txt" data-i18n="qf6">Care &amp; Match</div></div>
     </div>
   </header>
 
   <section class="step-card">
     <div class="step-head">
       <span class="step-pill">STEP 01</span>
-      <h2 class="step-title">Gacha 탭에서 파베르제 알 뽑기</h2>
+      <h2 class="step-title" data-i18n="s1Title">Draw Faberge Eggs in Gacha</h2>
     </div>
     <div class="step-body">
       <div class="shot-box">
-        <img src="assets/screenshots/guide_farm_gacha.png" alt="Rumble Farm VIP 알 가차 화면">
+        <img src="assets/screenshots/guide_farm_gacha.png" alt="Rumble Farm VIP egg gacha screen">
       </div>
       <div class="points">
-        <div class="pt"><strong>1회(100P) / 10연 뽑기(1,000P)</strong>VIP Points로 상급~전설 등급 알을 뽑을 수 있으며, 10회마다 전설 알이 100% 확정 지급됩니다.</div>
-        <div class="pt"><strong>확정 구매 & 보유 알</strong><code>Direct Buy</code>에서 원하는 등급의 알을 바로 구매하거나 <code>My Eggs</code>에서 보유한 알을 바로 부화실로 보낼 수 있습니다.</div>
+        <div class="pt" data-i18n="s1p1"><strong>1x (100P) / 10x Pull (1,000P)</strong>Spend VIP Points to draw Superior–Legendary eggs; every 10th pull guarantees a Legendary egg.</div>
+        <div class="pt" data-i18n="s1p2"><strong>Direct Buy &amp; My Eggs</strong>Buy specific tiers directly in <code>Direct Buy</code> or send waiting eggs straight to the hatchery from <code>My Eggs</code>.</div>
       </div>
     </div>
   </section>
@@ -147,15 +169,15 @@
   <section class="step-card">
     <div class="step-head">
       <span class="step-pill">STEP 02</span>
-      <h2 class="step-title">Hatchery(부화장)에서 병아리 부화시키기</h2>
+      <h2 class="step-title" data-i18n="s2Title">Hatch Your Chick in Hatchery</h2>
     </div>
     <div class="step-body">
       <div class="shot-box">
-        <img src="assets/screenshots/guide_farm_hatch.png" alt="Rumble Farm 부화장 병아리 부화 화면">
+        <img src="assets/screenshots/guide_farm_hatch.png" alt="Rumble Farm hatchery chick reveal screen">
       </div>
       <div class="points">
-        <div class="pt"><strong>무료 탭 가속 vs 즉시 부화(50P)</strong>부화 베이에 알을 넣고 <code>Tap (Free)</code> 10초 미니게임으로 부화 시간을 줄이거나, <code>Instant · 50P</code>로 바로 부화할 수 있습니다.</div>
-        <div class="pt"><strong>신생 병아리 탄생</strong>부화가 완료되면 깨진 알껍질 속에서 나만의 병아리가 등장합니다. <code>Confirm</code>을 눌러 목장에 합류시키세요.</div>
+        <div class="pt" data-i18n="s2p1"><strong>Free Tap Speed-Up vs Instant (50P)</strong>Place an egg into a bay and shorten hatch time via the 10s <code>Tap (Free)</code> minigame or finish at once with <code>Instant · 50P</code>.</div>
+        <div class="pt" data-i18n="s2p2"><strong>Newborn Chick Arrives</strong>When hatching completes, your new chick emerges from its cracked shell—tap <code>Confirm</code> to move it to the Ranch.</div>
       </div>
     </div>
   </section>
@@ -163,15 +185,15 @@
   <section class="step-card">
     <div class="step-head">
       <span class="step-pill">STEP 03</span>
-      <h2 class="step-title">Ranch(목장)에서 병아리를 성체로 키우기</h2>
+      <h2 class="step-title" data-i18n="s3Title">Raise Chick to Adult in Ranch</h2>
     </div>
     <div class="step-body">
       <div class="shot-box">
-        <img src="assets/screenshots/guide_farm_chick_ranch.png" alt="Rumble Farm 목장 병아리 육성 화면">
+        <img src="assets/screenshots/guide_farm_chick_ranch.png" alt="Rumble Farm ranch chick nurturing screen">
       </div>
       <div class="points">
-        <div class="pt"><strong>성장 100% 달성 필수</strong>막 부화한 병아리는 성체(100%)가 되기 전까지 훈련·교배·케어·출전이 잠겨 있습니다.</div>
-        <div class="pt"><strong>무료 쓰다듬기·이유식 / 즉시 성장</strong>목장에서 <code>Pet +25%</code>, <code>Feed +35%</code>(무료) 또는 <code>Adult · 50P</code> 버튼으로 빠르게 성체로 성장시킬 수 있습니다.</div>
+        <div class="pt" data-i18n="s3p1"><strong>Reach 100% Growth First</strong>Newborn chicks stay locked from Training, Breeding, Care, and Matches until they mature to Adult (100%).</div>
+        <div class="pt" data-i18n="s3p2"><strong>Free Pet &amp; Feed / Instant Grow</strong>Use free <code>Pet +25%</code> and <code>Feed +35%</code> in the Ranch, or tap <code>Adult · 50P</code> to mature immediately.</div>
       </div>
     </div>
   </section>
@@ -179,15 +201,15 @@
   <section class="step-card">
     <div class="step-head">
       <span class="step-pill">STEP 04</span>
-      <h2 class="step-title">Train(훈련장)에서 능력치 강화하기</h2>
+      <h2 class="step-title" data-i18n="s4Title">Boost Stats in Training</h2>
     </div>
     <div class="step-body">
       <div class="shot-box">
-        <img src="assets/screenshots/guide_farm_train.png" alt="Rumble Farm 훈련장 화면">
+        <img src="assets/screenshots/guide_farm_train.png" alt="Rumble Farm training drills screen">
       </div>
       <div class="points">
-        <div class="pt"><strong>경주 / 격투 맞춤 훈련</strong><code>Derby</code>(속도·민첩), <code>Pit</code>(근력·정신·전투기술), <code>Common</code>(체력·행운) 중 원하는 훈련 종목을 고르세요.</div>
-        <div class="pt"><strong>무료 훈련 & 응원 보너스</strong>일반 훈련(<code>Free</code>) 시작 후 응원 바를 맞추면 보너스 스탯(<code>+2</code>)을 얻고, 급할 때는 포인트 급속 훈련(<code>50P~100P</code>)을 쓸 수 있습니다.</div>
+        <div class="pt" data-i18n="s4p1"><strong>Mode-Focused Drills</strong>Pick drills tailored to <code>Derby</code> (Speed/Agility), <code>Pit</code> (Strength/Mind/Skills), or <code>Common</code> (Stamina/Luck).</div>
+        <div class="pt" data-i18n="s4p2"><strong>Free Drills &amp; Cheer Bonus</strong>Start <code>Free</code> training and hit the cheer gauge for <code>+2</code> bonus stats, or use Boost Training (<code>50P~100P</code>) for instant results.</div>
       </div>
     </div>
   </section>
@@ -195,15 +217,15 @@
   <section class="step-card">
     <div class="step-head">
       <span class="step-pill">STEP 05</span>
-      <h2 class="step-title">Breed(교배실)에서 2세대 챔프 알 얻기</h2>
+      <h2 class="step-title" data-i18n="s5Title">Breed 2nd-Gen Champions</h2>
     </div>
     <div class="step-body">
       <div class="shot-box">
-        <img src="assets/screenshots/guide_farm_breed.png" alt="Rumble Farm 교배실 RED vs BLUE 화면">
+        <img src="assets/screenshots/guide_farm_breed.png" alt="Rumble Farm breeding RED vs BLUE screen">
       </div>
       <div class="points">
-        <div class="pt"><strong>성체 수컷 × 성체 암컷 조합</strong><code>RED CORNER(수컷)</code>과 <code>BLUE CORNER(암컷)</code>을 고르면 예상 잠재력(<code>Est. POT</code>)이 바로 계산됩니다.</div>
-        <div class="pt"><strong>2세대 알 생성 (300P)</strong>성체 닭은 평생 최대 5회까지 교배할 수 있으며, 부모 능력치를 물려받은 2세대 알이 즉시 인벤토리에 들어옵니다.</div>
+        <div class="pt" data-i18n="s5p1"><strong>Adult Sire × Adult Dam</strong>Select a male (<code>RED CORNER</code>) and female (<code>BLUE CORNER</code>) to preview estimated potential (<code>Est. POT</code>).</div>
+        <div class="pt" data-i18n="s5p2"><strong>Create 2nd-Gen Egg (300P)</strong>Each adult can breed up to 5 times in its lifetime, passing inherited stats and colors to the new egg.</div>
       </div>
     </div>
   </section>
@@ -211,15 +233,15 @@
   <section class="step-card">
     <div class="step-head">
       <span class="step-pill">STEP 06</span>
-      <h2 class="step-title">Care(케어)로 회복하고 Derby / Pit 출전하기</h2>
+      <h2 class="step-title" data-i18n="s6Title">Recover in Care &amp; Enter Derby / Pit</h2>
     </div>
     <div class="step-body">
       <div class="shot-box">
-        <img src="assets/screenshots/guide_farm_care.png" alt="Rumble Farm 케어 및 온천 스파 화면">
+        <img src="assets/screenshots/guide_farm_care.png" alt="Rumble Farm care and hot spring spa screen">
       </div>
       <div class="points">
-        <div class="pt"><strong>회복 케어 (무료 & 스파)</strong>경기 후 피로가 쌓였다면 <code>Coop Rest</code>(무료 휴식), <code>Nutrient Feed</code>(무료 일 3회), <code>Hot Spring Spa</code>(100P 완치)로 컨디션을 회복하세요.</div>
-        <div class="pt"><strong>경기 출전 & 포인트 환전</strong><code>Match Dispatch</code> 탭에서 Derby Race / Rumble Pit에 출전하면 <code>Cashable</code> 보상을 얻고, 상단 <code>EXCHANGE ↗</code>로 언제든 <code>Points</code>로 전환할 수 있습니다.</div>
+        <div class="pt" data-i18n="s6p1"><strong>Recovery Care (Free &amp; Spa)</strong>Recover fatigue after matches with <code>Coop Rest</code> (Free), <code>Nutrient Feed</code> (Free, 3/day), or <code>Hot Spring Spa</code> (100P full heal).</div>
+        <div class="pt" data-i18n="s6p2"><strong>Match Dispatch &amp; Exchange</strong>Win <code>Cashable</code> rewards in <code>Match Dispatch</code>, then convert <code>Cashable</code> 1:1 into <code>Points</code> anytime via <code>EXCHANGE ↗</code>.</div>
       </div>
     </div>
   </section>
@@ -227,30 +249,118 @@
   <section class="step-card">
     <div class="step-head">
       <span class="step-pill">MOBILE &amp; TIP</span>
-      <h2 class="step-title">모바일 환경 및 언어 전환 (English / 한국어)</h2>
+      <h2 class="step-title" data-i18n="mobTitle">Mobile Layout &amp; Language Toggle (English / 한국어)</h2>
     </div>
     <div class="step-body">
       <div class="shot-mobile-grid">
         <div class="shot-box">
-          <img src="assets/screenshots/guide_farm_mobile.png" alt="Rumble Farm 모바일 반응형 화면">
+          <img src="assets/screenshots/guide_farm_mobile.png" alt="Rumble Farm responsive mobile screen">
         </div>
         <div class="points">
-          <div class="pt"><strong>모바일 최적화 상단 바</strong>스마트폰에서도 6개 핵심 메뉴(<code>Ranch</code>, <code>Gacha</code>, <code>Hatchery</code>, <code>Train</code>, <code>Breed</code>, <code>Care</code>)와 지갑이 한눈에 정리되어 편하게 조작할 수 있습니다.</div>
-          <div class="pt"><strong>한국어 / English 즉시 전환</strong>우측 상단 톱니바퀴(⚙) 설정 창에서 표시 언어를 <code>English</code>와 <code>한국어</code> 중 원하는 대로 바로 바꿀 수 있습니다.</div>
-          <div class="pt"><strong>3D 직접 상호작용</strong>목장 화면 속 닭이나 병아리를 직접 클릭하거나 확대(<code>ZOOM</code>)해서 가까이 살펴볼 수 있습니다.</div>
+          <div class="pt" data-i18n="mobP1"><strong>Mobile-Ready Top Bar</strong>All 6 core tabs (<code>Ranch</code>, <code>Gacha</code>, <code>Hatchery</code>, <code>Train</code>, <code>Breed</code>, <code>Care</code>) and your wallet fit cleanly on smartphone screens.</div>
+          <div class="pt" data-i18n="mobP2"><strong>English / 한국어 Switch</strong>Open the top-right gear icon (⚙) in Settings anytime to switch the game UI between <code>English</code> and <code>한국어</code>.</div>
+          <div class="pt" data-i18n="mobP3"><strong>Interactive 3D Stage</strong>Tap roosters or chicks directly inside the 3D paddock, or toggle <code>ZOOM</code> for a closer look.</div>
         </div>
       </div>
     </div>
   </section>
 
   <section class="tips-box">
-    <div class="tips-title">초보 유저 3초 핵심 팁</div>
+    <div class="tips-title" data-i18n="tipsTitle">3-SECOND PRO TIPS</div>
     <ul class="tips-list">
-      <li><strong>부화 직후 목장 확인:</strong> 병아리는 성체(100%)가 되어야 훈련·교배·출전이 열리므로 부화 후 목장에서 먼저 키워 주세요.</li>
-      <li><strong>무료 혜택 먼저 챙기기:</strong> 일반 훈련, 알 깨기 미니게임, 닭장 휴식, 영양 사료(일 3회)는 포인트 없이 무료입니다!</li>
-      <li><strong>상금 환전 <code>EXCHANGE ↗</code>:</strong> 경기에서 딴 <code>Cashable</code> 상금은 상단 <code>EXCHANGE</code> 버튼으로 1:1 비율로 <code>Points</code>로 바꿀 수 있습니다.</li>
+      <li data-i18n="tip1"><strong>Raise Chicks First:</strong> New chicks must reach 100% growth in the Ranch before entering Training, Breeding, or Matches.</li>
+      <li data-i18n="tip2"><strong>Use Free Actions First:</strong> Normal training, egg-tap minigames, Coop Rest, and daily Nutrient Feed (3/day) cost 0 Points!</li>
+      <li data-i18n="tip3"><strong>Convert Rewards via <code>EXCHANGE ↗</code>:</strong> Turn <code>Cashable</code> match winnings into <code>Points</code> at a 1:1 rate whenever you need more Points.</li>
     </ul>
   </section>
 </div>
+
+<script>
+const I18N = {
+  en: {
+    docTitle: "Rumble Farm User Guide · ROOSTER RUMBLE",
+    heroTitle: "<span>RUMBLE FARM</span> Quick Play Guide",
+    heroDesc: "Hatch your own champion rooster from an egg, raise it from a chick to an adult, train and breed, and enter Derby Race & Rumble Pit matches for rewards!",
+    qf1: "Egg Gacha", qf2: "Hatchery", qf3: "Chick ➔ Adult", qf4: "Train", qf5: "Breed", qf6: "Care & Match",
+    s1Title: "Draw Faberge Eggs in Gacha",
+    s1p1: "<strong>1x (100P) / 10x Pull (1,000P)</strong>Spend VIP Points to draw Superior–Legendary eggs; every 10th pull guarantees a Legendary egg.",
+    s1p2: "<strong>Direct Buy & My Eggs</strong>Buy specific tiers directly in <code>Direct Buy</code> or send waiting eggs straight to the hatchery from <code>My Eggs</code>.",
+    s2Title: "Hatch Your Chick in Hatchery",
+    s2p1: "<strong>Free Tap Speed-Up vs Instant (50P)</strong>Place an egg into a bay and shorten hatch time via the 10s <code>Tap (Free)</code> minigame or finish at once with <code>Instant · 50P</code>.",
+    s2p2: "<strong>Newborn Chick Arrives</strong>When hatching completes, your new chick emerges from its cracked shell—tap <code>Confirm</code> to move it to the Ranch.",
+    s3Title: "Raise Chick to Adult in Ranch",
+    s3p1: "<strong>Reach 100% Growth First</strong>Newborn chicks stay locked from Training, Breeding, Care, and Matches until they mature to Adult (100%).",
+    s3p2: "<strong>Free Pet & Feed / Instant Grow</strong>Use free <code>Pet +25%</code> and <code>Feed +35%</code> in the Ranch, or tap <code>Adult · 50P</code> to mature immediately.",
+    s4Title: "Boost Stats in Training",
+    s4p1: "<strong>Mode-Focused Drills</strong>Pick drills tailored to <code>Derby</code> (Speed/Agility), <code>Pit</code> (Strength/Mind/Skills), or <code>Common</code> (Stamina/Luck).",
+    s4p2: "<strong>Free Drills & Cheer Bonus</strong>Start <code>Free</code> training and hit the cheer gauge for <code>+2</code> bonus stats, or use Boost Training (<code>50P~100P</code>) for instant results.",
+    s5Title: "Breed 2nd-Gen Champions",
+    s5p1: "<strong>Adult Sire × Adult Dam</strong>Select a male (<code>RED CORNER</code>) and female (<code>BLUE CORNER</code>) to preview estimated potential (<code>Est. POT</code>).",
+    s5p2: "<strong>Create 2nd-Gen Egg (300P)</strong>Each adult can breed up to 5 times in its lifetime, passing inherited stats and colors to the new egg.",
+    s6Title: "Recover in Care & Enter Derby / Pit",
+    s6p1: "<strong>Recovery Care (Free & Spa)</strong>Recover fatigue after matches with <code>Coop Rest</code> (Free), <code>Nutrient Feed</code> (Free, 3/day), or <code>Hot Spring Spa</code> (100P full heal).",
+    s6p2: "<strong>Match Dispatch & Exchange</strong>Win <code>Cashable</code> rewards in <code>Match Dispatch</code>, then convert <code>Cashable</code> 1:1 into <code>Points</code> anytime via <code>EXCHANGE ↗</code>.",
+    mobTitle: "Mobile Layout & Language Toggle (English / 한국어)",
+    mobP1: "<strong>Mobile-Ready Top Bar</strong>All 6 core tabs (<code>Ranch</code>, <code>Gacha</code>, <code>Hatchery</code>, <code>Train</code>, <code>Breed</code>, <code>Care</code>) and your wallet fit cleanly on smartphone screens.",
+    mobP2: "<strong>English / 한국어 Switch</strong>Open the top-right gear icon (⚙) in Settings anytime to switch the game UI between <code>English</code> and <code>한국어</code>.",
+    mobP3: "<strong>Interactive 3D Stage</strong>Tap roosters or chicks directly inside the 3D paddock, or toggle <code>ZOOM</code> for a closer look.",
+    tipsTitle: "3-SECOND PRO TIPS",
+    tip1: "<strong>Raise Chicks First:</strong> New chicks must reach 100% growth in the Ranch before entering Training, Breeding, or Matches.",
+    tip2: "<strong>Use Free Actions First:</strong> Normal training, egg-tap minigames, Coop Rest, and daily Nutrient Feed (3/day) cost 0 Points!",
+    tip3: "<strong>Convert Rewards via <code>EXCHANGE ↗</code>:</strong> Turn <code>Cashable</code> match winnings into <code>Points</code> at a 1:1 rate whenever you need more Points."
+  },
+  ko: {
+    docTitle: "Rumble Farm 유저 가이드 · ROOSTER RUMBLE",
+    heroTitle: "<span>RUMBLE FARM</span> 한눈에 보는 플레이 가이드",
+    heroDesc: "나만의 챔피언 닭을 알에서 부화시켜 병아리부터 성체까지 키우고, 훈련·교배·케어 후 Derby Race와 Rumble Pit 경기에 출전시켜 보상을 얻으세요!",
+    qf1: "알 뽑기 (Gacha)", qf2: "부화 (Hatchery)", qf3: "병아리 ➔ 성체", qf4: "훈련 (Train)", qf5: "교배 (Breed)", qf6: "케어 &amp; 출전",
+    s1Title: "Gacha 탭에서 파베르제 알 뽑기",
+    s1p1: "<strong>1회(100P) / 10연 뽑기(1,000P)</strong>VIP Points로 상급~전설 등급 알을 뽑을 수 있으며, 10회마다 전설 알이 100% 확정 지급됩니다.",
+    s1p2: "<strong>확정 구매 &amp; 보유 알</strong><code>Direct Buy</code>에서 원하는 등급의 알을 바로 구매하거나 <code>My Eggs</code>에서 보유한 알을 바로 부화실로 보낼 수 있습니다.",
+    s2Title: "Hatchery(부화장)에서 병아리 부화시키기",
+    s2p1: "<strong>무료 탭 가속 vs 즉시 부화(50P)</strong>부화 베이에 알을 넣고 <code>Tap (Free)</code> 10초 미니게임으로 부화 시간을 줄이거나, <code>Instant · 50P</code>로 바로 부화할 수 있습니다.",
+    s2p2: "<strong>신생 병아리 탄생</strong>부화가 완료되면 깨진 알껍질 속에서 나만의 병아리가 등장합니다. <code>Confirm</code>을 눌러 목장에 합류시키세요.",
+    s3Title: "Ranch(목장)에서 병아리를 성체로 키우기",
+    s3p1: "<strong>성장 100% 달성 필수</strong>막 부화한 병아리는 성체(100%)가 되기 전까지 훈련·교배·케어·출전이 잠겨 있습니다.",
+    s3p2: "<strong>무료 쓰다듬기·이유식 / 즉시 성장</strong>목장에서 <code>Pet +25%</code>, <code>Feed +35%</code>(무료) 또는 <code>Adult · 50P</code> 버튼으로 빠르게 성체로 성장시킬 수 있습니다.",
+    s4Title: "Train(훈련장)에서 능력치 강화하기",
+    s4p1: "<strong>경주 / 격투 맞춤 훈련</strong><code>Derby</code>(속도·민첩), <code>Pit</code>(근력·정신·전투기술), <code>Common</code>(체력·행운) 중 원하는 훈련 종목을 고르세요.",
+    s4p2: "<strong>무료 훈련 &amp; 응원 보너스</strong>일반 훈련(<code>Free</code>) 시작 후 응원 바를 맞추면 보너스 스탯(<code>+2</code>)을 얻고, 급할 때는 포인트 급속 훈련(<code>50P~100P</code>)을 쓸 수 있습니다.",
+    s5Title: "Breed(교배실)에서 2세대 챔프 알 얻기",
+    s5p1: "<strong>성체 수컷 × 성체 암컷 조합</strong><code>RED CORNER(수컷)</code>과 <code>BLUE CORNER(암컷)</code>을 고르면 예상 잠재력(<code>Est. POT</code>)이 바로 계산됩니다.",
+    s5p2: "<strong>2세대 알 생성 (300P)</strong>성체 닭은 평생 최대 5회까지 교배할 수 있으며, 부모 능력치를 물려받은 2세대 알이 즉시 인벤토리에 들어옵니다.",
+    s6Title: "Care(케어)로 회복하고 Derby / Pit 출전하기",
+    s6p1: "<strong>회복 케어 (무료 &amp; 스파)</strong>경기 후 피로가 쌓였다면 <code>Coop Rest</code>(무료 휴식), <code>Nutrient Feed</code>(무료 일 3회), <code>Hot Spring Spa</code>(100P 완치)로 컨디션을 회복하세요.",
+    s6p2: "<strong>경기 출전 &amp; 포인트 환전</strong><code>Match Dispatch</code> 탭에서 Derby Race / Rumble Pit에 출전하면 <code>Cashable</code> 보상을 얻고, 상단 <code>EXCHANGE ↗</code>로 언제든 <code>Points</code>로 전환할 수 있습니다.",
+    mobTitle: "모바일 환경 및 언어 전환 (English / 한국어)",
+    mobP1: "<strong>모바일 최적화 상단 바</strong>스마트폰에서도 6개 핵심 메뉴(<code>Ranch</code>, <code>Gacha</code>, <code>Hatchery</code>, <code>Train</code>, <code>Breed</code>, <code>Care</code>)와 지갑이 한눈에 정리되어 편하게 조작할 수 있습니다.",
+    mobP2: "<strong>한국어 / English 즉시 전환</strong>우측 상단 톱니바퀴(⚙) 설정 창에서 표시 언어를 <code>English</code>와 <code>한국어</code> 중 원하는 대로 바로 바꿀 수 있습니다.",
+    mobP3: "<strong>3D 직접 상호작용</strong>목장 화면 속 닭이나 병아리를 직접 클릭하거나 확대(<code>ZOOM</code>)해서 가까이 살펴볼 수 있습니다.",
+    tipsTitle: "초보 유저 3초 핵심 팁",
+    tip1: "<strong>부화 직후 목장 확인:</strong> 병아리는 성체(100%)가 되어야 훈련·교배·출전이 열리므로 부화 후 목장에서 먼저 키워 주세요.",
+    tip2: "<strong>무료 혜택 먼저 챙기기:</strong> 일반 훈련, 알 깨기 미니게임, 닭장 휴식, 영양 사료(일 3회)는 포인트 없이 무료입니다!",
+    tip3: "<strong>상금 환전 <code>EXCHANGE ↗</code>:</strong> 경기에서 딴 <code>Cashable</code> 상금은 상단 <code>EXCHANGE</code> 버튼으로 1:1 비율로 <code>Points</code>로 바꿀 수 있습니다."
+  }
+};
+
+window.setGuideLang = function(lang) {
+  const code = lang === "ko" ? "ko" : "en";
+  const dict = I18N[code];
+  document.documentElement.lang = code;
+  document.title = dict.docTitle;
+  document.querySelectorAll("[data-i18n]").forEach(el => {
+    const k = el.getAttribute("data-i18n");
+    if (dict[k] !== undefined) el.innerHTML = dict[k];
+  });
+  document.querySelectorAll("[data-lang-btn]").forEach(btn => {
+    btn.classList.toggle("active", btn.getAttribute("data-lang-btn") === code);
+  });
+};
+
+(function initLang() {
+  const q = new URLSearchParams(window.location.search).get("lang");
+  setGuideLang(q === "ko" ? "ko" : "en");
+})();
+</script>
 </body>
 </html>

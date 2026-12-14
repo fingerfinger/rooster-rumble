@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Rumble Pit 유저 가이드 · ROOSTER RUMBLE</title>
+<title>Rumble Pit User Guide · ROOSTER RUMBLE</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=JetBrains+Mono:wght@600;700&display=swap" rel="stylesheet">
@@ -39,12 +39,28 @@
     background: var(--panel); border: 1px solid var(--border); border-radius: 10px;
     padding: 28px 30px; display: flex; flex-direction: column; gap: 10px;
   }
+  .hero-top {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+  }
   .hero-badge {
     display: inline-flex; align-items: center; gap: 8px; width: fit-content;
     font-family: var(--font-mono); font-size: 0.75rem; font-weight: 700; letter-spacing: 0.12em;
     color: var(--gold); background: rgba(245, 184, 46, 0.14);
     border: 1px solid rgba(245, 184, 46, 0.36); padding: 4px 10px; border-radius: 4px;
   }
+  .lang-switch {
+    display: inline-flex; align-items: center; gap: 3px;
+    background: rgba(0, 0, 0, 0.38); border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 6px; padding: 3px;
+  }
+  .lang-btn {
+    border: none; background: transparent; color: var(--sub); cursor: pointer;
+    font-family: var(--font-mono); font-size: 0.75rem; font-weight: 700;
+    padding: 5px 11px; border-radius: 4px; transition: all 0.15s;
+  }
+  .lang-btn:hover { color: #fff; }
+  .lang-btn.active { background: var(--gold); color: #0b0d12; }
+
   .hero h1 {
     font-family: var(--font-display); font-size: 2.35rem; font-weight: 800; letter-spacing: 0.03em; color: #fff;
   }
@@ -111,30 +127,36 @@
 <body>
 <div class="wrap">
   <header class="hero">
-    <span class="hero-badge">USER GUIDE · RUMBLE PIT TV</span>
-    <h1><span>RUMBLE PIT</span> 한눈에 보는 플레이 가이드</h1>
-    <p>원형 아레나에서 벌어지는 1:1 리얼 타임 투계 격투! 레드 코너 vs 블루 코너 승자를 예측하고 박진감 넘치는 3라운드 대결을 즐겨 보세요.</p>
+    <div class="hero-top">
+      <span class="hero-badge">USER GUIDE · RUMBLE PIT TV</span>
+      <div class="lang-switch" role="group" aria-label="Language Switcher">
+        <button type="button" class="lang-btn active" data-lang-btn="en" onclick="setGuideLang('en')">English</button>
+        <button type="button" class="lang-btn" data-lang-btn="ko" onclick="setGuideLang('ko')">한국어</button>
+      </div>
+    </div>
+    <h1 data-i18n="heroTitle"><span>RUMBLE PIT</span> Quick Play Guide</h1>
+    <p data-i18n="heroDesc">Real-time 1v1 rooster combat inside a circular walled arena! Predict Red vs Blue Corner winners and enjoy 3 action-packed rounds.</p>
     <div class="quick-flow">
-      <div class="qf-item"><div class="qf-num">STEP 01</div><div class="qf-txt">ID 로그인</div></div>
-      <div class="qf-item"><div class="qf-num">STEP 02</div><div class="qf-txt">대진 & 배당 확인</div></div>
-      <div class="qf-item"><div class="qf-num">STEP 03</div><div class="qf-txt">챔피언 베팅</div></div>
-      <div class="qf-item"><div class="qf-num">STEP 04</div><div class="qf-txt">1:1 격투 관전</div></div>
-      <div class="qf-item"><div class="qf-num">STEP 05</div><div class="qf-txt">KO·판정 정산</div></div>
+      <div class="qf-item"><div class="qf-num">STEP 01</div><div class="qf-txt" data-i18n="qf1">Player ID Login</div></div>
+      <div class="qf-item"><div class="qf-num">STEP 02</div><div class="qf-txt" data-i18n="qf2">Matchup &amp; Odds</div></div>
+      <div class="qf-item"><div class="qf-num">STEP 03</div><div class="qf-txt" data-i18n="qf3">Pick Champion</div></div>
+      <div class="qf-item"><div class="qf-num">STEP 04</div><div class="qf-txt" data-i18n="qf4">Watch 1v1 Fight</div></div>
+      <div class="qf-item"><div class="qf-num">STEP 05</div><div class="qf-txt" data-i18n="qf5">KO &amp; Settlement</div></div>
     </div>
   </header>
 
   <section class="step-card">
     <div class="step-head">
       <span class="step-pill">STEP 01</span>
-      <h2 class="step-title">플레이어 ID 입력 후 로비 입장하기</h2>
+      <h2 class="step-title" data-i18n="s1Title">Enter Player ID &amp; Join the Arena</h2>
     </div>
     <div class="step-body">
       <div class="shot-box">
-        <img src="assets/screenshots/guide_pit_entry.png" alt="Rumble Pit TV 입장 화면">
+        <img src="assets/screenshots/guide_pit_entry.png" alt="Rumble Pit TV entry screen">
       </div>
       <div class="points">
-        <div class="pt"><strong>간편 입장</strong>Player ID(테스트 계정 예: <code>TT09</code>)를 입력하고 <code>Enter</code>를 누르면 보유 잔액과 함께 아레나 로비로 바로 들어갑니다.</div>
-        <div class="pt"><strong>설정 변경</strong>오른쪽 위 <code>Settings</code>에서 언어(English/한국어)와 사운드 ON/OFF를 언제든 바꿀 수 있습니다.</div>
+        <div class="pt" data-i18n="s1p1"><strong>Quick Entry</strong>Enter your Player ID (e.g. demo ID <code>TT09</code>) and press <code>Enter</code> to load your balance and main fight lobby.</div>
+        <div class="pt" data-i18n="s1p2"><strong>Language &amp; Audio</strong>Open <code>Settings</code> at the top right anytime to switch between English/Korean or toggle sound.</div>
       </div>
     </div>
   </section>
@@ -142,15 +164,15 @@
   <section class="step-card">
     <div class="step-head">
       <span class="step-pill">STEP 02</span>
-      <h2 class="step-title">메인 매치업(RED vs BLUE)과 배당 살펴보기</h2>
+      <h2 class="step-title" data-i18n="s2Title">Check the Main Bout (RED vs BLUE) &amp; Odds</h2>
     </div>
     <div class="step-body">
       <div class="shot-box">
-        <img src="assets/screenshots/guide_pit_lobby.png" alt="Rumble Pit 매치업 로비 화면">
+        <img src="assets/screenshots/guide_pit_lobby.png" alt="Rumble Pit matchup lobby screen">
       </div>
       <div class="points">
-        <div class="pt red"><strong>RED CORNER vs BLUE CORNER</strong>양 선수의 이름·격투 스타일(<code>Pace leader</code>, <code>Versatile</code> 등)·배당률(<code>ODDS</code>)을 한눈에 비교할 수 있습니다.</div>
-        <div class="pt"><strong>마감 타이머 & 다음 경기</strong><code>BETS CLOSE IN</code> 안에 <code>PLACE BET ↗</code>를 눌러 베팅하세요. 아래 <code>NEXT UP</code>에서 다음 대진도 미리 볼 수 있습니다.</div>
+        <div class="pt red" data-i18n="s2p1"><strong>RED CORNER vs BLUE CORNER</strong>Compare both fighters, combat styles (e.g. <code>Pace leader</code>, <code>Versatile</code>), and live <code>ODDS</code> at a glance.</div>
+        <div class="pt" data-i18n="s2p2"><strong>Bet Timer &amp; Next Up</strong>Tap <code>PLACE BET ↗</code> before <code>BETS CLOSE IN</code> reaches zero, or preview upcoming bouts in <code>NEXT UP</code>.</div>
       </div>
     </div>
   </section>
@@ -158,15 +180,15 @@
   <section class="step-card">
     <div class="step-head">
       <span class="step-pill">STEP 03</span>
-      <h2 class="step-title">베팅 슬립에서 승리할 투계 선택하기</h2>
+      <h2 class="step-title" data-i18n="s3Title">Select Your Champion on the Bet Slip</h2>
     </div>
     <div class="step-body">
       <div class="shot-box">
-        <img src="assets/screenshots/guide_pit_betslip.png" alt="Rumble Pit 베팅 슬립 화면">
+        <img src="assets/screenshots/guide_pit_betslip.png" alt="Rumble Pit bet slip screen">
       </div>
       <div class="points">
-        <div class="pt blue"><strong>코너 선택</strong>이길 것 같은 선수의 카드(Red 또는 Blue) 우측 상단 원을 눌러 선택하세요.</div>
-        <div class="pt"><strong>베팅 금액 확정</strong><code>100</code> / <code>500</code> / <code>1,000</code> / <code>MAX</code> 칩으로 금액을 고른 뒤 하단 버튼(<code>Review bet</code>)을 눌러 확정합니다.</div>
+        <div class="pt blue" data-i18n="s3p1"><strong>Choose Corner</strong>Tap the circle at the top right of either the Red or Blue fighter card to select your winner.</div>
+        <div class="pt" data-i18n="s3p2"><strong>Confirm Stake</strong>Pick a chip (<code>100</code> / <code>500</code> / <code>1,000</code> / <code>MAX</code>) and tap <code>Review bet</code> to lock in your ticket.</div>
       </div>
     </div>
   </section>
@@ -174,15 +196,15 @@
   <section class="step-card">
     <div class="step-head">
       <span class="step-pill">STEP 04</span>
-      <h2 class="step-title">원형 아레나 1:1 격투 생중계 관전</h2>
+      <h2 class="step-title" data-i18n="s4Title">Watch the Live 1v1 Circular Arena Fight</h2>
     </div>
     <div class="step-body">
       <div class="shot-box">
-        <img src="assets/screenshots/guide_pit_fight.png" alt="Rumble Pit 1:1 아레나 격투 화면">
+        <img src="assets/screenshots/guide_pit_fight.png" alt="Rumble Pit 1v1 arena fight screen">
       </div>
       <div class="points">
-        <div class="pt"><strong>상단 체력 게이지 & 라운드</strong>양 선수의 실시간 HP와 남은 라운드 시간을 상단 HUD로 확인합니다.</div>
-        <div class="pt"><strong>리플레이 배속 · 카메라 전환</strong><code>1×</code> / <code>2×</code> / <code>5×</code> 재생 속도와 <code>Default</code> / <code>Type 1</code> 시점을 바꿔가며 공방(<code>GUARD</code>, 크리티컬 등)을 즐기세요.</div>
+        <div class="pt" data-i18n="s4p1"><strong>HP Bars &amp; Round Clock</strong>Track real-time HP gauges and round timer across the top broadcast HUD.</div>
+        <div class="pt" data-i18n="s4p2"><strong>Speed &amp; Camera Controls</strong>Switch playback speed (<code>1×</code> / <code>2×</code> / <code>5×</code>) or angle (<code>Default</code> / <code>Type 1</code>) while watching blocks (<code>GUARD</code>) and crits.</div>
       </div>
     </div>
   </section>
@@ -190,27 +212,101 @@
   <section class="step-card">
     <div class="step-head">
       <span class="step-pill">STEP 05</span>
-      <h2 class="step-title">KO / 판정 승리 확인 및 상금 정산</h2>
+      <h2 class="step-title" data-i18n="s5Title">Instant KO / Decision Result &amp; Payout</h2>
     </div>
     <div class="step-body">
       <div class="shot-box">
-        <img src="assets/screenshots/guide_pit_result.png" alt="Rumble Pit 경기 결과 및 정산 화면">
+        <img src="assets/screenshots/guide_pit_result.png" alt="Rumble Pit fight result and settlement screen">
       </div>
       <div class="points">
-        <div class="pt"><strong>즉시 KO & 라운드 판정</strong>상대 체력이 0이 되어 쓰러지면 즉시 KO로 경기가 끝나며, 3라운드 종료 시 판정으로 승자가 가려집니다.</div>
-        <div class="pt"><strong>전투 요약 확인</strong>화면 아래에서 우승 코너·결승 방식(<code>KO</code> / 판정)·타격/치명타 횟수를 바로 확인할 수 있습니다.</div>
+        <div class="pt" data-i18n="s5p1"><strong>Instant KO or 3-Round Decision</strong>Knocking an opponent to 0 HP ends the bout by instant KO; otherwise winners are decided after 3 rounds.</div>
+        <div class="pt" data-i18n="s5p2"><strong>Combat Summary</strong>Review the winning corner, finish method (<code>KO</code> / Decision), total hits, and critical strikes below.</div>
       </div>
     </div>
   </section>
 
   <section class="tips-box">
-    <div class="tips-title">초보 유저 3초 핵심 팁</div>
+    <div class="tips-title" data-i18n="tipsTitle">3-SECOND PRO TIPS</div>
     <ul class="tips-list">
-      <li><strong>상성 아이콘(<code>i</code>) 확인:</strong> 선수 이름 아래 스타일을 클릭하면 공격형·수비형 특성을 미리 볼 수 있습니다.</li>
-      <li><strong>원형 아레나 바닥 다운 = 즉시 종료:</strong> 카운트 없이 쓰러지는 순간 바로 KO 승부가 갈리니 끝까지 눈을 떼지 마세요.</li>
-      <li><strong>다음 경기 미리 확인:</strong> 현재 경기를 놓쳤다면 <code>NEXT UP</code> 목록에서 바로 다음 매치에 베팅할 수 있습니다.</li>
+      <li data-i18n="tip1"><strong>Inspect Style Matchups (<code>i</code>):</strong> Tap the info icon under a fighter's name to check offensive vs defensive traits.</li>
+      <li data-i18n="tip2"><strong>Down = Instant KO:</strong> No standing counts—the moment a rooster hits the arena floor at 0 HP, the match ends immediately.</li>
+      <li data-i18n="tip3"><strong>Preview Next Bouts:</strong> Missed a closing timer? Jump straight to the <code>NEXT UP</code> list to bet on the next match.</li>
     </ul>
   </section>
 </div>
+
+<script>
+const I18N = {
+  en: {
+    docTitle: "Rumble Pit User Guide · ROOSTER RUMBLE",
+    heroTitle: "<span>RUMBLE PIT</span> Quick Play Guide",
+    heroDesc: "Real-time 1v1 rooster combat inside a circular walled arena! Predict Red vs Blue Corner winners and enjoy 3 action-packed rounds.",
+    qf1: "Player ID Login", qf2: "Matchup & Odds", qf3: "Pick Champion", qf4: "Watch 1v1 Fight", qf5: "KO & Settlement",
+    s1Title: "Enter Player ID & Join the Arena",
+    s1p1: "<strong>Quick Entry</strong>Enter your Player ID (e.g. demo ID <code>TT09</code>) and press <code>Enter</code> to load your balance and main fight lobby.",
+    s1p2: "<strong>Language & Audio</strong>Open <code>Settings</code> at the top right anytime to switch between English/Korean or toggle sound.",
+    s2Title: "Check the Main Bout (RED vs BLUE) & Odds",
+    s2p1: "<strong>RED CORNER vs BLUE CORNER</strong>Compare both fighters, combat styles (e.g. <code>Pace leader</code>, <code>Versatile</code>), and live <code>ODDS</code> at a glance.",
+    s2p2: "<strong>Bet Timer & Next Up</strong>Tap <code>PLACE BET ↗</code> before <code>BETS CLOSE IN</code> reaches zero, or preview upcoming bouts in <code>NEXT UP</code>.",
+    s3Title: "Select Your Champion on the Bet Slip",
+    s3p1: "<strong>Choose Corner</strong>Tap the circle at the top right of either the Red or Blue fighter card to select your winner.",
+    s3p2: "<strong>Confirm Stake</strong>Pick a chip (<code>100</code> / <code>500</code> / <code>1,000</code> / <code>MAX</code>) and tap <code>Review bet</code> to lock in your ticket.",
+    s4Title: "Watch the Live 1v1 Circular Arena Fight",
+    s4p1: "<strong>HP Bars & Round Clock</strong>Track real-time HP gauges and round timer across the top broadcast HUD.",
+    s4p2: "<strong>Speed & Camera Controls</strong>Switch playback speed (<code>1×</code> / <code>2×</code> / <code>5×</code>) or angle (<code>Default</code> / <code>Type 1</code>) while watching blocks (<code>GUARD</code>) and crits.",
+    s5Title: "Instant KO / Decision Result & Payout",
+    s5p1: "<strong>Instant KO or 3-Round Decision</strong>Knocking an opponent to 0 HP ends the bout by instant KO; otherwise winners are decided after 3 rounds.",
+    s5p2: "<strong>Combat Summary</strong>Review the winning corner, finish method (<code>KO</code> / Decision), total hits, and critical strikes below.",
+    tipsTitle: "3-SECOND PRO TIPS",
+    tip1: "<strong>Inspect Style Matchups (<code>i</code>):</strong> Tap the info icon under a fighter's name to check offensive vs defensive traits.",
+    tip2: "<strong>Down = Instant KO:</strong> No standing counts—the moment a rooster hits the arena floor at 0 HP, the match ends immediately.",
+    tip3: "<strong>Preview Next Bouts:</strong> Missed a closing timer? Jump straight to the <code>NEXT UP</code> list to bet on the next match."
+  },
+  ko: {
+    docTitle: "Rumble Pit 유저 가이드 · ROOSTER RUMBLE",
+    heroTitle: "<span>RUMBLE PIT</span> 한눈에 보는 플레이 가이드",
+    heroDesc: "원형 아레나에서 벌어지는 1:1 리얼 타임 투계 격투! 레드 코너 vs 블루 코너 승자를 예측하고 박진감 넘치는 3라운드 대결을 즐겨 보세요.",
+    qf1: "ID 로그인", qf2: "대진 &amp; 배당 확인", qf3: "챔피언 베팅", qf4: "1:1 격투 관전", qf5: "KO·판정 정산",
+    s1Title: "플레이어 ID 입력 후 로비 입장하기",
+    s1p1: "<strong>간편 입장</strong>Player ID(테스트 계정 예: <code>TT09</code>)를 입력하고 <code>Enter</code>를 누르면 보유 잔액과 함께 아레나 로비로 바로 들어갑니다.",
+    s1p2: "<strong>설정 변경</strong>오른쪽 위 <code>Settings</code>에서 언어(English/한국어)와 사운드 ON/OFF를 언제든 바꿀 수 있습니다.",
+    s2Title: "메인 매치업(RED vs BLUE)과 배당 살펴보기",
+    s2p1: "<strong>RED CORNER vs BLUE CORNER</strong>양 선수의 이름·격투 스타일(<code>Pace leader</code>, <code>Versatile</code> 등)·배당률(<code>ODDS</code>)을 한눈에 비교할 수 있습니다.",
+    s2p2: "<strong>마감 타이머 &amp; 다음 경기</strong><code>BETS CLOSE IN</code> 안에 <code>PLACE BET ↗</code>를 눌러 베팅하세요. 아래 <code>NEXT UP</code>에서 다음 대진도 미리 볼 수 있습니다.",
+    s3Title: "베팅 슬립에서 승리할 투계 선택하기",
+    s3p1: "<strong>코너 선택</strong>이길 것 같은 선수의 카드(Red 또는 Blue) 우측 상단 원을 눌러 선택하세요.",
+    s3p2: "<strong>베팅 금액 확정</strong><code>100</code> / <code>500</code> / <code>1,000</code> / <code>MAX</code> 칩으로 금액을 고른 뒤 하단 버튼(<code>Review bet</code>)을 눌러 확정합니다.",
+    s4Title: "원형 아레나 1:1 격투 생중계 관전",
+    s4p1: "<strong>상단 체력 게이지 &amp; 라운드</strong>양 선수의 실시간 HP와 남은 라운드 시간을 상단 HUD로 확인합니다.",
+    s4p2: "<strong>리플레이 배속 · 카메라 전환</strong><code>1×</code> / <code>2×</code> / <code>5×</code> 재생 속도와 <code>Default</code> / <code>Type 1</code> 시점을 바꿔가며 공방(<code>GUARD</code>, 크리티컬 등)을 즐기세요.",
+    s5Title: "KO / 판정 승리 확인 및 상금 정산",
+    s5p1: "<strong>즉시 KO &amp; 라운드 판정</strong>상대 체력이 0이 되어 쓰러지면 즉시 KO로 경기가 끝나며, 3라운드 종료 시 판정으로 승자가 가려집니다.",
+    s5p2: "<strong>전투 요약 확인</strong>화면 아래에서 우승 코너·결승 방식(<code>KO</code> / 판정)·타격/치명타 횟수를 바로 확인할 수 있습니다.",
+    tipsTitle: "초보 유저 3초 핵심 팁",
+    tip1: "<strong>상성 아이콘(<code>i</code>) 확인:</strong> 선수 이름 아래 스타일을 클릭하면 공격형·수비형 특성을 미리 볼 수 있습니다.",
+    tip2: "<strong>원형 아레나 바닥 다운 = 즉시 종료:</strong> 카운트 없이 쓰러지는 순간 바로 KO 승부가 갈리니 끝까지 눈을 떼지 마세요.",
+    tip3: "<strong>다음 경기 미리 확인:</strong> 현재 경기를 놓쳤다면 <code>NEXT UP</code> 목록에서 바로 다음 매치에 베팅할 수 있습니다."
+  }
+};
+
+window.setGuideLang = function(lang) {
+  const code = lang === "ko" ? "ko" : "en";
+  const dict = I18N[code];
+  document.documentElement.lang = code;
+  document.title = dict.docTitle;
+  document.querySelectorAll("[data-i18n]").forEach(el => {
+    const k = el.getAttribute("data-i18n");
+    if (dict[k] !== undefined) el.innerHTML = dict[k];
+  });
+  document.querySelectorAll("[data-lang-btn]").forEach(btn => {
+    btn.classList.toggle("active", btn.getAttribute("data-lang-btn") === code);
+  });
+};
+
+(function initLang() {
+  const q = new URLSearchParams(window.location.search).get("lang");
+  setGuideLang(q === "ko" ? "ko" : "en");
+})();
+</script>
 </body>
 </html>

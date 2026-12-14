@@ -1,9 +1,9 @@
 // ROOSTER RUMBLE 웹보드 자동 생성 데이터 (v2.2 마크다운 본문 임베딩)
-// 생성 일시: 2026-12-14 16:21:49
+// 생성 일시: 2026-12-14 17:22:48
 window.BOARD_DATA = {
   "project_title": "ROOSTER RUMBLE 아카이브 & 웹보드",
   "project_subtitle": "프로젝트 최종 확정 산출물 포털",
-  "last_sync": "2026-12-14 16:21:49",
+  "last_sync": "2026-12-14 17:22:48",
   "total_items": 92,
   "menu_sections": [
     {
@@ -1621,9 +1621,9 @@ window.BOARD_DATA = {
         "플레이가이드"
       ],
       "exists": true,
-      "file_size": "9.8 KB",
-      "bytes": 10045,
-      "updated_at": "2026-12-11 19:24",
+      "file_size": "16.3 KB",
+      "bytes": 16653,
+      "updated_at": "2026-12-14 17:22",
       "ext": "html",
       "url": "race/docs/Derby_Race_유저_가이드.html",
       "is_hidden": false,
@@ -1648,9 +1648,9 @@ window.BOARD_DATA = {
         "플레이가이드"
       ],
       "exists": true,
-      "file_size": "11.1 KB",
-      "bytes": 11347,
-      "updated_at": "2026-12-11 19:24",
+      "file_size": "18.6 KB",
+      "bytes": 19012,
+      "updated_at": "2026-12-14 17:22",
       "ext": "html",
       "url": "pit/docs/Rumble_Pit_유저_가이드.html",
       "is_hidden": false,
@@ -1676,9 +1676,9 @@ window.BOARD_DATA = {
         "플레이가이드"
       ],
       "exists": true,
-      "file_size": "13.9 KB",
-      "bytes": 14257,
-      "updated_at": "2026-12-11 19:24",
+      "file_size": "24.0 KB",
+      "bytes": 24546,
+      "updated_at": "2026-12-14 17:22",
       "ext": "html",
       "url": "farm/docs/Rumble_Farm_유저_가이드.html",
       "is_hidden": false,
