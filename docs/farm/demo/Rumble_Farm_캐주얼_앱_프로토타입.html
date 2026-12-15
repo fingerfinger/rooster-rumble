@@ -1162,7 +1162,7 @@
       controls: null,
       clock: new THREE.Clock(),
       texLoader: new THREE.TextureLoader(),
-      recolorTexCache: new Map(),
+      texCache: new Map(),
       chickTexCache: new Map(),
       eggMatCache: new Map(),
       glbs: { chicken: null },
@@ -1227,6 +1227,7 @@
         this.syncRoosterUnits();
         this.switchZoneMode(state.activeTab);
 
+        window.__CASUAL_STAGE__ = this;
         window.addEventListener('resize', () => this.resize());
         this.animate();
       },
@@ -1521,22 +1522,25 @@
         return grp;
       },
 
+      // 절차적 실사 병아리 솜털 PBR 텍스처(map + bumpMap) 생성 및 캐싱 (기존 프로토타입 100% 동일 규격)
       getChickDownTextures(rooster) {
-        const baseHex = rooster?.colorBase || '#D49B2A';
-        const subHex = rooster?.colorSub || '#7A2824';
+        const baseHex = rooster?.colorBase || '#e8b44c';
+        const subHex = rooster?.colorSub || '#dfb043';
         const key = `${baseHex}|${subHex}`;
         if (this.chickTexCache.has(key)) return this.chickTexCache.get(key);
+
         const W = 256, H = 256;
         const warmCream = new THREE.Color('#f6e4b2');
         const buffTone = new THREE.Color('#ebd089');
         const genBase = new THREE.Color(baseHex);
         const genSub = new THREE.Color(subHex);
-        const bodyBase = buffTone.clone().lerp(genBase, 0.18);
+        const bodyBase = buffTone.clone().lerp(genBase, 0.16);
         const backStripe = buffTone.clone().lerp(genSub, 0.28);
 
         const colCanvas = document.createElement('canvas');
         colCanvas.width = W; colCanvas.height = H;
         const cctx = colCanvas.getContext('2d');
+
         const grad = cctx.createLinearGradient(0, 0, 0, H);
         grad.addColorStop(0.0, `#${backStripe.getHexString()}`);
         grad.addColorStop(0.42, `#${bodyBase.getHexString()}`);
@@ -1552,142 +1556,333 @@
 
         let seed = (baseHex.charCodeAt(1) || 65) * 131 + (subHex.charCodeAt(2) || 77) * 37;
         const rand = () => { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; };
-        for (let i = 0; i < 2400; i++) {
-          const x = rand() * W, y = rand() * H, len = 4 + rand() * 7;
-          const ang = Math.PI * 0.48 + (rand() - 0.5) * 0.65;
+
+        for (let i = 0; i < 3400; i++) {
+          const x = rand() * W;
+          const y = rand() * H;
+          const len = 4 + rand() * 8;
+          const ang = (Math.PI * 0.48) + (rand() - 0.5) * 0.65;
+          const dx = Math.cos(ang) * len;
+          const dy = Math.sin(ang) * len;
           const light = rand() > 0.44;
+
           cctx.strokeStyle = light ? 'rgba(255, 250, 232, 0.24)' : 'rgba(155, 118, 62, 0.13)';
-          cctx.lineWidth = 0.8 + rand();
-          cctx.beginPath(); cctx.moveTo(x, y); cctx.lineTo(x + Math.cos(ang) * len, y + Math.sin(ang) * len); cctx.stroke();
-          const gv = light ? Math.round(165 + rand() * 80) : Math.round(60 + rand() * 50);
-          bctx.strokeStyle = `rgba(${gv},${gv},${gv},0.45)`;
-          bctx.beginPath(); bctx.moveTo(x, y); bctx.lineTo(x + Math.cos(ang) * len, y + Math.sin(ang) * len); bctx.stroke();
+          cctx.lineWidth = 0.8 + rand() * 1.1;
+          cctx.beginPath();
+          cctx.moveTo(x, y);
+          cctx.lineTo(x + dx, y + dy);
+          cctx.stroke();
+
+          const gVal = light ? Math.round(165 + rand() * 85) : Math.round(55 + rand() * 55);
+          bctx.strokeStyle = `rgba(${gVal},${gVal},${gVal},0.48)`;
+          bctx.lineWidth = 1.0 + rand() * 1.1;
+          bctx.beginPath();
+          bctx.moveTo(x, y);
+          bctx.lineTo(x + dx, y + dy);
+          bctx.stroke();
         }
+
         const mapTex = new THREE.CanvasTexture(colCanvas);
         mapTex.colorSpace = THREE.SRGBColorSpace;
+        mapTex.wrapS = mapTex.wrapT = THREE.RepeatWrapping;
         const bumpTex = new THREE.CanvasTexture(bumpCanvas);
+        bumpTex.wrapS = bumpTex.wrapT = THREE.RepeatWrapping;
+
         const bundle = { mapTex, bumpTex, bodyBase, backStripe, warmCream };
         this.chickTexCache.set(key, bundle);
         return bundle;
       },
 
+      // 실사 병아리에 가까운 조류 해부학 + 솜털 셰이더 3D 모델 (기존 프로토타입 100% 동일)
       createRealisticChick(rooster, opts = {}) {
+        const withShell = !!opts.withShell;
+        const tierCode = opts.tierCode || rooster?.tierCode || 'PAID_T1';
         const root = new THREE.Group();
-        const tex = this.getChickDownTextures(rooster);
-        const fluffMat = new THREE.MeshPhysicalMaterial({ color: 0xffffff, map: tex.mapTex, bumpMap: tex.bumpTex, bumpScale: 0.018, roughness: 0.94, sheen: 0.88, sheenRoughness: 0.72, sheenColor: new THREE.Color('#fff7dc') });
-        const bellyMat = new THREE.MeshPhysicalMaterial({ color: tex.warmCream, map: tex.mapTex, bumpMap: tex.bumpTex, bumpScale: 0.014, roughness: 0.95, sheen: 0.92 });
-        const wingMat = new THREE.MeshPhysicalMaterial({ color: tex.bodyBase.clone().lerp(tex.backStripe, 0.45), map: tex.mapTex, bumpMap: tex.bumpTex, bumpScale: 0.018, roughness: 0.9, sheen: 0.8 });
-        const legMat = new THREE.MeshStandardMaterial({ color: 0xd99455, roughness: 0.56 });
-        const beakMat = new THREE.MeshStandardMaterial({ color: 0xd99b5c, roughness: 0.46 });
-        const eyeMat = new THREE.MeshPhysicalMaterial({ color: 0x100b08, roughness: 0.05, clearcoat: 1.0 });
 
-        if (opts.withShell) {
-          const shell = new THREE.Mesh(
-            new THREE.SphereGeometry(0.32, 20, 12, 0, Math.PI * 2, Math.PI * 0.46, Math.PI * 0.54),
-            this.getEggPatternMaterial(opts.tierCode || 'PAID_T1')
+        const tex = this.getChickDownTextures(rooster);
+        const fluffMat = new THREE.MeshPhysicalMaterial({
+          color: 0xffffff, map: tex.mapTex, bumpMap: tex.bumpTex, bumpScale: 0.018,
+          roughness: 0.94, metalness: 0.0, sheen: 0.88, sheenRoughness: 0.72, sheenColor: new THREE.Color('#fff7dc')
+        });
+        const bellyMat = new THREE.MeshPhysicalMaterial({
+          color: tex.warmCream, map: tex.mapTex, bumpMap: tex.bumpTex, bumpScale: 0.014,
+          roughness: 0.95, metalness: 0.0, sheen: 0.92, sheenRoughness: 0.75, sheenColor: new THREE.Color('#ffffff')
+        });
+        const backMat = new THREE.MeshPhysicalMaterial({
+          color: tex.backStripe, map: tex.mapTex, bumpMap: tex.bumpTex, bumpScale: 0.020,
+          roughness: 0.93, metalness: 0.0, sheen: 0.78, sheenRoughness: 0.70, sheenColor: new THREE.Color('#ffeec2')
+        });
+        const wingMat = new THREE.MeshPhysicalMaterial({
+          color: tex.bodyBase.clone().lerp(tex.backStripe, 0.45), map: tex.mapTex, bumpMap: tex.bumpTex, bumpScale: 0.018,
+          roughness: 0.90, metalness: 0.0, sheen: 0.80, sheenRoughness: 0.68, sheenColor: new THREE.Color('#fff4d2')
+        });
+        const combMat = new THREE.MeshStandardMaterial({ color: 0xd88c82, roughness: 0.70, metalness: 0.0 });
+        const beakMat = new THREE.MeshStandardMaterial({ color: 0xd99b5c, roughness: 0.46, metalness: 0.02 });
+        const eggToothMat = new THREE.MeshStandardMaterial({ color: 0xf7f1e1, roughness: 0.35 });
+        const legMat = new THREE.MeshStandardMaterial({ color: 0xd99455, roughness: 0.56, metalness: 0.0 });
+        const clawMat = new THREE.MeshStandardMaterial({ color: 0x9b7454, roughness: 0.45 });
+        const eyeRimMat = new THREE.MeshPhysicalMaterial({ color: 0xe7d29b, roughness: 0.92, sheen: 0.5 });
+        const eyeMat = new THREE.MeshPhysicalMaterial({ color: 0x100b08, roughness: 0.04, metalness: 0.05, clearcoat: 1.0, clearcoatRoughness: 0.04 });
+        const gleamMat = new THREE.MeshBasicMaterial({ color: 0xffffff });
+
+        if (withShell) {
+          const shellHalf = new THREE.Mesh(
+            new THREE.SphereGeometry(0.35, 24, 14, 0, Math.PI * 2, Math.PI * 0.46, Math.PI * 0.54),
+            this.getEggPatternMaterial(tierCode)
           );
-          shell.position.set(0, 0.2, -0.05);
-          root.add(shell);
+          shellHalf.scale.set(0.94, 1.04, 0.94);
+          shellHalf.position.set(0, 0.22, -0.08);
+          shellHalf.rotation.x = 0.28;
+          shellHalf.castShadow = true;
+          root.add(shellHalf);
+
+          const shellInner = new THREE.Mesh(
+            new THREE.SphereGeometry(0.332, 20, 12, 0, Math.PI * 2, Math.PI * 0.46, Math.PI * 0.54),
+            new THREE.MeshStandardMaterial({ color: 0xf7eed7, roughness: 0.85, side: THREE.BackSide })
+          );
+          shellInner.scale.set(0.94, 1.04, 0.94);
+          shellInner.position.copy(shellHalf.position);
+          shellInner.rotation.copy(shellHalf.rotation);
+          root.add(shellInner);
+
+          for (let sIdx = 0; sIdx < 6; sIdx++) {
+            const a = (sIdx / 6) * Math.PI * 2 + 0.3;
+            const shard = new THREE.Mesh(
+              new THREE.ConeGeometry(0.055, 0.11, 3),
+              this.getEggPatternMaterial(tierCode)
+            );
+            shard.position.set(Math.cos(a) * 0.28, 0.25, -0.08 + Math.sin(a) * 0.27);
+            shard.rotation.set(0.28 + Math.sin(a) * 0.25, a, Math.cos(a) * 0.25);
+            root.add(shard);
+          }
         }
 
         const buildLeg = side => {
-          const lp = new THREE.Group();
-          lp.position.set(side * 0.06, 0.15, -0.01);
-          const shin = new THREE.Mesh(new THREE.CylinderGeometry(0.011, 0.008, 0.14, 6), legMat);
-          shin.position.y = -0.075;
-          lp.add(shin);
-          [-0.4, 0, 0.4].forEach(a => {
-            const toe = new THREE.Mesh(new THREE.CylinderGeometry(0.005, 0.003, 0.06, 5), legMat);
+          const legPivot = new THREE.Group();
+          legPivot.position.set(side * 0.064, 0.155, -0.012);
+
+          const thigh = new THREE.Mesh(new THREE.SphereGeometry(0.052, 12, 10), fluffMat);
+          thigh.scale.set(0.86, 1.15, 0.95);
+          thigh.position.set(0, -0.018, 0.002);
+          legPivot.add(thigh);
+
+          const upperShin = new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.0095, 0.058, 8), legMat);
+          upperShin.position.set(0, -0.056, -0.008);
+          upperShin.rotation.x = -0.32;
+          legPivot.add(upperShin);
+
+          const lowerShin = new THREE.Mesh(new THREE.CylinderGeometry(0.0095, 0.008, 0.078, 8), legMat);
+          lowerShin.position.set(0, -0.114, 0.004);
+          lowerShin.rotation.x = 0.22;
+          lowerShin.castShadow = true;
+          legPivot.add(lowerShin);
+
+          const ankleY = -0.151;
+          const ankleZ = 0.018;
+          [-0.46, 0, 0.46].forEach(ang => {
+            const toeLen = ang === 0 ? 0.076 : 0.056;
+            const toe = new THREE.Mesh(new THREE.CylinderGeometry(0.0052, 0.0036, toeLen, 6), legMat);
             toe.rotation.x = Math.PI * 0.5;
-            toe.rotation.z = -a;
-            toe.position.set(Math.sin(a) * 0.025, -0.145, Math.cos(a) * 0.025);
-            lp.add(toe);
+            toe.rotation.z = -ang;
+            toe.position.set(Math.sin(ang) * toeLen * 0.48, ankleY, ankleZ + Math.cos(ang) * toeLen * 0.48);
+            legPivot.add(toe);
+
+            const claw = new THREE.Mesh(new THREE.ConeGeometry(0.0034, 0.014, 5), clawMat);
+            claw.rotation.x = Math.PI * 0.58;
+            claw.rotation.z = -ang;
+            claw.position.set(Math.sin(ang) * (toeLen + 0.004), ankleY - 0.001, ankleZ + Math.cos(ang) * (toeLen + 0.004));
+            legPivot.add(claw);
           });
-          return lp;
+          const backToe = new THREE.Mesh(new THREE.CylinderGeometry(0.0048, 0.0032, 0.030, 6), legMat);
+          backToe.rotation.x = Math.PI * 0.5;
+          backToe.position.set(0, ankleY, ankleZ - 0.015);
+          legPivot.add(backToe);
+
+          return legPivot;
         };
-        const leftLeg = buildLeg(-1), rightLeg = buildLeg(1);
+        const leftLeg = buildLeg(-1);
+        const rightLeg = buildLeg(1);
         root.add(leftLeg, rightLeg);
 
         const bodyGroup = new THREE.Group();
-        bodyGroup.position.set(0, 0.15, 0);
-        const torso = new THREE.Mesh(new THREE.SphereGeometry(0.185, 20, 14), fluffMat);
+        bodyGroup.position.set(0, 0.155, 0);
+
+        const torso = new THREE.Mesh(new THREE.SphereGeometry(0.192, 24, 18), fluffMat);
         torso.scale.set(0.88, 0.82, 1.18);
-        torso.position.set(0, 0.12, -0.015);
+        torso.rotation.x = -0.18;
+        torso.position.set(0, 0.125, -0.018);
         torso.castShadow = true;
+        torso.receiveShadow = true;
         bodyGroup.add(torso);
 
-        const chest = new THREE.Mesh(new THREE.SphereGeometry(0.15, 16, 12), bellyMat);
-        chest.position.set(0, 0.115, 0.08);
+        const chest = new THREE.Mesh(new THREE.SphereGeometry(0.155, 18, 14), bellyMat);
+        chest.scale.set(0.88, 0.90, 0.96);
+        chest.position.set(0, 0.118, 0.082);
         bodyGroup.add(chest);
 
+        const rump = new THREE.Mesh(new THREE.SphereGeometry(0.145, 16, 12), fluffMat);
+        rump.scale.set(0.86, 0.78, 1.05);
+        rump.position.set(0, 0.112, -0.115);
+        bodyGroup.add(rump);
+
+        const backPatch = new THREE.Mesh(new THREE.SphereGeometry(0.158, 16, 12), backMat);
+        backPatch.scale.set(0.74, 0.44, 0.96);
+        backPatch.rotation.x = -0.22;
+        backPatch.position.set(0, 0.195, -0.032);
+        bodyGroup.add(backPatch);
+
+        const tailGroup = new THREE.Group();
+        tailGroup.position.set(0, 0.128, -0.225);
+        const tailBase = new THREE.Mesh(new THREE.SphereGeometry(0.068, 12, 10), wingMat);
+        tailBase.scale.set(0.92, 0.78, 1.28);
+        tailBase.rotation.x = 0.28;
+        tailGroup.add(tailBase);
+        [[-0.02, 0.015], [0.02, 0.015], [0, 0.025]].forEach(([tx, ty]) => {
+          const tuft = new THREE.Mesh(new THREE.SphereGeometry(0.038, 10, 8), fluffMat);
+          tuft.scale.set(0.8, 0.75, 1.35);
+          tuft.position.set(tx, ty, -0.045);
+          tailGroup.add(tuft);
+        });
+        bodyGroup.add(tailGroup);
+
+        const makeWing = side => {
+          const pivot = new THREE.Group();
+          pivot.position.set(side * 0.138, 0.145, 0.025);
+          const covert = new THREE.Mesh(new THREE.SphereGeometry(0.095, 16, 12), wingMat);
+          covert.scale.set(0.32, 0.56, 1.24);
+          covert.rotation.set(-0.14, side * -0.16, side * -0.20);
+          covert.position.set(side * 0.018, -0.022, -0.082);
+          covert.castShadow = true;
+          pivot.add(covert);
+
+          const primary = new THREE.Mesh(new THREE.SphereGeometry(0.062, 12, 10), fluffMat);
+          primary.scale.set(0.26, 0.42, 1.25);
+          primary.rotation.set(-0.18, side * -0.18, side * -0.18);
+          primary.position.set(side * 0.016, -0.042, -0.142);
+          pivot.add(primary);
+          return pivot;
+        };
+        const leftWing = makeWing(-1);
+        const rightWing = makeWing(1);
+        bodyGroup.add(leftWing, rightWing);
+
+        const neck = new THREE.Mesh(new THREE.SphereGeometry(0.118, 16, 14), fluffMat);
+        neck.scale.set(0.86, 0.94, 0.90);
+        neck.position.set(0, 0.215, 0.092);
+        bodyGroup.add(neck);
+
         const headGroup = new THREE.Group();
-        headGroup.position.set(0, 0.265, 0.115);
-        const head = new THREE.Mesh(new THREE.SphereGeometry(0.115, 18, 14), fluffMat);
-        head.scale.set(0.92, 0.93, 1.1);
+        headGroup.position.set(0, 0.272, 0.118);
+
+        const head = new THREE.Mesh(new THREE.SphereGeometry(0.118, 22, 18), fluffMat);
+        head.scale.set(0.92, 0.93, 1.12);
         head.castShadow = true;
         headGroup.add(head);
 
-        const comb = new THREE.Mesh(new THREE.SphereGeometry(0.014, 8, 6), new THREE.MeshStandardMaterial({ color: 0xd88c82, roughness: 0.7 }));
-        comb.scale.set(0.5, 0.8, 1.8);
-        comb.position.set(0, 0.11, 0.02);
-        headGroup.add(comb);
-
         [-1, 1].forEach(side => {
-          const eye = new THREE.Mesh(new THREE.SphereGeometry(0.018, 10, 8), eyeMat);
-          eye.position.set(side * 0.085, 0.018, 0.068);
-          headGroup.add(eye);
+          const cheek = new THREE.Mesh(new THREE.SphereGeometry(0.062, 12, 10), bellyMat);
+          cheek.scale.set(0.85, 0.78, 0.92);
+          cheek.position.set(side * 0.052, -0.024, 0.032);
+          headGroup.add(cheek);
+        });
+        const snout = new THREE.Mesh(new THREE.SphereGeometry(0.055, 14, 12), fluffMat);
+        snout.scale.set(0.85, 0.72, 1.10);
+        snout.position.set(0, -0.008, 0.088);
+        headGroup.add(snout);
 
-          const wing = new THREE.Mesh(new THREE.SphereGeometry(0.09, 12, 10), wingMat);
-          wing.scale.set(0.32, 0.56, 1.2);
-          wing.position.set(side * 0.15, 0.125, -0.04);
-          bodyGroup.add(wing);
+        [[0, 0.110, 0.042, 0.010], [0, 0.114, 0.018, 0.012], [0, 0.109, -0.004, 0.009]].forEach(([cx, cy, cz, cr]) => {
+          const bump = new THREE.Mesh(new THREE.SphereGeometry(cr, 10, 8), combMat);
+          bump.scale.set(0.48, 0.65, 1.20);
+          bump.position.set(cx, cy, cz);
+          headGroup.add(bump);
         });
 
-        const beak = new THREE.Mesh(new THREE.ConeGeometry(0.022, 0.065, 8), beakMat);
-        beak.rotation.x = Math.PI * 0.55;
-        beak.position.set(0, -0.005, 0.135);
-        headGroup.add(beak);
+        [-1, 1].forEach(side => {
+          const eyeGroup = new THREE.Group();
+          eyeGroup.position.set(side * 0.089, 0.016, 0.064);
+          eyeGroup.rotation.y = side * 0.68;
+
+          const softRim = new THREE.Mesh(new THREE.SphereGeometry(0.0235, 12, 10), eyeRimMat);
+          softRim.scale.set(1.04, 0.96, 0.64);
+          const eye = new THREE.Mesh(new THREE.SphereGeometry(0.0185, 14, 12), eyeMat);
+          eye.scale.set(1.0, 0.96, 0.86);
+          eye.position.z = 0.005;
+          const gleam = new THREE.Mesh(new THREE.SphereGeometry(0.0046, 6, 6), gleamMat);
+          gleam.position.set(side * -0.004, 0.006, 0.019);
+          eyeGroup.add(softRim, eye, gleam);
+          headGroup.add(eyeGroup);
+        });
+
+        const beakUpperBase = new THREE.Mesh(new THREE.ConeGeometry(0.022, 0.046, 10), beakMat);
+        beakUpperBase.scale.set(0.92, 1.0, 0.68);
+        beakUpperBase.rotation.x = Math.PI * 0.50;
+        beakUpperBase.position.set(0, -0.003, 0.132);
+        headGroup.add(beakUpperBase);
+
+        const beakUpperTip = new THREE.Mesh(new THREE.ConeGeometry(0.0125, 0.036, 10), beakMat);
+        beakUpperTip.scale.set(0.86, 1.0, 0.62);
+        beakUpperTip.rotation.x = Math.PI * 0.61;
+        beakUpperTip.position.set(0, -0.008, 0.162);
+        headGroup.add(beakUpperTip);
+
+        const eggTooth = new THREE.Mesh(new THREE.ConeGeometry(0.0035, 0.008, 6), eggToothMat);
+        eggTooth.rotation.x = Math.PI * 0.45;
+        eggTooth.position.set(0, -0.004, 0.171);
+        headGroup.add(eggTooth);
+
+        const beakBot = new THREE.Group();
+        beakBot.position.set(0, -0.014, 0.114);
+        const beakBotMesh = new THREE.Mesh(new THREE.ConeGeometry(0.017, 0.052, 10), beakMat);
+        beakBotMesh.scale.set(0.84, 1.0, 0.52);
+        beakBotMesh.rotation.x = Math.PI * 0.50;
+        beakBotMesh.position.set(0, 0, 0.024);
+        beakBot.add(beakBotMesh);
+        headGroup.add(beakBot);
 
         bodyGroup.add(headGroup);
         root.add(bodyGroup);
-        return { root, bodyGroup, headGroup, leftLeg, rightLeg };
+        return { root, bodyGroup, headGroup, leftWing, rightWing, beakBot, leftLeg, rightLeg };
       },
 
       createProceduralRooster(r) {
         const g = new THREE.Group();
-        const bodyMat = new THREE.MeshStandardMaterial({ color: r.colorBase || '#2E4A6F', roughness: 0.68 });
-        const subMat = new THREE.MeshStandardMaterial({ color: r.colorSub || '#D6AD4E', roughness: 0.62 });
-        const combMat = new THREE.MeshStandardMaterial({ color: '#B8322E', roughness: 0.5 });
-        const beakMat = new THREE.MeshStandardMaterial({ color: '#D49A3A', roughness: 0.45 });
+        const bodyMat = new THREE.MeshStandardMaterial({ color: r.colorBase || '#e05328', roughness: 0.65 });
+        const subMat = new THREE.MeshStandardMaterial({ color: r.colorSub || '#f2be42', roughness: 0.6 });
+        const combMat = new THREE.MeshStandardMaterial({ color: '#d9383a', roughness: 0.45 });
+        const beakMat = new THREE.MeshStandardMaterial({ color: '#f2be42', roughness: 0.4 });
 
-        const body = new THREE.Mesh(new THREE.SphereGeometry(0.24, 16, 12), bodyMat);
-        body.scale.set(0.88, 0.92, 1.22);
+        const body = new THREE.Mesh(new THREE.SphereGeometry(0.24, 16, 14), bodyMat);
+        body.scale.set(0.88, 0.92, 1.24);
         body.position.set(0, 0.36, 0);
         body.castShadow = true;
         g.add(body);
 
-        const hackle = new THREE.Mesh(new THREE.SphereGeometry(0.155, 14, 10), subMat);
-        hackle.position.set(0, 0.45, 0.15);
-        hackle.castShadow = true;
-        g.add(hackle);
+        const chest = new THREE.Mesh(new THREE.SphereGeometry(0.16, 14, 12), subMat);
+        chest.position.set(0, 0.44, 0.16);
+        chest.castShadow = true;
+        g.add(chest);
 
-        const head = new THREE.Mesh(new THREE.SphereGeometry(0.125, 14, 10), bodyMat);
-        head.position.set(0, 0.6, 0.22);
+        const head = new THREE.Mesh(new THREE.SphereGeometry(0.13, 14, 12), bodyMat);
+        head.position.set(0, 0.60, 0.22);
         head.castShadow = true;
         g.add(head);
 
-        const comb = new THREE.Mesh(new THREE.BoxGeometry(0.045, 0.11, 0.14), combMat);
-        comb.position.set(0, 0.73, 0.22);
+        const comb = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.12, 0.15), combMat);
+        comb.position.set(0, 0.74, 0.22);
         g.add(comb);
 
-        const beak = new THREE.Mesh(new THREE.ConeGeometry(0.042, 0.11, 8), beakMat);
+        const wattle = new THREE.Mesh(new THREE.SphereGeometry(0.045, 8, 8), combMat);
+        wattle.position.set(0, 0.51, 0.29);
+        g.add(wattle);
+
+        const beak = new THREE.Mesh(new THREE.ConeGeometry(0.045, 0.12, 8), beakMat);
         beak.rotation.x = Math.PI * 0.5;
-        beak.position.set(0, 0.59, 0.36);
+        beak.position.set(0, 0.59, 0.37);
         g.add(beak);
 
-        const tail = new THREE.Mesh(new THREE.ConeGeometry(0.13, 0.35, 10), subMat);
+        const tail = new THREE.Mesh(new THREE.ConeGeometry(0.13, 0.36, 10), subMat);
         tail.rotation.x = -0.65;
-        tail.position.set(0, 0.52, -0.31);
+        tail.position.set(0, 0.52, -0.32);
         tail.castShadow = true;
         g.add(tail);
 
@@ -1699,42 +1894,117 @@
         return g;
       },
 
-      // Recolored Natural Feather Material mapped over rooster masterId + new palette
-      getRecoloredRoosterMaterial(rooster) {
-        const key = `${rooster.masterId}|${rooster.colorBase}|${rooster.colorSub}`;
-        if (this.recolorTexCache.has(key)) return this.recolorTexCache.get(key);
+      // 기존 VIP 프로토타입과 100% 동일한 공식 30두 PBR 텍스처 바인딩 (BaseColor + Normal + MetallicRoughness)
+      getPbrMaterial(roosterId, fallbackHex = '#e05328') {
+        const manifest = PBR_MANIFEST[roosterId] || PBR_MANIFEST['blazing-wing'];
+        if (this.texCache.has(roosterId)) return this.texCache.get(roosterId);
 
-        const cv = document.createElement('canvas');
-        cv.width = 256; cv.height = 256;
-        const ctx = cv.getContext('2d');
-        const grad = ctx.createLinearGradient(0, 0, 256, 256);
-        grad.addColorStop(0.0, rooster.colorBase);
-        grad.addColorStop(0.55, rooster.colorBase);
-        grad.addColorStop(1.0, rooster.colorSub);
-        ctx.fillStyle = grad;
-        ctx.fillRect(0, 0, 256, 256);
-
-        // Subtle natural feather barbs
-        ctx.strokeStyle = 'rgba(255,255,255,0.12)';
-        ctx.lineWidth = 1.2;
-        for (let y = 0; y < 256; y += 8) {
-          ctx.beginPath();
-          ctx.moveTo(0, y);
-          ctx.lineTo(256, y + 6);
-          ctx.stroke();
-        }
-        const featherTex = new THREE.CanvasTexture(cv);
-        featherTex.colorSpace = THREE.SRGBColorSpace;
-        const mat = new THREE.MeshPhysicalMaterial({
-          map: featherTex,
-          roughness: 0.68,
-          metalness: 0.06,
-          sheen: 0.45,
-          sheenRoughness: 0.65,
-          sheenColor: new THREE.Color(rooster.colorSub),
+        const mat = new THREE.MeshStandardMaterial({
+          name: roosterId,
+          color: 0xffffff,
+          roughness: 0.72,
+          metalness: 0.12
         });
-        this.recolorTexCache.set(key, mat);
+        const loadTex = (file, isSrgb, onFail) => {
+          return this.texLoader.load(
+            RESOLVED_ASSET_BASE + file,
+            t => {
+              t.flipY = false;
+              t.colorSpace = isSrgb ? THREE.SRGBColorSpace : THREE.NoColorSpace;
+              t.wrapS = t.wrapT = THREE.RepeatWrapping;
+              mat.needsUpdate = true;
+            },
+            undefined,
+            () => { if (onFail) onFail(); }
+          );
+        };
+        mat.map = loadTex(manifest.bc, true, () => {
+          mat.map = null;
+          mat.color.set(fallbackHex || '#e05328');
+          mat.needsUpdate = true;
+        });
+        mat.normalMap = loadTex(manifest.nm, false, () => { mat.normalMap = null; });
+        const mrTex = loadTex(manifest.mr, false, () => { mat.roughnessMap = null; mat.metalnessMap = null; });
+        mat.roughnessMap = mrTex;
+        mat.metalnessMap = mrTex;
+        this.texCache.set(roosterId, mat);
         return mat;
+      },
+
+      switchActorAnim(actor, clipName, timeScale = 1.0, fade = 0.32) {
+        if (!actor) return;
+        actor.activeClip = clipName;
+        if (!actor.actions || !actor.mixer) return;
+        const next = actor.actions[clipName] || actor.actions['Idle'] || Object.values(actor.actions)[0];
+        if (!next) return;
+        next.timeScale = timeScale;
+        if (next !== actor.active) {
+          actor.active?.fadeOut(fade);
+          next.reset().fadeIn(fade).play();
+          actor.active = next;
+          actor.activeClip = next.getClip()?.name || clipName;
+        }
+      },
+
+      updateChickActorAnim(actor, dt, t) {
+        const rig = actor.chickRig;
+        if (!rig) return;
+        const { bodyGroup, headGroup, leftWing, rightWing, beakBot, leftLeg, rightLeg } = rig;
+        const isMoving = actor.ai.speed > 0.01;
+        const clip = actor.activeClip || 'Idle';
+
+        if (isMoving) {
+          actor.walkPhase = (actor.walkPhase || 0) + dt * (8.5 + actor.ai.speed * 6.5);
+          const p = actor.walkPhase;
+          const stride = Math.sin(p) * 0.44;
+          leftLeg.rotation.x = stride;
+          rightLeg.rotation.x = -stride;
+          bodyGroup.position.set(0, 0.16 + Math.abs(Math.cos(p)) * 0.018, 0);
+          bodyGroup.rotation.set(0.05, 0, Math.sin(p) * 0.065);
+          headGroup.rotation.set(-0.04 + Math.sin(p * 2) * 0.05, Math.sin(p * 0.5) * 0.08, 0);
+          const flap = clip === 'Sprint_Flap' ? Math.sin(t * 16.0) * 0.42 : Math.abs(Math.sin(p)) * 0.14;
+          leftWing.rotation.z = 0.10 + flap;
+          rightWing.rotation.z = -0.10 - flap;
+          beakBot.rotation.x = clip === 'Sprint_Flap' ? Math.abs(Math.sin(t * 12.0)) * 0.25 : 0.02;
+          return;
+        }
+
+        // 정지 시 두 발을 자연스럽게 지면에 안착
+        leftLeg.rotation.x *= Math.max(0, 1 - dt * 10);
+        rightLeg.rotation.x *= Math.max(0, 1 - dt * 10);
+
+        if (clip === 'Idle_Peck') {
+          const peck = Math.pow(Math.max(0, Math.sin(t * 7.2 + actor.walkPhase)), 2);
+          bodyGroup.position.set(0, 0.16, 0);
+          bodyGroup.rotation.set(peck * 0.26, 0, 0);
+          headGroup.rotation.set(peck * 0.52, Math.sin(t * 2.0) * 0.06, 0);
+          leftWing.rotation.z = 0.08 + peck * 0.12;
+          rightWing.rotation.z = -0.08 - peck * 0.12;
+          beakBot.rotation.x = peck * 0.22;
+        } else if (clip === 'Idle_Shake' || actor.ai.overrideUntil > performance.now()) {
+          const shake = Math.sin(t * 22.0) * 0.11;
+          const flap = Math.sin(t * 16.0) * 0.36;
+          bodyGroup.position.set(0, 0.16 + Math.abs(Math.sin(t * 8.0)) * 0.035, 0);
+          bodyGroup.rotation.set(0, 0, shake);
+          headGroup.rotation.set(-0.06, -shake * 0.65, 0);
+          leftWing.rotation.z = 0.22 + flap;
+          rightWing.rotation.z = -0.22 - flap;
+          beakBot.rotation.x = Math.abs(Math.sin(t * 11.0)) * 0.28;
+        } else if (clip === 'Idle_LookAround') {
+          bodyGroup.position.set(0, 0.16 + Math.sin(t * 2.8) * 0.008, 0);
+          bodyGroup.rotation.set(0, Math.sin(t * 1.1 + actor.walkPhase) * 0.07, 0);
+          headGroup.rotation.set(Math.sin(t * 1.9) * 0.07, Math.sin(t * 2.1 + actor.walkPhase) * 0.42, Math.sin(t * 1.5) * 0.14);
+          leftWing.rotation.z = 0.05;
+          rightWing.rotation.z = -0.05;
+          beakBot.rotation.x = Math.max(0, Math.sin(t * 3.5)) * 0.08;
+        } else {
+          bodyGroup.position.set(0, 0.16 + Math.sin(t * 3.2 + actor.walkPhase) * 0.007, 0);
+          bodyGroup.rotation.set(0, 0, 0);
+          headGroup.rotation.set(Math.sin(t * 1.8) * 0.04, Math.sin(t * 1.2 + actor.walkPhase) * 0.15, 0);
+          leftWing.rotation.z = 0.04;
+          rightWing.rotation.z = -0.04;
+          beakBot.rotation.x = 0.02;
+        }
       },
 
       async loadGlbAsset() {
@@ -1750,6 +2020,24 @@
         }
       },
 
+      pickSafeWalkTarget(excludeUid = null) {
+        for (let tries = 0; tries < 24; tries++) {
+          const a = Math.random() * Math.PI * 2;
+          const r = 0.6 + Math.random() * 4.2;
+          const x = Math.cos(a) * r;
+          const z = Math.sin(a) * r;
+          let crowded = false;
+          for (const other of this.roosterUnits) {
+            if (other.uid === excludeUid) continue;
+            if (Math.hypot(x - other.wrapper.position.x, z - other.wrapper.position.z) < 1.35) {
+              crowded = true; break;
+            }
+          }
+          if (!crowded) return new THREE.Vector3(x, 0, z);
+        }
+        return new THREE.Vector3(0.8, 0, 0.8);
+      },
+
       syncRoosterUnits() {
         this.roosterUnits.forEach(u => this.ranchGroup.remove(u.wrapper));
         this.roosterUnits = [];
@@ -1757,7 +2045,7 @@
         state.roosters.forEach((r, idx) => {
           const wrapper = new THREE.Group();
           const ang = (idx / Math.max(1, total)) * Math.PI * 2;
-          const rad = 1.6 + (idx % 3) * 1.15;
+          const rad = 1.6 + (idx % 3) * 1.1;
           wrapper.position.set(Math.cos(ang) * rad, 0, Math.sin(ang) * rad);
           wrapper.rotation.y = ang + Math.PI * 0.5;
 
@@ -1769,25 +2057,25 @@
           if (r.stage === 'chick') {
             chickRig = this.createRealisticChick(r);
             modelNode = chickRig.root;
-            modelNode.scale.setScalar(1.32);
+            const chickScale = r.uid === state.selectedUid ? 0.88 : 0.78;
+            modelNode.scale.setScalar(chickScale);
           } else if (this.glbs.chicken) {
             const clone = SkeletonUtils.clone(this.glbs.chicken.scene);
-            const mat = this.getRecoloredRoosterMaterial(r);
+            const pbrMat = this.getPbrMaterial(r.masterId, r.colorBase);
             clone.traverse(obj => {
               if (obj.isMesh) {
+                obj.material = pbrMat;
                 obj.castShadow = true;
                 obj.receiveShadow = true;
-                obj.material = mat;
+                obj.frustumCulled = false;
               }
             });
-            clone.scale.setScalar(0.95);
+            clone.scale.setScalar(r.uid === state.selectedUid ? 1.05 : 0.95);
             modelNode = clone;
             mixer = new THREE.AnimationMixer(clone);
             this.glbs.chicken.animations.forEach(clip => {
               actions[clip.name] = mixer.clipAction(clip);
             });
-            if (actions['Idle']) actions['Idle'].play();
-            else if (this.glbs.chicken.animations[0]) mixer.clipAction(this.glbs.chicken.animations[0]).play();
           } else {
             modelNode = this.createProceduralRooster(r);
           }
@@ -1797,28 +2085,28 @@
           });
           wrapper.add(modelNode);
 
-          // Selection Ring
+          // Selection Halo Ring (same as VIP prototype)
           const ring = new THREE.Mesh(
-            new THREE.RingGeometry(0.42, 0.52, 28),
-            new THREE.MeshBasicMaterial({ color: 0xf59e0b, side: THREE.DoubleSide })
+            r.stage === 'chick' ? new THREE.RingGeometry(0.28, 0.35, 24) : new THREE.RingGeometry(0.45, 0.54, 28),
+            new THREE.MeshBasicMaterial({ color: 0xf5b82e, side: THREE.DoubleSide })
           );
           ring.rotation.x = -Math.PI / 2;
           ring.position.y = 0.025;
           ring.visible = (r.uid === state.selectedUid);
           wrapper.add(ring);
 
-          // Status Prop: Head Bandage if injured
+          // Head Bandage if injured
           const bandage = new THREE.Mesh(
             new THREE.TorusGeometry(0.14, 0.03, 6, 16),
             new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.8 })
           );
-          bandage.position.set(0, r.stage === 'chick' ? 0.55 : 0.72, 0.14);
+          bandage.position.set(0, r.stage === 'chick' ? 0.52 : 0.72, 0.14);
           bandage.rotation.x = Math.PI / 2;
           bandage.visible = !!r.injured;
           wrapper.add(bandage);
 
           this.ranchGroup.add(wrapper);
-          this.roosterUnits.push({
+          const unit = {
             uid: r.uid,
             wrapper,
             modelNode,
@@ -1827,11 +2115,21 @@
             chickRig,
             mixer,
             actions,
-            target: wrapper.position.clone(),
-            waitTimer: 1.5 + idx * 0.4,
+            active: null,
+            activeClip: 'Idle',
+            walkPhase: idx * 1.3,
+            ai: {
+              mode: 'IDLE',
+              speed: 0,
+              target: wrapper.position.clone(),
+              timer: 1.4 + idx * 0.45,
+              overrideUntil: 0,
+            },
             jumpVel: 0,
             jumpY: 0,
-          });
+          };
+          this.switchActorAnim(unit, idx % 2 === 0 ? 'Idle_LookAround' : 'Idle', 0.85, 0.15);
+          this.roosterUnits.push(unit);
         });
       },
 
@@ -1953,8 +2251,11 @@
           this.feedPellets.push(p);
         }
         this.roosterUnits.forEach(u => {
-          u.target.set(center.x + (Math.random() - 0.5) * 0.9, 0, center.z + (Math.random() - 0.5) * 0.9);
-          u.waitTimer = 0;
+          u.ai.target.set(center.x + (Math.random() - 0.5) * 0.9, 0, center.z + (Math.random() - 0.5) * 0.9);
+          u.ai.mode = 'FEED_RUSH';
+          u.ai.speed = 1.15;
+          u.ai.timer = 3.2;
+          this.switchActorAnim(u, 'Run', 0.85, 0.22);
         });
         showToast(L('Feed dropped in 3D Farm Yard!', '농장 마당 바닥에 사료를 뿌렸습니다!'));
       },
@@ -1965,7 +2266,17 @@
         this.poseOverrideUntil = performance.now() + 1800;
         const u = this.roosterUnits.find(x => x.uid === uid);
         if (u) {
-          u.jumpVel = 2.6;
+          u.ai.speed = 0;
+          u.ai.mode = 'POSE';
+          u.ai.timer = 1.9;
+          u.ai.overrideUntil = performance.now() + 1800;
+          const clip = (poseName === 'SPA' || poseName === 'BREED' || poseName === 'GROW') ? 'Idle_Shake'
+            : (poseName && poseName.startsWith('F3')) ? 'Sprint_Flap'
+            : (poseName && poseName.startsWith('F1')) ? 'Run_Overtake'
+            : (poseName && poseName.startsWith('F2')) ? 'Idle_Peck'
+            : 'Sprint_Flap';
+          this.switchActorAnim(u, clip, 1.05, 0.18);
+          u.jumpVel = 2.4;
           this.spawnHearts(u.wrapper.position, 5, 0xfbbf24);
         }
       },
@@ -2047,10 +2358,9 @@
           });
         }
 
-        // Ranch Rooster calm AI & animations
+        // Ranch Rooster calm AI & animations (Zero-Slide synchronized walk/idle)
         if (this.ranchGroup.visible) {
           this.roosterUnits.forEach((u, idx) => {
-            if (u.mixer) u.mixer.update(dt);
             if (u.jumpY > 0 || u.jumpVel !== 0) {
               u.jumpY += u.jumpVel * dt;
               u.jumpVel -= 9.5 * dt;
@@ -2058,27 +2368,86 @@
               u.modelNode.position.y = u.jumpY;
             }
 
-            const dist = u.wrapper.position.distanceTo(u.target);
-            if (dist > 0.12) {
-              const dir = u.target.clone().sub(u.wrapper.position).normalize();
-              u.wrapper.position.addScaledVector(dir, dt * 0.78);
-              const yaw = Math.atan2(dir.x, dir.z);
-              u.wrapper.rotation.y += (yaw - u.wrapper.rotation.y) * 0.1;
-              if (u.chickRig) {
-                u.chickRig.leftLeg.rotation.x = Math.sin(tNow * 9 + idx) * 0.35;
-                u.chickRig.rightLeg.rotation.x = -Math.sin(tNow * 9 + idx) * 0.35;
+            const ai = u.ai;
+            const pos = u.wrapper.position;
+            const dist = Math.hypot(ai.target.x - pos.x, ai.target.z - pos.z);
+
+            if (ai.speed > 0.01 && dist > 0.14) {
+              // Ensure moving animation clip is ALWAYS active while translating (prevents foot sliding)
+              if (u.activeClip !== 'Run' && u.activeClip !== 'Sprint_Flap' && u.activeClip !== 'Run_Overtake') {
+                this.switchActorAnim(u, 'Run', Math.max(0.45, ai.speed * 0.72), 0.22);
+              }
+              const step = Math.min(dist, ai.speed * dt);
+              const dx = (ai.target.x - pos.x) / dist;
+              const dz = (ai.target.z - pos.z) / dist;
+              pos.x += dx * step;
+              pos.z += dz * step;
+
+              // Shortest-angle yaw turn
+              const targetYaw = Math.atan2(dx, dz);
+              let diff = targetYaw - u.wrapper.rotation.y;
+              while (diff > Math.PI) diff -= Math.PI * 2;
+              while (diff < -Math.PI) diff += Math.PI * 2;
+              u.wrapper.rotation.y += diff * Math.min(1, dt * 8.5);
+
+              // Collision yield: only moving actor avoids stationary/other birds (never push idle birds!)
+              for (const other of this.roosterUnits) {
+                if (other === u) continue;
+                const dOther = Math.hypot(pos.x - other.wrapper.position.x, pos.z - other.wrapper.position.z);
+                if (dOther < 1.05 && dOther > 0.001) {
+                  ai.speed = 0;
+                  ai.mode = 'PECK';
+                  ai.timer = 2.2 + Math.random() * 1.5;
+                  this.switchActorAnim(u, 'Idle_Peck', 0.85, 0.28);
+                  break;
+                }
               }
             } else {
-              u.waitTimer -= dt;
-              if (u.waitTimer <= 0) {
-                const a = Math.random() * Math.PI * 2;
-                const rr = 0.8 + Math.random() * 4.4;
-                u.target.set(Math.cos(a) * rr, 0, Math.sin(a) * rr);
-                u.waitTimer = 3.0 + Math.random() * 3.5;
+              // Reached destination or idle state: stop translation immediately & play Idle clip
+              if (ai.speed > 0.01) {
+                ai.speed = 0;
+                if (ai.mode === 'FEED_RUSH') {
+                  ai.mode = 'PECK';
+                  ai.timer = 2.6;
+                  this.switchActorAnim(u, 'Idle_Peck', 0.95, 0.25);
+                } else {
+                  ai.mode = 'IDLE';
+                  ai.timer = 2.8 + Math.random() * 2.5;
+                  this.switchActorAnim(u, Math.random() < 0.5 ? 'Idle_LookAround' : 'Idle', 0.85, 0.30);
+                }
               }
-              if (u.chickRig) {
-                u.chickRig.headGroup.rotation.x = Math.sin(tNow * 2.2 + idx) * 0.08;
+              ai.timer -= dt;
+              if (ai.timer <= 0) {
+                const roll = Math.random();
+                if (roll < 0.42) {
+                  ai.mode = 'STRUT';
+                  ai.target.copy(this.pickSafeWalkTarget(u.uid));
+                  ai.speed = 0.62 + Math.random() * 0.22;
+                  ai.timer = 4.0 + Math.random() * 2.5;
+                  this.switchActorAnim(u, 'Run', ai.speed * 0.72, 0.26);
+                } else if (roll < 0.68) {
+                  ai.mode = 'PECK';
+                  ai.speed = 0;
+                  ai.timer = 2.6 + Math.random() * 2.0;
+                  this.switchActorAnim(u, 'Idle_Peck', 0.85, 0.32);
+                } else if (roll < 0.88) {
+                  ai.mode = 'LOOK';
+                  ai.speed = 0;
+                  ai.timer = 2.8 + Math.random() * 2.0;
+                  this.switchActorAnim(u, 'Idle_LookAround', 0.85, 0.32);
+                } else {
+                  ai.mode = 'SHAKE';
+                  ai.speed = 0;
+                  ai.timer = 2.2 + Math.random() * 1.5;
+                  this.switchActorAnim(u, 'Idle_Shake', 0.88, 0.30);
+                }
               }
+            }
+
+            if (u.chickRig) {
+              this.updateChickActorAnim(u, dt, tNow);
+            } else if (u.mixer) {
+              u.mixer.update(dt);
             }
           });
 
