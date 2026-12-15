@@ -1,0 +1,1507 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ROOSTER RUMBLE 선수 30두 색상 개선안 (v1.0.0)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=JetBrains+Mono:wght@500;600&family=Pretendard:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-page: #0b0d12;
+      --bg-panel: #141821;
+      --bg-elevated: #1b2130;
+      --bg-hover: #21293b;
+      --border: rgba(255, 255, 255, 0.09);
+      --border-strong: rgba(245, 184, 46, 0.45);
+      --text-primary: #f3f6fc;
+      --text-secondary: #9aa5b8;
+      --text-muted: #6c778b;
+      --gold: #f5b82e;
+      --gold-dim: rgba(245, 184, 46, 0.14);
+      --red: #e53935;
+      --red-dim: rgba(229, 57, 53, 0.16);
+      --green: #22c55e;
+      --green-dim: rgba(34, 197, 94, 0.14);
+      --shadow: 0 12px 32px rgba(0, 0, 0, 0.42);
+    }
+
+    [data-theme="light"] {
+      --bg-page: #f3f5f9;
+      --bg-panel: #ffffff;
+      --bg-elevated: #f8fafc;
+      --bg-hover: #eef2f7;
+      --border: rgba(15, 23, 42, 0.10);
+      --border-strong: rgba(217, 119, 6, 0.45);
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+      --gold: #d97706;
+      --gold-dim: rgba(217, 119, 6, 0.12);
+      --red: #dc2626;
+      --red-dim: rgba(220, 38, 38, 0.10);
+      --green: #16a34a;
+      --green-dim: rgba(22, 163, 74, 0.10);
+      --shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg-page);
+      color: var(--text-primary);
+      font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+      line-height: 1.5;
+      overflow-x: hidden;
+    }
+
+    .container {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 20px 20px 60px;
+    }
+
+    /* Topbar */
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 18px 22px;
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--gold);
+      border-radius: 14px;
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      min-width: 0;
+    }
+
+    .rr-shield {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      background: linear-gradient(145deg, #e53935, #991b1b);
+      border: 2px solid var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 800;
+      font-size: 1.25rem;
+      color: #fff;
+      flex-shrink: 0;
+    }
+
+    .title-badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 4px;
+    }
+
+    .pill-tag {
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      background: var(--gold-dim);
+      color: var(--gold);
+      border: 1px solid var(--border-strong);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .pill-issue {
+      background: var(--red-dim);
+      color: #ff6b6b;
+      border-color: rgba(229, 57, 53, 0.4);
+    }
+
+    [data-theme="light"] .pill-issue { color: #dc2626; }
+
+    h1 {
+      margin: 0;
+      font-family: 'Barlow Condensed', 'Pretendard', sans-serif;
+      font-size: 1.55rem;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+    }
+
+    .subtitle {
+      margin: 2px 0 0;
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+    }
+
+    .toolbar-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 13px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--bg-elevated);
+      color: var(--text-primary);
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .btn:hover {
+      background: var(--bg-hover);
+      border-color: var(--border-strong);
+      transform: translateY(-1px);
+    }
+
+    .btn-gold {
+      background: var(--gold);
+      color: #111318;
+      border-color: var(--gold);
+      font-weight: 700;
+    }
+
+    .btn-gold:hover {
+      background: #ffc53d;
+      color: #111318;
+    }
+
+    /* Section Card */
+    .panel {
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px 20px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .panel-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .panel-title {
+      margin: 0;
+      font-family: 'Barlow Condensed', 'Pretendard', sans-serif;
+      font-size: 1.2rem;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      color: var(--text-primary);
+    }
+
+    .panel-desc {
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+      margin: 2px 0 0;
+    }
+
+    /* Principles strip */
+    .principles-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .principle-box {
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--gold);
+      border-radius: 11px;
+      padding: 13px 14px;
+    }
+
+    .principle-box h3 {
+      margin: 0 0 5px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--gold);
+    }
+
+    .principle-box p {
+      margin: 0;
+      font-size: 0.79rem;
+      color: var(--text-secondary);
+      line-height: 1.45;
+    }
+
+    /* Top 6 highlight */
+    .top6-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .top6-card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+    }
+
+    .top6-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .top6-name {
+      font-weight: 700;
+      font-size: 0.92rem;
+    }
+
+    .issue-pill {
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 5px;
+      background: var(--red-dim);
+      color: #ff7b7b;
+    }
+
+    [data-theme="light"] .issue-pill { color: #dc2626; }
+
+    .ba-stage {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 8px;
+      background: #10141d;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 10px;
+      padding: 10px 8px;
+    }
+
+    [data-theme="light"] .ba-stage {
+      background: #1a202c;
+    }
+
+    .ba-slot {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .ba-label {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: #9aa5b8;
+    }
+
+    .ba-label.is-after { color: #f5b82e; }
+
+    .ba-arrow {
+      font-weight: 800;
+      color: #f5b82e;
+      font-size: 1rem;
+    }
+
+    .rooster-svg {
+      width: 68px;
+      height: 68px;
+      display: block;
+    }
+
+    /* Arena Background Simulator */
+    .sim-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .sim-btn {
+      padding: 6px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg-elevated);
+      color: var(--text-secondary);
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .sim-btn.active {
+      background: var(--gold);
+      color: #111318;
+      border-color: var(--gold);
+    }
+
+    .arena-canvas {
+      border-radius: 12px;
+      padding: 14px;
+      border: 1px solid var(--border);
+      transition: background 0.25s ease;
+    }
+
+    .arena-canvas.bg-race {
+      background: linear-gradient(180deg, #4b7236 0%, #3d5d2c 34%, #8a6443 35%, #735135 100%);
+    }
+
+    .arena-canvas.bg-pit {
+      background: radial-gradient(circle at 50% 45%, #232a3a 0%, #11151f 70%, #090b10 100%);
+    }
+
+    .arena-canvas.bg-farm {
+      background: linear-gradient(180deg, #8cc3e6 0%, #b5d9a8 30%, #638c45 31%, #4f7337 100%);
+    }
+
+    .sim-row-label {
+      display: inline-block;
+      padding: 2px 9px;
+      border-radius: 6px;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      margin-bottom: 8px;
+      background: rgba(11, 13, 18, 0.75);
+      color: #e2e8f0;
+    }
+
+    .sim-row-label.after {
+      color: #f5b82e;
+      border: 1px solid rgba(245, 184, 46, 0.5);
+    }
+
+    .sim-lineup {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .sim-lineup:last-child {
+      margin-bottom: 0;
+    }
+
+    .sim-rooster-tile {
+      background: rgba(11, 13, 18, 0.45);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 10px;
+      padding: 8px 6px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      backdrop-filter: blur(4px);
+    }
+
+    .sim-rooster-tile span {
+      margin-top: 4px;
+      font-size: 0.73rem;
+      font-weight: 700;
+      color: #f8fafc;
+      text-shadow: 0 1px 2px rgba(0,0,0,0.65);
+    }
+
+    /* Filter Bar */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 16px;
+    }
+
+    .family-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .tab-btn {
+      padding: 7px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg-elevated);
+      color: var(--text-secondary);
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .tab-btn.active {
+      background: var(--gold);
+      color: #111318;
+      border-color: var(--gold);
+    }
+
+    .search-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex: 1 1 260px;
+      max-width: 400px;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 8px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg-elevated);
+      color: var(--text-primary);
+      font-size: 0.85rem;
+      outline: none;
+    }
+
+    .search-input:focus { border-color: var(--gold); }
+
+    .result-count {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+      white-space: nowrap;
+    }
+
+    /* 30 Rooster Cards Grid */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .rooster-card {
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 14px 15px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      box-shadow: var(--shadow);
+    }
+
+    .card-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .card-no {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 800;
+      font-size: 0.95rem;
+      color: var(--gold);
+      margin-right: 4px;
+    }
+
+    .card-name {
+      font-weight: 800;
+      font-size: 1rem;
+      color: var(--text-primary);
+    }
+
+    .card-id {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      color: var(--text-muted);
+    }
+
+    .family-badge {
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      background: var(--gold-dim);
+      color: var(--gold);
+      white-space: nowrap;
+    }
+
+    .style-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      font-size: 0.72rem;
+      color: var(--text-secondary);
+    }
+
+    .style-chip {
+      padding: 2px 7px;
+      border-radius: 5px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+    }
+
+    .swatch-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .swatch-group {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 7px 8px;
+    }
+
+    .swatch-group-title {
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 5px;
+      text-transform: uppercase;
+    }
+
+    .swatch-group.is-after .swatch-group-title { color: var(--gold); }
+
+    .hex-chips {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .hex-chip {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 6px;
+      border-radius: 5px;
+      border: 1px solid var(--border);
+      background: var(--bg-panel);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      color: var(--text-primary);
+      cursor: pointer;
+    }
+
+    .hex-chip:hover { border-color: var(--gold); }
+
+    .dot {
+      width: 13px;
+      height: 13px;
+      border-radius: 4px;
+      border: 1px solid rgba(255,255,255,0.25);
+      flex-shrink: 0;
+    }
+
+    .breed-line {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .reason-line {
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+      line-height: 1.45;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      background: #141821;
+      color: #f8fafc;
+      border: 1px solid var(--gold);
+      border-left: 4px solid var(--gold);
+      padding: 10px 15px;
+      border-radius: 10px;
+      font-size: 0.83rem;
+      font-weight: 600;
+      opacity: 0;
+      transform: translateY(8px);
+      pointer-events: none;
+      transition: all 0.2s ease;
+      z-index: 999;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 1120px) {
+      .principles-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .top6-grid, .cards-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .sim-lineup { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 640px) {
+      .container { padding: 12px 12px 44px; }
+      .topbar, .panel { padding: 14px; }
+      h1 { font-size: 1.28rem; }
+      .principles-grid, .top6-grid, .cards-grid { grid-template-columns: 1fr; }
+      .sim-lineup { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .toolbar-actions { width: 100%; }
+      .toolbar-actions .btn { flex: 1 1 auto; }
+      .search-wrap { max-width: 100%; width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="topbar">
+      <div class="brand">
+        <div class="rr-shield">RR</div>
+        <div>
+          <div class="title-badge-row">
+            <span class="pill-tag pill-issue">공통 · 주요 이슈</span>
+            <span class="pill-tag">30두 팔레트 개선안 v1.0.0</span>
+            <span class="pill-tag">컨펌 전 검토용</span>
+          </div>
+          <h1>ROOSTER RUMBLE 선수 30두 색상 개선안</h1>
+          <p class="subtitle">원색·형광·극대비 배색을 실제 닭·투계 깃털(Plumage) 색채로 재설계한 Before vs After 비교 뷰어</p>
+        </div>
+      </div>
+      <div class="toolbar-actions">
+        <button class="btn btn-gold" id="btnExportCsv" type="button">개선안 CSV 내보내기</button>
+        <button class="btn" id="btnExportJson" type="button">JSON 내보내기</button>
+        <button class="btn" id="btnToggleTheme" type="button">라이트 모드</button>
+      </div>
+    </header>
+
+    <section class="principles-grid">
+      <div class="principle-box">
+        <h3>1. 형광·원색 채도 제어</h3>
+        <p>HSL 고채도 형광(<code>#0000FF</code>, <code>#00FF7F</code>, <code>#FF1493</code>)을 제거하고 채도 75% 이하의 자연 광택 톤으로 정돈</p>
+      </div>
+      <div class="principle-box">
+        <h3>2. 오프블랙 &amp; 아이보리</h3>
+        <p>순흑(<code>#000000</code>)과 순백(<code>#FFFFFF</code>)을 배제해 3D 조명 하에서 깃털 입체감과 그림자 손실 방지</p>
+      </div>
+      <div class="principle-box">
+        <h3>3. 고정 벼슬(<code>#B8322E</code>) 조화</h3>
+        <p>3개 모드 공통 붉은 벼슬·황금 부리와 충돌하지 않도록 몸통(<code>base</code>)·목깃(<code>sub</code>) 명암 조율</p>
+      </div>
+      <div class="principle-box">
+        <h3>4. 5대 자연 깃털 계열</h3>
+        <p>적갈(5)·흑철(5)·황금(6)·청회(6)·공작자수정(8) 5개 계열 균형 분산으로 6두 혼전 시인성 유지</p>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head">
+        <div>
+          <h2 class="panel-title">문제 사례 Top 6 즉시 비교 (Before ➔ After)</h2>
+          <p class="panel-desc">원색·형광·극대비 정도가 가장 심했던 6마리의 개선 전/후 깃털 배색 비교</p>
+        </div>
+      </div>
+      <div class="top6-grid" id="top6Grid"></div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head">
+        <div>
+          <h2 class="panel-title">3개 모드 실제 배경 시뮬레이터 (6두 라인업 비교)</h2>
+          <p class="panel-desc">Derby Race 트랙 · Rumble Pit 다크 아레나 · Rumble Farm 주간 목장 배경 위에서의 조화 확인</p>
+        </div>
+        <div class="sim-controls">
+          <button class="sim-btn active" data-bg="race" type="button">Derby Race 트랙</button>
+          <button class="sim-btn" data-bg="pit" type="button">Rumble Pit 아레나</button>
+          <button class="sim-btn" data-bg="farm" type="button">Rumble Farm 목장</button>
+          <button class="btn btn-gold" id="btnShuffle6" type="button">랜덤 6두 추출</button>
+        </div>
+      </div>
+      <div class="arena-canvas bg-race" id="arenaCanvas">
+        <div class="sim-row-label">BEFORE (기존 원색/형광 배색)</div>
+        <div class="sim-lineup" id="simBefore"></div>
+        <div class="sim-row-label after">AFTER (개선 자연 깃털 배색)</div>
+        <div class="sim-lineup" id="simAfter"></div>
+      </div>
+    </section>
+
+    <section class="filter-bar">
+      <div class="family-tabs" role="tablist" aria-label="깃털 계열 필터">
+        <button class="tab-btn active" data-family="ALL" type="button">All (30)</button>
+        <button class="tab-btn" data-family="RED" type="button">적갈·크림슨 (5)</button>
+        <button class="tab-btn" data-family="DARK" type="button">흑철·구리 (5)</button>
+        <button class="tab-btn" data-family="GOLD" type="button">황금·버프 (6)</button>
+        <button class="tab-btn" data-family="SLATE" type="button">청회·실버 (6)</button>
+        <button class="tab-btn" data-family="JEWEL" type="button">공작·자수정 (8)</button>
+      </div>
+      <div class="search-wrap">
+        <input id="searchInput" class="search-input" type="search" placeholder="선수명, 품종, HEX(#2E4A6F), 계열 검색..." aria-label="선수 색상 검색" />
+        <span class="result-count" id="resultCount">30 / 30</span>
+      </div>
+    </section>
+
+    <section class="cards-grid" id="roosterGrid"></section>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const ROOSTERS = [
+  {
+    "no": 1,
+    "id": "blazing-wing",
+    "name": "Blazing Wing",
+    "race_style": "Front Runner",
+    "pit_style": "Outfighter",
+    "before_base": "#111111",
+    "before_sub": "#FF2E2E",
+    "after_base": "#232024",
+    "after_sub": "#B83A2D",
+    "family": "DARK",
+    "family_ko": "흑철·구리",
+    "breed_ko": "블랙 브레스티드 레드 투계",
+    "reason_ko": "순흑(#111)과 형광 적색(#FF2E2E)의 조명 뭉개짐을 먹빛 흑갈과 차분한 적동 목깃으로 완화",
+    "issue_note": "극단 명암+형광 레드"
+  },
+  {
+    "no": 2,
+    "id": "thunder-strike",
+    "name": "Thunder Strike",
+    "race_style": "Front Runner",
+    "pit_style": "Outfighter",
+    "before_base": "#FFE600",
+    "before_sub": "#D60000",
+    "after_base": "#D49B2A",
+    "after_sub": "#7A2824",
+    "family": "GOLD",
+    "family_ko": "황금·버프",
+    "breed_ko": "골든 레이스드 브라운",
+    "reason_ko": "형광 노랑(#FFE600)+원색 레드(#D60000) 조합을 묵직한 황금 갈기와 마호가니 꼬리로 고급화",
+    "issue_note": "형광 옐로우+원색 레드"
+  },
+  {
+    "no": 3,
+    "id": "rapid-road",
+    "name": "Rapid Road",
+    "race_style": "Front Runner",
+    "pit_style": "Outfighter",
+    "before_base": "#FFA500",
+    "before_sub": "#FFF000",
+    "after_base": "#C86A2B",
+    "after_sub": "#EBD29B",
+    "family": "GOLD",
+    "family_ko": "황금·버프",
+    "breed_ko": "버프·진저 게임파울",
+    "reason_ko": "과포화 오렌지+원색 노랑 대신 자연스러운 구리 생강빛 몸통과 밀짚 크림 목깃으로 온화한 대비 구현",
+    "issue_note": "고채도 주황+형광 노랑"
+  },
+  {
+    "no": 4,
+    "id": "wind-runner",
+    "name": "Wind Runner",
+    "race_style": "Front Runner",
+    "pit_style": "Outfighter",
+    "before_base": "#00D2FC",
+    "before_sub": "#005BC5",
+    "after_base": "#5F7D95",
+    "after_sub": "#D9E2EA",
+    "family": "SLATE",
+    "family_ko": "청회·실버",
+    "breed_ko": "블루 안달루시안 실버",
+    "reason_ko": "네온 시안(#00D2FC)+강렬 파랑(#005BC5)의 인위적인 SF 톤을 청회색 깃털과 은빛 바람결 목깃으로 교정",
+    "issue_note": "네온 시안 과포화"
+  },
+  {
+    "no": 5,
+    "id": "feather-dash",
+    "name": "Feather Dash",
+    "race_style": "Front Runner",
+    "pit_style": "Outfighter",
+    "before_base": "#A3FFF0",
+    "before_sub": "#FFFFFF",
+    "after_base": "#ECE6DA",
+    "after_sub": "#A8BDB5",
+    "family": "SLATE",
+    "family_ko": "청회·실버",
+    "breed_ko": "실버 화이트 피닉스",
+    "reason_ko": "형광 민트(#A3FFF0)+순백(#FFFFFF)의 백화 현상을 방지하고 따뜻한 아이보리 백색+은은한 청옥빛 꼬리 적용",
+    "issue_note": "형광 민트+순백 눈부심"
+  },
+  {
+    "no": 6,
+    "id": "night-hawk",
+    "name": "Night Hawk",
+    "race_style": "Late Closer",
+    "pit_style": "Brawler",
+    "before_base": "#1B1C25",
+    "before_sub": "#7F00FF",
+    "after_base": "#1F242D",
+    "after_sub": "#4E3D6B",
+    "family": "DARK",
+    "family_ko": "흑철·구리",
+    "breed_ko": "아얌 체마니 인디고",
+    "reason_ko": "어두운 몸체에 네온 보라(#7F00FF)가 붕 뜨는 현상을 까마귀 먹색+은은한 자수정 광택 깃털로 통합",
+    "issue_note": "네온 바이올렛 이질감"
+  },
+  {
+    "no": 7,
+    "id": "shadow-feather",
+    "name": "Shadow Feather",
+    "race_style": "Late Closer",
+    "pit_style": "Brawler",
+    "before_base": "#555555",
+    "before_sub": "#FF4E00",
+    "after_base": "#3D3A3C",
+    "after_sub": "#B85A2A",
+    "family": "DARK",
+    "family_ko": "흑철·구리",
+    "breed_ko": "블랙 코퍼 마란스",
+    "reason_ko": "무채색 회색과 형광 주황(#FF4E00)의 경고등 느낌을 숯빛 회갈+실제 코퍼 마란스 구리빛 목깃으로 개선",
+    "issue_note": "형광 오렌지 포인트"
+  },
+  {
+    "no": 8,
+    "id": "silent-killer",
+    "name": "Silent Killer",
+    "race_style": "Late Closer",
+    "pit_style": "Brawler",
+    "before_base": "#4A0E4E",
+    "before_sub": "#000000",
+    "after_base": "#3A2433",
+    "after_sub": "#1E2024",
+    "family": "DARK",
+    "family_ko": "흑철·구리",
+    "breed_ko": "딥 플럼 오스트랄롭",
+    "reason_ko": "순흑(#000000) 실루엣 뭉개짐을 해소하기 위해 짙은 자두빛 흑자주+차콜 광택 꼬리로 입체감 확보",
+    "issue_note": "순흑 명암 손실"
+  },
+  {
+    "no": 9,
+    "id": "iron-heel",
+    "name": "Iron Heel",
+    "race_style": "Late Closer",
+    "pit_style": "Brawler",
+    "before_base": "#8C92AC",
+    "before_sub": "#8A7355",
+    "after_base": "#6E7480",
+    "after_sub": "#A6845E",
+    "family": "SLATE",
+    "family_ko": "청회·실버",
+    "breed_ko": "스틸 그레이 & 브론즈",
+    "reason_ko": "탁한 중간톤 대비를 선명한 강철 회색+따뜻한 청동 안장깃으로 보정해 잔디·트랙 배경 시인성 향상",
+    "issue_note": "저대비 톤 보정"
+  },
+  {
+    "no": 10,
+    "id": "last-spurter",
+    "name": "Last Spurter",
+    "race_style": "Late Closer",
+    "pit_style": "Brawler",
+    "before_base": "#A30000",
+    "before_sub": "#400000",
+    "after_base": "#7D2622",
+    "after_sub": "#381E1C",
+    "family": "RED",
+    "family_ko": "적갈·크림슨",
+    "breed_ko": "로드아일랜드 딥 레드",
+    "reason_ko": "원색 다홍(#A30000)의 채도를 눌러 윤기 도는 마호가니 적갈과 다크 에스프레소 꼬리로 정돈",
+    "issue_note": "고채도 적색 톤다운"
+  },
+  {
+    "no": 11,
+    "id": "red-bullet",
+    "name": "Red Bullet",
+    "race_style": "Stalker Leader",
+    "pit_style": "Infighter",
+    "before_base": "#FF6B6B",
+    "before_sub": "#CCCCCC",
+    "after_base": "#A83B32",
+    "after_sub": "#DED7CC",
+    "family": "RED",
+    "family_ko": "적갈·크림슨",
+    "breed_ko": "레드 파일 투계",
+    "reason_ko": "파스텔 분홍빛 적색(#FF6B6B)+차가운 회색을 정통 레드 파일 투계의 강렬한 적갈색+아이보리 실버로 교체",
+    "issue_note": "들뜬 산호분홍톤"
+  },
+  {
+    "no": 12,
+    "id": "speedy-phoenix",
+    "name": "Speedy Phoenix",
+    "race_style": "Stalker Leader",
+    "pit_style": "Infighter",
+    "before_base": "#FF7F50",
+    "before_sub": "#FFD700",
+    "after_base": "#BA4F2D",
+    "after_sub": "#D9A74A",
+    "family": "RED",
+    "family_ko": "적갈·크림슨",
+    "breed_ko": "오나가도리 봉황 적금",
+    "reason_ko": "형광 코랄(#FF7F50)+원색 금색(#FFD700)을 테라코타 적주황과 번트 골드 꼬리로 가라앉혀 품격 부여",
+    "issue_note": "코랄+원색 골드 과포화"
+  },
+  {
+    "no": 13,
+    "id": "aero-dash",
+    "name": "Aero Dash",
+    "race_style": "Stalker Leader",
+    "pit_style": "Infighter",
+    "before_base": "#87CEEB",
+    "before_sub": "#F5F5F5",
+    "after_base": "#7A94A8",
+    "after_sub": "#F0EBE1",
+    "family": "SLATE",
+    "family_ko": "청회·실버",
+    "breed_ko": "스플래시 블루 오핑턴",
+    "reason_ko": "인위적인 파스텔 하늘색(#87CEEB)을 실제 깃털에 존재하는 옅은 하늘회빛과 크림 화이트 날개로 현실화",
+    "issue_note": "인공 파스텔 블루"
+  },
+  {
+    "no": 14,
+    "id": "golden-crest",
+    "name": "Golden Crest",
+    "race_style": "Stalker Leader",
+    "pit_style": "Infighter",
+    "before_base": "#FFDF00",
+    "before_sub": "#B22222",
+    "after_base": "#C99A3B",
+    "after_sub": "#8F2D26",
+    "family": "GOLD",
+    "family_ko": "황금·버프",
+    "breed_ko": "골든 시브라이트",
+    "reason_ko": "눈부신 노랑(#FFDF00) 대신 황금 시브라이트 품종의 따뜻한 골드+짙은 적갈색 테두리로 왕관 이미지 구현",
+    "issue_note": "과포화 옐로우 골드"
+  },
+  {
+    "no": 15,
+    "id": "sprint-master",
+    "name": "Sprint Master",
+    "race_style": "Stalker Leader",
+    "pit_style": "Infighter",
+    "before_base": "#00FF7F",
+    "before_sub": "#F0F8FF",
+    "after_base": "#27574B",
+    "after_sub": "#E5DFD2",
+    "family": "JEWEL",
+    "family_ko": "공작·자수정",
+    "breed_ko": "공작 에메랄드 게임파울",
+    "reason_ko": "형광 초록(#00FF7F)을 실제 수탉 꼬리 깃털에서 볼 수 있는 짙은 공작 청록과 자연 아이보리로 전면 교체",
+    "issue_note": "최악 형광 그린"
+  },
+  {
+    "no": 16,
+    "id": "iron-cluck",
+    "name": "Iron Cluck",
+    "race_style": "Versatile Pacer",
+    "pit_style": "Balanced",
+    "before_base": "#BDC3C7",
+    "before_sub": "#34495E",
+    "after_base": "#9FA6AD",
+    "after_sub": "#354352",
+    "family": "SLATE",
+    "family_ko": "청회·실버",
+    "breed_ko": "실버 레이스드 와이언도트",
+    "reason_ko": "평면적인 회색 대비를 은회색 몸통과 짙은 남회색 깃털 결이 살아나는 실버 와이언도트 톤으로 보정",
+    "issue_note": "미세 명도·온도 보정"
+  },
+  {
+    "no": 17,
+    "id": "goliath",
+    "name": "Goliath",
+    "race_style": "Versatile Pacer",
+    "pit_style": "Balanced",
+    "before_base": "#8B4513",
+    "before_sub": "#CD853F",
+    "after_base": "#6E3F24",
+    "after_sub": "#C48F56",
+    "family": "GOLD",
+    "family_ko": "황금·버프",
+    "breed_ko": "브라흐마 체스트넛",
+    "reason_ko": "표준 갈색 원색을 묵직한 밤색(체스트넛)과 허니 황토 목깃으로 깊이를 더해 대형 투계 중량감 강화",
+    "issue_note": "단조로운 표준 갈색"
+  },
+  {
+    "no": 18,
+    "id": "endurance",
+    "name": "Endurance",
+    "race_style": "Versatile Pacer",
+    "pit_style": "Balanced",
+    "before_base": "#00A86B",
+    "before_sub": "#F4D03F",
+    "after_base": "#2E5242",
+    "after_sub": "#C9A44C",
+    "family": "JEWEL",
+    "family_ko": "공작·자수정",
+    "breed_ko": "적색야계 정글파울",
+    "reason_ko": "쨍한 초록(#00A86B)+레몬 노랑을 정글파울 특유의 짙은 포레스트 그린 광택과 앤틱 골드로 고급화",
+    "issue_note": "고채도 초록+노랑"
+  },
+  {
+    "no": 19,
+    "id": "stone-wall",
+    "name": "Stone Wall",
+    "race_style": "Versatile Pacer",
+    "pit_style": "Balanced",
+    "before_base": "#3E4A59",
+    "before_sub": "#7F8C8D",
+    "after_base": "#444B54",
+    "after_sub": "#9A9E9F",
+    "family": "SLATE",
+    "family_ko": "청회·실버",
+    "breed_ko": "바드 플리머스 록",
+    "reason_ko": "어두운 슬레이트와 중간 회색 간 대비를 높여 화강암 슬레이트+석회 은빛 톤으로 줄무늬 시인성 확보",
+    "issue_note": "암회색 대비 보정"
+  },
+  {
+    "no": 20,
+    "id": "marathoner",
+    "name": "Marathoner",
+    "race_style": "Versatile Pacer",
+    "pit_style": "Balanced",
+    "before_base": "#0F52BA",
+    "before_sub": "#1C2833",
+    "after_base": "#2C4363",
+    "after_sub": "#222730",
+    "family": "DARK",
+    "family_ko": "흑철·구리",
+    "breed_ko": "딥 네이비 수마트라",
+    "reason_ko": "원색 사파이어 파랑(#0F52BA)의 인위적 채도를 낮춰 수마트라 닭 특유의 깊은 청람색 광택 깃털로 조율",
+    "issue_note": "원색 코발트 블루"
+  },
+  {
+    "no": 21,
+    "id": "sunny-cluck",
+    "name": "Sunny Cluck",
+    "race_style": "Mid-Pack Setter",
+    "pit_style": "Balanced",
+    "before_base": "#FFC0CB",
+    "before_sub": "#FFFDD0",
+    "after_base": "#D8A47F",
+    "after_sub": "#F3E7CE",
+    "family": "GOLD",
+    "family_ko": "황금·버프",
+    "breed_ko": "버프 오핑턴 살구금",
+    "reason_ko": "닭 깃털에 없는 장난감 분홍(#FFC0CB)을 제거하고 햇살 같은 살구 버프+바닐라 크림으로 자연스러운 온화함 구현",
+    "issue_note": "장난감 핑크 배색"
+  },
+  {
+    "no": 22,
+    "id": "even-keel",
+    "name": "Even Keel",
+    "race_style": "Mid-Pack Setter",
+    "pit_style": "Balanced",
+    "before_base": "#98FF98",
+    "before_sub": "#E5E7E9",
+    "after_base": "#5B7366",
+    "after_sub": "#E6E2D8",
+    "family": "JEWEL",
+    "family_ko": "공작·자수정",
+    "breed_ko": "세이지 & 리넨",
+    "reason_ko": "형광 연두(#98FF98)를 차분한 세이지 청회록과 자연 리넨 화이트로 정제해 눈의 피로도 제거",
+    "issue_note": "형광 민트그린"
+  },
+  {
+    "no": 23,
+    "id": "blue-ribbon",
+    "name": "Blue Ribbon",
+    "race_style": "Mid-Pack Setter",
+    "pit_style": "Balanced",
+    "before_base": "#0000FF",
+    "before_sub": "#FFFF00",
+    "after_base": "#2E4A6F",
+    "after_sub": "#D6AD4E",
+    "family": "JEWEL",
+    "family_ko": "공작·자수정",
+    "breed_ko": "로열 블루 & 챔피언 골드",
+    "reason_ko": "RGB 원색 100%(#0000FF/#FFFF00)의 최악 보색 충돌을 깊은 로열 인디고와 품격 황금으로 전면 재설계",
+    "issue_note": "RGB 100% 원색 충돌"
+  },
+  {
+    "no": 24,
+    "id": "stability",
+    "name": "Stability",
+    "race_style": "Mid-Pack Setter",
+    "pit_style": "Balanced",
+    "before_base": "#8FBC8F",
+    "before_sub": "#D3D3D3",
+    "after_base": "#6A745C",
+    "after_sub": "#D9D2C5",
+    "family": "JEWEL",
+    "family_ko": "공작·자수정",
+    "breed_ko": "올리브 에거",
+    "reason_ko": "흐릿한 연두+회색을 차분한 올리브 카키와 따뜻한 오트밀 베이지로 정돈해 안정적인 배색 완성",
+    "issue_note": "탁한 올리브그레이"
+  },
+  {
+    "no": 25,
+    "id": "perfect-balance",
+    "name": "Perfect Balance",
+    "race_style": "Mid-Pack Setter",
+    "pit_style": "Balanced",
+    "before_base": "#008080",
+    "before_sub": "#FF6B81",
+    "after_base": "#285C60",
+    "after_sub": "#C4634C",
+    "family": "JEWEL",
+    "family_ko": "공작·자수정",
+    "breed_ko": "피콕 틸 & 테라코타",
+    "reason_ko": "인공 청록+형광 분홍(#FF6B81) 보색 충돌을 공작 청록과 따뜻한 적토(테라코타)로 조화롭게 중화",
+    "issue_note": "형광 핑크 보색 충돌"
+  },
+  {
+    "no": 26,
+    "id": "mad-rooster",
+    "name": "Mad Rooster",
+    "race_style": "Wildcard Trickster",
+    "pit_style": "Technician",
+    "before_base": "#FF1493",
+    "before_sub": "#1C1C1C",
+    "after_base": "#8E2944",
+    "after_sub": "#242226",
+    "family": "RED",
+    "family_ko": "적갈·크림슨",
+    "breed_ko": "크림슨 와인 & 레이븐",
+    "reason_ko": "형광 핫핑크(#FF1493)를 버리고 광기 컨셉을 유지하면서도 고급스러운 강렬한 버건디 로즈+까마귀 블랙 채택",
+    "issue_note": "네온 핫핑크+블랙"
+  },
+  {
+    "no": 27,
+    "id": "wild-card",
+    "name": "Wild Card",
+    "race_style": "Wildcard Trickster",
+    "pit_style": "Technician",
+    "before_base": "#BA55D3",
+    "before_sub": "#ADFF2F",
+    "after_base": "#5C3B66",
+    "after_sub": "#B89B42",
+    "family": "JEWEL",
+    "family_ko": "공작·자수정",
+    "breed_ko": "아메시스트 플럼 & 골드",
+    "reason_ko": "보라(#BA55D3)+형광 연두(#ADFF2F) 극대비 조합을 왕실 자수정 깃털+올리브 골드 포인트로 이국적 화려함 유지",
+    "issue_note": "보라+형광연두 극대비"
+  },
+  {
+    "no": 28,
+    "id": "russian-roulette",
+    "name": "Russian Roulette",
+    "race_style": "Wildcard Trickster",
+    "pit_style": "Technician",
+    "before_base": "#5C061C",
+    "before_sub": "#2C3E50",
+    "after_base": "#6B1D2A",
+    "after_sub": "#3B4D61",
+    "family": "RED",
+    "family_ko": "적갈·크림슨",
+    "breed_ko": "다크 버건디 & 스틸 블루",
+    "reason_ko": "어두운 환경(아레나)에서 두 색이 겹쳐 검게 묻히지 않도록 와인과 청강색 명도를 15% 끌어올려 질감 확보",
+    "issue_note": "저명도 뭉개짐 보정"
+  },
+  {
+    "no": 29,
+    "id": "chaos",
+    "name": "Chaos",
+    "race_style": "Wildcard Trickster",
+    "pit_style": "Technician",
+    "before_base": "#4B0082",
+    "before_sub": "#EE82EE",
+    "after_base": "#3D2952",
+    "after_sub": "#A86B8C",
+    "family": "JEWEL",
+    "family_ko": "공작·자수정",
+    "breed_ko": "이리데슨트 바이올렛 & 모브",
+    "reason_ko": "원색 인디고(#4B0082)+네온 바이올렛(#EE82EE)을 심해 자주빛 몸통+장미빛 모브 광택으로 세련되게 변주",
+    "issue_note": "네온 마젠타 과포화"
+  },
+  {
+    "no": 30,
+    "id": "dust-spur",
+    "name": "Dust Spur",
+    "race_style": "Wildcard Trickster",
+    "pit_style": "Technician",
+    "before_base": "#DAA520",
+    "before_sub": "#D2691E",
+    "after_base": "#B88A3E",
+    "after_sub": "#8C4E27",
+    "family": "GOLD",
+    "family_ko": "황금·버프",
+    "breed_ko": "데저트 골드 & 시에나",
+    "reason_ko": "우수한 황토 계열 기존 의도를 유지하되 3D 조명 하에서 더 풍성해 보이도록 사막 모래금빛+짙은 시에나 가죽 톤으로 조율",
+    "issue_note": "황토 톤 깊이 보강"
+  }
+];
+    const TOP6_IDS = ["blue-ribbon", "wild-card", "sprint-master", "mad-rooster", "thunder-strike", "wind-runner"];
+
+    let activeFamily = "ALL";
+    let searchQuery = "";
+    let simIndices = [22, 26, 14, 25, 1, 3]; // Top 6 defaults (#23, #27, #15, #26, #2, #4)
+
+    const toastEl = document.getElementById("toast");
+    const btnTheme = document.getElementById("btnToggleTheme");
+    let toastTimer = null;
+
+    function showToast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toastEl.classList.remove("show"), 1900);
+    }
+
+    function escapeHtml(s) {
+      return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    }
+
+    function roosterSvg(base, sub) {
+      return `
+        <svg class="rooster-svg" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <!-- Tail feathers (sub) -->
+          <path d="M22 44 C10 34, 8 18, 18 14 C16 24, 20 32, 26 36 Z" fill="${sub}" stroke="rgba(0,0,0,0.35)" stroke-width="1"/>
+          <path d="M20 48 C6 42, 4 28, 12 22 C12 31, 17 38, 25 42 Z" fill="${sub}" opacity="0.92" stroke="rgba(0,0,0,0.35)" stroke-width="1"/>
+          <!-- Legs -->
+          <path d="M38 59 L36 72 M36 72 L31 74 M36 72 L40 74 M48 59 L50 72 M50 72 L46 74 M50 72 L55 74" stroke="#D49A3A" stroke-width="2.4" stroke-linecap="round" fill="none"/>
+          <!-- Body (base) -->
+          <ellipse cx="41" cy="48" rx="19" ry="14" fill="${base}" stroke="rgba(255,255,255,0.16)" stroke-width="1"/>
+          <!-- Wing highlight (sub) -->
+          <path d="M29 44 C37 40, 48 43, 50 51 C42 55, 32 53, 29 44 Z" fill="${sub}" stroke="rgba(0,0,0,0.28)" stroke-width="1"/>
+          <!-- Neck / hackles (sub) -->
+          <path d="M44 37 C46 27, 50 23, 56 24 C58 31, 56 38, 52 44 Z" fill="${sub}" stroke="rgba(0,0,0,0.25)" stroke-width="1"/>
+          <!-- Head (base) -->
+          <circle cx="55" cy="23" r="8" fill="${base}" stroke="rgba(255,255,255,0.16)" stroke-width="1"/>
+          <!-- Comb & Wattle (fixed #B8322E) -->
+          <path d="M49 16 C49 10, 54 10, 55 14 C56 9, 61 10, 60 15 C63 13, 65 16, 61 19 L50 18 Z" fill="#B8322E"/>
+          <ellipse cx="59" cy="30" rx="2.6" ry="3.8" fill="#B8322E"/>
+          <!-- Beak -->
+          <polygon points="62,22 71,24 62,27" fill="#D49A3A"/>
+          <!-- Eye -->
+          <circle cx="58" cy="22" r="1.5" fill="#111"/>
+          <circle cx="58.4" cy="21.6" r="0.5" fill="#fff"/>
+        </svg>`;
+    }
+
+    function renderTop6() {
+      const grid = document.getElementById("top6Grid");
+      const items = ROOSTERS.filter(r => TOP6_IDS.includes(r.id));
+      grid.innerHTML = items.map(r => `
+        <article class="top6-card">
+          <div class="top6-head">
+            <span class="top6-name">#${r.no} ${escapeHtml(r.name)}</span>
+            <span class="issue-pill">${escapeHtml(r.issue_note)}</span>
+          </div>
+          <div class="ba-stage">
+            <div class="ba-slot">
+              <span class="ba-label">Before</span>
+              ${roosterSvg(r.before_base, r.before_sub)}
+              <span style="font-family:'JetBrains Mono',monospace;font-size:0.68rem;color:#cbd5e1;">${r.before_base} / ${r.before_sub}</span>
+            </div>
+            <span class="ba-arrow">➔</span>
+            <div class="ba-slot">
+              <span class="ba-label is-after">After (${escapeHtml(r.breed_ko)})</span>
+              ${roosterSvg(r.after_base, r.after_sub)}
+              <span style="font-family:'JetBrains Mono',monospace;font-size:0.68rem;color:#f5b82e;">${r.after_base} / ${r.after_sub}</span>
+            </div>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    function renderSim() {
+      const beforeEl = document.getElementById("simBefore");
+      const afterEl = document.getElementById("simAfter");
+      const picked = simIndices.map(i => ROOSTERS[i]);
+      beforeEl.innerHTML = picked.map(r => `
+        <div class="sim-rooster-tile">
+          ${roosterSvg(r.before_base, r.before_sub)}
+          <span>#${r.no} ${escapeHtml(r.name)}</span>
+        </div>
+      `).join("");
+      afterEl.innerHTML = picked.map(r => `
+        <div class="sim-rooster-tile">
+          ${roosterSvg(r.after_base, r.after_sub)}
+          <span>#${r.no} ${escapeHtml(r.name)}</span>
+        </div>
+      `).join("");
+    }
+
+    function renderRoosterGrid() {
+      const grid = document.getElementById("roosterGrid");
+      const q = searchQuery.trim().toLowerCase();
+      const rows = ROOSTERS.filter(r => {
+        if (activeFamily !== "ALL" && r.family !== activeFamily) return false;
+        if (!q) return true;
+        return [
+          String(r.no),
+          r.id,
+          r.name,
+          r.family,
+          r.family_ko,
+          r.breed_ko,
+          r.reason_ko,
+          r.before_base,
+          r.before_sub,
+          r.after_base,
+          r.after_sub,
+          r.race_style,
+          r.pit_style,
+        ].join(" ").toLowerCase().includes(q);
+      });
+
+      document.getElementById("resultCount").textContent = `${rows.length} / ${ROOSTERS.length}`;
+      grid.innerHTML = rows.map(r => `
+        <article class="rooster-card">
+          <div class="card-top">
+            <div>
+              <div><span class="card-no">#${r.no}</span><span class="card-name">${escapeHtml(r.name)}</span></div>
+              <div class="card-id">${escapeHtml(r.id)}</div>
+            </div>
+            <span class="family-badge">${escapeHtml(r.family_ko)}</span>
+          </div>
+          <div class="style-row">
+            <span class="style-chip">Race: ${escapeHtml(r.race_style)}</span>
+            <span class="style-chip">Pit: ${escapeHtml(r.pit_style)}</span>
+          </div>
+          <div class="ba-stage">
+            <div class="ba-slot">
+              <span class="ba-label">Before</span>
+              ${roosterSvg(r.before_base, r.before_sub)}
+            </div>
+            <span class="ba-arrow">➔</span>
+            <div class="ba-slot">
+              <span class="ba-label is-after">After</span>
+              ${roosterSvg(r.after_base, r.after_sub)}
+            </div>
+          </div>
+          <div class="swatch-row">
+            <div class="swatch-group">
+              <div class="swatch-group-title">Before HEX</div>
+              <div class="hex-chips">
+                <button class="hex-chip" type="button" data-hex="${r.before_base}"><span class="dot" style="background:${r.before_base}"></span>B: ${r.before_base}</button>
+                <button class="hex-chip" type="button" data-hex="${r.before_sub}"><span class="dot" style="background:${r.before_sub}"></span>S: ${r.before_sub}</button>
+              </div>
+            </div>
+            <div class="swatch-group is-after">
+              <div class="swatch-group-title">After HEX (클릭 복사)</div>
+              <div class="hex-chips">
+                <button class="hex-chip" type="button" data-hex="${r.after_base}"><span class="dot" style="background:${r.after_base}"></span>B: ${r.after_base}</button>
+                <button class="hex-chip" type="button" data-hex="${r.after_sub}"><span class="dot" style="background:${r.after_sub}"></span>S: ${r.after_sub}</button>
+              </div>
+            </div>
+          </div>
+          <div class="breed-line">모티브: ${escapeHtml(r.breed_ko)}</div>
+          <div class="reason-line">${escapeHtml(r.reason_ko)}</div>
+        </article>
+      `).join("");
+
+      grid.querySelectorAll(".hex-chip").forEach(btn => {
+        btn.addEventListener("click", async () => {
+          const hex = btn.dataset.hex;
+          try {
+            await navigator.clipboard.writeText(hex);
+            showToast(`${hex} 복사 완료`);
+          } catch (e) {
+            showToast(`${hex}`);
+          }
+        });
+      });
+    }
+
+    function csvEscape(v) {
+      const s = String(v ?? "");
+      return /[",\n\r]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
+    }
+
+    document.getElementById("btnExportCsv").addEventListener("click", () => {
+      const cols = ["no", "id", "name", "family", "family_ko", "before_base", "before_sub", "after_base", "after_sub", "breed_ko", "reason_ko"];
+      const lines = [cols.join(",")];
+      ROOSTERS.forEach(r => lines.push(cols.map(c => csvEscape(r[c])).join(",")));
+      const blob = new Blob(["\uFEFF" + lines.join("\r\n")], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "rooster_color_proposal_30.csv";
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+      showToast("개선안 CSV 다운로드 완료");
+    });
+
+    document.getElementById("btnExportJson").addEventListener("click", () => {
+      const blob = new Blob([JSON.stringify(ROOSTERS, null, 2)], { type: "application/json;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "rooster_color_proposal_30.json";
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+      showToast("개선안 JSON 다운로드 완료");
+    });
+
+    document.querySelectorAll(".sim-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".sim-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        const canvas = document.getElementById("arenaCanvas");
+        canvas.className = "arena-canvas bg-" + btn.dataset.bg;
+      });
+    });
+
+    document.getElementById("btnShuffle6").addEventListener("click", () => {
+      const pool = Array.from({ length: ROOSTERS.length }, (_, i) => i);
+      for (let i = pool.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [pool[i], pool[j]] = [pool[j], pool[i]];
+      }
+      simIndices = pool.slice(0, 6);
+      renderSim();
+      showToast("랜덤 6두 조합 갱신 완료");
+    });
+
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeFamily = btn.dataset.family;
+        renderRoosterGrid();
+      });
+    });
+
+    document.getElementById("searchInput").addEventListener("input", e => {
+      searchQuery = e.target.value;
+      renderRoosterGrid();
+    });
+
+    function applyTheme(t) {
+      document.documentElement.setAttribute("data-theme", t);
+      btnTheme.textContent = t === "dark" ? "라이트 모드" : "다크 모드";
+      try { localStorage.setItem("rr_theme", t); } catch (e) {}
+    }
+
+    btnTheme.addEventListener("click", () => {
+      const cur = document.documentElement.getAttribute("data-theme") || "dark";
+      applyTheme(cur === "dark" ? "light" : "dark");
+    });
+
+    try {
+      const saved = localStorage.getItem("rr_theme");
+      if (saved === "light" || saved === "dark") applyTheme(saved);
+    } catch (e) {}
+
+    renderTop6();
+    renderSim();
+    renderRoosterGrid();
+  </script>
+</body>
+</html>

@@ -1,10 +1,10 @@
 // ROOSTER RUMBLE 웹보드 자동 생성 데이터 (v2.2 마크다운 본문 임베딩)
-// 생성 일시: 2026-12-15 19:05:36
+// 생성 일시: 2026-12-15 19:20:05
 window.BOARD_DATA = {
   "project_title": "ROOSTER RUMBLE 아카이브 & 웹보드",
   "project_subtitle": "프로젝트 최종 확정 산출물 포털",
-  "last_sync": "2026-12-15 19:05:36",
-  "total_items": 95,
+  "last_sync": "2026-12-15 19:20:05",
+  "total_items": 97,
   "menu_sections": [
     {
       "id": "sec_quick",
@@ -1877,6 +1877,95 @@ window.BOARD_DATA = {
       ],
       "is_hidden": false,
       "is_pinned": true
+    },
+    {
+      "id": "doc_rooster_color_proposal_html",
+      "title": "ROOSTER RUMBLE 선수 30두 색상 개선안 (비교 뷰어)",
+      "category": "docs",
+      "subcat": "core",
+      "game_mode": "common",
+      "src": "ROOSTER_RUMBLE_선수_색상_개선안.html",
+      "dest": "docs/common/core/ROOSTER_RUMBLE_선수_색상_개선안.html",
+      "is_final": false,
+      "is_issue": true,
+      "badge": "색상개선안",
+      "badge_type": "warning",
+      "desc": "기존 원색·형광 30두 배색을 실제 닭·투계 깃털 색채로 재설계한 Before/After 비교 뷰어 및 3개 모드 배경 시뮬레이터",
+      "tags": [
+        "공통",
+        "주요이슈",
+        "색상개선",
+        "팔레트",
+        "30두",
+        "아트"
+      ],
+      "related_doc_ids": [
+        "doc_rooster_color_proposal_md",
+        "doc_master_table_md",
+        "demo_farm_prototype"
+      ],
+      "exists": true,
+      "file_size": "47.1 KB",
+      "bytes": 48264,
+      "updated_at": "2026-12-15 19:20",
+      "ext": "html",
+      "url": "common/core/ROOSTER_RUMBLE_선수_색상_개선안.html",
+      "related_docs": [
+        {
+          "id": "doc_rooster_color_proposal_md",
+          "title": "ROOSTER RUMBLE 선수 30두 색상 개선안 (Markdown)",
+          "url": "common/core/ROOSTER_RUMBLE_선수_색상_개선안.md",
+          "ext": "md",
+          "badge": "원본",
+          "game_mode": "common"
+        },
+        {
+          "id": "doc_master_table_md",
+          "title": "통합 MVP 마스터 데이터 테이블",
+          "url": "common/data/통합 MVP 마스터 데이터 테이블.md",
+          "ext": "md",
+          "badge": "최종확정",
+          "game_mode": "common"
+        },
+        {
+          "id": "demo_farm_prototype",
+          "title": "Rumble Farm VIP 라운지 3D 프로토타입",
+          "url": "farm/demo/Rumble_Farm_프로토타입.html",
+          "ext": "html",
+          "badge": "프로토타입",
+          "game_mode": "farm"
+        }
+      ],
+      "is_hidden": false,
+      "is_pinned": true
+    },
+    {
+      "id": "doc_rooster_color_proposal_md",
+      "title": "ROOSTER RUMBLE 선수 30두 색상 개선안 (Markdown)",
+      "category": "docs",
+      "subcat": "core",
+      "game_mode": "common",
+      "src": "ROOSTER_RUMBLE_선수_색상_개선안.md",
+      "dest": "docs/common/core/ROOSTER_RUMBLE_선수_색상_개선안.md",
+      "is_final": false,
+      "badge": "원본",
+      "badge_type": "info",
+      "desc": "선수 30두 원색·형광 배색 진단 및 5대 자연 깃털 계열 개선 명세서 (v1.0.0)",
+      "tags": [
+        "공통",
+        "색상개선",
+        "팔레트",
+        "Markdown"
+      ],
+      "exists": true,
+      "file_size": "13.3 KB",
+      "bytes": 13614,
+      "updated_at": "2026-12-15 19:20",
+      "ext": "md",
+      "url": "common/core/ROOSTER_RUMBLE_선수_색상_개선안.md",
+      "content": "# ROOSTER RUMBLE 선수 30두 색상 개선안 (v1.0.0)\n\n> **문서 목적**: 전 모드(Derby Race · Rumble Pit · Rumble Farm) 공통 선수 30두의 원색·형광·극대비 배색 문제를 진단하고, 실제 투계·관상계 깃털(Plumage) 색채 기반의 신규 팔레트를 제안하는 기획·아트 검토 문서\n> **기준 로스터**: [03_roosters_base_stats_1st.csv](data/03_roosters_base_stats_1st.csv) (30두 기준, 마스터 데이터 변경 전 사전 검토안)\n> **시각 비교 뷰어**: [ROOSTER_RUMBLE_선수_색상_개선안.html](ROOSTER_RUMBLE_선수_색상_개선안.html) (Before/After SVG 수탉 및 3개 모드 배경 시뮬레이션)\n\n---\n\n## 1. 현행 배색 문제점 진단\n\n- **원색 RGB 및 형광색 과포화**: `#0000FF / #FFFF00`(#23 Blue Ribbon), `#00FF7F`(#15 Sprint Master), `#FF1493`(#26 Mad Rooster) 등 디지털 네온 색상이 3D 조명 아래에서 플라스틱·장난감처럼 보임\n- **보색 극대비 및 눈 피로도**: 보라+형광연두(#27 Wild Card), 청록+형광분홍(#25 Perfect Balance) 조합이 트랙·아레나 화면에서 윤곽 번짐(Chromatic Aberration) 유발\n- **무채색 극단 명도 뭉개짐**: `#000000`(#8 Silent Killer), `#111111`(#1 Blazing Wing), `#FFFFFF`(#5 Feather Dash) 사용으로 어두운 아레나에서 그림자가 사라지거나 주간 목장에서 하이라이트가 날아감\n- **기존 문제 사례 Top 6**:\n\n| 선수 | 기존 `base / sub` | 주요 결함 | 개선 `base / sub` | 자연 깃털 모티브 |\n|---|---|---|---|---|\n| #2 Thunder Strike | `#FFE600` / `#D60000` | 형광 옐로우+원색 레드 | `#D49B2A` / `#7A2824` | 골든 레이스드 브라운 |\n| #4 Wind Runner | `#00D2FC` / `#005BC5` | 네온 시안 과포화 | `#5F7D95` / `#D9E2EA` | 블루 안달루시안 실버 |\n| #15 Sprint Master | `#00FF7F` / `#F0F8FF` | 최악 형광 그린 | `#27574B` / `#E5DFD2` | 공작 에메랄드 게임파울 |\n| #23 Blue Ribbon | `#0000FF` / `#FFFF00` | RGB 100% 원색 충돌 | `#2E4A6F` / `#D6AD4E` | 로열 블루 & 챔피언 골드 |\n| #26 Mad Rooster | `#FF1493` / `#1C1C1C` | 네온 핫핑크+블랙 | `#8E2944` / `#242226` | 크림슨 와인 & 레이븐 |\n| #27 Wild Card | `#BA55D3` / `#ADFF2F` | 보라+형광연두 극대비 | `#5C3B66` / `#B89B42` | 아메시스트 플럼 & 골드 |\n\n---\n\n## 2. 자연 깃털 기반 4대 설계 원칙\n\n1. **채도 상한 제어 (`HSL S ≤ 75%`)**:\n   - 형광·원색 계열(`S > 0.78` & `L > 0.45`) 0건 원칙 적용\n   - 화려함은 원색의 눈부심이 아니라 **저·중채도 바탕색 + 따뜻한 금속성/보석성 포인트 컬러** 대비로 확보\n2. **오프블랙(`#1E~#26`) & 아이보리(`#E5~#F0`) 채택**:\n   - 순흑(`#000000`)과 순백(`#FFFFFF`)을 배제하여 3D 림 라이트(Rim Light)와 깃털 음영 계조 보존\n3. **고정 붉은 벼슬(`#B8322E`)·황금 부리(`#D49A3A`)와의 조화**:\n   - 3개 모드 공통 3D 모델의 붉은 벼슬/육수 및 부리 색과 충돌하지 않도록 몸통(`color_base`)과 목깃/꼬리(`color_sub`) 톤 조율\n4. **5대 깃털 계열 분산 (30두)**:\n   - **적갈·크림슨 (`RED`, 5두)** · **흑철·구리 (`DARK`, 5두)** · **황금·버프 (`GOLD`, 6두)** · **청회·실버 (`SLATE`, 6두)** · **공작·자수정 (`JEWEL`, 8두)** 균형 배치로 6두 동시 출전 시 시인성 및 구분감 확보\n\n---\n\n## 3. 30두 전체 Before vs After 개선표\n\n| No | `rooster_id` | 선수명 | 계열 | Before (`base / sub`) | After (`base / sub`) | 깃털 품종 모티브 | 개선 의도 |\n|---:|---|---|---|---|---|---|---|\n| 1 | `blazing-wing` | **Blazing Wing** | 흑철·구리 | `#111111` / `#FF2E2E` | `#232024` / `#B83A2D` | 블랙 브레스티드 레드 투계 | 순흑(#111)과 형광 적색(#FF2E2E)의 조명 뭉개짐을 먹빛 흑갈과 차분한 적동 목깃으로 완화 |\n| 2 | `thunder-strike` | **Thunder Strike** | 황금·버프 | `#FFE600` / `#D60000` | `#D49B2A` / `#7A2824` | 골든 레이스드 브라운 | 형광 노랑(#FFE600)+원색 레드(#D60000) 조합을 묵직한 황금 갈기와 마호가니 꼬리로 고급화 |\n| 3 | `rapid-road` | **Rapid Road** | 황금·버프 | `#FFA500` / `#FFF000` | `#C86A2B` / `#EBD29B` | 버프·진저 게임파울 | 과포화 오렌지+원색 노랑 대신 자연스러운 구리 생강빛 몸통과 밀짚 크림 목깃으로 온화한 대비 구현 |\n| 4 | `wind-runner` | **Wind Runner** | 청회·실버 | `#00D2FC` / `#005BC5` | `#5F7D95` / `#D9E2EA` | 블루 안달루시안 실버 | 네온 시안(#00D2FC)+강렬 파랑(#005BC5)의 인위적인 SF 톤을 청회색 깃털과 은빛 바람결 목깃으로 교정 |\n| 5 | `feather-dash` | **Feather Dash** | 청회·실버 | `#A3FFF0` / `#FFFFFF` | `#ECE6DA` / `#A8BDB5` | 실버 화이트 피닉스 | 형광 민트(#A3FFF0)+순백(#FFFFFF)의 백화 현상을 방지하고 따뜻한 아이보리 백색+은은한 청옥빛 꼬리 적용 |\n| 6 | `night-hawk` | **Night Hawk** | 흑철·구리 | `#1B1C25` / `#7F00FF` | `#1F242D` / `#4E3D6B` | 아얌 체마니 인디고 | 어두운 몸체에 네온 보라(#7F00FF)가 붕 뜨는 현상을 까마귀 먹색+은은한 자수정 광택 깃털로 통합 |\n| 7 | `shadow-feather` | **Shadow Feather** | 흑철·구리 | `#555555` / `#FF4E00` | `#3D3A3C` / `#B85A2A` | 블랙 코퍼 마란스 | 무채색 회색과 형광 주황(#FF4E00)의 경고등 느낌을 숯빛 회갈+실제 코퍼 마란스 구리빛 목깃으로 개선 |\n| 8 | `silent-killer` | **Silent Killer** | 흑철·구리 | `#4A0E4E` / `#000000` | `#3A2433` / `#1E2024` | 딥 플럼 오스트랄롭 | 순흑(#000000) 실루엣 뭉개짐을 해소하기 위해 짙은 자두빛 흑자주+차콜 광택 꼬리로 입체감 확보 |\n| 9 | `iron-heel` | **Iron Heel** | 청회·실버 | `#8C92AC` / `#8A7355` | `#6E7480` / `#A6845E` | 스틸 그레이 & 브론즈 | 탁한 중간톤 대비를 선명한 강철 회색+따뜻한 청동 안장깃으로 보정해 잔디·트랙 배경 시인성 향상 |\n| 10 | `last-spurter` | **Last Spurter** | 적갈·크림슨 | `#A30000` / `#400000` | `#7D2622` / `#381E1C` | 로드아일랜드 딥 레드 | 원색 다홍(#A30000)의 채도를 눌러 윤기 도는 마호가니 적갈과 다크 에스프레소 꼬리로 정돈 |\n| 11 | `red-bullet` | **Red Bullet** | 적갈·크림슨 | `#FF6B6B` / `#CCCCCC` | `#A83B32` / `#DED7CC` | 레드 파일 투계 | 파스텔 분홍빛 적색(#FF6B6B)+차가운 회색을 정통 레드 파일 투계의 강렬한 적갈색+아이보리 실버로 교체 |\n| 12 | `speedy-phoenix` | **Speedy Phoenix** | 적갈·크림슨 | `#FF7F50` / `#FFD700` | `#BA4F2D` / `#D9A74A` | 오나가도리 봉황 적금 | 형광 코랄(#FF7F50)+원색 금색(#FFD700)을 테라코타 적주황과 번트 골드 꼬리로 가라앉혀 품격 부여 |\n| 13 | `aero-dash` | **Aero Dash** | 청회·실버 | `#87CEEB` / `#F5F5F5` | `#7A94A8` / `#F0EBE1` | 스플래시 블루 오핑턴 | 인위적인 파스텔 하늘색(#87CEEB)을 실제 깃털에 존재하는 옅은 하늘회빛과 크림 화이트 날개로 현실화 |\n| 14 | `golden-crest` | **Golden Crest** | 황금·버프 | `#FFDF00` / `#B22222` | `#C99A3B` / `#8F2D26` | 골든 시브라이트 | 눈부신 노랑(#FFDF00) 대신 황금 시브라이트 품종의 따뜻한 골드+짙은 적갈색 테두리로 왕관 이미지 구현 |\n| 15 | `sprint-master` | **Sprint Master** | 공작·자수정 | `#00FF7F` / `#F0F8FF` | `#27574B` / `#E5DFD2` | 공작 에메랄드 게임파울 | 형광 초록(#00FF7F)을 실제 수탉 꼬리 깃털에서 볼 수 있는 짙은 공작 청록과 자연 아이보리로 전면 교체 |\n| 16 | `iron-cluck` | **Iron Cluck** | 청회·실버 | `#BDC3C7` / `#34495E` | `#9FA6AD` / `#354352` | 실버 레이스드 와이언도트 | 평면적인 회색 대비를 은회색 몸통과 짙은 남회색 깃털 결이 살아나는 실버 와이언도트 톤으로 보정 |\n| 17 | `goliath` | **Goliath** | 황금·버프 | `#8B4513` / `#CD853F` | `#6E3F24` / `#C48F56` | 브라흐마 체스트넛 | 표준 갈색 원색을 묵직한 밤색(체스트넛)과 허니 황토 목깃으로 깊이를 더해 대형 투계 중량감 강화 |\n| 18 | `endurance` | **Endurance** | 공작·자수정 | `#00A86B` / `#F4D03F` | `#2E5242` / `#C9A44C` | 적색야계 정글파울 | 쨍한 초록(#00A86B)+레몬 노랑을 정글파울 특유의 짙은 포레스트 그린 광택과 앤틱 골드로 고급화 |\n| 19 | `stone-wall` | **Stone Wall** | 청회·실버 | `#3E4A59` / `#7F8C8D` | `#444B54` / `#9A9E9F` | 바드 플리머스 록 | 어두운 슬레이트와 중간 회색 간 대비를 높여 화강암 슬레이트+석회 은빛 톤으로 줄무늬 시인성 확보 |\n| 20 | `marathoner` | **Marathoner** | 흑철·구리 | `#0F52BA` / `#1C2833` | `#2C4363` / `#222730` | 딥 네이비 수마트라 | 원색 사파이어 파랑(#0F52BA)의 인위적 채도를 낮춰 수마트라 닭 특유의 깊은 청람색 광택 깃털로 조율 |\n| 21 | `sunny-cluck` | **Sunny Cluck** | 황금·버프 | `#FFC0CB` / `#FFFDD0` | `#D8A47F` / `#F3E7CE` | 버프 오핑턴 살구금 | 닭 깃털에 없는 장난감 분홍(#FFC0CB)을 제거하고 햇살 같은 살구 버프+바닐라 크림으로 자연스러운 온화함 구현 |\n| 22 | `even-keel` | **Even Keel** | 공작·자수정 | `#98FF98` / `#E5E7E9` | `#5B7366` / `#E6E2D8` | 세이지 & 리넨 | 형광 연두(#98FF98)를 차분한 세이지 청회록과 자연 리넨 화이트로 정제해 눈의 피로도 제거 |\n| 23 | `blue-ribbon` | **Blue Ribbon** | 공작·자수정 | `#0000FF` / `#FFFF00` | `#2E4A6F` / `#D6AD4E` | 로열 블루 & 챔피언 골드 | RGB 원색 100%(#0000FF/#FFFF00)의 최악 보색 충돌을 깊은 로열 인디고와 품격 황금으로 전면 재설계 |\n| 24 | `stability` | **Stability** | 공작·자수정 | `#8FBC8F` / `#D3D3D3` | `#6A745C` / `#D9D2C5` | 올리브 에거 | 흐릿한 연두+회색을 차분한 올리브 카키와 따뜻한 오트밀 베이지로 정돈해 안정적인 배색 완성 |\n| 25 | `perfect-balance` | **Perfect Balance** | 공작·자수정 | `#008080` / `#FF6B81` | `#285C60` / `#C4634C` | 피콕 틸 & 테라코타 | 인공 청록+형광 분홍(#FF6B81) 보색 충돌을 공작 청록과 따뜻한 적토(테라코타)로 조화롭게 중화 |\n| 26 | `mad-rooster` | **Mad Rooster** | 적갈·크림슨 | `#FF1493` / `#1C1C1C` | `#8E2944` / `#242226` | 크림슨 와인 & 레이븐 | 형광 핫핑크(#FF1493)를 버리고 광기 컨셉을 유지하면서도 고급스러운 강렬한 버건디 로즈+까마귀 블랙 채택 |\n| 27 | `wild-card` | **Wild Card** | 공작·자수정 | `#BA55D3` / `#ADFF2F` | `#5C3B66` / `#B89B42` | 아메시스트 플럼 & 골드 | 보라(#BA55D3)+형광 연두(#ADFF2F) 극대비 조합을 왕실 자수정 깃털+올리브 골드 포인트로 이국적 화려함 유지 |\n| 28 | `russian-roulette` | **Russian Roulette** | 적갈·크림슨 | `#5C061C` / `#2C3E50` | `#6B1D2A` / `#3B4D61` | 다크 버건디 & 스틸 블루 | 어두운 환경(아레나)에서 두 색이 겹쳐 검게 묻히지 않도록 와인과 청강색 명도를 15% 끌어올려 질감 확보 |\n| 29 | `chaos` | **Chaos** | 공작·자수정 | `#4B0082` / `#EE82EE` | `#3D2952` / `#A86B8C` | 이리데슨트 바이올렛 & 모브 | 원색 인디고(#4B0082)+네온 바이올렛(#EE82EE)을 심해 자주빛 몸통+장미빛 모브 광택으로 세련되게 변주 |\n| 30 | `dust-spur` | **Dust Spur** | 황금·버프 | `#DAA520` / `#D2691E` | `#B88A3E` / `#8C4E27` | 데저트 골드 & 시에나 | 우수한 황토 계열 기존 의도를 유지하되 3D 조명 하에서 더 풍성해 보이도록 사막 모래금빛+짙은 시에나 가죽 톤으로 조율 |\n\n---\n\n## 4. 3개 모드별 3D PBR 및 적용 가이드\n\n- **Derby Race (주간/야간 잔디·흙 트랙)**:\n  - 녹색 잔디 배경과 겹치지 않도록 `JEWEL` 녹청 계열(`#15`, `#18`, `#22`, `#24`)도 **짙은 청록·세이지·올리브 + 크림/골드 서브**로 분리해 6두 혼전 중에도 등번호/실루엣 판별 유지\n- **Rumble Pit (어두운 다크 슬레이트 아레나)**:\n  - `DARK` 계열(`#1`, `#6`, `#7`, `#8`, `#20`) 및 `#28 Russian Roulette`의 최소 명도를 `12~18%` 이상 확보하고 목깃(`color_sub`)을 구리·적동·은빛으로 강조해 어두운 배경 뭉개짐 방지\n- **Rumble Farm (주간 온실/목장)**:\n  - `MeshStandardMaterial` / `MeshPhysicalMaterial` 적용 시 `roughness: 0.62 ~ 0.75`, `sheen: 0.35 ~ 0.55` 권장 (과도한 금속성 플라스틱 반사 억제, `DARK`/`JEWEL` 계열에 미세한 `iridescence` 광택 적용 권장)\n\n---\n\n## 5. 컨펌 후 마스터 CSV 반영 절차\n\n1. [ROOSTER_RUMBLE_선수_색상_개선안.html](ROOSTER_RUMBLE_선수_색상_개선안.html)에서 3개 모드 배경 시뮬레이션 확인 및 최종 승인\n2. 뷰어 상단 `개선안 CSV 내보내기` (`rooster_color_proposal_30.csv`) 활용 또는 일괄 치환 스크립트로 아래 3개 마스터 CSV의 `color_base`, `color_sub` 일괄 동기화:\n   - `data/03_roosters_base_stats_1st.csv`\n   - `data/04_roosters_derby_stats_2nd.csv`\n   - `data/05_roosters_pit_stats_2nd.csv`\n3. 럼블팜 VIP 프로토타입(`build_vip_farm_proto.py`) 및 경주/격투 데모 에셋 재생성 후 배포\n\n---\n\n## 문서 개정 이력 (Revision History)\n\n| 버전 (Version) | 개정일 (Date) | 주요 변경 내용 | 비고 |\n|---|---|---|---|\n| **v1.0.0** | 2026-12-15 | 30두 선수 원색·형광 문제 진단 및 자연 깃털 기반 5대 계열 색상 개선안 초안 제정 (HTML 시각 비교 뷰어 동시 구축) | 컨펌 대기안 |\n",
+      "is_hidden": false,
+      "is_pinned": false
     },
     {
       "id": "auto_defaultracescripts_json",

@@ -1259,6 +1259,52 @@
         "doc_exception_messages_html",
         "doc_exception_messages_md"
       ]
+    },
+    {
+      "id": "doc_rooster_color_proposal_html",
+      "title": "ROOSTER RUMBLE 선수 30두 색상 개선안 (비교 뷰어)",
+      "category": "docs",
+      "subcat": "core",
+      "game_mode": "common",
+      "src": "ROOSTER_RUMBLE_선수_색상_개선안.html",
+      "dest": "docs/common/core/ROOSTER_RUMBLE_선수_색상_개선안.html",
+      "is_final": false,
+      "is_issue": true,
+      "badge": "색상개선안",
+      "badge_type": "warning",
+      "desc": "기존 원색·형광 30두 배색을 실제 닭·투계 깃털 색채로 재설계한 Before/After 비교 뷰어 및 3개 모드 배경 시뮬레이터",
+      "tags": [
+        "공통",
+        "주요이슈",
+        "색상개선",
+        "팔레트",
+        "30두",
+        "아트"
+      ],
+      "related_doc_ids": [
+        "doc_rooster_color_proposal_md",
+        "doc_master_table_md",
+        "demo_farm_prototype"
+      ]
+    },
+    {
+      "id": "doc_rooster_color_proposal_md",
+      "title": "ROOSTER RUMBLE 선수 30두 색상 개선안 (Markdown)",
+      "category": "docs",
+      "subcat": "core",
+      "game_mode": "common",
+      "src": "ROOSTER_RUMBLE_선수_색상_개선안.md",
+      "dest": "docs/common/core/ROOSTER_RUMBLE_선수_색상_개선안.md",
+      "is_final": false,
+      "badge": "원본",
+      "badge_type": "info",
+      "desc": "선수 30두 원색·형광 배색 진단 및 5대 자연 깃털 계열 개선 명세서 (v1.0.0)",
+      "tags": [
+        "공통",
+        "색상개선",
+        "팔레트",
+        "Markdown"
+      ]
     }
   ]
 }

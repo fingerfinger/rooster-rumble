@@ -56,7 +56,9 @@
     "auto_rumble_farm_프로토타입_개발_제작_가이드_md",
     "doc_exception_messages_html",
     "doc_exception_messages_md",
-    "data_exception_messages_csv"
+    "data_exception_messages_csv",
+    "doc_rooster_color_proposal_html",
+    "doc_rooster_color_proposal_md"
   ],
   "pinned_doc_ids": [
     "doc_total_mvp_html",
@@ -64,7 +66,8 @@
     "sb_pit_sfx_html",
     "demo_farm_prototype",
     "doc_exception_messages_html",
-    "data_exception_messages_csv"
+    "data_exception_messages_csv",
+    "doc_rooster_color_proposal_html"
   ],
-  "exported_at": "2026-12-15T09:58:00.000Z"
+  "exported_at": "2026-12-15T10:18:00.000Z"
 }
