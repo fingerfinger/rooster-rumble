@@ -1,7 +1,7 @@
-# ROOSTER RUMBLE 선수 30두 색상 개선안 (v1.0.0)
+# ROOSTER RUMBLE 선수 30두 색상 개선안 (v1.1.0 · 반영 완료)
 
-> **문서 목적**: 전 모드(Derby Race · Rumble Pit · Rumble Farm) 공통 선수 30두의 원색·형광·극대비 배색 문제를 진단하고, 실제 투계·관상계 깃털(Plumage) 색채 기반의 신규 팔레트를 제안하는 기획·아트 검토 문서
-> **기준 로스터**: [03_roosters_base_stats_1st.csv](data/03_roosters_base_stats_1st.csv) (30두 기준, 마스터 데이터 변경 전 사전 검토안)
+> **문서 목적**: 전 모드(Derby Race · Rumble Pit · Rumble Farm) 공통 선수 30두의 원색·형광·극대비 배색 문제를 진단하고, 실제 투계·관상계 깃털(Plumage) 색채 기반의 신규 팔레트를 제안·확정한 기획·아트 표준 문서
+> **기준 로스터**: [03_roosters_base_stats_1st.csv](data/03_roosters_base_stats_1st.csv) (마스터 CSV 3종 `03`·`04`·`05` · `통합 MVP 마스터 데이터 테이블.md` `v2.0.1` · 럼블팜 VIP 프로토타입 반영 완료)
 > **시각 비교 뷰어**: [ROOSTER_RUMBLE_선수_색상_개선안.html](ROOSTER_RUMBLE_선수_색상_개선안.html) (Before/After SVG 수탉 및 3개 모드 배경 시뮬레이션)
 
 ---
@@ -102,3 +102,4 @@
 | 버전 (Version) | 개정일 (Date) | 주요 변경 내용 | 비고 |
 |---|---|---|---|
 | **v1.0.0** | 2026-12-15 | 30두 선수 원색·형광 문제 진단 및 자연 깃털 기반 5대 계열 색상 개선안 초안 제정 (HTML 시각 비교 뷰어 동시 구축) | 컨펌 대기안 |
+| **v1.1.0** | 2026-12-15 | 최종 컨펌 완료 — `03`·`04`·`05` 마스터 CSV 3종, `통합 MVP 마스터 데이터 테이블.md` (`v2.0.1`), `Rumble_Farm_프로토타입.html` 일괄 반영 | 반영 완료 |
