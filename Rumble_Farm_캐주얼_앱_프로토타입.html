@@ -1,0 +1,3232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>Rumble Farm — Casual 3D App Prototype</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800;900&family=Pretendard:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+    }
+  }
+  </script>
+  <style>
+    :root {
+      --font-ui: 'Nunito', 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-display: 'Fredoka', 'Nunito', 'Pretendard', sans-serif;
+      --app-bg: #17241a;
+      --glass: rgba(255, 250, 238, 0.94);
+      --glass-dark: rgba(27, 41, 31, 0.88);
+      --ink: #2a2118;
+      --muted: #6b5e50;
+      --gold: #f59e0b;
+      --gold-bright: #fbbf24;
+      --gem: #06b6d4;
+      --feed: #65a30d;
+      --coral: #ef4444;
+      --berry: #ec4899;
+      --wood: #92400e;
+      --border: rgba(120, 88, 52, 0.18);
+      --shadow-card: 0 10px 28px rgba(18, 28, 16, 0.24);
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: radial-gradient(circle at 50% 25%, #27442d 0%, #132117 70%, #0b140d 100%);
+      font-family: var(--font-ui);
+      color: var(--ink);
+      user-select: none;
+    }
+
+    /* Desktop Device Frame vs Mobile Fullscreen — No Web Header/Sidebar Separation */
+    .app-viewport {
+      width: 100vw;
+      height: 100dvh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+    }
+
+    .app-viewport.fullscreen-mode {
+      padding: 0;
+    }
+
+    .game-shell {
+      position: relative;
+      width: min(432px, 100%);
+      height: min(912px, 100%);
+      border-radius: 30px;
+      overflow: hidden;
+      background: #87ceeb;
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.58), 0 0 0 4px rgba(255, 244, 214, 0.18);
+      transform: translateZ(0);
+    }
+
+    .app-viewport.fullscreen-mode .game-shell {
+      width: 100vw;
+      height: 100dvh;
+      border-radius: 0;
+      box-shadow: none;
+    }
+
+    @media (max-width: 640px) {
+      .app-viewport { padding: 0; }
+      .game-shell {
+        width: 100vw;
+        height: 100dvh;
+        border-radius: 0;
+        box-shadow: none;
+      }
+      .desktop-only { display: none !important; }
+    }
+
+    #canvas3d {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+      touch-action: none;
+      cursor: grab;
+    }
+    #canvas3d:active { cursor: grabbing; }
+
+    /* Top In-Game HUD */
+    .hud-top {
+      position: absolute;
+      top: max(10px, env(safe-area-inset-top));
+      left: 10px;
+      right: 10px;
+      z-index: 20;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      pointer-events: none;
+    }
+
+    .hud-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .profile-pill {
+      pointer-events: auto;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      padding: 4px 10px 4px 5px;
+      background: var(--glass);
+      border: 2px solid #fff;
+      border-radius: 999px;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18);
+      cursor: pointer;
+      min-width: 0;
+      max-width: 58%;
+    }
+
+    .avatar-badge {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #f59e0b, #ea580c);
+      border: 2px solid #fff7d6;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      flex-shrink: 0;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+    }
+
+    .profile-meta {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      line-height: 1.15;
+    }
+
+    .profile-name {
+      font-family: var(--font-display);
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--ink);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .profile-title {
+      font-size: 0.66rem;
+      font-weight: 800;
+      color: #b45309;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .hud-controls {
+      pointer-events: auto;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-shrink: 0;
+    }
+
+    .icon-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 12px;
+      border: 2px solid rgba(255,255,255,0.9);
+      background: var(--glass);
+      color: var(--ink);
+      font-size: 0.85rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.16);
+    }
+
+    .wallet-bar {
+      pointer-events: auto;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 6px;
+    }
+
+    .currency-chip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+      padding: 5px 8px;
+      border-radius: 999px;
+      background: rgba(24, 34, 24, 0.82);
+      border: 1.5px solid rgba(255, 255, 255, 0.25);
+      color: #fff;
+      font-size: 0.74rem;
+      font-weight: 800;
+      backdrop-filter: blur(6px);
+      cursor: pointer;
+    }
+
+    .currency-left {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      min-width: 0;
+    }
+
+    .currency-val {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .currency-plus {
+      width: 17px;
+      height: 17px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.2);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.72rem;
+      flex-shrink: 0;
+    }
+
+    /* Zone Indicator Banner */
+    .zone-pill {
+      position: absolute;
+      top: 96px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 15;
+      background: rgba(25, 36, 26, 0.72);
+      color: #fffdf5;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      backdrop-filter: blur(6px);
+      pointer-events: none;
+      white-space: nowrap;
+    }
+
+    /* Right Floating In-Game Shortcuts */
+    .floating-rail {
+      position: absolute;
+      top: 132px;
+      right: 10px;
+      z-index: 18;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .rail-btn {
+      position: relative;
+      width: 52px;
+      padding: 6px 2px;
+      border-radius: 15px;
+      border: 2px solid #fff;
+      background: var(--glass);
+      color: var(--ink);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      cursor: pointer;
+      box-shadow: 0 6px 14px rgba(0,0,0,0.22);
+      transition: transform 0.14s ease;
+    }
+
+    .rail-btn:active { transform: scale(0.94); }
+
+    .rail-ico { font-size: 1.1rem; line-height: 1; }
+    .rail-lbl { font-size: 0.58rem; font-weight: 900; text-align: center; line-height: 1.05; }
+
+    .rail-dot {
+      position: absolute;
+      top: -4px;
+      right: -4px;
+      min-width: 17px;
+      height: 17px;
+      padding: 0 4px;
+      border-radius: 999px;
+      background: var(--coral);
+      color: #fff;
+      font-size: 0.62rem;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1.5px solid #fff;
+    }
+
+    /* Bottom 5-Tab Game Dock */
+    .bottom-dock {
+      position: absolute;
+      bottom: max(10px, env(safe-area-inset-bottom));
+      left: 10px;
+      right: 10px;
+      z-index: 25;
+      background: rgba(255, 250, 238, 0.96);
+      border: 2px solid #fff;
+      border-radius: 22px;
+      padding: 6px;
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 4px;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.34);
+    }
+
+    .dock-btn {
+      border: none;
+      background: transparent;
+      border-radius: 16px;
+      padding: 7px 2px 6px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      color: var(--muted);
+      font-family: var(--font-display);
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .dock-btn.active {
+      background: linear-gradient(180deg, #fbbf24 0%, #f59e0b 100%);
+      color: #2d1b06;
+      box-shadow: 0 4px 10px rgba(245, 158, 11, 0.38);
+      transform: translateY(-2px);
+    }
+
+    .dock-ico { font-size: 1.15rem; line-height: 1; }
+    .dock-lbl { font-size: 0.65rem; letter-spacing: 0.02em; white-space: nowrap; }
+
+    /* In-Game Bottom Sheet Drawer (Overlay inside 3D Game App) */
+    .sheet {
+      position: absolute;
+      left: 10px;
+      right: 10px;
+      bottom: calc(max(10px, env(safe-area-inset-bottom)) + 74px);
+      max-height: 54%;
+      z-index: 22;
+      background: var(--glass);
+      border: 2px solid #fff;
+      border-radius: 22px;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
+    }
+
+    .sheet.collapsed {
+      transform: translateY(115%);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .sheet-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 14px 8px;
+      border-bottom: 1px solid var(--border);
+      background: rgba(254, 243, 199, 0.55);
+      flex-shrink: 0;
+    }
+
+    .sheet-title {
+      font-family: var(--font-display);
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .sheet-head-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .mini-pill-btn {
+      border: 1.5px solid var(--border);
+      background: #fff;
+      color: var(--ink);
+      border-radius: 999px;
+      padding: 3px 9px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .sheet-body {
+      padding: 10px 12px 12px;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+    }
+
+    /* Compact Reopen Pill when sheet collapsed */
+    .sheet-reopen {
+      position: absolute;
+      left: 50%;
+      bottom: calc(max(10px, env(safe-area-inset-bottom)) + 76px);
+      transform: translateX(-50%);
+      z-index: 21;
+      border: 2px solid #fff;
+      background: rgba(25, 36, 26, 0.86);
+      color: #fff;
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-size: 0.74rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: none;
+      box-shadow: 0 6px 16px rgba(0,0,0,0.28);
+    }
+
+    /* Reusable In-Game Cards & Controls */
+    .sub-tabs {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+
+    .sub-tab {
+      flex: 1 1 auto;
+      border: 1.5px solid var(--border);
+      background: #fff;
+      color: var(--muted);
+      border-radius: 11px;
+      padding: 6px 8px;
+      font-size: 0.76rem;
+      font-weight: 800;
+      cursor: pointer;
+      text-align: center;
+    }
+
+    .sub-tab.active {
+      background: #2e4a6f;
+      color: #fff;
+      border-color: #2e4a6f;
+    }
+
+    .card {
+      background: #fff;
+      border: 1.5px solid var(--border);
+      border-radius: 15px;
+      padding: 10px 11px;
+      margin-bottom: 8px;
+    }
+
+    .card:last-child { margin-bottom: 0; }
+
+    .card-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .roster-strip {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      margin-bottom: 9px;
+    }
+
+    .roster-tile {
+      flex: 0 0 118px;
+      background: #fff;
+      border: 2px solid var(--border);
+      border-radius: 14px;
+      padding: 8px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .roster-tile.active {
+      border-color: var(--gold);
+      background: #fffbeb;
+      box-shadow: 0 4px 12px rgba(245, 158, 11, 0.25);
+    }
+
+    .swatch-dot {
+      display: inline-block;
+      width: 11px;
+      height: 11px;
+      border-radius: 4px;
+      border: 1px solid rgba(0,0,0,0.2);
+      vertical-align: middle;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 6px;
+      border-radius: 6px;
+      font-size: 0.65rem;
+      font-weight: 800;
+      background: #f3f4f6;
+      color: #374151;
+    }
+    .badge.chick { background: #fef3c7; color: #92400e; }
+    .badge.adult { background: #dcfce7; color: #166534; }
+    .badge.injured { background: #fee2e2; color: #b91c1c; }
+    .badge.legend { background: #fde68a; color: #92400e; }
+    .badge.rare { background: #dbeafe; color: #1e40af; }
+
+    .btn-game {
+      border: none;
+      border-radius: 12px;
+      padding: 8px 11px;
+      font-family: var(--font-ui);
+      font-size: 0.77rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      transition: transform 0.12s ease;
+    }
+    .btn-game:active:not(:disabled) { transform: scale(0.96); }
+    .btn-game:disabled { opacity: 0.45; cursor: not-allowed; }
+
+    .btn-amber { background: linear-gradient(180deg, #fbbf24, #d97706); color: #241404; }
+    .btn-green { background: linear-gradient(180deg, #4ade80, #16a34a); color: #fff; }
+    .btn-cyan { background: linear-gradient(180deg, #22d3ee, #0284c7); color: #fff; }
+    .btn-coral { background: linear-gradient(180deg, #f87171, #dc2626); color: #fff; }
+    .btn-slate { background: #e5e7eb; color: #1f2937; }
+
+    .btn-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 6px;
+    }
+
+    .stat-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 5px;
+      margin-top: 6px;
+    }
+
+    .stat-box {
+      background: #f9fafb;
+      border: 1px solid #e5e7eb;
+      border-radius: 9px;
+      padding: 4px 6px;
+      text-align: center;
+      font-size: 0.7rem;
+      font-weight: 800;
+    }
+
+    .stat-box span {
+      display: block;
+      font-size: 0.6rem;
+      color: var(--muted);
+    }
+
+    .progress-bar {
+      width: 100%;
+      height: 8px;
+      border-radius: 999px;
+      background: #e5e7eb;
+      overflow: hidden;
+      margin: 4px 0;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #34d399, #10b981);
+      transition: width 0.2s ease;
+    }
+
+    /* Egg Tap Reveal Floating Prompt on 3D Canvas */
+    .egg-tap-cta {
+      position: absolute;
+      top: 52%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 24;
+      background: rgba(17, 24, 39, 0.88);
+      color: #fef08a;
+      border: 2px solid #fbbf24;
+      border-radius: 18px;
+      padding: 11px 18px;
+      text-align: center;
+      font-family: var(--font-display);
+      font-size: 0.92rem;
+      font-weight: 700;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+      cursor: pointer;
+      display: none;
+      animation: pulsePop 1.1s infinite ease-in-out;
+    }
+
+    @keyframes pulsePop {
+      0%, 100% { transform: translate(-50%, -50%) scale(1); }
+      50% { transform: translate(-50%, -50%) scale(1.05); }
+    }
+
+    /* Full In-Game Modal (Quests / Titles / Market / League / Profile / Settings) */
+    .modal-backdrop {
+      position: absolute;
+      inset: 0;
+      z-index: 40;
+      background: rgba(12, 18, 13, 0.68);
+      backdrop-filter: blur(5px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+    }
+    .modal-backdrop.open { display: flex; }
+
+    .modal-card {
+      width: 100%;
+      max-height: 86%;
+      background: var(--glass);
+      border: 2px solid #fff;
+      border-radius: 22px;
+      box-shadow: 0 24px 50px rgba(0,0,0,0.45);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 15px;
+      background: linear-gradient(135deg, #fef3c7, #fde68a);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .modal-title {
+      font-family: var(--font-display);
+      font-size: 1rem;
+      font-weight: 700;
+    }
+
+    .modal-body {
+      padding: 12px 14px 16px;
+      overflow-y: auto;
+    }
+
+    /* Minigame 4-Zone Tap Overlay */
+    .mg-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .mg-pad {
+      height: 76px;
+      border-radius: 14px;
+      border: 2px solid #d1d5db;
+      background: #f3f4f6;
+      font-size: 1.4rem;
+      cursor: pointer;
+    }
+
+    .mg-pad.lit {
+      background: linear-gradient(135deg, #fde047, #f59e0b);
+      border-color: #b45309;
+      box-shadow: 0 0 16px rgba(245, 158, 11, 0.55);
+    }
+
+    /* Live Race / Pit Mini Arcade Simulation */
+    .lane-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 6px;
+      font-size: 0.72rem;
+      font-weight: 800;
+    }
+
+    .lane-track {
+      flex: 1;
+      height: 16px;
+      border-radius: 999px;
+      background: #e5e7eb;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .lane-runner {
+      position: absolute;
+      top: 1px;
+      bottom: 1px;
+      border-radius: 999px;
+      transition: width 0.12s linear;
+    }
+
+    .toast {
+      position: absolute;
+      top: 124px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-8px);
+      z-index: 50;
+      background: rgba(20, 29, 22, 0.92);
+      color: #fef08a;
+      border: 1.5px solid #fbbf24;
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 800;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.18s ease;
+      max-width: 88%;
+      text-align: center;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <div class="app-viewport" id="appViewport">
+    <div class="game-shell" id="gameShell">
+      <canvas id="canvas3d"></canvas>
+
+      <!-- Top In-Game HUD -->
+      <header class="hud-top">
+        <div class="hud-row">
+          <div class="profile-pill" id="btnProfile" role="button" tabindex="0">
+            <div class="avatar-badge">🐓</div>
+            <div class="profile-meta">
+              <span class="profile-name" id="hudPlayerName">Rumble Rancher</span>
+              <span class="profile-title" id="hudTitleName">[Rookie Keeper]</span>
+            </div>
+          </div>
+          <div class="hud-controls">
+            <button class="icon-btn" id="btnLang" type="button" title="Language">EN</button>
+            <button class="icon-btn" id="btnSfx" type="button" title="Sound">🔊</button>
+            <button class="icon-btn desktop-only" id="btnFullscreen" type="button" title="Fullscreen">⛶</button>
+            <button class="icon-btn" id="btnSettings" type="button" title="Settings">⚙️</button>
+          </div>
+        </div>
+        <div class="wallet-bar">
+          <div class="currency-chip" data-modal="shopTopup" title="Gold">
+            <span class="currency-left"><span>💰</span><span class="currency-val" id="valGold">25,000</span></span>
+            <span class="currency-plus">+</span>
+          </div>
+          <div class="currency-chip" data-modal="shopTopup" title="Gem">
+            <span class="currency-left"><span>💎</span><span class="currency-val" id="valGem">800</span></span>
+            <span class="currency-plus">+</span>
+          </div>
+          <div class="currency-chip" data-modal="shopTopup" title="Feed">
+            <span class="currency-left"><span>🌾</span><span class="currency-val" id="valFeed">40</span></span>
+            <span class="currency-plus">+</span>
+          </div>
+        </div>
+      </header>
+
+      <div class="zone-pill" id="zonePill">🏡 Farm Yard · Tap 3D Rooster or Building</div>
+
+      <!-- Right Floating Game Shortcuts -->
+      <aside class="floating-rail" aria-label="In-Game Shortcuts">
+        <button class="rail-btn" id="btnQuickStamp" type="button">
+          <span class="rail-ico">🎁</span>
+          <span class="rail-lbl" data-i18n="railFreeEgg">Free Egg</span>
+          <span class="rail-dot" id="dotStamp">0/3</span>
+        </button>
+        <button class="rail-btn" id="btnQuickQuests" type="button">
+          <span class="rail-ico">📋</span>
+          <span class="rail-lbl" data-i18n="railQuest">Quests</span>
+          <span class="rail-dot" id="dotQuest">!</span>
+        </button>
+        <button class="rail-btn" id="btnQuickMarket" type="button">
+          <span class="rail-ico">🏪</span>
+          <span class="rail-lbl" data-i18n="railMarket">Market</span>
+        </button>
+        <button class="rail-btn" id="btnQuickLeague" type="button">
+          <span class="rail-ico">🏆</span>
+          <span class="rail-lbl" data-i18n="railLeague">League</span>
+        </button>
+      </aside>
+
+      <!-- Direct 3D Egg Open CTA -->
+      <button class="egg-tap-cta" id="eggTapCta" type="button"></button>
+
+      <!-- Reopen Sheet Pill -->
+      <button class="sheet-reopen" id="btnReopenSheet" type="button">▲ Open Panel</button>
+
+      <!-- In-Game Bottom Sheet -->
+      <section class="sheet" id="mainSheet" aria-label="In-Game Action Panel">
+        <div class="sheet-head">
+          <span class="sheet-title" id="sheetTitle">🏡 Farm Yard</span>
+          <div class="sheet-head-actions">
+            <button class="mini-pill-btn" id="btnToggleSheet" type="button">▼ Hide</button>
+          </div>
+        </div>
+        <div class="sheet-body" id="sheetBody"></div>
+      </section>
+
+      <!-- Bottom 5-Tab App Dock -->
+      <nav class="bottom-dock" aria-label="Game Navigation">
+        <button class="dock-btn active" data-tab="ranch" type="button">
+          <span class="dock-ico">🏡</span>
+          <span class="dock-lbl" data-i18n="tabRanch">RANCH</span>
+        </button>
+        <button class="dock-btn" data-tab="eggs" type="button">
+          <span class="dock-ico">🥚</span>
+          <span class="dock-lbl" data-i18n="tabEggs">EGGS</span>
+        </button>
+        <button class="dock-btn" data-tab="hatch" type="button">
+          <span class="dock-ico">🐣</span>
+          <span class="dock-lbl" data-i18n="tabHatch">HATCH</span>
+        </button>
+        <button class="dock-btn" data-tab="train" type="button">
+          <span class="dock-ico">🏋️</span>
+          <span class="dock-lbl" data-i18n="tabTrain">TRAIN</span>
+        </button>
+        <button class="dock-btn" data-tab="play" type="button">
+          <span class="dock-ico">⚔️</span>
+          <span class="dock-lbl" data-i18n="tabPlay">PLAY</span>
+        </button>
+      </nav>
+
+      <!-- Full In-Game Overlay Modal -->
+      <div class="modal-backdrop" id="modalBackdrop">
+        <div class="modal-card">
+          <div class="modal-head">
+            <span class="modal-title" id="modalTitle">Modal</span>
+            <button class="mini-pill-btn" id="btnCloseModal" type="button">✕</button>
+          </div>
+          <div class="modal-body" id="modalBody"></div>
+        </div>
+      </div>
+
+      <div class="toast" id="toast"></div>
+    </div>
+  </div>
+
+  <script type="module">
+    import * as THREE from 'three';
+    import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+    import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+    import * as SkeletonUtils from 'three/addons/utils/SkeletonUtils.js';
+
+    const MASTER_ROOSTERS = [{"no": 1, "id": "blazing-wing", "name": "Blazing Wing", "koName": "블레이징 윙", "raceStyleNo": "1", "raceStyle": "도주", "raceStyleEn": "Front Runner", "fightStyleNo": "1", "fightStyle": "아웃파이터", "fightStyleEn": "Outfighter", "STR": 56, "DEX": 77, "VIT": 54, "MEN": 43, "LCK": 68, "POT": 85, "colorBase": "#232024", "colorSub": "#B83A2D"}, {"no": 2, "id": "thunder-strike", "name": "Thunder Strike", "koName": "썬더 스트라이크", "raceStyleNo": "1", "raceStyle": "도주", "raceStyleEn": "Front Runner", "fightStyleNo": "1", "fightStyle": "아웃파이터", "fightStyleEn": "Outfighter", "STR": 55, "DEX": 83, "VIT": 47, "MEN": 45, "LCK": 75, "POT": 91, "colorBase": "#D49B2A", "colorSub": "#7A2824"}, {"no": 3, "id": "rapid-road", "name": "Rapid Road", "koName": "래피드 로드", "raceStyleNo": "1", "raceStyle": "도주", "raceStyleEn": "Front Runner", "fightStyleNo": "1", "fightStyle": "아웃파이터", "fightStyleEn": "Outfighter", "STR": 35, "DEX": 68, "VIT": 63, "MEN": 42, "LCK": 83, "POT": 91, "colorBase": "#C86A2B", "colorSub": "#EBD29B"}, {"no": 4, "id": "wind-runner", "name": "Wind Runner", "koName": "윈드 러너", "raceStyleNo": "1", "raceStyle": "도주", "raceStyleEn": "Front Runner", "fightStyleNo": "1", "fightStyle": "아웃파이터", "fightStyleEn": "Outfighter", "STR": 62, "DEX": 80, "VIT": 53, "MEN": 48, "LCK": 43, "POT": 88, "colorBase": "#5F7D95", "colorSub": "#D9E2EA"}, {"no": 5, "id": "feather-dash", "name": "Feather Dash", "koName": "페더 대시", "raceStyleNo": "1", "raceStyle": "도주", "raceStyleEn": "Front Runner", "fightStyleNo": "1", "fightStyle": "아웃파이터", "fightStyleEn": "Outfighter", "STR": 75, "DEX": 91, "VIT": 44, "MEN": 47, "LCK": 29, "POT": 99, "colorBase": "#ECE6DA", "colorSub": "#A8BDB5"}, {"no": 6, "id": "night-hawk", "name": "Night Hawk", "koName": "나이트 호크", "raceStyleNo": "2", "raceStyle": "추입", "raceStyleEn": "Late Closer", "fightStyleNo": "2", "fightStyle": "브롤러", "fightStyleEn": "Brawler", "STR": 84, "DEX": 52, "VIT": 81, "MEN": 70, "LCK": 12, "POT": 92, "colorBase": "#1F242D", "colorSub": "#4E3D6B"}, {"no": 7, "id": "shadow-feather", "name": "Shadow Feather", "koName": "섀도우 페더", "raceStyleNo": "2", "raceStyle": "추입", "raceStyleEn": "Late Closer", "fightStyleNo": "2", "fightStyle": "브롤러", "fightStyleEn": "Brawler", "STR": 71, "DEX": 41, "VIT": 74, "MEN": 50, "LCK": 58, "POT": 82, "colorBase": "#3D3A3C", "colorSub": "#B85A2A"}, {"no": 8, "id": "silent-killer", "name": "Silent Killer", "koName": "사일런트 킬러", "raceStyleNo": "2", "raceStyle": "추입", "raceStyleEn": "Late Closer", "fightStyleNo": "2", "fightStyle": "브롤러", "fightStyleEn": "Brawler", "STR": 80, "DEX": 37, "VIT": 66, "MEN": 58, "LCK": 48, "POT": 88, "colorBase": "#3A2433", "colorSub": "#1E2024"}, {"no": 9, "id": "iron-heel", "name": "Iron Heel", "koName": "아이언 힐", "raceStyleNo": "2", "raceStyle": "추입", "raceStyleEn": "Late Closer", "fightStyleNo": "2", "fightStyle": "브롤러", "fightStyleEn": "Brawler", "STR": 64, "DEX": 55, "VIT": 80, "MEN": 50, "LCK": 36, "POT": 88, "colorBase": "#6E7480", "colorSub": "#A6845E"}, {"no": 10, "id": "last-spurter", "name": "Last Spurter", "koName": "라스트 스퍼터", "raceStyleNo": "2", "raceStyle": "추입", "raceStyleEn": "Late Closer", "fightStyleNo": "2", "fightStyle": "브롤러", "fightStyleEn": "Brawler", "STR": 79, "DEX": 52, "VIT": 72, "MEN": 63, "LCK": 19, "POT": 87, "colorBase": "#7D2622", "colorSub": "#381E1C"}, {"no": 11, "id": "red-bullet", "name": "Red Bullet", "koName": "레드 불릿", "raceStyleNo": "3", "raceStyle": "선행", "raceStyleEn": "Stalker Leader", "fightStyleNo": "3", "fightStyle": "인파이터", "fightStyleEn": "Infighter", "STR": 64, "DEX": 73, "VIT": 59, "MEN": 46, "LCK": 48, "POT": 81, "colorBase": "#A83B32", "colorSub": "#DED7CC"}, {"no": 12, "id": "speedy-phoenix", "name": "Speedy Phoenix", "koName": "스피디 피닉스", "raceStyleNo": "3", "raceStyle": "선행", "raceStyleEn": "Stalker Leader", "fightStyleNo": "3", "fightStyle": "인파이터", "fightStyleEn": "Infighter", "STR": 59, "DEX": 75, "VIT": 54, "MEN": 51, "LCK": 46, "POT": 83, "colorBase": "#BA4F2D", "colorSub": "#D9A74A"}, {"no": 13, "id": "aero-dash", "name": "Aero Dash", "koName": "에어로 대시", "raceStyleNo": "3", "raceStyle": "선행", "raceStyleEn": "Stalker Leader", "fightStyleNo": "3", "fightStyle": "인파이터", "fightStyleEn": "Infighter", "STR": 74, "DEX": 65, "VIT": 56, "MEN": 48, "LCK": 63, "POT": 82, "colorBase": "#7A94A8", "colorSub": "#F0EBE1"}, {"no": 14, "id": "golden-crest", "name": "Golden Crest", "koName": "골든 크레스트", "raceStyleNo": "3", "raceStyle": "선행", "raceStyleEn": "Stalker Leader", "fightStyleNo": "3", "fightStyle": "인파이터", "fightStyleEn": "Infighter", "STR": 52, "DEX": 82, "VIT": 57, "MEN": 48, "LCK": 48, "POT": 90, "colorBase": "#C99A3B", "colorSub": "#8F2D26"}, {"no": 15, "id": "sprint-master", "name": "Sprint Master", "koName": "스프린트 마스터", "raceStyleNo": "3", "raceStyle": "선행", "raceStyleEn": "Stalker Leader", "fightStyleNo": "3", "fightStyle": "인파이터", "fightStyleEn": "Infighter", "STR": 67, "DEX": 83, "VIT": 60, "MEN": 52, "LCK": 23, "POT": 91, "colorBase": "#27574B", "colorSub": "#E5DFD2"}, {"no": 16, "id": "iron-cluck", "name": "Iron Cluck", "koName": "아이언 클럭", "raceStyleNo": "4", "raceStyle": "자재", "raceStyleEn": "Versatile Pacer", "fightStyleNo": "4", "fightStyle": "밸런서", "fightStyleEn": "Balanced", "STR": 61, "DEX": 63, "VIT": 71, "MEN": 50, "LCK": 43, "POT": 79, "colorBase": "#9FA6AD", "colorSub": "#354352"}, {"no": 17, "id": "goliath", "name": "Goliath", "koName": "골리앗", "raceStyleNo": "4", "raceStyle": "자재", "raceStyleEn": "Versatile Pacer", "fightStyleNo": "4", "fightStyle": "밸런서", "fightStyleEn": "Balanced", "STR": 56, "DEX": 54, "VIT": 72, "MEN": 46, "LCK": 58, "POT": 80, "colorBase": "#6E3F24", "colorSub": "#C48F56"}, {"no": 18, "id": "endurance", "name": "Endurance", "koName": "엔듀어런스", "raceStyleNo": "4", "raceStyle": "자재", "raceStyleEn": "Versatile Pacer", "fightStyleNo": "4", "fightStyle": "밸런서", "fightStyleEn": "Balanced", "STR": 64, "DEX": 67, "VIT": 65, "MEN": 52, "LCK": 37, "POT": 75, "colorBase": "#2E5242", "colorSub": "#C9A44C"}, {"no": 19, "id": "stone-wall", "name": "Stone Wall", "koName": "스톤 월", "raceStyleNo": "4", "raceStyle": "자재", "raceStyleEn": "Versatile Pacer", "fightStyleNo": "4", "fightStyle": "밸런서", "fightStyleEn": "Balanced", "STR": 56, "DEX": 52, "VIT": 77, "MEN": 44, "LCK": 57, "POT": 85, "colorBase": "#444B54", "colorSub": "#9A9E9F"}, {"no": 20, "id": "marathoner", "name": "Marathoner", "koName": "마라토너", "raceStyleNo": "4", "raceStyle": "자재", "raceStyleEn": "Versatile Pacer", "fightStyleNo": "4", "fightStyle": "밸런서", "fightStyleEn": "Balanced", "STR": 61, "DEX": 66, "VIT": 66, "MEN": 51, "LCK": 41, "POT": 74, "colorBase": "#2C4363", "colorSub": "#222730"}, {"no": 21, "id": "sunny-cluck", "name": "Sunny Cluck", "koName": "써니 클럭", "raceStyleNo": "5", "raceStyle": "선입", "raceStyleEn": "Mid-Pack Setter", "fightStyleNo": "4", "fightStyle": "밸런서", "fightStyleEn": "Balanced", "STR": 74, "DEX": 74, "VIT": 67, "MEN": 47, "LCK": 23, "POT": 82, "colorBase": "#D8A47F", "colorSub": "#F3E7CE"}, {"no": 22, "id": "even-keel", "name": "Even Keel", "koName": "이븐 킬", "raceStyleNo": "5", "raceStyle": "선입", "raceStyleEn": "Mid-Pack Setter", "fightStyleNo": "4", "fightStyle": "밸런서", "fightStyleEn": "Balanced", "STR": 65, "DEX": 74, "VIT": 66, "MEN": 47, "LCK": 34, "POT": 82, "colorBase": "#5B7366", "colorSub": "#E6E2D8"}, {"no": 23, "id": "blue-ribbon", "name": "Blue Ribbon", "koName": "블루 리본", "raceStyleNo": "5", "raceStyle": "선입", "raceStyleEn": "Mid-Pack Setter", "fightStyleNo": "4", "fightStyle": "밸런서", "fightStyleEn": "Balanced", "STR": 72, "DEX": 70, "VIT": 63, "MEN": 52, "LCK": 29, "POT": 80, "colorBase": "#2E4A6F", "colorSub": "#D6AD4E"}, {"no": 24, "id": "stability", "name": "Stability", "koName": "스태빌리티", "raceStyleNo": "5", "raceStyle": "선입", "raceStyleEn": "Mid-Pack Setter", "fightStyleNo": "4", "fightStyle": "밸런서", "fightStyleEn": "Balanced", "STR": 64, "DEX": 72, "VIT": 72, "MEN": 49, "LCK": 28, "POT": 80, "colorBase": "#6A745C", "colorSub": "#D9D2C5"}, {"no": 25, "id": "perfect-balance", "name": "Perfect Balance", "koName": "퍼펙트 밸런스", "raceStyleNo": "5", "raceStyle": "선입", "raceStyleEn": "Mid-Pack Setter", "fightStyleNo": "4", "fightStyle": "밸런서", "fightStyleEn": "Balanced", "STR": 67, "DEX": 75, "VIT": 63, "MEN": 52, "LCK": 29, "POT": 83, "colorBase": "#285C60", "colorSub": "#C4634C"}, {"no": 26, "id": "mad-rooster", "name": "Mad Rooster", "koName": "매드 루스터", "raceStyleNo": "6", "raceStyle": "변칙", "raceStyleEn": "Wildcard Trickster", "fightStyleNo": "5", "fightStyle": "테크니션", "fightStyleEn": "Technician", "STR": 71, "DEX": 57, "VIT": 49, "MEN": 59, "LCK": 63, "POT": 79, "colorBase": "#8E2944", "colorSub": "#242226"}, {"no": 27, "id": "wild-card", "name": "Wild Card", "koName": "와일드 카드", "raceStyleNo": "6", "raceStyle": "변칙", "raceStyleEn": "Wildcard Trickster", "fightStyleNo": "5", "fightStyle": "테크니션", "fightStyleEn": "Technician", "STR": 40, "DEX": 61, "VIT": 64, "MEN": 51, "LCK": 78, "POT": 86, "colorBase": "#5C3B66", "colorSub": "#B89B42"}, {"no": 28, "id": "russian-roulette", "name": "Russian Roulette", "koName": "러시안 룰렛", "raceStyleNo": "6", "raceStyle": "변칙", "raceStyleEn": "Wildcard Trickster", "fightStyleNo": "5", "fightStyle": "테크니션", "fightStyleEn": "Technician", "STR": 82, "DEX": 49, "VIT": 41, "MEN": 54, "LCK": 77, "POT": 90, "colorBase": "#6B1D2A", "colorSub": "#3B4D61"}, {"no": 29, "id": "chaos", "name": "Chaos", "koName": "카오스", "raceStyleNo": "6", "raceStyle": "변칙", "raceStyleEn": "Wildcard Trickster", "fightStyleNo": "5", "fightStyle": "테크니션", "fightStyleEn": "Technician", "STR": 38, "DEX": 69, "VIT": 68, "MEN": 42, "LCK": 89, "POT": 97, "colorBase": "#3D2952", "colorSub": "#A86B8C"}, {"no": 30, "id": "dust-spur", "name": "Dust Spur", "koName": "더스트 스퍼", "raceStyleNo": "6", "raceStyle": "변칙", "raceStyleEn": "Wildcard Trickster", "fightStyleNo": "5", "fightStyle": "테크니션", "fightStyleEn": "Technician", "STR": 34, "DEX": 57, "VIT": 59, "MEN": 55, "LCK": 87, "POT": 95, "colorBase": "#B88A3E", "colorSub": "#8C4E27"}];
+    const MASTER_EGGS = [{"id": "EGG-NAT-001", "name": "Countryside Native Egg", "tier": "Natural", "code": "NAT", "gem": 0, "gold": 0, "potMin": 30, "potMax": 45, "sec": 600, "weight": 70.0, "prob": 2.333, "pool": "FREE_3_STAMPS", "note": "Standard physical chick hatch"}, {"id": "EGG-NAT-002", "name": "Blue-Shelled Heritage Egg", "tier": "Natural", "code": "NAT", "gem": 0, "gold": 0, "potMin": 30, "potMax": 45, "sec": 600, "weight": 70.0, "prob": 2.333, "pool": "FREE_3_STAMPS", "note": "Standard physical chick hatch"}, {"id": "EGG-NAT-003", "name": "Silkie Black-Bone Egg", "tier": "Natural", "code": "NAT", "gem": 0, "gold": 0, "potMin": 30, "potMax": 45, "sec": 600, "weight": 70.0, "prob": 2.333, "pool": "FREE_3_STAMPS", "note": "Standard physical chick hatch"}, {"id": "EGG-NAT-004", "name": "Korean Native Farm Egg", "tier": "Natural", "code": "NAT", "gem": 0, "gold": 0, "potMin": 30, "potMax": 45, "sec": 600, "weight": 70.0, "prob": 2.333, "pool": "FREE_3_STAMPS", "note": "Standard physical chick hatch"}, {"id": "EGG-NAT-005", "name": "Herbal Breed Egg", "tier": "Natural", "code": "NAT", "gem": 0, "gold": 0, "potMin": 30, "potMax": 45, "sec": 600, "weight": 70.0, "prob": 2.333, "pool": "FREE_3_STAMPS", "note": "Standard physical chick hatch"}, {"id": "EGG-NAT-006", "name": "Open Meadow Egg", "tier": "Natural", "code": "NAT", "gem": 0, "gold": 0, "potMin": 30, "potMax": 45, "sec": 600, "weight": 70.0, "prob": 2.333, "pool": "FREE_3_STAMPS", "note": "Standard physical chick hatch"}, {"id": "EGG-NAT-007", "name": "Foothill Pasture Egg", "tier": "Natural", "code": "NAT", "gem": 0, "gold": 0, "potMin": 30, "potMax": 45, "sec": 600, "weight": 70.0, "prob": 2.333, "pool": "FREE_3_STAMPS", "note": "Standard physical chick hatch"}, {"id": "EGG-NAT-008", "name": "Riverside Nest Egg", "tier": "Natural", "code": "NAT", "gem": 0, "gold": 0, "potMin": 30, "potMax": 45, "sec": 600, "weight": 70.0, "prob": 2.333, "pool": "FREE_3_STAMPS", "note": "Standard physical chick hatch"}, {"id": "EGG-NAT-009", "name": "Homestead Barn Egg", "tier": "Natural", "code": "NAT", "gem": 0, "gold": 0, "potMin": 30, "potMax": 45, "sec": 600, "weight": 70.0, "prob": 2.333, "pool": "FREE_3_STAMPS", "note": "Standard physical chick hatch"}, {"id": "EGG-NAT-010", "name": "Feed Trough Egg", "tier": "Natural", "code": "NAT", "gem": 0, "gold": 0, "potMin": 30, "potMax": 45, "sec": 600, "weight": 70.0, "prob": 2.333, "pool": "FREE_3_STAMPS", "note": "Standard physical chick hatch"}, {"id": "EGG-NAT-011", "name": "Red Clay Soil Egg", "tier": "Natural", "code": "NAT", "gem": 0, "gold": 0, "potMin": 30, "potMax": 45, "sec": 600, "weight": 70.0, "prob": 2.333, "pool": "FREE_3_STAMPS", "note": "Standard physical chick hatch"}, {"id": "EGG-NAT-012", "name": "Straw Haystack Egg", "tier": "Natural", "code": "NAT", "gem": 0, "gold": 0, "potMin": 30, "potMax": 45, "sec": 600, "weight": 70.0, "prob": 2.333, "pool": "FREE_3_STAMPS", "note": "Standard physical chick hatch"}, {"id": "EGG-NAT-013", "name": "Morning Sunlight Egg", "tier": "Natural", "code": "NAT", "gem": 0, "gold": 0, "potMin": 30, "potMax": 45, "sec": 600, "weight": 70.0, "prob": 2.333, "pool": "FREE_3_STAMPS", "note": "Standard physical chick hatch"}, {"id": "EGG-NAT-014", "name": "Valley Breeze Egg", "tier": "Natural", "code": "NAT", "gem": 0, "gold": 0, "potMin": 30, "potMax": 45, "sec": 600, "weight": 70.0, "prob": 2.333, "pool": "FREE_3_STAMPS", "note": "Standard physical chick hatch"}, {"id": "EGG-NAT-015", "name": "Dawn Dewdrop Egg", "tier": "Natural", "code": "NAT", "gem": 0, "gold": 0, "potMin": 30, "potMax": 45, "sec": 600, "weight": 70.0, "prob": 2.333, "pool": "FREE_3_STAMPS", "note": "Standard physical chick hatch"}, {"id": "EGG-NAT-016", "name": "Stone Wall Coop Egg", "tier": "Natural", "code": "NAT", "gem": 0, "gold": 0, "potMin": 30, "potMax": 45, "sec": 600, "weight": 70.0, "prob": 2.333, "pool": "FREE_3_STAMPS", "note": "Standard physical chick hatch"}, {"id": "EGG-NAT-017", "name": "Clear Brook Egg", "tier": "Natural", "code": "NAT", "gem": 0, "gold": 0, "potMin": 30, "potMax": 45, "sec": 600, "weight": 70.0, "prob": 2.333, "pool": "FREE_3_STAMPS", "note": "Standard physical chick hatch"}, {"id": "EGG-NAT-018", "name": "Autumn Harvest Egg", "tier": "Natural", "code": "NAT", "gem": 0, "gold": 0, "potMin": 30, "potMax": 45, "sec": 600, "weight": 70.0, "prob": 2.333, "pool": "FREE_3_STAMPS", "note": "Standard physical chick hatch"}, {"id": "EGG-NAT-019", "name": "Barley Field Egg", "tier": "Natural", "code": "NAT", "gem": 0, "gold": 0, "potMin": 30, "potMax": 45, "sec": 600, "weight": 70.0, "prob": 2.333, "pool": "FREE_3_STAMPS", "note": "Standard physical chick hatch"}, {"id": "EGG-NAT-020", "name": "Golden Rice Ear Egg", "tier": "Natural", "code": "NAT", "gem": 0, "gold": 0, "potMin": 30, "potMax": 45, "sec": 600, "weight": 70.0, "prob": 2.333, "pool": "FREE_3_STAMPS", "note": "Standard physical chick hatch"}, {"id": "EGG-NAT-021", "name": "Daybreak Roost Egg", "tier": "Natural", "code": "NAT", "gem": 0, "gold": 0, "potMin": 30, "potMax": 45, "sec": 600, "weight": 70.0, "prob": 2.333, "pool": "FREE_3_STAMPS", "note": "Standard physical chick hatch"}, {"id": "EGG-NAT-022", "name": "Sunset Ridge Egg", "tier": "Natural", "code": "NAT", "gem": 0, "gold": 0, "potMin": 30, "potMax": 45, "sec": 600, "weight": 70.0, "prob": 2.333, "pool": "FREE_3_STAMPS", "note": "Standard physical chick hatch"}, {"id": "EGG-NAT-023", "name": "Drifting Cloud Egg", "tier": "Natural", "code": "NAT", "gem": 0, "gold": 0, "potMin": 30, "potMax": 45, "sec": 600, "weight": 70.0, "prob": 2.333, "pool": "FREE_3_STAMPS", "note": "Standard physical chick hatch"}, {"id": "EGG-NAT-024", "name": "Maple Leaf Egg", "tier": "Natural", "code": "NAT", "gem": 0, "gold": 0, "potMin": 30, "potMax": 45, "sec": 600, "weight": 70.0, "prob": 2.333, "pool": "FREE_3_STAMPS", "note": "Standard physical chick hatch"}, {"id": "EGG-NAT-025", "name": "Pinecone Grove Egg", "tier": "Natural", "code": "NAT", "gem": 0, "gold": 0, "potMin": 30, "potMax": 45, "sec": 600, "weight": 70.0, "prob": 2.333, "pool": "FREE_3_STAMPS", "note": "Standard physical chick hatch"}, {"id": "EGG-NAT-026", "name": "Green Pasture Egg", "tier": "Natural", "code": "NAT", "gem": 0, "gold": 0, "potMin": 30, "potMax": 45, "sec": 600, "weight": 70.0, "prob": 2.333, "pool": "FREE_3_STAMPS", "note": "Standard physical chick hatch"}, {"id": "EGG-NAT-027", "name": "Oak Acorn Egg", "tier": "Natural", "code": "NAT", "gem": 0, "gold": 0, "potMin": 30, "potMax": 45, "sec": 600, "weight": 70.0, "prob": 2.333, "pool": "FREE_3_STAMPS", "note": "Standard physical chick hatch"}, {"id": "EGG-NAT-028", "name": "Spring Water Egg", "tier": "Natural", "code": "NAT", "gem": 0, "gold": 0, "potMin": 30, "potMax": 45, "sec": 600, "weight": 70.0, "prob": 2.333, "pool": "FREE_3_STAMPS", "note": "Standard physical chick hatch"}, {"id": "EGG-NAT-029", "name": "Rolling Hill Egg", "tier": "Natural", "code": "NAT", "gem": 0, "gold": 0, "potMin": 30, "potMax": 45, "sec": 600, "weight": 70.0, "prob": 2.333, "pool": "FREE_3_STAMPS", "note": "Standard physical chick hatch"}, {"id": "EGG-NAT-030", "name": "Wide Plain Egg", "tier": "Natural", "code": "NAT", "gem": 0, "gold": 0, "potMin": 30, "potMax": 45, "sec": 600, "weight": 70.0, "prob": 2.333, "pool": "FREE_3_STAMPS", "note": "Standard physical chick hatch"}, {"id": "EGG-PAID1-001", "name": "Steel Feather Egg", "tier": "Superior", "code": "PAID_T1", "gem": 30, "gold": 3000, "potMin": 46, "potMax": 60, "sec": 3600, "weight": 20.0, "prob": 3.333, "pool": "PAID_GACHA", "note": "Superior fighting chick hatch"}, {"id": "EGG-PAID1-002", "name": "Wind Kick Egg", "tier": "Superior", "code": "PAID_T1", "gem": 30, "gold": 3000, "potMin": 46, "potMax": 60, "sec": 3600, "weight": 20.0, "prob": 3.333, "pool": "PAID_GACHA", "note": "Superior fighting chick hatch"}, {"id": "EGG-PAID1-003", "name": "Crimson Comb Egg", "tier": "Superior", "code": "PAID_T1", "gem": 30, "gold": 3000, "potMin": 46, "potMax": 60, "sec": 3600, "weight": 20.0, "prob": 3.333, "pool": "PAID_GACHA", "note": "Superior fighting chick hatch"}, {"id": "EGG-PAID1-004", "name": "Fighting Flame Egg", "tier": "Superior", "code": "PAID_T1", "gem": 30, "gold": 3000, "potMin": 46, "potMax": 60, "sec": 3600, "weight": 20.0, "prob": 3.333, "pool": "PAID_GACHA", "note": "Superior fighting chick hatch"}, {"id": "EGG-PAID1-005", "name": "Beast Talon Egg", "tier": "Superior", "code": "PAID_T1", "gem": 30, "gold": 3000, "potMin": 46, "potMax": 60, "sec": 3600, "weight": 20.0, "prob": 3.333, "pool": "PAID_GACHA", "note": "Superior fighting chick hatch"}, {"id": "EGG-PAID1-006", "name": "Moonlight Runner Egg", "tier": "Superior", "code": "PAID_T1", "gem": 30, "gold": 3000, "potMin": 46, "potMax": 60, "sec": 3600, "weight": 20.0, "prob": 3.333, "pool": "PAID_GACHA", "note": "Superior fighting chick hatch"}, {"id": "EGG-PAID1-007", "name": "Solar Clockwork Egg", "tier": "Superior", "code": "PAID_T1", "gem": 30, "gold": 3000, "potMin": 46, "potMax": 60, "sec": 3600, "weight": 20.0, "prob": 3.333, "pool": "PAID_GACHA", "note": "Superior fighting chick hatch"}, {"id": "EGG-PAID1-008", "name": "Granite Chest Egg", "tier": "Superior", "code": "PAID_T1", "gem": 30, "gold": 3000, "potMin": 46, "potMax": 60, "sec": 3600, "weight": 20.0, "prob": 3.333, "pool": "PAID_GACHA", "note": "Superior fighting chick hatch"}, {"id": "EGG-PAID1-009", "name": "Lightning Gaze Egg", "tier": "Superior", "code": "PAID_T1", "gem": 30, "gold": 3000, "potMin": 46, "potMax": 60, "sec": 3600, "weight": 20.0, "prob": 3.333, "pool": "PAID_GACHA", "note": "Superior fighting chick hatch"}, {"id": "EGG-PAID1-010", "name": "Storm Beak Egg", "tier": "Superior", "code": "PAID_T1", "gem": 30, "gold": 3000, "potMin": 46, "potMax": 60, "sec": 3600, "weight": 20.0, "prob": 3.333, "pool": "PAID_GACHA", "note": "Superior fighting chick hatch"}, {"id": "EGG-PAID1-011", "name": "Gale Wing Egg", "tier": "Superior", "code": "PAID_T1", "gem": 30, "gold": 3000, "potMin": 46, "potMax": 60, "sec": 3600, "weight": 20.0, "prob": 3.333, "pool": "PAID_GACHA", "note": "Superior fighting chick hatch"}, {"id": "EGG-PAID1-012", "name": "Valiant Rooster Egg", "tier": "Superior", "code": "PAID_T1", "gem": 30, "gold": 3000, "potMin": 46, "potMax": 60, "sec": 3600, "weight": 20.0, "prob": 3.333, "pool": "PAID_GACHA", "note": "Superior fighting chick hatch"}, {"id": "EGG-PAID1-013", "name": "Rapid Sprint Egg", "tier": "Superior", "code": "PAID_T1", "gem": 30, "gold": 3000, "potMin": 46, "potMax": 60, "sec": 3600, "weight": 20.0, "prob": 3.333, "pool": "PAID_GACHA", "note": "Superior fighting chick hatch"}, {"id": "EGG-PAID1-014", "name": "Jet-Black Shadow Egg", "tier": "Superior", "code": "PAID_T1", "gem": 30, "gold": 3000, "potMin": 46, "potMax": 60, "sec": 3600, "weight": 20.0, "prob": 3.333, "pool": "PAID_GACHA", "note": "Superior fighting chick hatch"}, {"id": "EGG-PAID1-015", "name": "Golden Plumage Egg", "tier": "Superior", "code": "PAID_T1", "gem": 30, "gold": 3000, "potMin": 46, "potMax": 60, "sec": 3600, "weight": 20.0, "prob": 3.333, "pool": "PAID_GACHA", "note": "Superior fighting chick hatch"}, {"id": "EGG-PAID1-016", "name": "Silver Spur Egg", "tier": "Superior", "code": "PAID_T1", "gem": 30, "gold": 3000, "potMin": 46, "potMax": 60, "sec": 3600, "weight": 20.0, "prob": 3.333, "pool": "PAID_GACHA", "note": "Superior fighting chick hatch"}, {"id": "EGG-PAID1-017", "name": "Fierce Infight Egg", "tier": "Superior", "code": "PAID_T1", "gem": 30, "gold": 3000, "potMin": 46, "potMax": 60, "sec": 3600, "weight": 20.0, "prob": 3.333, "pool": "PAID_GACHA", "note": "Superior fighting chick hatch"}, {"id": "EGG-PAID1-018", "name": "Agile Outfight Egg", "tier": "Superior", "code": "PAID_T1", "gem": 30, "gold": 3000, "potMin": 46, "potMax": 60, "sec": 3600, "weight": 20.0, "prob": 3.333, "pool": "PAID_GACHA", "note": "Superior fighting chick hatch"}, {"id": "EGG-PAID1-019", "name": "Mighty Brawler Egg", "tier": "Superior", "code": "PAID_T1", "gem": 30, "gold": 3000, "potMin": 46, "potMax": 60, "sec": 3600, "weight": 20.0, "prob": 3.333, "pool": "PAID_GACHA", "note": "Superior fighting chick hatch"}, {"id": "EGG-PAID1-020", "name": "Precision Tech Egg", "tier": "Superior", "code": "PAID_T1", "gem": 30, "gold": 3000, "potMin": 46, "potMax": 60, "sec": 3600, "weight": 20.0, "prob": 3.333, "pool": "PAID_GACHA", "note": "Superior fighting chick hatch"}, {"id": "EGG-PAID2-001", "name": "Volcanic Flame Warrior Egg", "tier": "Rare", "code": "PAID_T2", "gem": 100, "gold": 10000, "potMin": 61, "potMax": 80, "sec": 14400, "weight": 8.0, "prob": 2.667, "pool": "PAID_GACHA", "note": "Rare bloodline passive chick hatch"}, {"id": "EGG-PAID2-002", "name": "Polar Ice Guardian Egg", "tier": "Rare", "code": "PAID_T2", "gem": 100, "gold": 10000, "potMin": 61, "potMax": 80, "sec": 14400, "weight": 8.0, "prob": 2.667, "pool": "PAID_GACHA", "note": "Rare bloodline passive chick hatch"}, {"id": "EGG-PAID2-003", "name": "Gale Dash Master Egg", "tier": "Rare", "code": "PAID_T2", "gem": 100, "gold": 10000, "potMin": 61, "potMax": 80, "sec": 14400, "weight": 8.0, "prob": 2.667, "pool": "PAID_GACHA", "note": "Rare bloodline passive chick hatch"}, {"id": "EGG-PAID2-004", "name": "Iron Wall Defender Egg", "tier": "Rare", "code": "PAID_T2", "gem": 100, "gold": 10000, "potMin": 61, "potMax": 80, "sec": 14400, "weight": 8.0, "prob": 2.667, "pool": "PAID_GACHA", "note": "Rare bloodline passive chick hatch"}, {"id": "EGG-PAID2-005", "name": "Critical Hunter Egg", "tier": "Rare", "code": "PAID_T2", "gem": 100, "gold": 10000, "potMin": 61, "potMax": 80, "sec": 14400, "weight": 8.0, "prob": 2.667, "pool": "PAID_GACHA", "note": "Rare bloodline passive chick hatch"}, {"id": "EGG-PAID2-006", "name": "Hyper Balancer Egg", "tier": "Rare", "code": "PAID_T2", "gem": 100, "gold": 10000, "potMin": 61, "potMax": 80, "sec": 14400, "weight": 8.0, "prob": 2.667, "pool": "PAID_GACHA", "note": "Rare bloodline passive chick hatch"}, {"id": "EGG-PAID2-007", "name": "Shadow Ninja Egg", "tier": "Rare", "code": "PAID_T2", "gem": 100, "gold": 10000, "potMin": 61, "potMax": 80, "sec": 14400, "weight": 8.0, "prob": 2.667, "pool": "PAID_GACHA", "note": "Rare bloodline passive chick hatch"}, {"id": "EGG-PAID2-008", "name": "King Crest Crown Egg", "tier": "Rare", "code": "PAID_T2", "gem": 100, "gold": 10000, "potMin": 61, "potMax": 80, "sec": 14400, "weight": 8.0, "prob": 2.667, "pool": "PAID_GACHA", "note": "Rare bloodline passive chick hatch"}, {"id": "EGG-PAID2-009", "name": "Speed Phoenix Firebird Egg", "tier": "Rare", "code": "PAID_T2", "gem": 100, "gold": 10000, "potMin": 61, "potMax": 80, "sec": 14400, "weight": 8.0, "prob": 2.667, "pool": "PAID_GACHA", "note": "Rare bloodline passive chick hatch"}, {"id": "EGG-PAID2-010", "name": "Titan Goliath Egg", "tier": "Rare", "code": "PAID_T2", "gem": 100, "gold": 10000, "potMin": 61, "potMax": 80, "sec": 14400, "weight": 8.0, "prob": 2.667, "pool": "PAID_GACHA", "note": "Rare bloodline passive chick hatch"}, {"id": "EGG-PAID3-001", "name": "Dragon Cluck Mythic Egg", "tier": "Legendary", "code": "PAID_T3", "gem": 300, "gold": 0, "potMin": 81, "potMax": 100, "sec": 43200, "weight": 2.0, "prob": 1.333, "pool": "PAID_GACHA_10PITY", "note": "Legendary hidden mutation chick guaranteed"}, {"id": "EGG-PAID3-002", "name": "Divine Phoenix Heir Egg", "tier": "Legendary", "code": "PAID_T3", "gem": 300, "gold": 0, "potMin": 81, "potMax": 100, "sec": 43200, "weight": 2.0, "prob": 1.333, "pool": "PAID_GACHA_10PITY", "note": "Legendary hidden mutation chick guaranteed"}, {"id": "EGG-PAID3-003", "name": "Celestial Champion Throne Egg", "tier": "Legendary", "code": "PAID_T3", "gem": 300, "gold": 0, "potMin": 81, "potMax": 100, "sec": 43200, "weight": 2.0, "prob": 1.333, "pool": "PAID_GACHA_10PITY", "note": "Legendary hidden mutation chick guaranteed"}, {"id": "EGG-PAID3-004", "name": "Dark Overlord Rooster Egg", "tier": "Legendary", "code": "PAID_T3", "gem": 300, "gold": 0, "potMin": 81, "potMax": 100, "sec": 43200, "weight": 2.0, "prob": 1.333, "pool": "PAID_GACHA_10PITY", "note": "Legendary hidden mutation chick guaranteed"}, {"id": "EGG-PAID3-005", "name": "Zeus Thunderbolt Egg", "tier": "Legendary", "code": "PAID_T3", "gem": 300, "gold": 0, "potMin": 81, "potMax": 100, "sec": 43200, "weight": 2.0, "prob": 1.333, "pool": "PAID_GACHA_10PITY", "note": "Legendary hidden mutation chick guaranteed"}];
+    const PBR_MANIFEST = {"blazing-wing": {"bc": "blazing-wing_basecolor-CwAI-whN.webp", "mr": "blazing-wing_metallic_roughness-CABahES7.webp", "nm": "blazing-wing_normal-iZWRAGhz.webp"}, "thunder-strike": {"bc": "thunder-strike_basecolor-DiaokCpo.webp", "mr": "thunder-strike_metallic_roughness-N4-fNKUl.webp", "nm": "thunder-strike_normal-g-4oVWoi.webp"}, "rapid-road": {"bc": "rapid-road_basecolor-Drwn8VCa.webp", "mr": "rapid-road_metallic_roughness-BIrFgmvx.webp", "nm": "rapid-road_normal-HVmzwz1j.webp"}, "wind-runner": {"bc": "wind-runner_basecolor-Bi6fmANG.webp", "mr": "wind-runner_metallic_roughness-Bqf5CFme.webp", "nm": "wind-runner_normal-DYSybisp.webp"}, "feather-dash": {"bc": "feather-dash_basecolor-SWwW7Bpb.webp", "mr": "feather-dash_metallic_roughness-9UDW5tZt.webp", "nm": "feather-dash_normal-BjdnjaMz.webp"}, "night-hawk": {"bc": "night-hawk_basecolor-DP4ZsZdi.webp", "mr": "night-hawk_metallic_roughness-D8JmXF2J.webp", "nm": "night-hawk_normal-Byv-8IW2.webp"}, "shadow-feather": {"bc": "shadow-feather_basecolor-fr-a_jiT.webp", "mr": "shadow-feather_metallic_roughness-BwgRfFbo.webp", "nm": "shadow-feather_normal-De2YhY0V.webp"}, "silent-killer": {"bc": "silent-killer_basecolor-BAE7VVtw.webp", "mr": "silent-killer_metallic_roughness-DcG5JLiI.webp", "nm": "silent-killer_normal-BkaZkfi7.webp"}, "iron-heel": {"bc": "iron-heel_basecolor-DTsBO-hg.webp", "mr": "iron-heel_metallic_roughness-CSaBrbgI.webp", "nm": "iron-heel_normal-Cd6g9P-h.webp"}, "last-spurter": {"bc": "last-spurter_basecolor-BrBfb7Au.webp", "mr": "last-spurter_metallic_roughness-D2pNIr4v.webp", "nm": "last-spurter_normal-4OH1_O_t.webp"}, "red-bullet": {"bc": "red-bullet_basecolor-BgPg4n8t.webp", "mr": "red-bullet_metallic_roughness-D_4UfzBI.webp", "nm": "red-bullet_normal-3ltuJJIh.webp"}, "speedy-phoenix": {"bc": "speedy-phoenix_basecolor-GezYbb1M.webp", "mr": "speedy-phoenix_metallic_roughness-B0PguoAJ.webp", "nm": "speedy-phoenix_normal-BtFLkvus.webp"}, "aero-dash": {"bc": "aero-dash_basecolor-B_pKMCrs.webp", "mr": "aero-dash_metallic_roughness-7wEPyqN7.webp", "nm": "aero-dash_normal-CGjMVBcN.webp"}, "golden-crest": {"bc": "golden-crest_basecolor-h1QLPoRg.webp", "mr": "golden-crest_metallic_roughness-B0TBWAX1.webp", "nm": "golden-crest_normal-Ct97bKUx.webp"}, "sprint-master": {"bc": "sprint-master_basecolor-CvMuwkHV.webp", "mr": "sprint-master_metallic_roughness-CuUp5kKz.webp", "nm": "sprint-master_normal-TnV1Y23B.webp"}, "iron-cluck": {"bc": "iron-cluck_basecolor-596dk7ph.webp", "mr": "iron-cluck_metallic_roughness-CrDLlf2m.webp", "nm": "iron-cluck_normal-DKkDrMLh.webp"}, "goliath": {"bc": "goliath_basecolor-CtxXjWso.webp", "mr": "goliath_metallic_roughness-DfhkFx4Q.webp", "nm": "goliath_normal-DH4Gak-D.webp"}, "endurance": {"bc": "endurance_basecolor-COVsZ_R5.webp", "mr": "endurance_metallic_roughness-MGVr8YpE.webp", "nm": "endurance_normal-BvyltMW1.webp"}, "stone-wall": {"bc": "stone-wall_basecolor-C_LjXP6I.webp", "mr": "stone-wall_metallic_roughness-uwrZbDyX.webp", "nm": "stone-wall_normal-lysMj855.webp"}, "marathoner": {"bc": "marathoner_basecolor-BLTA04cn.webp", "mr": "marathoner_metallic_roughness-BdgFaYqE.webp", "nm": "marathoner_normal-6RXVJDqQ.webp"}, "sunny-cluck": {"bc": "sunny-cluck_basecolor-BMgRdSPV.webp", "mr": "sunny-cluck_metallic_roughness-TmQK603_.webp", "nm": "sunny-cluck_normal-B03_fRWY.webp"}, "even-keel": {"bc": "even-keel_basecolor-BPwAABKa.webp", "mr": "even-keel_metallic_roughness-UYASU1FM.webp", "nm": "even-keel_normal-CVvxmP6Y.webp"}, "blue-ribbon": {"bc": "blue-ribbon_basecolor-BCx6IXMm.webp", "mr": "blue-ribbon_metallic_roughness-wB3RPgGN.webp", "nm": "blue-ribbon_normal-CzhNG09b.webp"}, "stability": {"bc": "stability_basecolor-ClWMlPrd.webp", "mr": "stability_metallic_roughness-CaTO_2DM.webp", "nm": "stability_normal-DaiyhhXb.webp"}, "perfect-balance": {"bc": "perfect-balance_basecolor-CJ1TbsdI.webp", "mr": "perfect-balance_metallic_roughness-Dok0dnHT.webp", "nm": "perfect-balance_normal-BkTB3VZZ.webp"}, "mad-rooster": {"bc": "mad-rooster_basecolor-BG6lCh90.webp", "mr": "mad-rooster_metallic_roughness-DbfvGebh.webp", "nm": "mad-rooster_normal-1q9qdSBA.webp"}, "wild-card": {"bc": "wild-card_basecolor-CEpA5nF9.webp", "mr": "wild-card_metallic_roughness-6PU5jtBF.webp", "nm": "wild-card_normal-oQf8NTEs.webp"}, "russian-roulette": {"bc": "russian-roulette_basecolor-C9LOQ0gq.webp", "mr": "russian-roulette_metallic_roughness-CxcNwTgs.webp", "nm": "russian-roulette_normal-BdGzkJEM.webp"}, "chaos": {"bc": "chaos_basecolor-DcbNNGln.webp", "mr": "chaos_metallic_roughness-BoJpkWHK.webp", "nm": "chaos_normal-aqETxVnW.webp"}, "dust-spur": {"bc": "dust-spur_basecolor-CrLj0OpE.webp", "mr": "dust-spur_metallic_roughness-CkL7eAdz.webp", "nm": "dust-spur_normal-cYiIiwvv.webp"}};
+    const TITLES = [{"id": "T01", "name": "Rookie Keeper", "ko": "[초보 사육사]", "grade": "Normal", "cond": "Hatch 1 egg", "condKo": "최초 1마리 부화", "bonus": "Cosmetic Badge", "bonusKo": "치장용 배지", "stat": "hatches>=1"}, {"id": "T02", "name": "Hatch Master", "ko": "[부화의 달인]", "grade": "Rare", "cond": "Hatch 5 eggs (Demo)", "condKo": "알 5회 부화 (데모 기준)", "bonus": "Mini-game +5% window", "bonusKo": "미니게임 판정 +5%", "stat": "hatches>=5"}, {"id": "T03", "name": "Noble Bloodline", "ko": "[명문 혈통]", "grade": "Hero", "cond": "Breed POT 90+ chick", "condKo": "교배로 POT 90+ 획득", "bonus": "Breed CD -10%", "bonusKo": "교배 쿨다운 -10%", "stat": "bredPot90>=1"}, {"id": "T04", "name": "Passionate Trainer", "ko": "[열혈 트레이너]", "grade": "Rare", "cond": "Complete 5 trainings", "condKo": "훈련 5회 완수", "bonus": "-1 Feed cost", "bonusKo": "훈련 사료 -1 할인", "stat": "trainings>=5"}, {"id": "T05", "name": "Spirit of Grit", "ko": "[근성의 화신]", "grade": "Hero", "cond": "Rooster total >= 400", "condKo": "6대 스탯 합산 400 돌파", "bonus": "Train wait -5%", "bonusKo": "훈련 대기시간 -5%", "stat": "stat400>=1"}, {"id": "T06", "name": "Spa VIP", "ko": "[스파 VIP]", "grade": "Rare", "cond": "Use Spa 2 times", "condKo": "프리미엄 스파 2회 이용", "bonus": "Spa cost -5%", "bonusKo": "스파 비용 5% 할인", "stat": "spas>=2"}, {"id": "T07", "name": "First Step", "ko": "[첫 발걸음]", "grade": "Normal", "cond": "Enter 1 Derby Race", "condKo": "더비 레이스 1회 출전", "bonus": "Cosmetic Badge", "bonusKo": "치장용 배지", "stat": "races>=1"}, {"id": "T08", "name": "Sonic Dash", "ko": "[광속의 질주]", "grade": "Rare", "cond": "Win 3 Derby Races", "condKo": "더비 레이스 3회 우승", "bonus": "Race Gold +3%", "bonusKo": "경주 상금 +3%", "stat": "raceWins>=3"}, {"id": "T09", "name": "Closer Wizard", "ko": "[추입의 마술사]", "grade": "Hero", "cond": "Win Race as Closer", "condKo": "추입 스타일 경주 우승", "bonus": "Spurt +1", "bonusKo": "라스트 스퍼트 +1", "stat": "closerWin>=1"}, {"id": "T10", "name": "Derby Emperor", "ko": "[더비의 제왕]", "grade": "Legend", "cond": "Win 5 Derby Races", "condKo": "더비 레이스 5회 우승", "bonus": "Race Gold +5%", "bonusKo": "경주 상금 +5%", "stat": "raceWins>=5"}, {"id": "T11", "name": "Ring Challenger", "ko": "[링의 도전자]", "grade": "Normal", "cond": "Enter 1 Rumble Pit", "condKo": "럼블 핏 1회 출전", "bonus": "Cosmetic Badge", "bonusKo": "치장용 배지", "stat": "pits>=1"}, {"id": "T12", "name": "KO Puncher", "ko": "[KO 펀처]", "grade": "Rare", "cond": "Win 2 Pit matches", "condKo": "럼블 핏 2회 승리", "bonus": "Pit Gold +3%", "bonusKo": "격투 상금 +3%", "stat": "pitWins>=2"}, {"id": "T13", "name": "Iron Shield", "ko": "[철벽의 방패]", "grade": "Hero", "cond": "Pit HP high win", "condKo": "체력 50% 이상 유지 승리", "bonus": "Max HP +20", "bonusKo": "격투 시작 체력 +20", "stat": "solidPitWin>=1"}, {"id": "T14", "name": "Lord of the Pit", "ko": "[핏의 지배자]", "grade": "Legend", "cond": "Win 5 Pit matches", "condKo": "럼블 핏 5회 승리", "bonus": "Pit Gold +5%", "bonusKo": "격투 상금 +5%", "stat": "pitWins>=5"}, {"id": "T15", "name": "Sharp Predictor", "ko": "[적중의 신]", "grade": "Rare", "cond": "Reach 50,000 Gold", "condKo": "누적 50,000 Gold 달성", "bonus": "Bonus Cheer +1%", "bonusKo": "훈련 보너스 +1%", "stat": "goldEarned>=50000"}, {"id": "T16", "name": "Jackpot Miracle", "ko": "[인생 역전]", "grade": "Legend", "cond": "2x Ad reward claimed", "condKo": "상금 2배 광고 보상 수령", "bonus": "Ad Boost +2%", "bonusKo": "상금 보너스 +2%", "stat": "doubleAds>=1"}, {"id": "T17", "name": "Big Tycoon", "ko": "[큰손]", "grade": "Hero", "cond": "Trade 1 egg on Market", "condKo": "거래소 1회 이상 매매", "bonus": "Market Fee 8%->7%", "bonusKo": "거래소 수수료 8%➔7%", "stat": "trades>=1"}, {"id": "T18", "name": "Diligent Farmer", "ko": "[성실한 농장주]", "grade": "Rare", "cond": "Pet roosters 3 times", "condKo": "닭 쓰다듬기 3회 달성", "bonus": "Daily +5 Feed", "bonusKo": "출석 사료 +5개", "stat": "pets>=3"}, {"id": "T19", "name": "Egg Collector", "ko": "[컬렉터]", "grade": "Hero", "cond": "Collect 6 egg species", "condKo": "알 도감 6종 이상 등록", "bonus": "Rare+ Gacha +1%", "bonusKo": "희귀+ 확률 +1%", "stat": "dex>=6"}, {"id": "T20", "name": "Immortal Rumbler", "ko": "[불멸의 럼블러]", "grade": "Legend", "cond": "Unlock 8+ titles", "condKo": "칭호 8개 이상 해금", "bonus": "All Gold +5%", "bonusKo": "전 모드 골드 +5%", "stat": "titles>=8"}];
+    const TRAININGS = [{"id": "track", "name": "Sprint Track", "ko": "고속 트랙 주행", "mode": "Derby Race", "stats": ["DEX"], "gain": [3, 5], "feed": 10, "gold": 1000, "gemFast": 30, "sec": 12, "skill": null}, {"id": "tire", "name": "Tire Flip", "ko": "타이어 튀기기", "mode": "Derby Race", "stats": ["DEX", "LCK"], "gain": [3, 5], "feed": 10, "gold": 1000, "gemFast": 30, "sec": 12, "skill": null}, {"id": "sand", "name": "Sand Dune", "ko": "모래언덕 오르기", "mode": "Derby Race", "stats": ["VIT", "MEN"], "gain": [3, 5], "feed": 12, "gold": 1200, "gemFast": 40, "sec": 15, "skill": null}, {"id": "log", "name": "Log Strike", "ko": "통나무 타격", "mode": "Rumble Pit", "stats": ["STR"], "gain": [3, 5], "feed": 10, "gold": 1000, "gemFast": 30, "sec": 12, "skill": "F11/F33"}, {"id": "target", "name": "Precision Target", "ko": "과녁 정밀 타격", "mode": "Rumble Pit", "stats": ["DEX", "MEN"], "gain": [3, 5], "feed": 12, "gold": 1200, "gemFast": 40, "sec": 15, "skill": "F12/F34"}, {"id": "guard", "name": "Feather Guard", "ko": "깃털 버티기", "mode": "Rumble Pit", "stats": ["DEX", "STR"], "gain": [3, 5], "feed": 10, "gold": 1000, "gemFast": 30, "sec": 12, "skill": "F20"}, {"id": "beam", "name": "Balance Beam", "ko": "외나무 균형대", "mode": "Rumble Pit", "stats": ["MEN", "VIT"], "gain": [4, 6], "feed": 15, "gold": 1500, "gemFast": 50, "sec": 18, "skill": "F22"}, {"id": "mud", "name": "Mud Endurance", "ko": "진흙탕 극기", "mode": "All-Round", "stats": ["VIT", "LCK"], "gain": [2, 3], "feed": 15, "gold": 1500, "gemFast": 50, "sec": 18, "skill": "F13"}];
+    const COMBAT_SKILLS = [{"id": "F10", "tag": "ATK 1", "name": "Peck Jab", "ko": "[공1] 전진 부리 속사", "rps": "Hit"}, {"id": "F11", "tag": "ATK 2", "name": "Low Claw Slash", "ko": "[공2] 낮은 발톱 할퀴기", "rps": "Hit"}, {"id": "F12", "tag": "ATK 3", "name": "Aerial Dive", "ko": "[공3] 비상 발톱 급습", "rps": "Hit"}, {"id": "F13", "tag": "ATK 4", "name": "Frenzy Flap", "ko": "[공4] 광폭 발버둥 난타", "rps": "Hit"}, {"id": "F20", "tag": "DEF 1", "name": "Fluff Guard", "ko": "[방1] 깃털 부풀려 버티기", "rps": "Guard"}, {"id": "F21", "tag": "DEF 2", "name": "Low Duck", "ko": "[방2] 납작 엎드리기", "rps": "Evade"}, {"id": "F22", "tag": "DEF 3", "name": "Spur Deflect", "ko": "[방3] 맞발톱 쳐내기", "rps": "Counter"}, {"id": "F33", "tag": "SP ATK", "name": "Skull Slam", "ko": "[특공] 머리 잡아 바닥 찍기", "rps": "Grab"}, {"id": "F34", "tag": "SP DEF", "name": "Break Counter", "ko": "[특방] 머리 풀고 반격하기", "rps": "Reversal"}];
+
+    const ASSET_CANDIDATES = (() => {
+      const p = window.location.pathname || '';
+      if (p.includes('/farm/demo/')) {
+        return ['../../race/demo/derby-race-demos/assets/', 'derby-race-demos/assets/'];
+      }
+      return ['derby-race-demos/assets/', '../../race/demo/derby-race-demos/assets/'];
+    })();
+    let RESOLVED_ASSET_BASE = ASSET_CANDIDATES[0];
+
+    const I18N = {
+      en: {
+        tabRanch: 'RANCH', tabEggs: 'EGGS', tabHatch: 'HATCH', tabTrain: 'TRAIN', tabPlay: 'PLAY',
+        railFreeEgg: 'Free Egg', railQuest: 'Quests', railMarket: 'Market', railLeague: 'League',
+        hide: '▼ Hide', open: '▲ Open Panel',
+        zone_ranch: '🏡 Farm Yard · Tap Rooster or Building',
+        zone_eggs: '🥚 Egg Barn · Gacha & 3-Stamp Free Egg',
+        zone_hatch: '🐣 Hatchery Greenhouse · Tap Eggs to Accelerate',
+        zone_train: '🏋️ Training Field & Healing Spa',
+        zone_play: '⚔️ Breeding Pen & Arcade League Gate',
+        chickGate: 'Chick still growing — raise to Adult before training, breeding, care, or league!',
+        growAdult: '🌱 Grow to Adult (Free Demo)',
+        petBtn: '💛 Pet (+2 Cond)', pokeBtn: '👆 Poke', feedDropBtn: '🌾 Drop Feed (3D)',
+        noAdultBreed: 'Need 2 Adult Roosters/Hens at IDLE state with < 5 breedings.',
+      },
+      ko: {
+        tabRanch: '목장', tabEggs: '알상점', tabHatch: '부화장', tabTrain: '훈련·케어', tabPlay: '출전·교배',
+        railFreeEgg: '무료알', railQuest: '퀘스트', railMarket: '거래소', railLeague: '리그',
+        hide: '▼ 접기', open: '▲ 메뉴 열기',
+        zone_ranch: '🏡 농장 마당 · 3D 닭이나 건물을 터치하세요',
+        zone_eggs: '🥚 알 상점 · 무료 3스탬프 & 유료 가차',
+        zone_hatch: '🐣 부화 온실 · 알 전용 공간',
+        zone_train: '🏋️ 개화 훈련장 & 온천 힐링 스파',
+        zone_play: '⚔️ 혈통 교배소 & 아케이드 리그',
+        chickGate: '아기 병아리 상태에서는 훈련·교배·케어·경기 출전이 제한됩니다.',
+        growAdult: '🌱 성체로 성장시키기 (데모)',
+        petBtn: '💛 쓰다듬기 (+2)', pokeBtn: '👆 콕 찌르기', feedDropBtn: '🌾 바닥 사료 뿌리기',
+        noAdultBreed: '정상(IDLE) 상태이며 교배 5회 미만인 성체 2마리가 필요합니다.',
+      }
+    };
+
+    const STORE_KEY = 'rr_casual_farm_v1';
+
+    function makeDefaultState() {
+      const starterIds = ['blue-ribbon', 'sprint-master', 'blazing-wing', 'wild-card'];
+      const genders = ['ROOSTER', 'HEN', 'ROOSTER', 'HEN'];
+      const roosters = starterIds.map((id, idx) => {
+        const m = MASTER_ROOSTERS.find(r => r.id === id) || MASTER_ROOSTERS[idx];
+        return {
+          uid: 'R' + (100 + idx),
+          masterId: m.id,
+          name: m.name,
+          koName: m.koName,
+          gender: genders[idx],
+          stage: idx === 3 ? 'chick' : 'adult',
+          tierCode: idx === 0 ? 'PAID_T2' : idx === 1 ? 'PAID_T3' : 'PAID_T1',
+          raceStyle: m.raceStyle,
+          raceStyleEn: m.raceStyleEn,
+          fightStyle: m.fightStyle,
+          fightStyleEn: m.fightStyleEn,
+          STR: m.STR, DEX: m.DEX, VIT: m.VIT, MEN: m.MEN, LCK: m.LCK, POT: m.POT,
+          colorBase: m.colorBase, colorSub: m.colorSub,
+          fatigue: idx === 2 ? 25 : 0,
+          condition: 80,
+          injured: false,
+          spaUntil: 0,
+          breedCount: 0,
+          breedCooldownUntil: 0,
+          petsToday: 0,
+          skills: idx === 3 ? ['F10', 'F20'] : ['F10', 'F11', 'F20', 'F22'],
+          busyUntil: 0,
+          busyTrainingId: null,
+        };
+      });
+
+      const marketListings = [
+        { mid: 'M1', eggId: 'EGG-PAID1-003', seller: 'SunnyFarm', priceGold: 2800, hoursLeft: 64 },
+        { mid: 'M2', eggId: 'EGG-PAID2-002', seller: 'GoldCrest', priceGold: 9200, hoursLeft: 41 },
+        { mid: 'M3', eggId: 'EGG-PAID3-001', seller: 'RoyalCoop', priceGold: 26000, hoursLeft: 19 },
+      ];
+
+      return {
+        lang: 'en',
+        sfx: true,
+        fullscreen: false,
+        activeTab: 'ranch',
+        trainSub: 'train',
+        playSub: 'league',
+        eggsSub: 'gacha',
+        selectedUid: roosters[0].uid,
+        gold: 25000,
+        gem: 800,
+        feed: 40,
+        stamps: 1,
+        checkinDone: false,
+        stampAdsToday: 0,
+        fatigueAdsToday: 0,
+        pityCount: 0,
+        slotCount: 2,
+        eggInventory: [
+          { eggUid: 'E1', eggId: 'EGG-NAT-001', name: 'Countryside Native Egg', tier: 'Natural', code: 'NAT', potMin: 30, potMax: 45, sec: 10 },
+          { eggUid: 'E2', eggId: 'EGG-PAID2-001', name: 'Sapphire Fighter Egg', tier: 'Rare', code: 'PAID_T2', potMin: 61, potMax: 80, sec: 20 },
+        ],
+        hatchSlots: [
+          { egg: { eggUid: 'E0', eggId: 'EGG-PAID1-001', name: 'Crimson Dash Egg', tier: 'Superior', code: 'PAID_T1', potMin: 46, potMax: 60, sec: 15 }, endAt: Date.now() + 8000, totalMs: 15000, minigameDone: false, done: false },
+          null, null, null
+        ],
+        roosters,
+        eggDex: ['EGG-NAT-001', 'EGG-PAID1-001', 'EGG-PAID2-001'],
+        equippedTitle: 'T01',
+        unlockedTitles: ['T01'],
+        marketListings,
+        myListings: [],
+        metrics: {
+          hatches: 1, bredPot90: 0, trainings: 1, stat400: 0, spas: 0,
+          races: 0, raceWins: 0, closerWin: 0, pits: 0, pitWins: 0, solidPitWin: 0,
+          goldEarned: 25000, doubleAds: 0, trades: 0, pets: 0, freeFeedUsed: 0,
+          dailyClaimed: [], weeklyClaimed: [], achClaimed: [],
+          dailyDone: { D1: 1, D2: 0, D3: 0, D4: 0, D5: 0 },
+          weeklyDone: { W1: 1, W2: 0, W3: 0, W4: 1 },
+        },
+        nextUid: 200,
+      };
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && Array.isArray(parsed.roosters) && parsed.roosters.length > 0) {
+            return parsed;
+          }
+        }
+      } catch (e) {}
+      return makeDefaultState();
+    }
+
+    let state = loadState();
+    function saveState() {
+      try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch (e) {}
+    }
+
+    function L(enText, koText) {
+      return state.lang === 'ko' ? koText : enText;
+    }
+
+    function t(key) {
+      return (I18N[state.lang] && I18N[state.lang][key]) || I18N.en[key] || key;
+    }
+
+    // WebAudio Procedural SFX
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    let audioCtx = null;
+    function playSfx(kind = 'tap') {
+      if (!state.sfx || !AudioCtx) return;
+      try {
+        if (!audioCtx) audioCtx = new AudioCtx();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        if (kind === 'coin') {
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(880, now);
+          osc.frequency.exponentialRampToValueAtTime(1320, now + 0.14);
+          gain.gain.setValueAtTime(0.12, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.18);
+          osc.start(now); osc.stop(now + 0.19);
+        } else if (kind === 'chirp') {
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(1550, now);
+          osc.frequency.exponentialRampToValueAtTime(2200, now + 0.08);
+          osc.frequency.exponentialRampToValueAtTime(1600, now + 0.15);
+          gain.gain.setValueAtTime(0.11, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.18);
+          osc.start(now); osc.stop(now + 0.19);
+        } else if (kind === 'crack') {
+          osc.type = 'square';
+          osc.frequency.setValueAtTime(280, now);
+          osc.frequency.exponentialRampToValueAtTime(95, now + 0.11);
+          gain.gain.setValueAtTime(0.1, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.12);
+          osc.start(now); osc.stop(now + 0.13);
+        } else {
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(560, now);
+          osc.frequency.exponentialRampToValueAtTime(720, now + 0.06);
+          gain.gain.setValueAtTime(0.07, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.08);
+          osc.start(now); osc.stop(now + 0.09);
+        }
+      } catch (e) {}
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove('show'), 2300);
+    }
+
+    function getSelectedRooster() {
+      let r = state.roosters.find(x => x.uid === state.selectedUid);
+      if (!r && state.roosters.length > 0) {
+        r = state.roosters[0];
+        state.selectedUid = r.uid;
+      }
+      return r;
+    }
+
+    function calcDerivedStats(r) {
+      const raceScore = Math.round((r.DEX * 0.5 + r.STR * 0.3 + r.POT * 0.2));
+      const spd = Math.round(r.DEX * 0.5 + r.STR * 0.3 + r.POT * 0.2);
+      const sta = Math.round(r.DEX * 0.7 + r.LCK * 0.2 + r.POT * 0.1);
+      const stm = Math.round(r.VIT * 0.6 + r.MEN * 0.2 + r.POT * 0.2);
+      const foc = Math.round(r.MEN * 0.5 + r.DEX * 0.3 + r.POT * 0.2);
+      const pow = Math.round(r.STR * 0.6 + r.DEX * 0.2 + r.POT * 0.2);
+      const def = Math.round(r.DEX * 0.5 + r.STR * 0.3 + r.POT * 0.2);
+      const hp = Math.round(r.VIT * 10 + r.STR * 2 + r.POT * 2);
+      return { raceScore, spd, sta, stm, foc, pow, def, hp };
+    }
+
+    function evaluateTitles() {
+      const maxTotal = Math.max(...state.roosters.map(r => r.STR + r.DEX + r.VIT + r.MEN + r.LCK + r.POT));
+      if (maxTotal >= 400) state.metrics.stat400 = 1;
+      const m = state.metrics;
+      const checks = {
+        T01: m.hatches >= 1,
+        T02: m.hatches >= 5,
+        T03: m.bredPot90 >= 1,
+        T04: m.trainings >= 5,
+        T05: m.stat400 >= 1,
+        T06: m.spas >= 2,
+        T07: m.races >= 1,
+        T08: m.raceWins >= 3,
+        T09: m.closerWin >= 1,
+        T10: m.raceWins >= 5,
+        T11: m.pits >= 1,
+        T12: m.pitWins >= 2,
+        T13: m.solidPitWin >= 1,
+        T14: m.pitWins >= 5,
+        T15: m.goldEarned >= 50000,
+        T16: m.doubleAds >= 1,
+        T17: m.trades >= 1,
+        T18: m.pets >= 3,
+        T19: state.eggDex.length >= 6,
+        T20: state.unlockedTitles.length >= 8,
+      };
+      let newly = [];
+      Object.entries(checks).forEach(([tid, ok]) => {
+        if (ok && !state.unlockedTitles.includes(tid)) {
+          state.unlockedTitles.push(tid);
+          newly.push(tid);
+        }
+      });
+      if (newly.length > 0) {
+        const tObj = TITLES.find(x => x.id === newly[0]);
+        showToast(L(`Title Unlocked: ${tObj.name}!`, `칭호 해금: ${tObj.ko}!`));
+      }
+    }
+
+    // ==================== 3D SCENE (Bright Casual Farm World) ====================
+    const Stage3D = {
+      scene: null,
+      camera: null,
+      renderer: null,
+      controls: null,
+      clock: new THREE.Clock(),
+      texLoader: new THREE.TextureLoader(),
+      recolorTexCache: new Map(),
+      chickTexCache: new Map(),
+      eggMatCache: new Map(),
+      glbs: { chicken: null },
+      ranchGroup: new THREE.Group(),
+      gachaGroup: new THREE.Group(),
+      hatchGroup: new THREE.Group(),
+      roosterUnits: [],
+      feedPellets: [],
+      heartParticles: [],
+      zoneProps: [],
+      gachaHeroEgg: null,
+      gachaPendingReveal: null,
+      hatchMeshes: [],
+      hatchSig: '',
+      camTargetPos: new THREE.Vector3(0, 4.4, 8.6),
+      camTargetLook: new THREE.Vector3(0, 0.5, 0),
+      camAnim: false,
+      poseOverrideUntil: 0,
+      poseRoosterUid: null,
+      poseName: 'IDLE',
+
+      init() {
+        const canvas = document.getElementById('canvas3d');
+        const shell = document.getElementById('gameShell');
+        const w = shell.clientWidth || 420;
+        const h = shell.clientHeight || 840;
+
+        this.scene = new THREE.Scene();
+        this.scene.fog = new THREE.FogExp2(0xdff3ff, 0.018);
+
+        this.camera = new THREE.PerspectiveCamera(45, w / h, 0.1, 120);
+        this.camera.position.copy(this.camTargetPos);
+
+        this.renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
+        this.renderer.setSize(w, h, false);
+        this.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+        this.renderer.shadowMap.enabled = true;
+        this.renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+        this.renderer.outputColorSpace = THREE.SRGBColorSpace;
+        this.renderer.toneMapping = THREE.ACESFilmicToneMapping;
+        this.renderer.toneMappingExposure = 1.08;
+
+        this.controls = new OrbitControls(this.camera, canvas);
+        this.controls.enableDamping = true;
+        this.controls.dampingFactor = 0.07;
+        this.controls.maxPolarAngle = Math.PI * 0.46;
+        this.controls.minDistance = 3.2;
+        this.controls.maxDistance = 15.5;
+        this.controls.target.copy(this.camTargetLook);
+
+        this.buildSkyAndLights();
+        this.buildRanchWorld();
+        this.buildGachaStage();
+        this.buildHatchGreenhouse();
+
+        this.scene.add(this.ranchGroup);
+        this.scene.add(this.gachaGroup);
+        this.scene.add(this.hatchGroup);
+
+        this.setupRaycaster(canvas);
+        this.loadGlbAsset();
+        this.syncRoosterUnits();
+        this.switchZoneMode(state.activeTab);
+
+        window.addEventListener('resize', () => this.resize());
+        this.animate();
+      },
+
+      resize() {
+        const shell = document.getElementById('gameShell');
+        if (!shell || !this.renderer) return;
+        const w = shell.clientWidth || 420;
+        const h = shell.clientHeight || 840;
+        this.camera.aspect = w / h;
+        this.camera.updateProjectionMatrix();
+        this.renderer.setSize(w, h, false);
+      },
+
+      buildSkyAndLights() {
+        // Warm Pastel Sky Dome
+        const skyCv = document.createElement('canvas');
+        skyCv.width = 16; skyCv.height = 256;
+        const sctx = skyCv.getContext('2d');
+        const g = sctx.createLinearGradient(0, 0, 0, 256);
+        g.addColorStop(0.0, '#62b6ea');
+        g.addColorStop(0.45, '#a8def8');
+        g.addColorStop(0.72, '#eaf7e8');
+        g.addColorStop(1.0, '#c7e3b3');
+        sctx.fillStyle = g;
+        sctx.fillRect(0, 0, 16, 256);
+        const skyTex = new THREE.CanvasTexture(skyCv);
+        skyTex.colorSpace = THREE.SRGBColorSpace;
+        const dome = new THREE.Mesh(
+          new THREE.SphereGeometry(55, 24, 16),
+          new THREE.MeshBasicMaterial({ map: skyTex, side: THREE.BackSide, fog: false })
+        );
+        this.scene.add(dome);
+
+        // Fluffy Clouds
+        const cloudMat = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.95, emissive: 0xfff8ea, emissiveIntensity: 0.15 });
+        [[-8, 12, -16], [7, 13.5, -18], [-12, 10, -8], [11, 11, -10]].forEach(([cx, cy, cz]) => {
+          const cg = new THREE.Group();
+          [0, 1.1, -1.0].forEach((ox, i) => {
+            const puff = new THREE.Mesh(new THREE.SphereGeometry(i === 0 ? 1.5 : 1.05, 12, 10), cloudMat);
+            puff.position.set(ox, i === 0 ? 0.2 : 0, 0);
+            cg.add(puff);
+          });
+          cg.position.set(cx, cy, cz);
+          this.scene.add(cg);
+        });
+
+        const hemi = new THREE.HemisphereLight(0xfffbe8, 0x628c45, 1.35);
+        this.scene.add(hemi);
+
+        const sun = new THREE.DirectionalLight(0xfff3d6, 1.75);
+        sun.position.set(8, 14, 7);
+        sun.castShadow = true;
+        sun.shadow.mapSize.set(1024, 1024);
+        sun.shadow.camera.left = -9; sun.shadow.camera.right = 9;
+        sun.shadow.camera.top = 9; sun.shadow.camera.bottom = -9;
+        this.scene.add(sun);
+
+        const rim = new THREE.DirectionalLight(0xbbe6ff, 0.55);
+        rim.position.set(-7, 6, -6);
+        this.scene.add(rim);
+      },
+
+      buildRanchWorld() {
+        // Outer pasture + Sunny circular ranch ground
+        const outer = new THREE.Mesh(
+          new THREE.CircleGeometry(36, 48),
+          new THREE.MeshStandardMaterial({ color: 0x76a852, roughness: 0.94 })
+        );
+        outer.rotation.x = -Math.PI / 2;
+        outer.position.y = -0.02;
+        outer.receiveShadow = true;
+        this.ranchGroup.add(outer);
+
+        const yard = new THREE.Mesh(
+          new THREE.CircleGeometry(6.8, 48),
+          new THREE.MeshStandardMaterial({ color: 0x90be63, roughness: 0.9 })
+        );
+        yard.rotation.x = -Math.PI / 2;
+        yard.receiveShadow = true;
+        this.ranchGroup.add(yard);
+
+        const dirtCenter = new THREE.Mesh(
+          new THREE.CircleGeometry(2.6, 36),
+          new THREE.MeshStandardMaterial({ color: 0xd4b483, roughness: 0.95 })
+        );
+        dirtCenter.rotation.x = -Math.PI / 2;
+        dirtCenter.position.y = 0.01;
+        dirtCenter.receiveShadow = true;
+        this.ranchGroup.add(dirtCenter);
+
+        // Wooden Circular Fence (24 segments, cozy farm)
+        const postMat = new THREE.MeshStandardMaterial({ color: 0x8d5b34, roughness: 0.85 });
+        const railMat = new THREE.MeshStandardMaterial({ color: 0xa46d40, roughness: 0.82 });
+        const fenceR = 6.5;
+        for (let i = 0; i < 24; i++) {
+          const a = (i / 24) * Math.PI * 2;
+          const post = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.09, 0.72, 8), postMat);
+          post.position.set(Math.cos(a) * fenceR, 0.36, Math.sin(a) * fenceR);
+          post.castShadow = true;
+          this.ranchGroup.add(post);
+
+          const nextA = ((i + 1) / 24) * Math.PI * 2;
+          const x1 = Math.cos(a) * fenceR, z1 = Math.sin(a) * fenceR;
+          const x2 = Math.cos(nextA) * fenceR, z2 = Math.sin(nextA) * fenceR;
+          const len = Math.hypot(x2 - x1, z2 - z1);
+          [0.26, 0.52].forEach(ry => {
+            const rail = new THREE.Mesh(new THREE.BoxGeometry(len, 0.06, 0.05), railMat);
+            rail.position.set((x1 + x2) / 2, ry, (z1 + z2) / 2);
+            rail.rotation.y = -Math.atan2(z2 - z1, x2 - x1);
+            this.ranchGroup.add(rail);
+          });
+        }
+
+        // Cute Trees & Flowers outside fence
+        const trunkMat = new THREE.MeshStandardMaterial({ color: 0x7a4e2d, roughness: 0.9 });
+        const leafMat = new THREE.MeshStandardMaterial({ color: 0x5d9444, roughness: 0.8 });
+        [[-8.5, -5.5], [8.8, -4.8], [-7.5, 6.2], [7.8, 5.9], [0, -9.2]].forEach(([tx, tz]) => {
+          const tg = new THREE.Group();
+          const tr = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.3, 1.4, 8), trunkMat);
+          tr.position.y = 0.7;
+          tr.castShadow = true;
+          const lf = new THREE.Mesh(new THREE.DodecahedronGeometry(1.05, 1), leafMat);
+          lf.position.y = 1.9;
+          lf.castShadow = true;
+          tg.add(tr, lf);
+          tg.position.set(tx, 0, tz);
+          this.ranchGroup.add(tg);
+        });
+
+        // 5 Clickable Interactive 3D Zone Buildings around Ranch Perimeter
+        const makeZoneProp = (zoneTab, x, z, colorMain, colorRoof, labelChar) => {
+          const g = new THREE.Group();
+          const base = new THREE.Mesh(
+            new THREE.BoxGeometry(1.15, 0.8, 1.05),
+            new THREE.MeshStandardMaterial({ color: colorMain, roughness: 0.72 })
+          );
+          base.position.y = 0.4;
+          base.castShadow = true;
+          const roof = new THREE.Mesh(
+            new THREE.ConeGeometry(0.95, 0.62, 4),
+            new THREE.MeshStandardMaterial({ color: colorRoof, roughness: 0.65 })
+          );
+          roof.position.y = 1.1;
+          roof.rotation.y = Math.PI / 4;
+          roof.castShadow = true;
+
+          const signCv = document.createElement('canvas');
+          signCv.width = 128; signCv.height = 128;
+          const sctx = signCv.getContext('2d');
+          sctx.fillStyle = '#fffbeb';
+          sctx.beginPath(); sctx.arc(64, 64, 58, 0, Math.PI * 2); sctx.fill();
+          sctx.strokeStyle = '#d97706'; sctx.lineWidth = 8; sctx.stroke();
+          sctx.font = '64px sans-serif'; sctx.textAlign = 'center'; sctx.textBaseline = 'middle';
+          sctx.fillText(labelChar, 64, 68);
+          const spTex = new THREE.CanvasTexture(signCv);
+          spTex.colorSpace = THREE.SRGBColorSpace;
+          const sprite = new THREE.Sprite(new THREE.SpriteMaterial({ map: spTex }));
+          sprite.scale.set(0.65, 0.65, 1);
+          sprite.position.set(0, 1.78, 0);
+
+          g.add(base, roof, sprite);
+          g.position.set(x, 0, z);
+          g.lookAt(0, 0, 0);
+          g.traverse(o => { o.userData.zoneTab = zoneTab; });
+          this.ranchGroup.add(g);
+          this.zoneProps.push(g);
+        };
+
+        makeZoneProp('eggs', -4.7, -3.1, 0xfef3c7, 0xdc2626, '🥚');
+        makeZoneProp('hatch', 4.7, -3.1, 0xd1fae5, 0x059669, '🐣');
+        makeZoneProp('train', -4.8, 2.8, 0xfde68a, 0xd97706, '🏋️');
+        makeZoneProp('play', 4.8, 2.8, 0xe0e7ff, 0x2563eb, '🏆');
+      },
+
+      buildGachaStage() {
+        // Cozy Egg Barn & Golden Nest Pedestal (No stray roosters inside!)
+        const floor = new THREE.Mesh(
+          new THREE.CircleGeometry(7.2, 40),
+          new THREE.MeshStandardMaterial({ color: 0xf4e4c1, roughness: 0.85 })
+        );
+        floor.rotation.x = -Math.PI / 2;
+        floor.receiveShadow = true;
+        this.gachaGroup.add(floor);
+
+        const nest = new THREE.Mesh(
+          new THREE.CylinderGeometry(1.15, 1.38, 0.36, 28),
+          new THREE.MeshStandardMaterial({ color: 0xc28a3e, roughness: 0.8 })
+        );
+        nest.position.set(0, 0.18, 0);
+        nest.receiveShadow = true;
+        this.gachaGroup.add(nest);
+
+        const cushion = new THREE.Mesh(
+          new THREE.CylinderGeometry(0.95, 1.0, 0.14, 24),
+          new THREE.MeshStandardMaterial({ color: 0xb8322e, roughness: 0.72 })
+        );
+        cushion.position.set(0, 0.39, 0);
+        this.gachaGroup.add(cushion);
+
+        this.gachaHeroEgg = this.createFabergeEggMesh('PAID_T1', 0.48);
+        this.gachaHeroEgg.position.set(0, 0.92, 0);
+        this.gachaHeroEgg.traverse(o => { o.userData.gachaHeroEgg = true; });
+        this.gachaGroup.add(this.gachaHeroEgg);
+        this.gachaGroup.visible = false;
+      },
+
+      buildHatchGreenhouse() {
+        const floor = new THREE.Mesh(
+          new THREE.CircleGeometry(7.2, 40),
+          new THREE.MeshStandardMaterial({ color: 0xdff5e3, roughness: 0.82 })
+        );
+        floor.rotation.x = -Math.PI / 2;
+        floor.receiveShadow = true;
+        this.hatchGroup.add(floor);
+        this.hatchGroup.visible = false;
+      },
+
+      getEggTierPalette(tierCode) {
+        const map = {
+          NAT: { base: '#f3ead3', band: '#6b9454', emissive: 0x26381b },
+          PAID_T1: { base: '#e9dec2', band: '#2d7a5e', emissive: 0x103828 },
+          PAID_T2: { base: '#d6e3f5', band: '#2b589c', emissive: 0x102752 },
+          PAID_T3: { base: '#faecc8', band: '#9b2232', emissive: 0x52101a },
+          HERITAGE: { base: '#f7dfe6', band: '#b53c66', emissive: 0x4f122b },
+        };
+        return map[tierCode] || map.PAID_T1;
+      },
+
+      getEggPatternMaterial(tierCode) {
+        const key = tierCode || 'PAID_T1';
+        if (this.eggMatCache.has(key)) return this.eggMatCache.get(key);
+        const pal = this.getEggTierPalette(key);
+        const W = 256, H = 128;
+        const cv = document.createElement('canvas');
+        cv.width = W; cv.height = H;
+        const ctx = cv.getContext('2d');
+        ctx.fillStyle = pal.base;
+        ctx.fillRect(0, 0, W, H);
+        ctx.fillStyle = pal.band;
+        ctx.fillRect(0, H * 0.36, W, H * 0.28);
+        ctx.strokeStyle = '#e7c15a';
+        ctx.lineWidth = 4;
+        ctx.beginPath();
+        ctx.moveTo(0, H * 0.36); ctx.lineTo(W, H * 0.36);
+        ctx.moveTo(0, H * 0.64); ctx.lineTo(W, H * 0.64);
+        ctx.stroke();
+
+        const count = key === 'PAID_T3' ? 6 : 8;
+        for (let i = 0; i < count; i++) {
+          const x = ((i + 0.5) / count) * W;
+          ctx.fillStyle = key === 'HERITAGE' ? '#f9a8d4' : '#fde047';
+          ctx.beginPath();
+          ctx.moveTo(x, H * 0.5 - 10); ctx.lineTo(x + 10, H * 0.5);
+          ctx.lineTo(x, H * 0.5 + 10); ctx.lineTo(x - 10, H * 0.5);
+          ctx.closePath(); ctx.fill();
+        }
+        const tex = new THREE.CanvasTexture(cv);
+        tex.colorSpace = THREE.SRGBColorSpace;
+        const mat = new THREE.MeshStandardMaterial({
+          map: tex, emissive: pal.emissive, emissiveIntensity: 0.22,
+          roughness: key === 'PAID_T3' ? 0.22 : 0.32, metalness: key === 'PAID_T3' ? 0.45 : 0.22,
+        });
+        this.eggMatCache.set(key, mat);
+        return mat;
+      },
+
+      createFabergeEggMesh(tierCode = 'PAID_T1', radius = 0.4) {
+        const key = tierCode || 'PAID_T1';
+        const grp = new THREE.Group();
+        const sphere = new THREE.Mesh(new THREE.SphereGeometry(radius, 24, 18), this.getEggPatternMaterial(key));
+        sphere.scale.set(0.84, 1.2, 0.84);
+        sphere.castShadow = true;
+        sphere.name = 'eggBody';
+        grp.add(sphere);
+
+        const claspMat = new THREE.MeshStandardMaterial({ color: 0xf7d060, roughness: 0.24, metalness: 0.8 });
+        const ring = new THREE.Mesh(new THREE.TorusGeometry(radius * 0.85, radius * 0.035, 8, 32), claspMat);
+        ring.rotation.x = Math.PI / 2;
+        ring.name = 'ornamentT2';
+        ring.visible = (key === 'PAID_T2' || key === 'PAID_T3' || key === 'HERITAGE');
+        grp.add(ring);
+
+        const jewel = new THREE.Mesh(
+          new THREE.OctahedronGeometry(radius * 0.1, 0),
+          new THREE.MeshStandardMaterial({ color: 0xe62e4d, emissive: 0x6b0b1b, emissiveIntensity: 0.7, roughness: 0.2 })
+        );
+        jewel.position.y = radius * 1.26;
+        jewel.name = 'ornamentT3';
+        jewel.visible = (key === 'PAID_T3');
+        grp.add(jewel);
+        return grp;
+      },
+
+      getChickDownTextures(rooster) {
+        const baseHex = rooster?.colorBase || '#D49B2A';
+        const subHex = rooster?.colorSub || '#7A2824';
+        const key = `${baseHex}|${subHex}`;
+        if (this.chickTexCache.has(key)) return this.chickTexCache.get(key);
+        const W = 256, H = 256;
+        const warmCream = new THREE.Color('#f6e4b2');
+        const buffTone = new THREE.Color('#ebd089');
+        const genBase = new THREE.Color(baseHex);
+        const genSub = new THREE.Color(subHex);
+        const bodyBase = buffTone.clone().lerp(genBase, 0.18);
+        const backStripe = buffTone.clone().lerp(genSub, 0.28);
+
+        const colCanvas = document.createElement('canvas');
+        colCanvas.width = W; colCanvas.height = H;
+        const cctx = colCanvas.getContext('2d');
+        const grad = cctx.createLinearGradient(0, 0, 0, H);
+        grad.addColorStop(0.0, `#${backStripe.getHexString()}`);
+        grad.addColorStop(0.42, `#${bodyBase.getHexString()}`);
+        grad.addColorStop(1.0, `#${warmCream.getHexString()}`);
+        cctx.fillStyle = grad;
+        cctx.fillRect(0, 0, W, H);
+
+        const bumpCanvas = document.createElement('canvas');
+        bumpCanvas.width = W; bumpCanvas.height = H;
+        const bctx = bumpCanvas.getContext('2d');
+        bctx.fillStyle = '#808080';
+        bctx.fillRect(0, 0, W, H);
+
+        let seed = (baseHex.charCodeAt(1) || 65) * 131 + (subHex.charCodeAt(2) || 77) * 37;
+        const rand = () => { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; };
+        for (let i = 0; i < 2400; i++) {
+          const x = rand() * W, y = rand() * H, len = 4 + rand() * 7;
+          const ang = Math.PI * 0.48 + (rand() - 0.5) * 0.65;
+          const light = rand() > 0.44;
+          cctx.strokeStyle = light ? 'rgba(255, 250, 232, 0.24)' : 'rgba(155, 118, 62, 0.13)';
+          cctx.lineWidth = 0.8 + rand();
+          cctx.beginPath(); cctx.moveTo(x, y); cctx.lineTo(x + Math.cos(ang) * len, y + Math.sin(ang) * len); cctx.stroke();
+          const gv = light ? Math.round(165 + rand() * 80) : Math.round(60 + rand() * 50);
+          bctx.strokeStyle = `rgba(${gv},${gv},${gv},0.45)`;
+          bctx.beginPath(); bctx.moveTo(x, y); bctx.lineTo(x + Math.cos(ang) * len, y + Math.sin(ang) * len); bctx.stroke();
+        }
+        const mapTex = new THREE.CanvasTexture(colCanvas);
+        mapTex.colorSpace = THREE.SRGBColorSpace;
+        const bumpTex = new THREE.CanvasTexture(bumpCanvas);
+        const bundle = { mapTex, bumpTex, bodyBase, backStripe, warmCream };
+        this.chickTexCache.set(key, bundle);
+        return bundle;
+      },
+
+      createRealisticChick(rooster, opts = {}) {
+        const root = new THREE.Group();
+        const tex = this.getChickDownTextures(rooster);
+        const fluffMat = new THREE.MeshPhysicalMaterial({ color: 0xffffff, map: tex.mapTex, bumpMap: tex.bumpTex, bumpScale: 0.018, roughness: 0.94, sheen: 0.88, sheenRoughness: 0.72, sheenColor: new THREE.Color('#fff7dc') });
+        const bellyMat = new THREE.MeshPhysicalMaterial({ color: tex.warmCream, map: tex.mapTex, bumpMap: tex.bumpTex, bumpScale: 0.014, roughness: 0.95, sheen: 0.92 });
+        const wingMat = new THREE.MeshPhysicalMaterial({ color: tex.bodyBase.clone().lerp(tex.backStripe, 0.45), map: tex.mapTex, bumpMap: tex.bumpTex, bumpScale: 0.018, roughness: 0.9, sheen: 0.8 });
+        const legMat = new THREE.MeshStandardMaterial({ color: 0xd99455, roughness: 0.56 });
+        const beakMat = new THREE.MeshStandardMaterial({ color: 0xd99b5c, roughness: 0.46 });
+        const eyeMat = new THREE.MeshPhysicalMaterial({ color: 0x100b08, roughness: 0.05, clearcoat: 1.0 });
+
+        if (opts.withShell) {
+          const shell = new THREE.Mesh(
+            new THREE.SphereGeometry(0.32, 20, 12, 0, Math.PI * 2, Math.PI * 0.46, Math.PI * 0.54),
+            this.getEggPatternMaterial(opts.tierCode || 'PAID_T1')
+          );
+          shell.position.set(0, 0.2, -0.05);
+          root.add(shell);
+        }
+
+        const buildLeg = side => {
+          const lp = new THREE.Group();
+          lp.position.set(side * 0.06, 0.15, -0.01);
+          const shin = new THREE.Mesh(new THREE.CylinderGeometry(0.011, 0.008, 0.14, 6), legMat);
+          shin.position.y = -0.075;
+          lp.add(shin);
+          [-0.4, 0, 0.4].forEach(a => {
+            const toe = new THREE.Mesh(new THREE.CylinderGeometry(0.005, 0.003, 0.06, 5), legMat);
+            toe.rotation.x = Math.PI * 0.5;
+            toe.rotation.z = -a;
+            toe.position.set(Math.sin(a) * 0.025, -0.145, Math.cos(a) * 0.025);
+            lp.add(toe);
+          });
+          return lp;
+        };
+        const leftLeg = buildLeg(-1), rightLeg = buildLeg(1);
+        root.add(leftLeg, rightLeg);
+
+        const bodyGroup = new THREE.Group();
+        bodyGroup.position.set(0, 0.15, 0);
+        const torso = new THREE.Mesh(new THREE.SphereGeometry(0.185, 20, 14), fluffMat);
+        torso.scale.set(0.88, 0.82, 1.18);
+        torso.position.set(0, 0.12, -0.015);
+        torso.castShadow = true;
+        bodyGroup.add(torso);
+
+        const chest = new THREE.Mesh(new THREE.SphereGeometry(0.15, 16, 12), bellyMat);
+        chest.position.set(0, 0.115, 0.08);
+        bodyGroup.add(chest);
+
+        const headGroup = new THREE.Group();
+        headGroup.position.set(0, 0.265, 0.115);
+        const head = new THREE.Mesh(new THREE.SphereGeometry(0.115, 18, 14), fluffMat);
+        head.scale.set(0.92, 0.93, 1.1);
+        head.castShadow = true;
+        headGroup.add(head);
+
+        const comb = new THREE.Mesh(new THREE.SphereGeometry(0.014, 8, 6), new THREE.MeshStandardMaterial({ color: 0xd88c82, roughness: 0.7 }));
+        comb.scale.set(0.5, 0.8, 1.8);
+        comb.position.set(0, 0.11, 0.02);
+        headGroup.add(comb);
+
+        [-1, 1].forEach(side => {
+          const eye = new THREE.Mesh(new THREE.SphereGeometry(0.018, 10, 8), eyeMat);
+          eye.position.set(side * 0.085, 0.018, 0.068);
+          headGroup.add(eye);
+
+          const wing = new THREE.Mesh(new THREE.SphereGeometry(0.09, 12, 10), wingMat);
+          wing.scale.set(0.32, 0.56, 1.2);
+          wing.position.set(side * 0.15, 0.125, -0.04);
+          bodyGroup.add(wing);
+        });
+
+        const beak = new THREE.Mesh(new THREE.ConeGeometry(0.022, 0.065, 8), beakMat);
+        beak.rotation.x = Math.PI * 0.55;
+        beak.position.set(0, -0.005, 0.135);
+        headGroup.add(beak);
+
+        bodyGroup.add(headGroup);
+        root.add(bodyGroup);
+        return { root, bodyGroup, headGroup, leftLeg, rightLeg };
+      },
+
+      createProceduralRooster(r) {
+        const g = new THREE.Group();
+        const bodyMat = new THREE.MeshStandardMaterial({ color: r.colorBase || '#2E4A6F', roughness: 0.68 });
+        const subMat = new THREE.MeshStandardMaterial({ color: r.colorSub || '#D6AD4E', roughness: 0.62 });
+        const combMat = new THREE.MeshStandardMaterial({ color: '#B8322E', roughness: 0.5 });
+        const beakMat = new THREE.MeshStandardMaterial({ color: '#D49A3A', roughness: 0.45 });
+
+        const body = new THREE.Mesh(new THREE.SphereGeometry(0.24, 16, 12), bodyMat);
+        body.scale.set(0.88, 0.92, 1.22);
+        body.position.set(0, 0.36, 0);
+        body.castShadow = true;
+        g.add(body);
+
+        const hackle = new THREE.Mesh(new THREE.SphereGeometry(0.155, 14, 10), subMat);
+        hackle.position.set(0, 0.45, 0.15);
+        hackle.castShadow = true;
+        g.add(hackle);
+
+        const head = new THREE.Mesh(new THREE.SphereGeometry(0.125, 14, 10), bodyMat);
+        head.position.set(0, 0.6, 0.22);
+        head.castShadow = true;
+        g.add(head);
+
+        const comb = new THREE.Mesh(new THREE.BoxGeometry(0.045, 0.11, 0.14), combMat);
+        comb.position.set(0, 0.73, 0.22);
+        g.add(comb);
+
+        const beak = new THREE.Mesh(new THREE.ConeGeometry(0.042, 0.11, 8), beakMat);
+        beak.rotation.x = Math.PI * 0.5;
+        beak.position.set(0, 0.59, 0.36);
+        g.add(beak);
+
+        const tail = new THREE.Mesh(new THREE.ConeGeometry(0.13, 0.35, 10), subMat);
+        tail.rotation.x = -0.65;
+        tail.position.set(0, 0.52, -0.31);
+        tail.castShadow = true;
+        g.add(tail);
+
+        [-0.08, 0.08].forEach(lx => {
+          const leg = new THREE.Mesh(new THREE.CylinderGeometry(0.02, 0.022, 0.22, 6), beakMat);
+          leg.position.set(lx, 0.11, 0);
+          g.add(leg);
+        });
+        return g;
+      },
+
+      // Recolored Natural Feather Material mapped over rooster masterId + new palette
+      getRecoloredRoosterMaterial(rooster) {
+        const key = `${rooster.masterId}|${rooster.colorBase}|${rooster.colorSub}`;
+        if (this.recolorTexCache.has(key)) return this.recolorTexCache.get(key);
+
+        const cv = document.createElement('canvas');
+        cv.width = 256; cv.height = 256;
+        const ctx = cv.getContext('2d');
+        const grad = ctx.createLinearGradient(0, 0, 256, 256);
+        grad.addColorStop(0.0, rooster.colorBase);
+        grad.addColorStop(0.55, rooster.colorBase);
+        grad.addColorStop(1.0, rooster.colorSub);
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, 256, 256);
+
+        // Subtle natural feather barbs
+        ctx.strokeStyle = 'rgba(255,255,255,0.12)';
+        ctx.lineWidth = 1.2;
+        for (let y = 0; y < 256; y += 8) {
+          ctx.beginPath();
+          ctx.moveTo(0, y);
+          ctx.lineTo(256, y + 6);
+          ctx.stroke();
+        }
+        const featherTex = new THREE.CanvasTexture(cv);
+        featherTex.colorSpace = THREE.SRGBColorSpace;
+        const mat = new THREE.MeshPhysicalMaterial({
+          map: featherTex,
+          roughness: 0.68,
+          metalness: 0.06,
+          sheen: 0.45,
+          sheenRoughness: 0.65,
+          sheenColor: new THREE.Color(rooster.colorSub),
+        });
+        this.recolorTexCache.set(key, mat);
+        return mat;
+      },
+
+      async loadGlbAsset() {
+        const loader = new GLTFLoader();
+        for (const base of ASSET_CANDIDATES) {
+          try {
+            const gltf = await loader.loadAsync(base + 'chicken-DvSN_enJ.glb');
+            RESOLVED_ASSET_BASE = base;
+            this.glbs.chicken = gltf;
+            this.syncRoosterUnits();
+            return;
+          } catch (e) {}
+        }
+      },
+
+      syncRoosterUnits() {
+        this.roosterUnits.forEach(u => this.ranchGroup.remove(u.wrapper));
+        this.roosterUnits = [];
+        const total = state.roosters.length;
+        state.roosters.forEach((r, idx) => {
+          const wrapper = new THREE.Group();
+          const ang = (idx / Math.max(1, total)) * Math.PI * 2;
+          const rad = 1.6 + (idx % 3) * 1.15;
+          wrapper.position.set(Math.cos(ang) * rad, 0, Math.sin(ang) * rad);
+          wrapper.rotation.y = ang + Math.PI * 0.5;
+
+          let modelNode;
+          let mixer = null;
+          let actions = {};
+          let chickRig = null;
+
+          if (r.stage === 'chick') {
+            chickRig = this.createRealisticChick(r);
+            modelNode = chickRig.root;
+            modelNode.scale.setScalar(1.32);
+          } else if (this.glbs.chicken) {
+            const clone = SkeletonUtils.clone(this.glbs.chicken.scene);
+            const mat = this.getRecoloredRoosterMaterial(r);
+            clone.traverse(obj => {
+              if (obj.isMesh) {
+                obj.castShadow = true;
+                obj.receiveShadow = true;
+                obj.material = mat;
+              }
+            });
+            clone.scale.setScalar(0.95);
+            modelNode = clone;
+            mixer = new THREE.AnimationMixer(clone);
+            this.glbs.chicken.animations.forEach(clip => {
+              actions[clip.name] = mixer.clipAction(clip);
+            });
+            if (actions['Idle']) actions['Idle'].play();
+            else if (this.glbs.chicken.animations[0]) mixer.clipAction(this.glbs.chicken.animations[0]).play();
+          } else {
+            modelNode = this.createProceduralRooster(r);
+          }
+
+          modelNode.traverse(obj => {
+            if (obj.isMesh) obj.userData.roosterUid = r.uid;
+          });
+          wrapper.add(modelNode);
+
+          // Selection Ring
+          const ring = new THREE.Mesh(
+            new THREE.RingGeometry(0.42, 0.52, 28),
+            new THREE.MeshBasicMaterial({ color: 0xf59e0b, side: THREE.DoubleSide })
+          );
+          ring.rotation.x = -Math.PI / 2;
+          ring.position.y = 0.025;
+          ring.visible = (r.uid === state.selectedUid);
+          wrapper.add(ring);
+
+          // Status Prop: Head Bandage if injured
+          const bandage = new THREE.Mesh(
+            new THREE.TorusGeometry(0.14, 0.03, 6, 16),
+            new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.8 })
+          );
+          bandage.position.set(0, r.stage === 'chick' ? 0.55 : 0.72, 0.14);
+          bandage.rotation.x = Math.PI / 2;
+          bandage.visible = !!r.injured;
+          wrapper.add(bandage);
+
+          this.ranchGroup.add(wrapper);
+          this.roosterUnits.push({
+            uid: r.uid,
+            wrapper,
+            modelNode,
+            ring,
+            bandage,
+            chickRig,
+            mixer,
+            actions,
+            target: wrapper.position.clone(),
+            waitTimer: 1.5 + idx * 0.4,
+            jumpVel: 0,
+            jumpY: 0,
+          });
+        });
+      },
+
+      switchZoneMode(tab) {
+        const showGacha = (tab === 'eggs');
+        const showHatch = (tab === 'hatch');
+        this.ranchGroup.visible = (!showGacha && !showHatch);
+        this.gachaGroup.visible = showGacha;
+        this.hatchGroup.visible = showHatch;
+
+        if (showGacha) {
+          this.camTargetPos.set(0, 2.3, 4.1);
+          this.camTargetLook.set(0, 0.85, 0);
+        } else if (showHatch) {
+          this.syncHatchGroup();
+          this.camTargetPos.set(0, 2.8, 5.2);
+          this.camTargetLook.set(0, 0.55, 0);
+        } else if (tab === 'train') {
+          this.camTargetPos.set(-5.8, 3.6, 5.4);
+          this.camTargetLook.set(-1.5, 0.4, 0.8);
+        } else if (tab === 'play') {
+          this.camTargetPos.set(5.8, 3.6, 5.4);
+          this.camTargetLook.set(1.5, 0.4, 0.8);
+        } else {
+          this.camTargetPos.set(0, 4.4, 8.6);
+          this.camTargetLook.set(0, 0.5, 0);
+        }
+        this.camAnim = true;
+      },
+
+      syncHatchGroup() {
+        const sig = `${state.slotCount}|` + state.hatchSlots.map((s, i) => i >= state.slotCount ? 'L' : !s ? 'E' : `${s.egg.eggUid}:${s.done ? 1 : 0}`).join(',');
+        if (sig === this.hatchSig) return;
+        this.hatchSig = sig;
+        this.hatchMeshes.forEach(m => this.hatchGroup.remove(m));
+        this.hatchMeshes = [];
+
+        const activeCnt = state.slotCount;
+        for (let i = 0; i < activeCnt; i++) {
+          const x = (i - (activeCnt - 1) / 2) * 1.65;
+          const ped = new THREE.Mesh(
+            new THREE.CylinderGeometry(0.55, 0.68, 0.25, 20),
+            new THREE.MeshStandardMaterial({ color: 0x86efac, roughness: 0.55 })
+          );
+          ped.position.set(x, 0.125, 0);
+          ped.receiveShadow = true;
+          this.hatchGroup.add(ped);
+          this.hatchMeshes.push(ped);
+
+          const slot = state.hatchSlots[i];
+          if (slot) {
+            if (slot.done) {
+              const chick = this.createRealisticChick(getSelectedRooster(), { withShell: true, tierCode: slot.egg.code });
+              chick.root.position.set(x, 0.25, 0);
+              chick.root.scale.setScalar(1.35);
+              this.hatchGroup.add(chick.root);
+              this.hatchMeshes.push(chick.root);
+            } else {
+              const egg = this.createFabergeEggMesh(slot.egg.code, 0.36);
+              egg.position.set(x, 0.68, 0);
+              egg.userData.hatchSlotIdx = i;
+              this.hatchGroup.add(egg);
+              this.hatchMeshes.push(egg);
+            }
+          }
+        }
+      },
+
+      spawnGachaEggDrop(tierCode, revealData) {
+        this.gachaPendingReveal = revealData;
+        if (this.gachaHeroEgg) {
+          this.gachaGroup.remove(this.gachaHeroEgg);
+        }
+        this.gachaHeroEgg = this.createFabergeEggMesh(tierCode, 0.52);
+        this.gachaHeroEgg.position.set(0, 3.2, 0);
+        this.gachaHeroEgg.traverse(o => { o.userData.gachaHeroEgg = true; });
+        this.gachaGroup.add(this.gachaHeroEgg);
+
+        const cta = document.getElementById('eggTapCta');
+        cta.textContent = L(`✨ Tap 3D Egg to Open (${revealData.tier})!`, `✨ 3D 알을 터치해 열어보세요 (${revealData.tier})!`);
+        cta.style.display = 'block';
+      },
+
+      openPendingGachaEgg() {
+        if (!this.gachaPendingReveal) return;
+        const d = this.gachaPendingReveal;
+        this.gachaPendingReveal = null;
+        document.getElementById('eggTapCta').style.display = 'none';
+        playSfx('crack');
+        setTimeout(() => playSfx('coin'), 120);
+        this.spawnHearts(new THREE.Vector3(0, 1.1, 0), 8, 0xfbbf24);
+        showToast(L(`Obtained: ${d.name} (${d.tier}, POT ${d.potMin}~${d.potMax})!`, `획득: ${d.name} (${d.tier})!`));
+        renderAll();
+      },
+
+      spawnHearts(pos, count = 5, hex = 0xec4899) {
+        for (let i = 0; i < count; i++) {
+          const m = new THREE.Mesh(
+            new THREE.OctahedronGeometry(0.08, 0),
+            new THREE.MeshBasicMaterial({ color: hex })
+          );
+          m.position.copy(pos).add(new THREE.Vector3((Math.random() - 0.5) * 0.5, 0.7 + Math.random() * 0.3, (Math.random() - 0.5) * 0.5));
+          m.userData.vy = 0.8 + Math.random() * 0.7;
+          m.userData.life = 1.1;
+          this.scene.add(m);
+          this.heartParticles.push(m);
+        }
+      },
+
+      dropFeedOnFloor() {
+        playSfx('tap');
+        const center = new THREE.Vector3((Math.random() - 0.5) * 2.2, 0.04, (Math.random() - 0.5) * 2.2);
+        const pelletMat = new THREE.MeshStandardMaterial({ color: 0xfbbf24, roughness: 0.4 });
+        for (let i = 0; i < 8; i++) {
+          const p = new THREE.Mesh(new THREE.SphereGeometry(0.045, 6, 6), pelletMat);
+          p.position.set(center.x + (Math.random() - 0.5) * 0.7, 0.045, center.z + (Math.random() - 0.5) * 0.7);
+          p.userData.life = 4.0;
+          this.ranchGroup.add(p);
+          this.feedPellets.push(p);
+        }
+        this.roosterUnits.forEach(u => {
+          u.target.set(center.x + (Math.random() - 0.5) * 0.9, 0, center.z + (Math.random() - 0.5) * 0.9);
+          u.waitTimer = 0;
+        });
+        showToast(L('Feed dropped in 3D Farm Yard!', '농장 마당 바닥에 사료를 뿌렸습니다!'));
+      },
+
+      triggerPose(uid, poseName) {
+        this.poseRoosterUid = uid;
+        this.poseName = poseName;
+        this.poseOverrideUntil = performance.now() + 1800;
+        const u = this.roosterUnits.find(x => x.uid === uid);
+        if (u) {
+          u.jumpVel = 2.6;
+          this.spawnHearts(u.wrapper.position, 5, 0xfbbf24);
+        }
+      },
+
+      setupRaycaster(canvas) {
+        const raycaster = new THREE.Raycaster();
+        const ptr = new THREE.Vector2();
+        let downX = 0, downY = 0;
+
+        canvas.addEventListener('pointerdown', e => { downX = e.clientX; downY = e.clientY; });
+        canvas.addEventListener('pointerup', e => {
+          if (Math.hypot(e.clientX - downX, e.clientY - downY) > 10) return;
+          const rect = canvas.getBoundingClientRect();
+          ptr.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+          ptr.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
+          raycaster.setFromCamera(ptr, this.camera);
+          const hits = raycaster.intersectObjects(this.scene.children, true);
+          for (const h of hits) {
+            const ud = h.object.userData;
+            if (ud && ud.gachaHeroEgg && this.gachaPendingReveal) {
+              this.openPendingGachaEgg();
+              return;
+            }
+            if (ud && ud.roosterUid) {
+              state.selectedUid = ud.roosterUid;
+              this.syncSelectionRings();
+              const unit = this.roosterUnits.find(x => x.uid === ud.roosterUid);
+              if (unit) {
+                unit.jumpVel = 2.4;
+                this.spawnHearts(unit.wrapper.position, 4, 0xec4899);
+              }
+              playSfx('chirp');
+              saveState();
+              renderAll();
+              return;
+            }
+            if (ud && ud.zoneTab) {
+              setTab(ud.zoneTab);
+              return;
+            }
+          }
+        });
+      },
+
+      syncSelectionRings() {
+        this.roosterUnits.forEach(u => {
+          u.ring.visible = (u.uid === state.selectedUid);
+        });
+      },
+
+      animate() {
+        requestAnimationFrame(() => this.animate());
+        const dt = Math.min(0.05, this.clock.getDelta());
+        const tNow = this.clock.elapsedTime;
+
+        if (this.camAnim) {
+          this.camera.position.lerp(this.camTargetPos, 0.08);
+          this.controls.target.lerp(this.camTargetLook, 0.08);
+          if (this.camera.position.distanceTo(this.camTargetPos) < 0.05) this.camAnim = false;
+        }
+        this.controls.update();
+
+        // Gacha Hero Egg drop + wobble
+        if (this.gachaGroup.visible && this.gachaHeroEgg) {
+          if (this.gachaHeroEgg.position.y > 0.92) {
+            this.gachaHeroEgg.position.y = Math.max(0.92, this.gachaHeroEgg.position.y - dt * 5.2);
+          } else {
+            this.gachaHeroEgg.rotation.y += dt * 0.7;
+            this.gachaHeroEgg.rotation.z = Math.sin(tNow * 3.5) * 0.05;
+          }
+        }
+
+        // Hatch eggs wobble
+        if (this.hatchGroup.visible) {
+          this.hatchMeshes.forEach((m, idx) => {
+            if (m.userData.hatchSlotIdx !== undefined) {
+              m.rotation.z = Math.sin(tNow * 4 + idx) * 0.08;
+            }
+          });
+        }
+
+        // Ranch Rooster calm AI & animations
+        if (this.ranchGroup.visible) {
+          this.roosterUnits.forEach((u, idx) => {
+            if (u.mixer) u.mixer.update(dt);
+            if (u.jumpY > 0 || u.jumpVel !== 0) {
+              u.jumpY += u.jumpVel * dt;
+              u.jumpVel -= 9.5 * dt;
+              if (u.jumpY <= 0) { u.jumpY = 0; u.jumpVel = 0; }
+              u.modelNode.position.y = u.jumpY;
+            }
+
+            const dist = u.wrapper.position.distanceTo(u.target);
+            if (dist > 0.12) {
+              const dir = u.target.clone().sub(u.wrapper.position).normalize();
+              u.wrapper.position.addScaledVector(dir, dt * 0.78);
+              const yaw = Math.atan2(dir.x, dir.z);
+              u.wrapper.rotation.y += (yaw - u.wrapper.rotation.y) * 0.1;
+              if (u.chickRig) {
+                u.chickRig.leftLeg.rotation.x = Math.sin(tNow * 9 + idx) * 0.35;
+                u.chickRig.rightLeg.rotation.x = -Math.sin(tNow * 9 + idx) * 0.35;
+              }
+            } else {
+              u.waitTimer -= dt;
+              if (u.waitTimer <= 0) {
+                const a = Math.random() * Math.PI * 2;
+                const rr = 0.8 + Math.random() * 4.4;
+                u.target.set(Math.cos(a) * rr, 0, Math.sin(a) * rr);
+                u.waitTimer = 3.0 + Math.random() * 3.5;
+              }
+              if (u.chickRig) {
+                u.chickRig.headGroup.rotation.x = Math.sin(tNow * 2.2 + idx) * 0.08;
+              }
+            }
+          });
+
+          // Feed pellets fade
+          for (let i = this.feedPellets.length - 1; i >= 0; i--) {
+            const p = this.feedPellets[i];
+            p.userData.life -= dt;
+            if (p.userData.life <= 0) {
+              this.ranchGroup.remove(p);
+              this.feedPellets.splice(i, 1);
+            }
+          }
+        }
+
+        // Particles
+        for (let i = this.heartParticles.length - 1; i >= 0; i--) {
+          const p = this.heartParticles[i];
+          p.position.y += p.userData.vy * dt;
+          p.rotation.y += dt * 3;
+          p.userData.life -= dt;
+          if (p.userData.life <= 0) {
+            this.scene.remove(p);
+            this.heartParticles.splice(i, 1);
+          }
+        }
+
+        this.renderer.render(this.scene, this.camera);
+      }
+    };
+
+    // ==================== GAME LOGIC ACTIONS ====================
+    function addGold(amt) {
+      const titleObj = TITLES.find(x => x.id === state.equippedTitle);
+      let mult = 1.0;
+      if (state.equippedTitle === 'T20') mult += 0.05;
+      const finalAmt = Math.round(amt * mult);
+      state.gold += finalAmt;
+      state.metrics.goldEarned += finalAmt;
+      return finalAmt;
+    }
+
+    function performCheckinStamp() {
+      if (state.checkinDone) {
+        showToast(L('Daily attendance already claimed today.', '오늘 출석 스탬프를 이미 받았습니다.'));
+        return;
+      }
+      state.checkinDone = true;
+      grantStamp(L('Daily Attendance', '일일 출석'));
+    }
+
+    function watchStampAd() {
+      if (state.stampAdsToday >= 2) {
+        showToast(L('Daily ad stamp limit (2/2) reached.', '일일 광고 스탬프 한도(2/2)를 모두 사용했습니다.'));
+        return;
+      }
+      state.stampAdsToday += 1;
+      grantStamp(L('Rewarded Ad', '보상형 광고'));
+    }
+
+    function grantStamp(source) {
+      state.stamps += 1;
+      playSfx('coin');
+      if (state.stamps >= 3) {
+        state.stamps = 0;
+        const nats = MASTER_EGGS.filter(e => e.code === 'NAT');
+        const picked = nats[Math.floor(Math.random() * nats.length)];
+        pushEggToInventory(picked);
+        showToast(L(`${source}: 3/3 Stamps! Free ${picked.name} received!`, `${source}: 스탬프 3개 달성! 무료 알(${picked.name}) 지급!`));
+      } else {
+        showToast(L(`${source}: +1 Stamp (${state.stamps}/3)`, `${source}: 스탬프 +1 적립 (${state.stamps}/3)`));
+      }
+      evaluateTitles();
+      saveState();
+      renderAll();
+    }
+
+    function pushEggToInventory(eggMaster) {
+      const eObj = {
+        eggUid: 'E' + state.nextUid++,
+        eggId: eggMaster.id,
+        name: eggMaster.name,
+        tier: eggMaster.tier,
+        code: eggMaster.code,
+        potMin: eggMaster.potMin,
+        potMax: eggMaster.potMax,
+        sec: Math.min(30, Math.max(8, Math.round(eggMaster.sec / 120))), // prototype speed
+      };
+      state.eggInventory.push(eObj);
+      if (!state.eggDex.includes(eggMaster.id)) state.eggDex.push(eggMaster.id);
+      return eObj;
+    }
+
+    function rollPaidEgg(useGold = false) {
+      const costGem = 100, costGold = 3000;
+      if (useGold) {
+        if (state.gold < costGold) return showToast(L('Not enough Gold!', '골드가 부족합니다.'));
+        state.gold -= costGold;
+      } else {
+        if (state.gem < costGem) return showToast(L('Not enough Gems!', '젬(Gem)이 부족합니다.'));
+        state.gem -= costGem;
+      }
+      state.pityCount += 1;
+      let tierCode = 'PAID_T1';
+      if (state.pityCount >= 10) {
+        tierCode = 'PAID_T3';
+        state.pityCount = 0;
+      } else {
+        const rareBoost = state.equippedTitle === 'T19' ? 1.0 : 0.0;
+        const r = Math.random() * 100;
+        if (r < 6.6 + rareBoost) { tierCode = 'PAID_T3'; state.pityCount = 0; }
+        else if (r < 33.3 + rareBoost) tierCode = 'PAID_T2';
+      }
+      const pool = MASTER_EGGS.filter(e => e.code === tierCode);
+      const picked = pool[Math.floor(Math.random() * pool.length)];
+      const created = pushEggToInventory(picked);
+      playSfx('coin');
+      Stage3D.spawnGachaEggDrop(tierCode, created);
+      evaluateTitles();
+      saveState();
+      renderAll();
+    }
+
+    function rollTenPaidEggs() {
+      const costGem = 900;
+      if (state.gem < costGem) return showToast(L('Need 900 Gems for 10x Gacha!', '10연 뽑기에는 900 Gem이 필요합니다.'));
+      state.gem -= costGem;
+      let best = null;
+      for (let i = 0; i < 10; i++) {
+        state.pityCount += 1;
+        let tc = 'PAID_T1';
+        if (state.pityCount >= 10) { tc = 'PAID_T3'; state.pityCount = 0; }
+        else {
+          const r = Math.random() * 100;
+          if (r < 6.6) { tc = 'PAID_T3'; state.pityCount = 0; }
+          else if (r < 33.3) tc = 'PAID_T2';
+        }
+        const pool = MASTER_EGGS.filter(e => e.code === tc);
+        const picked = pool[Math.floor(Math.random() * pool.length)];
+        const created = pushEggToInventory(picked);
+        if (!best || tc === 'PAID_T3' || (tc === 'PAID_T2' && best.code === 'PAID_T1')) best = created;
+      }
+      playSfx('coin');
+      Stage3D.spawnGachaEggDrop(best.code, best);
+      evaluateTitles();
+      saveState();
+      renderAll();
+    }
+
+    function placeEggInSlot(eggUid) {
+      const emptyIdx = state.hatchSlots.findIndex((s, i) => i < state.slotCount && s === null);
+      if (emptyIdx === -1) return showToast(L('Incubator slots full! Hatch or expand.', '부화 슬롯이 가득 찼습니다.'));
+      const invIdx = state.eggInventory.findIndex(e => e.eggUid === eggUid);
+      if (invIdx === -1) return;
+      const [egg] = state.eggInventory.splice(invIdx, 1);
+      const totalMs = (egg.sec || 12) * 1000;
+      state.hatchSlots[emptyIdx] = {
+        egg,
+        endAt: Date.now() + totalMs,
+        totalMs,
+        minigameDone: false,
+        done: false,
+      };
+      Stage3D.syncHatchGroup();
+      playSfx('tap');
+      saveState();
+      renderAll();
+    }
+
+    function instantHatch(slotIdx) {
+      const slot = state.hatchSlots[slotIdx];
+      if (!slot || slot.done) return;
+      if (state.gem < 50) return showToast(L('Need 50 Gems for Instant Hatch!', '즉시 부화에 50 Gem이 필요합니다.'));
+      state.gem -= 50;
+      slot.endAt = Date.now();
+      slot.done = true;
+      Stage3D.hatchSig = '';
+      Stage3D.syncHatchGroup();
+      playSfx('crack');
+      setTimeout(() => playSfx('chirp'), 160);
+      saveState();
+      renderAll();
+    }
+
+    function claimHatchedChick(slotIdx) {
+      const slot = state.hatchSlots[slotIdx];
+      if (!slot || !slot.done) return;
+      const e = slot.egg;
+      const master = MASTER_ROOSTERS[Math.floor(Math.random() * MASTER_ROOSTERS.length)];
+      const pot = Math.floor(e.potMin + Math.random() * (e.potMax - e.potMin + 1));
+      const baseStat = () => Math.max(10, Math.min(pot, Math.round(pot * 0.65) + Math.floor(Math.random() * 7) - 3));
+      const newRooster = {
+        uid: 'R' + state.nextUid++,
+        masterId: master.id,
+        name: master.name,
+        koName: master.koName,
+        gender: Math.random() < 0.5 ? 'ROOSTER' : 'HEN',
+        stage: 'chick',
+        tierCode: e.code,
+        raceStyle: master.raceStyle,
+        raceStyleEn: master.raceStyleEn,
+        fightStyle: master.fightStyle,
+        fightStyleEn: master.fightStyleEn,
+        STR: baseStat(), DEX: baseStat(), VIT: baseStat(), MEN: baseStat(), LCK: baseStat(), POT: pot,
+        colorBase: e.pBase || master.colorBase,
+        colorSub: e.pSub || master.colorSub,
+        fatigue: 0,
+        condition: 85,
+        injured: false,
+        spaUntil: 0,
+        breedCount: 0,
+        breedCooldownUntil: 0,
+        petsToday: 0,
+        skills: ['F10', 'F20'],
+        busyUntil: 0,
+        busyTrainingId: null,
+      };
+      state.roosters.unshift(newRooster);
+      state.selectedUid = newRooster.uid;
+      state.hatchSlots[slotIdx] = null;
+      state.metrics.hatches += 1;
+      state.metrics.weeklyDone.W4 += 1;
+      if (pot >= 90 && e.code === 'HERITAGE') state.metrics.bredPot90 += 1;
+
+      Stage3D.hatchSig = '';
+      Stage3D.syncHatchGroup();
+      Stage3D.syncRoosterUnits();
+      playSfx('chirp');
+      showToast(L(`Hatched Chick: ${newRooster.name} (POT ${pot})!`, `병아리 탄생: ${newRooster.koName} (POT ${pot})!`));
+      evaluateTitles();
+      saveState();
+      setTab('ranch');
+    }
+
+    function expandSlot() {
+      if (state.slotCount >= 4) return;
+      if (state.gem < 300) return showToast(L('Need 300 Gems to unlock slot!', '슬롯 확장에는 300 Gem이 필요합니다.'));
+      state.gem -= 300;
+      state.slotCount += 1;
+      Stage3D.hatchSig = '';
+      Stage3D.syncHatchGroup();
+      playSfx('coin');
+      saveState();
+      renderAll();
+    }
+
+    function growChickToAdult(uid) {
+      const r = state.roosters.find(x => x.uid === uid);
+      if (!r || r.stage === 'adult') return;
+      r.stage = 'adult';
+      if (!r.skills.includes('F11')) r.skills.push('F11');
+      Stage3D.syncRoosterUnits();
+      Stage3D.triggerPose(r.uid, 'GROW');
+      playSfx('coin');
+      showToast(L(`${r.name} grew into an Adult Rooster!`, `${r.koName}가 성체로 성장했습니다!`));
+      saveState();
+      renderAll();
+    }
+
+    function petRooster(uid) {
+      const r = state.roosters.find(x => x.uid === uid);
+      if (!r) return;
+      if (r.petsToday >= 3) return showToast(L('Daily pet limit (3/3) reached for this rooster.', '이 닭의 일일 쓰다듬기(3/3)를 모두 완료했습니다.'));
+      r.petsToday += 1;
+      r.condition = Math.min(100, r.condition + 2);
+      state.metrics.pets += 1;
+      const unit = Stage3D.roosterUnits.find(x => x.uid === uid);
+      if (unit) Stage3D.spawnHearts(unit.wrapper.position, 6, 0xec4899);
+      playSfx('chirp');
+      evaluateTitles();
+      saveState();
+      renderAll();
+    }
+
+    function runTraining(trId, isFast) {
+      const r = getSelectedRooster();
+      if (!r) return;
+      if (r.stage !== 'adult') return showToast(t('chickGate'));
+      if (r.injured) return showToast(L('Injured rooster cannot train. Visit Spa!', '부상 중에는 훈련할 수 없습니다. 스파를 먼저 이용하세요.'));
+      if (r.fatigue >= 85) return showToast(L('Too fatigued! Recover first.', '피로도가 너무 높습니다. 먼저 회복하세요.'));
+
+      const tr = TRAININGS.find(x => x.id === trId);
+      if (!tr) return;
+      const feedCost = Math.max(1, tr.feed - (state.equippedTitle === 'T04' ? 1 : 0));
+      if (isFast) {
+        if (state.gem < tr.gemFast) return showToast(L(`Need ${tr.gemFast} Gems!`, `${tr.gemFast} Gem이 필요합니다.`));
+        state.gem -= tr.gemFast;
+      } else {
+        if (state.feed < feedCost || state.gold < tr.gold) {
+          return showToast(L(`Need ${feedCost} Feed & ${tr.gold} Gold!`, `사료 ${feedCost}개와 ${tr.gold} Gold가 필요합니다.`));
+        }
+        state.feed -= feedCost;
+        state.gold -= tr.gold;
+      }
+
+      const condMult = r.condition >= 85 ? 1.2 : r.condition >= 70 ? 1.0 : 0.9;
+      const baseGain = Math.floor(tr.gain[0] + Math.random() * (tr.gain[1] - tr.gain[0] + 1));
+      const bonus = isFast ? 2 : 0;
+      const totalGain = Math.round(baseGain * condMult) + bonus;
+
+      tr.stats.forEach(s => {
+        r[s] = Math.min(Math.max(r.POT, r[s]), r[s] + totalGain);
+      });
+      r.fatigue = Math.min(100, r.fatigue + 15);
+      if (tr.skill) {
+        const sk = tr.skill.split('/')[0];
+        if (!r.skills.includes(sk) && Math.random() < 0.65) {
+          r.skills.push(sk);
+          showToast(L(`Skill Awakened: ${sk}!`, `신규 전투 기술 개화: ${sk}!`));
+        }
+      }
+      state.metrics.trainings += 1;
+      state.metrics.dailyDone.D2 += 1;
+      state.metrics.weeklyDone.W1 += 1;
+      Stage3D.triggerPose(r.uid, 'TRAIN');
+      playSfx('coin');
+      showToast(L(`${tr.name} Complete! +${totalGain} (${tr.stats.join('/')})`, `${tr.ko} 완료! ${tr.stats.join('/')} +${totalGain}`));
+      evaluateTitles();
+      saveState();
+      renderAll();
+    }
+
+    function careFeed() {
+      const r = getSelectedRooster();
+      if (!r) return;
+      if (r.stage !== 'adult') return showToast(t('chickGate'));
+      if (state.feed < 10) return showToast(L('Need 10 Feed!', '사료 10개가 필요합니다.'));
+      state.feed -= 10;
+      r.fatigue = Math.max(0, r.fatigue - 20);
+      r.condition = Math.min(100, r.condition + 10);
+      playSfx('chirp');
+      saveState();
+      renderAll();
+    }
+
+    function careSpa() {
+      const r = getSelectedRooster();
+      if (!r) return;
+      if (r.stage !== 'adult') return showToast(t('chickGate'));
+      const costGem = state.equippedTitle === 'T06' ? 47 : 50;
+      if (state.gem < costGem) return showToast(L(`Need ${costGem} Gems for Spa!`, `스파 이용에 ${costGem} Gem이 필요합니다.`));
+      state.gem -= costGem;
+      r.fatigue = 0;
+      r.condition = 100;
+      r.injured = false;
+      r.spaUntil = Date.now() + 24 * 3600 * 1000;
+      state.metrics.spas += 1;
+      Stage3D.syncRoosterUnits();
+      Stage3D.triggerPose(r.uid, 'SPA');
+      playSfx('coin');
+      showToast(L(`${r.name} fully healed at Hot Spring Spa!`, `${r.koName} 온천 스파 완치 & 컨디션 100!`));
+      evaluateTitles();
+      saveState();
+      renderAll();
+    }
+
+    function careFatigueAd() {
+      const r = getSelectedRooster();
+      if (!r) return;
+      if (r.stage !== 'adult') return showToast(t('chickGate'));
+      if (state.fatigueAdsToday >= 3) return showToast(L('Daily fatigue ad limit (3/3) reached.', '일일 피로 회복 광고 한도(3/3)를 모두 사용했습니다.'));
+      state.fatigueAdsToday += 1;
+      r.fatigue = Math.max(0, r.fatigue - 20);
+      playSfx('coin');
+      saveState();
+      renderAll();
+    }
+
+    function executeBreeding(sireUid, damUid, useGem) {
+      const sire = state.roosters.find(x => x.uid === sireUid);
+      const dam = state.roosters.find(x => x.uid === damUid);
+      if (!sire || !dam || sire.uid === dam.uid) return;
+      if (sire.stage !== 'adult' || dam.stage !== 'adult') return showToast(t('chickGate'));
+      if (sire.breedCount >= 5 || dam.breedCount >= 5) return showToast(L('Lifetime 5-breed limit reached.', '생애 교배 한도(5회)에 도달했습니다.'));
+
+      if (useGem) {
+        if (state.gem < 150) return showToast(L('Need 150 Gems!', '150 Gem이 필요합니다.'));
+        state.gem -= 150;
+      } else {
+        if (state.gold < 5000) return showToast(L('Need 5,000 Gold!', '5,000 Gold가 필요합니다.'));
+        state.gold -= 5000;
+      }
+
+      const childPot = Math.max(30, Math.min(100, Math.round(Math.max(sire.POT, dam.POT) * 1.05)));
+      sire.breedCount += 1;
+      dam.breedCount += 1;
+      const heritageEgg = {
+        eggUid: 'E' + state.nextUid++,
+        eggId: 'HERITAGE',
+        name: `Heritage (${sire.name} × ${dam.name})`,
+        tier: 'Heritage',
+        code: 'HERITAGE',
+        potMin: childPot,
+        potMax: childPot,
+        sec: 15,
+        pBase: Math.random() < 0.5 ? sire.colorBase : dam.colorBase,
+        pSub: Math.random() < 0.5 ? dam.colorSub : sire.colorSub,
+      };
+      state.eggInventory.push(heritageEgg);
+      Stage3D.triggerPose(sire.uid, 'BREED');
+      Stage3D.triggerPose(dam.uid, 'BREED');
+      playSfx('coin');
+      showToast(L(`Heritage Egg Created! Guaranteed POT ${childPot}`, `2세대 혈통 알 생성! (예정 POT ${childPot})`));
+      saveState();
+      setTab('hatch');
+    }
+
+    // ==================== RENDERING UI OVERLAYS ====================
+    function renderHud() {
+      const langBtn = document.getElementById('btnLang');
+      langBtn.textContent = state.lang.toUpperCase();
+      document.getElementById('btnSfx').textContent = state.sfx ? '🔊' : '🔇';
+      document.getElementById('valGold').textContent = state.gold.toLocaleString();
+      document.getElementById('valGem').textContent = state.gem.toLocaleString();
+      document.getElementById('valFeed').textContent = state.feed.toLocaleString();
+
+      const tObj = TITLES.find(x => x.id === state.equippedTitle) || TITLES[0];
+      document.getElementById('hudTitleName').textContent = state.lang === 'ko' ? tObj.ko : `[${tObj.name}]`;
+      document.getElementById('dotStamp').textContent = `${state.stamps}/3`;
+
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        el.textContent = t(el.dataset.i18n);
+      });
+      document.getElementById('zonePill').textContent = t('zone_' + state.activeTab);
+      document.getElementById('btnToggleSheet').textContent = t('hide');
+      document.getElementById('btnReopenSheet').textContent = t('open');
+    }
+
+    function renderSheet() {
+      const titleEl = document.getElementById('sheetTitle');
+      const bodyEl = document.getElementById('sheetBody');
+      const tab = state.activeTab;
+
+      if (tab === 'ranch') {
+        titleEl.textContent = L('🏡 Farm Yard Roster', '🏡 농장 마당 보유 선수단');
+        const sel = getSelectedRooster();
+        const der = calcDerivedStats(sel);
+        const stripHtml = state.roosters.map(r => `
+          <div class="roster-tile ${r.uid === sel.uid ? 'active' : ''}" data-pick-uid="${r.uid}">
+            <div class="card-row">
+              <span style="font-size:0.74rem;font-weight:900;">${r.gender === 'HEN' ? '🐔' : '🐓'} ${L(r.name, r.koName)}</span>
+            </div>
+            <div style="display:flex;align-items:center;gap:4px;">
+              <span class="swatch-dot" style="background:${r.colorBase}"></span>
+              <span class="swatch-dot" style="background:${r.colorSub}"></span>
+              <span class="badge ${r.stage}">${r.stage === 'chick' ? L('CHICK', '병아리') : L('ADULT', '성체')}</span>
+            </div>
+            <div style="font-size:0.66rem;color:var(--muted);font-weight:700;">POT ${r.POT} · ${L('Fatigue', '피로')} ${r.fatigue}%</div>
+          </div>
+        `).join('');
+
+        const chickAlert = sel.stage === 'chick' ? `
+          <div class="card" style="background:#fef3c7;border-color:#f59e0b;">
+            <div style="font-size:0.74rem;font-weight:800;color:#92400e;margin-bottom:6px;">🐥 ${t('chickGate')}</div>
+            <button class="btn-game btn-amber" id="btnGrowAdult" style="width:100%;" type="button">${t('growAdult')}</button>
+          </div>
+        ` : '';
+
+        const skillsHtml = COMBAT_SKILLS.map(s => {
+          const has = sel.skills.includes(s.id);
+          return `<button class="mini-pill-btn" data-pose-skill="${s.id}" type="button" style="${has ? 'background:#fef3c7;border-color:#f59e0b;' : 'opacity:0.42;'}">${s.id} ${L(s.name, s.ko)}</button>`;
+        }).join(' ');
+
+        bodyEl.innerHTML = `
+          <div class="roster-strip">${stripHtml}</div>
+          ${chickAlert}
+          <div class="card">
+            <div class="card-row" style="margin-bottom:6px;">
+              <div>
+                <div style="font-size:0.9rem;font-weight:900;">${L(sel.name, sel.koName)} <span class="badge ${sel.injured ? 'injured' : sel.stage}">${sel.injured ? L('INJURED', '부상') : sel.stage.toUpperCase()}</span></div>
+                <div style="font-size:0.72rem;color:var(--muted);font-weight:700;">${L(sel.raceStyleEn, sel.raceStyle)} · ${L(sel.fightStyleEn, sel.fightStyle)} · ${L('Breed', '교배')} ${sel.breedCount}/5</div>
+              </div>
+              <div style="text-align:right;font-size:0.72rem;font-weight:800;">POT ${sel.POT} · Cond ${sel.condition}</div>
+            </div>
+            <div class="btn-grid-2">
+              <button class="btn-game btn-amber" id="btnPet" type="button">${t('petBtn')} (${sel.petsToday}/3)</button>
+              <button class="btn-game btn-green" id="btnDropFeed" type="button">${t('feedDropBtn')}</button>
+            </div>
+            <div class="stat-grid">
+              <div class="stat-box"><span>STR / DEX</span>${sel.STR} / ${sel.DEX}</div>
+              <div class="stat-box"><span>VIT / MEN</span>${sel.VIT} / ${sel.MEN}</div>
+              <div class="stat-box"><span>LCK / POT</span>${sel.LCK} / ${sel.POT}</div>
+              <div class="stat-box"><span>Derby SPD/STM</span>${der.spd} / ${der.stm}</div>
+              <div class="stat-box"><span>Pit POW/DEF</span>${der.pow} / ${der.def}</div>
+              <div class="stat-box"><span>Pit MAX HP</span>${der.hp}</div>
+            </div>
+          </div>
+          <div class="card">
+            <div style="font-size:0.74rem;font-weight:900;margin-bottom:5px;">🥊 ${L('9 Combat Skills (Tap to Pose in 3D)', '9대 비의인화 전투 기술 (터치 시 3D 시연)')}</div>
+            <div style="display:flex;flex-wrap:wrap;gap:4px;">${skillsHtml}</div>
+          </div>
+        `;
+        bodyEl.querySelectorAll('[data-pick-uid]').forEach(el => {
+          el.addEventListener('click', () => {
+            state.selectedUid = el.dataset.pickUid;
+            Stage3D.syncSelectionRings();
+            saveState();
+            renderAll();
+          });
+        });
+        const growBtn = document.getElementById('btnGrowAdult');
+        if (growBtn) growBtn.addEventListener('click', () => growChickToAdult(sel.uid));
+        document.getElementById('btnPet').addEventListener('click', () => petRooster(sel.uid));
+        document.getElementById('btnDropFeed').addEventListener('click', () => Stage3D.dropFeedOnFloor());
+        bodyEl.querySelectorAll('[data-pose-skill]').forEach(btn => {
+          btn.addEventListener('click', () => Stage3D.triggerPose(sel.uid, btn.dataset.poseSkill));
+        });
+      } else if (tab === 'eggs') {
+        titleEl.textContent = L('🥚 Egg Barn & Gacha', '🥚 알 상점 & 3스탬프 무료알');
+        bodyEl.innerHTML = `
+          <div class="card" style="background:#f0fdf4;border-color:#4ade80;">
+            <div class="card-row">
+              <div>
+                <div style="font-size:0.82rem;font-weight:900;">🎁 ${L('3-Stamp Free Natural Egg', '출석·광고 3스탬프 무료 알')} (${state.stamps}/3)</div>
+                <div style="font-size:0.7rem;color:var(--muted);">${L('30 Natural breeds (POT 30~45)', '무료 일반 알 30종 추첨')}</div>
+              </div>
+              <span class="badge adult">${state.stamps}/3</span>
+            </div>
+            <div class="progress-bar"><div class="progress-fill" style="width:${(state.stamps / 3) * 100}%"></div></div>
+            <div class="btn-grid-2" style="margin-top:6px;">
+              <button class="btn-game btn-green" id="btnEggCheckin" type="button">${L('📅 Check-in (+1)', '📅 출석 체크 (+1)')}</button>
+              <button class="btn-game btn-cyan" id="btnEggStampAd" type="button">${L(`📺 Watch Ad (${state.stampAdsToday}/2)`, `📺 광고 스탬프 (${state.stampAdsToday}/2)`)}</button>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-row" style="margin-bottom:6px;">
+              <span style="font-size:0.82rem;font-weight:900;">✨ ${L('Paid 35-Egg Gacha', '유료 35종 알 가차')}</span>
+              <span class="badge legend">${L('Pity', '전설 천장')}: ${state.pityCount}/10</span>
+            </div>
+            <div style="font-size:0.7rem;color:var(--muted);margin-bottom:8px;">Superior 66.7% · Rare 26.7% · Legendary 6.6% (10th Guaranteed)</div>
+            <div class="btn-grid-2">
+              <button class="btn-game btn-cyan" id="btnGachaGem1" type="button">💎 100 (${L('1x Pull', '1회 뽑기')})</button>
+              <button class="btn-game btn-amber" id="btnGachaGold1" type="button">💰 3,000 (${L('1x Pull', '1회 뽑기')})</button>
+            </div>
+            <button class="btn-game btn-coral" id="btnGachaGem10" style="width:100%;margin-top:6px;" type="button">🔥 💎 900 · ${L('10x Gacha (Legend Pity Boost)', '10연차 뽑기 (전설 확정)')}</button>
+          </div>
+          <div class="card">
+            <div class="card-row">
+              <span style="font-size:0.78rem;font-weight:800;">🎒 ${L('Owned Eggs', '보유 미부화 알')}: ${state.eggInventory.length}</span>
+              <div style="display:flex;gap:5px;">
+                <button class="mini-pill-btn" id="btnGoHatchFromEggs" type="button">🐣 ${L('Go Hatch', '부화장 이동')}</button>
+                <button class="mini-pill-btn" id="btnOpenMarketFromEggs" type="button">🏪 ${L('Egg Market (8%)', '거래소 (8%)')}</button>
+              </div>
+            </div>
+          </div>
+        `;
+        document.getElementById('btnEggCheckin').addEventListener('click', performCheckinStamp);
+        document.getElementById('btnEggStampAd').addEventListener('click', watchStampAd);
+        document.getElementById('btnGachaGem1').addEventListener('click', () => rollPaidEgg(false));
+        document.getElementById('btnGachaGold1').addEventListener('click', () => rollPaidEgg(true));
+        document.getElementById('btnGachaGem10').addEventListener('click', rollTenPaidEggs);
+        document.getElementById('btnGoHatchFromEggs').addEventListener('click', () => setTab('hatch'));
+        document.getElementById('btnOpenMarketFromEggs').addEventListener('click', () => openModal('market'));
+      } else if (tab === 'hatch') {
+        titleEl.textContent = L(`🐣 Hatchery Greenhouse (${state.slotCount}/4 Slots)`, `🐣 부화 온실 (${state.slotCount}/4 슬롯)`);
+        const slotsHtml = Array.from({ length: state.slotCount }, (_, i) => {
+          const s = state.hatchSlots[i];
+          if (!s) {
+            return `
+              <div class="card">
+                <div class="card-row">
+                  <span style="font-size:0.78rem;font-weight:800;">Slot #${i + 1} · ${L('Empty', '비어 있음')}</span>
+                  ${state.eggInventory.length > 0 ? `<button class="btn-game btn-green" data-place-egg="${state.eggInventory[0].eggUid}" type="button">+ ${L('Place Egg', '알 안치')}</button>` : `<span style="font-size:0.7rem;color:var(--muted);">${L('No eggs', '알 없음')}</span>`}
+                </div>
+              </div>`;
+          }
+          const remSec = s.done ? 0 : Math.max(0, Math.ceil((s.endAt - Date.now()) / 1000));
+          return `
+            <div class="card">
+              <div class="card-row" style="margin-bottom:4px;">
+                <span style="font-size:0.8rem;font-weight:900;">🥚 ${s.egg.name} <span class="badge">${s.egg.tier}</span></span>
+                <span style="font-size:0.74rem;font-weight:800;">${s.done ? L('READY!', '부화 완료!') : `${remSec}s`}</span>
+              </div>
+              <div style="display:flex;gap:6px;">
+                ${s.done
+                  ? `<button class="btn-game btn-amber" style="flex:1;" data-claim-slot="${i}" type="button">🐥 ${L('Hatch & Welcome Chick!', '병아리 맞이하기!')}</button>`
+                  : `<button class="btn-game btn-green" style="flex:1;" data-mg-slot="${i}" ${s.minigameDone ? 'disabled' : ''} type="button">👆 ${L('10s Tap Boost (-20%)', '10초 미니게임 (-20%)')}</button>
+                     <button class="btn-game btn-cyan" data-fast-slot="${i}" type="button">⚡ 💎 50</button>`
+                }
+              </div>
+            </div>`;
+        }).join('');
+
+        const expandBtn = state.slotCount < 4
+          ? `<button class="btn-game btn-slate" id="btnExpandSlot" style="width:100%;margin-top:6px;" type="button">+ ${L('Unlock Incubator Slot #', '부화 슬롯 확장 #')}${state.slotCount + 1} (💎 300)</button>`
+          : '';
+
+        const invList = state.eggInventory.slice(0, 4).map(e => `
+          <div class="card-row" style="padding:4px 0;border-bottom:1px dashed #e5e7eb;">
+            <span style="font-size:0.74rem;font-weight:700;">🥚 ${e.name} (POT ${e.potMin}~${e.potMax})</span>
+            <button class="mini-pill-btn" data-place-egg="${e.eggUid}" type="button">${L('Incubate', '부화 시작')}</button>
+          </div>
+        `).join('');
+
+        bodyEl.innerHTML = slotsHtml + expandBtn + `
+          <div class="card" style="margin-top:8px;">
+            <div style="font-size:0.76rem;font-weight:900;margin-bottom:4px;">🎒 ${L('Egg Inventory', '알 인벤토리')} (${state.eggInventory.length})</div>
+            ${invList || `<div style="font-size:0.72rem;color:var(--muted);">${L('Visit EGGS tab to get Free or Gacha eggs.', '알 상점에서 무료 알 또는 가차 알을 획득하세요.')}</div>`}
+          </div>`;
+
+        bodyEl.querySelectorAll('[data-place-egg]').forEach(b => b.addEventListener('click', () => placeEggInSlot(b.dataset.placeEgg)));
+        bodyEl.querySelectorAll('[data-fast-slot]').forEach(b => b.addEventListener('click', () => instantHatch(Number(b.dataset.fastSlot))));
+        bodyEl.querySelectorAll('[data-claim-slot]').forEach(b => b.addEventListener('click', () => claimHatchedChick(Number(b.dataset.claimSlot))));
+        bodyEl.querySelectorAll('[data-mg-slot]').forEach(b => b.addEventListener('click', () => openModal('minigame', Number(b.dataset.mgSlot))));
+        const exp = document.getElementById('btnExpandSlot');
+        if (exp) exp.addEventListener('click', expandSlot);
+      } else if (tab === 'train') {
+        const sel = getSelectedRooster();
+        titleEl.textContent = L(`🏋️ Training & Spa — ${sel.name}`, `🏋️ 훈련 및 힐링 스파 — ${sel.koName}`);
+        const subHtml = `
+          <div class="sub-tabs">
+            <button class="sub-tab ${state.trainSub === 'train' ? 'active' : ''}" data-tsub="train" type="button">${L('8 Trainings', '8종 개화 훈련')}</button>
+            <button class="sub-tab ${state.trainSub === 'care' ? 'active' : ''}" data-tsub="care" type="button">${L('Coop & Spa Care', '사료 · 온천 스파')}</button>
+          </div>`;
+
+        if (sel.stage !== 'adult') {
+          bodyEl.innerHTML = subHtml + `<div class="card" style="background:#fef3c7;"><b>🐥 ${t('chickGate')}</b><br><br><button class="btn-game btn-amber" id="btnGrowInTrain" type="button">${t('growAdult')}</button></div>`;
+          document.getElementById('btnGrowInTrain').addEventListener('click', () => growChickToAdult(sel.uid));
+        } else if (state.trainSub === 'train') {
+          const cards = TRAININGS.map(tr => `
+            <div class="card">
+              <div class="card-row" style="margin-bottom:5px;">
+                <div>
+                  <div style="font-size:0.8rem;font-weight:900;">${L(tr.name, tr.ko)} <span class="badge">${tr.mode}</span></div>
+                  <div style="font-size:0.69rem;color:var(--muted);">${tr.stats.join('+')} +${tr.gain[0]}~${tr.gain[1]}${tr.skill ? ` · Skill ${tr.skill}` : ''}</div>
+                </div>
+              </div>
+              <div class="btn-grid-2">
+                <button class="btn-game btn-green" data-tr="${tr.id}" data-fast="0" type="button">🌾${tr.feed} 💰${tr.gold}</button>
+                <button class="btn-game btn-cyan" data-tr="${tr.id}" data-fast="1" type="button">⚡ 💎${tr.gemFast} (+2)</button>
+              </div>
+            </div>`).join('');
+          bodyEl.innerHTML = subHtml + cards;
+          bodyEl.querySelectorAll('[data-tr]').forEach(b => b.addEventListener('click', () => runTraining(b.dataset.tr, b.dataset.fast === '1')));
+        } else {
+          bodyEl.innerHTML = subHtml + `
+            <div class="card">
+              <div style="font-size:0.8rem;font-weight:900;margin-bottom:4px;">${L('Status', '현재 컨디션')}: Cond ${sel.condition} · ${L('Fatigue', '피로')} ${sel.fatigue}% · ${sel.injured ? L('INJURED', '부상') : 'OK'}</div>
+              <div style="display:flex;flex-direction:column;gap:6px;margin-top:8px;">
+                <button class="btn-game btn-green" id="btnCareFeed" type="button">🌾 ${L('Nutritious Feed (-20 Fat / +10 Cond · 10 Feed)', '영양 사료 급여 (피로-20 · 컨디션+10 · 10개)')}</button>
+                <button class="btn-game btn-cyan" id="btnCareAd" type="button">📺 ${L(`Fatigue Ad (-20 · ${state.fatigueAdsToday}/3)`, `피로 회복 광고 (-20 · ${state.fatigueAdsToday}/3)`)}</button>
+                <button class="btn-game btn-amber" id="btnCareSpa" type="button">♨️ ${L('Premium Hot Spring Spa (Full Heal + 24h Best · 50 Gem)', '프리미엄 온천 스파 (부상 완치+피로0 · 50 Gem)')}</button>
+              </div>
+            </div>`;
+          document.getElementById('btnCareFeed').addEventListener('click', careFeed);
+          document.getElementById('btnCareAd').addEventListener('click', careFatigueAd);
+          document.getElementById('btnCareSpa').addEventListener('click', careSpa);
+        }
+        bodyEl.querySelectorAll('[data-tsub]').forEach(b => b.addEventListener('click', () => { state.trainSub = b.dataset.tsub; renderSheet(); }));
+      } else if (tab === 'play') {
+        const sel = getSelectedRooster();
+        titleEl.textContent = L('⚔️ Arcade League & 2nd-Gen Breeding', '⚔️ 아케이드 리그 출전 & 2세대 교배');
+        const subHtml = `
+          <div class="sub-tabs">
+            <button class="sub-tab ${state.playSub === 'league' ? 'active' : ''}" data-psub="league" type="button">🏆 ${L('Arcade League', '인게임 리그 출전')}</button>
+            <button class="sub-tab ${state.playSub === 'breed' ? 'active' : ''}" data-psub="breed" type="button">🧬 ${L('2nd-Gen Breeding', '2세대 혈통 교배')}</button>
+          </div>`;
+
+        if (state.playSub === 'league') {
+          bodyEl.innerHTML = subHtml + `
+            <div class="card">
+              <div style="font-size:0.8rem;font-weight:900;margin-bottom:4px;">🐓 ${L('Fighter', '출전 선수')}: ${L(sel.name, sel.koName)} (${sel.stage.toUpperCase()}, POT ${sel.POT})</div>
+              <div style="font-size:0.71rem;color:var(--muted);margin-bottom:8px;">${L('Win Gold directly inside the app! Fatigue +25 per match.', '인게임에서 직접 경주/격투를 플레이하고 상금 Gold를 획득합니다!')}</div>
+              <div class="btn-grid-2">
+                <button class="btn-game btn-amber" id="btnPlayDerby" type="button">🏇 ${L('Derby Race (6-Bird)', '더비 레이스 출전')}</button>
+                <button class="btn-game btn-coral" id="btnPlayPit" type="button">🥊 ${L('Rumble Pit (1v1)', '럼블 핏 출전')}</button>
+              </div>
+            </div>`;
+          document.getElementById('btnPlayDerby').addEventListener('click', () => {
+            if (sel.stage !== 'adult') return showToast(t('chickGate'));
+            if (sel.injured) return showToast(L('Injured! Heal at Spa first.', '부상 중입니다. 스파에서 먼저 회복하세요.'));
+            openModal('league', 'derby');
+          });
+          document.getElementById('btnPlayPit').addEventListener('click', () => {
+            if (sel.stage !== 'adult') return showToast(t('chickGate'));
+            if (sel.injured) return showToast(L('Injured! Heal at Spa first.', '부상 중입니다. 스파에서 먼저 회복하세요.'));
+            openModal('league', 'pit');
+          });
+        } else {
+          const adults = state.roosters.filter(x => x.stage === 'adult' && x.breedCount < 5);
+          const p1 = adults[0], p2 = adults[1];
+          if (!p1 || !p2) {
+            bodyEl.innerHTML = subHtml + `<div class="card">${t('noAdultBreed')}</div>`;
+          } else {
+            const predPot = Math.min(100, Math.round(Math.max(p1.POT, p2.POT) * 1.05));
+            const opts1 = adults.map(a => `<option value="${a.uid}" ${a.uid === p1.uid ? 'selected' : ''}>${L(a.name, a.koName)} (POT ${a.POT})</option>`).join('');
+            const opts2 = adults.map(a => `<option value="${a.uid}" ${a.uid === p2.uid ? 'selected' : ''}>${L(a.name, a.koName)} (POT ${a.POT})</option>`).join('');
+            bodyEl.innerHTML = subHtml + `
+              <div class="card">
+                <div style="font-size:0.78rem;font-weight:900;margin-bottom:6px;">🧬 ${L('Select 2 Adult Parents (Max 5 Breeds)', '부모 성체 2마리 선택 (생애 최대 5회)')}</div>
+                <div class="btn-grid-2" style="margin-bottom:6px;">
+                  <select id="selParent1" style="padding:6px;border-radius:8px;border:1px solid #d1d5db;font-size:0.74rem;">${opts1}</select>
+                  <select id="selParent2" style="padding:6px;border-radius:8px;border:1px solid #d1d5db;font-size:0.74rem;">${opts2}</select>
+                </div>
+                <div style="font-size:0.72rem;color:#92400e;font-weight:800;margin-bottom:8px;">✨ ${L(`Estimated Offspring POT Cap: ${predPot}`, `예상 2세대 자손 POT 상한: ${predPot}`)}</div>
+                <div class="btn-grid-2">
+                  <button class="btn-game btn-amber" id="btnBreedGold" type="button">💰 5,000 (${L('Breed', '교배')})</button>
+                  <button class="btn-game btn-cyan" id="btnBreedGem" type="button">💎 150 (${L('Breed', '교배')})</button>
+                </div>
+              </div>`;
+            document.getElementById('btnBreedGold').addEventListener('click', () => executeBreeding(document.getElementById('selParent1').value, document.getElementById('selParent2').value, false));
+            document.getElementById('btnBreedGem').addEventListener('click', () => executeBreeding(document.getElementById('selParent1').value, document.getElementById('selParent2').value, true));
+          }
+        }
+        bodyEl.querySelectorAll('[data-psub]').forEach(b => b.addEventListener('click', () => { state.playSub = b.dataset.psub; renderSheet(); }));
+      }
+    }
+
+    // ==================== IN-GAME OVERLAY MODALS ====================
+    function closeModal() {
+      document.getElementById('modalBackdrop').classList.remove('open');
+    }
+
+    function openModal(kind, arg = null) {
+      const backdrop = document.getElementById('modalBackdrop');
+      const mTitle = document.getElementById('modalTitle');
+      const mBody = document.getElementById('modalBody');
+      backdrop.classList.add('open');
+
+      if (kind === 'quests') {
+        mTitle.textContent = L('📋 Quests, Achievements & 20 Titles', '📋 퀘스트 · 업적 · 칭호 20종');
+        const dailies = [
+          { id: 'D1', name: L('Farm Check-in', '농장 출근 도장'), cur: state.metrics.dailyDone.D1, goal: 1, rew: '15 Feed + 1,000G' },
+          { id: 'D2', name: L('Training Time', '체력 단련의 시간'), cur: state.metrics.dailyDone.D2, goal: 3, rew: '20 Feed + 1,500G' },
+          { id: 'D3', name: L('Derby Track Run', '트랙 위 질주'), cur: state.metrics.dailyDone.D3, goal: 2, rew: '2,000G + 10 Gem' },
+          { id: 'D4', name: L('Pit Arena Duel', '링 위의 결투'), cur: state.metrics.dailyDone.D4, goal: 2, rew: '2,000G + 10 Gem' },
+          { id: 'D5', name: L('Quick Match', '승부사의 촉'), cur: state.metrics.dailyDone.D5, goal: 1, rew: '1,500G + 10 Feed' },
+        ];
+        const weeklies = [
+          { id: 'W1', name: L('Elite Trainer', '엘리트 육성가'), cur: state.metrics.weeklyDone.W1, goal: 20, rew: '100 Feed + 10,000G' },
+          { id: 'W2', name: L('Derby Conqueror', '더비 레이스 정복자'), cur: state.metrics.weeklyDone.W2, goal: 10, rew: '50 Gem + 15,000G' },
+          { id: 'W3', name: L('Ring Fighter', '링의 파이터'), cur: state.metrics.weeklyDone.W3, goal: 10, rew: '50 Gem + 15,000G' },
+          { id: 'W4', name: L('Hatch Expert', '알 부화 전문가'), cur: state.metrics.weeklyDone.W4, goal: 5, rew: 'Superior Egg Ticket' },
+        ];
+        const achievements = [
+          { id: 'A1', name: L('Grand Ranch', '대규모 양계장'), cur: state.roosters.length, goal: 5, rew: '5,000G' },
+          { id: 'A2', name: L('Golden Egg Miracle', '황금 알의 기적'), cur: state.metrics.hatches, goal: 3, rew: '30 Gem' },
+          { id: 'A3', name: L('Speed Star', '스피드 스타'), cur: state.metrics.raceWins, goal: 1, rew: '10,000G' },
+          { id: 'A4', name: L('Undefeated Fighter', '무패의 파이터'), cur: state.metrics.pitWins, goal: 1, rew: '10,000G' },
+          { id: 'A5', name: L('Breeding Wizard', '교배의 마술사'), cur: state.roosters.reduce((a, r) => a + r.breedCount, 0), goal: 2, rew: '5,000G' },
+          { id: 'A6', name: L('Millionaire', '백만장자'), cur: state.metrics.goldEarned, goal: 50000, rew: '50 Gem' },
+          { id: 'A7', name: L('Honor Collector', '명예 수집가'), cur: state.unlockedTitles.length, goal: 3, rew: '30 Gem' },
+          { id: 'A8', name: L('Spa Enthusiast', '온천 매니아'), cur: state.metrics.spas, goal: 2, rew: '50 Feed' },
+        ];
+        const titlesHtml = TITLES.map(tObj => {
+          const unlocked = state.unlockedTitles.includes(tObj.id);
+          const equipped = state.equippedTitle === tObj.id;
+          return `
+            <div class="card-row" style="padding:6px 0;border-bottom:1px dashed #e5e7eb;">
+              <div>
+                <div style="font-size:0.76rem;font-weight:800;">${L(tObj.name, tObj.ko)} <span class="badge">${tObj.grade}</span></div>
+                <div style="font-size:0.68rem;color:var(--muted);">${L(tObj.cond, tObj.condKo)} · ${L(tObj.bonus, tObj.bonusKo)}</div>
+              </div>
+              ${unlocked
+                ? `<button class="mini-pill-btn" data-equip-title="${tObj.id}" type="button" style="${equipped ? 'background:#fbbf24;font-weight:900;' : ''}">${equipped ? L('Equipped', '장착중') : L('Equip', '장착')}</button>`
+                : `<span class="badge">🔒</span>`}
+            </div>`;
+        }).join('');
+
+        mBody.innerHTML = `
+          <div style="font-size:0.8rem;font-weight:900;margin-bottom:6px;">📅 ${L('Daily Quests (5) — Clear All: 30 Gem + 1 Stamp', '일일 퀘스트 5종 (올클리어: 30 Gem + 스탬프 1)')}</div>
+          ${dailies.map(d => {
+            const done = d.cur >= d.goal;
+            const claimed = state.metrics.dailyClaimed.includes(d.id);
+            return `<div class="card"><div class="card-row"><div><div style="font-size:0.76rem;font-weight:800;">${d.name} (${Math.min(d.cur, d.goal)}/${d.goal})</div><div style="font-size:0.68rem;color:var(--muted);">${d.rew}</div></div><button class="mini-pill-btn" data-claim-d="${d.id}" ${(!done || claimed) ? 'disabled' : ''} type="button">${claimed ? L('Claimed', '완료') : done ? L('Claim', '수령') : L('In Prog', '진행중')}</button></div></div>`;
+          }).join('')}
+          <div style="font-size:0.8rem;font-weight:900;margin:10px 0 6px;">📆 ${L('Weekly Quests (4) — Finish: Superior Egg + 100 Gem + 20,000G', '주간 퀘스트 4종 (완주: 고급 알 + 100 Gem + 20,000G)')}</div>
+          ${weeklies.map(w => {
+            const done = w.cur >= w.goal;
+            const claimed = state.metrics.weeklyClaimed.includes(w.id);
+            return `<div class="card"><div class="card-row"><div><div style="font-size:0.76rem;font-weight:800;">${w.name} (${Math.min(w.cur, w.goal)}/${w.goal})</div><div style="font-size:0.68rem;color:var(--muted);">${w.rew}</div></div><button class="mini-pill-btn" data-claim-w="${w.id}" ${(!done || claimed) ? 'disabled' : ''} type="button">${claimed ? L('Claimed', '완료') : done ? L('Claim', '수령') : L('In Prog', '진행중')}</button></div></div>`;
+          }).join('')}
+          <div style="font-size:0.8rem;font-weight:900;margin:10px 0 6px;">🏆 ${L('Permanent Achievements (8)', '영구 누적 업적 8종')}</div>
+          ${achievements.map(a => {
+            const done = a.cur >= a.goal;
+            const claimed = state.metrics.achClaimed.includes(a.id);
+            return `<div class="card"><div class="card-row"><div><div style="font-size:0.76rem;font-weight:800;">${a.name} (${Math.min(a.cur, a.goal)}/${a.goal})</div><div style="font-size:0.68rem;color:var(--muted);">${a.rew}</div></div><button class="mini-pill-btn" data-claim-a="${a.id}" ${(!done || claimed) ? 'disabled' : ''} type="button">${claimed ? L('Claimed', '완료') : done ? L('Claim', '수령') : L('Locked', '미달성')}</button></div></div>`;
+          }).join('')}
+          <div style="font-size:0.8rem;font-weight:900;margin:10px 0 6px;">🏅 ${L(`20 Titles (${state.unlockedTitles.length}/20 Unlocked)`, `칭호 20종 도감 (${state.unlockedTitles.length}/20 해금)`)}</div>
+          <div class="card">${titlesHtml}</div>
+        `;
+        mBody.querySelectorAll('[data-claim-d]').forEach(b => b.addEventListener('click', () => {
+          state.metrics.dailyClaimed.push(b.dataset.claimD);
+          addGold(1500); state.feed += 15; state.gem += 10;
+          playSfx('coin'); saveState(); openModal('quests'); renderHud();
+        }));
+        mBody.querySelectorAll('[data-claim-w]').forEach(b => b.addEventListener('click', () => {
+          state.metrics.weeklyClaimed.push(b.dataset.claimW);
+          addGold(10000); state.gem += 50;
+          playSfx('coin'); saveState(); openModal('quests'); renderHud();
+        }));
+        mBody.querySelectorAll('[data-claim-a]').forEach(b => b.addEventListener('click', () => {
+          state.metrics.achClaimed.push(b.dataset.claimA);
+          addGold(5000); state.gem += 30;
+          playSfx('coin'); saveState(); openModal('quests'); renderHud();
+        }));
+        mBody.querySelectorAll('[data-equip-title]').forEach(b => b.addEventListener('click', () => {
+          state.equippedTitle = b.dataset.equipTitle;
+          playSfx('tap'); saveState(); openModal('quests'); renderHud();
+        }));
+      } else if (kind === 'market') {
+        const feePct = state.equippedTitle === 'T17' ? 7 : 8;
+        mTitle.textContent = L(`🏪 Egg Marketplace (Fee ${feePct}%)`, `🏪 유저 알 거래소 (수수료 ${feePct}%)`);
+        const listHtml = state.marketListings.map(l => {
+          const e = MASTER_EGGS.find(x => x.id === l.eggId) || MASTER_EGGS[0];
+          return `
+            <div class="card">
+              <div class="card-row">
+                <div>
+                  <div style="font-size:0.78rem;font-weight:900;">🥚 ${e.name} <span class="badge">${e.tier}</span></div>
+                  <div style="font-size:0.68rem;color:var(--muted);">POT ${e.potMin}~${e.potMax} · Seller: ${l.seller} · ⏱️ ${l.hoursLeft}h</div>
+                </div>
+                <button class="btn-game btn-amber" data-buy-mkt="${l.mid}" type="button">💰 ${l.priceGold.toLocaleString()}</button>
+              </div>
+            </div>`;
+        }).join('');
+
+        const sellHtml = state.eggInventory.map(e => `
+          <div class="card-row" style="padding:5px 0;border-bottom:1px dashed #e5e7eb;">
+            <span style="font-size:0.74rem;font-weight:700;">🥚 ${e.name}</span>
+            <button class="mini-pill-btn" data-sell-egg="${e.eggUid}" type="button">${L('Sell (4,000G)', '판매 등록 (4,000G)')}</button>
+          </div>`).join('');
+
+        mBody.innerHTML = `
+          <div style="font-size:0.74rem;color:var(--muted);margin-bottom:8px;">${L(`Trading Fee: 8% (7% with [Big Tycoon] Title) · 72h auto-expire`, `체결 수수료 ${feePct}% ([큰손] 칭호 시 7% 인하) · 72시간 미체결 자동 반환`)}</div>
+          ${listHtml || `<div class="card">${L('No eggs currently listed.', '현재 등록된 매물이 없습니다.')}</div>`}
+          <div class="card" style="margin-top:8px;">
+            <div style="font-size:0.78rem;font-weight:900;margin-bottom:4px;">💰 ${L('Instant Sell My Egg (Simulates Buyer Match)', '내 알 판매 정산 (즉시 거래 시뮬레이션)')}</div>
+            ${sellHtml || `<div style="font-size:0.72rem;color:var(--muted);">${L('No eggs in inventory to sell.', '판매할 미부화 알이 없습니다.')}</div>`}
+          </div>
+        `;
+        mBody.querySelectorAll('[data-buy-mkt]').forEach(b => b.addEventListener('click', () => {
+          const idx = state.marketListings.findIndex(x => x.mid === b.dataset.buyMkt);
+          if (idx === -1) return;
+          const l = state.marketListings[idx];
+          if (state.gold < l.priceGold) return showToast(L('Not enough Gold!', '골드가 부족합니다.'));
+          state.gold -= l.priceGold;
+          state.marketListings.splice(idx, 1);
+          const e = MASTER_EGGS.find(x => x.id === l.eggId) || MASTER_EGGS[0];
+          pushEggToInventory(e);
+          state.metrics.trades += 1;
+          playSfx('coin');
+          showToast(L(`Purchased ${e.name}!`, `${e.name} 구매 완료!`));
+          evaluateTitles();
+          saveState();
+          openModal('market');
+          renderHud();
+        }));
+        mBody.querySelectorAll('[data-sell-egg]').forEach(b => b.addEventListener('click', () => {
+          const idx = state.eggInventory.findIndex(x => x.eggUid === b.dataset.sellEgg);
+          if (idx === -1) return;
+          state.eggInventory.splice(idx, 1);
+          const net = Math.round(4000 * (1 - feePct / 100));
+          addGold(net);
+          state.metrics.trades += 1;
+          playSfx('coin');
+          showToast(L(`Sold! Received ${net.toLocaleString()} Gold after ${feePct}% fee`, `판매 완료! 수수료 ${feePct}% 제외 ${net.toLocaleString()} Gold 정산`));
+          evaluateTitles();
+          saveState();
+          openModal('market');
+          renderAll();
+        }));
+      } else if (kind === 'minigame') {
+        const slotIdx = Number(arg);
+        const slot = state.hatchSlots[slotIdx];
+        if (!slot) return closeModal();
+        mTitle.textContent = L('👆 10s Hatch Tap Minigame', '👆 10초 부화 터치 미니게임');
+        let taps = 0, litIdx = 0, leftSec = 10;
+        mBody.innerHTML = `
+          <div style="font-size:0.78rem;font-weight:800;margin-bottom:6px;">${L('Tap highlighted egg spots rapidly to reduce hatch time up to 20%!', '반짝이는 타깃을 빠르게 터치해 부화 시간을 최대 20% 단축하세요!')}</div>
+          <div class="card-row"><span id="mgTimer" style="font-weight:900;">⏱️ 10s</span><span id="mgScore" style="font-weight:900;color:#d97706;">Taps: 0 (C)</span></div>
+          <div class="mg-grid">
+            <button class="mg-pad lit" data-pad="0" type="button">🥚</button>
+            <button class="mg-pad" data-pad="1" type="button">🥚</button>
+            <button class="mg-pad" data-pad="2" type="button">🥚</button>
+            <button class="mg-pad" data-pad="3" type="button">🥚</button>
+          </div>
+          <button class="btn-game btn-amber" id="mgFinishEarly" style="width:100%;margin-top:10px;" type="button">${L('Apply Boost Now', '현재 점수로 즉시 단축 적용')}</button>
+        `;
+        const pads = mBody.querySelectorAll('.mg-pad');
+        const updateRank = () => {
+          const rank = taps >= 15 ? 'S (-20%)' : taps >= 10 ? 'A (-12%)' : taps >= 5 ? 'B (-5%)' : 'C (0%)';
+          document.getElementById('mgScore').textContent = `Taps: ${taps} (${rank})`;
+        };
+        const finishMg = () => {
+          clearInterval(iv);
+          const pct = taps >= 15 ? 0.2 : taps >= 10 ? 0.12 : taps >= 5 ? 0.05 : 0;
+          const rem = Math.max(0, slot.endAt - Date.now());
+          slot.endAt = Date.now() + Math.round(rem * (1 - pct));
+          slot.minigameDone = true;
+          playSfx('coin');
+          showToast(L(`Minigame Complete: -${Math.round(pct * 100)}% Hatch Time!`, `미니게임 완료: 부화 시간 -${Math.round(pct * 100)}% 단축!`));
+          saveState();
+          closeModal();
+          renderAll();
+        };
+        pads.forEach(p => p.addEventListener('click', () => {
+          if (Number(p.dataset.pad) === litIdx) {
+            taps += 1;
+            playSfx('tap');
+            pads[litIdx].classList.remove('lit');
+            litIdx = Math.floor(Math.random() * 4);
+            pads[litIdx].classList.add('lit');
+            updateRank();
+          }
+        }));
+        const iv = setInterval(() => {
+          leftSec -= 1;
+          const el = document.getElementById('mgTimer');
+          if (!el || !backdrop.classList.contains('open')) { clearInterval(iv); return; }
+          el.textContent = `⏱️ ${leftSec}s`;
+          if (leftSec <= 0) finishMg();
+        }, 1000);
+        document.getElementById('mgFinishEarly').addEventListener('click', finishMg);
+      } else if (kind === 'league') {
+        const mode = arg || 'derby';
+        const sel = getSelectedRooster();
+        mTitle.textContent = mode === 'derby' ? L('🏇 In-Game Derby Race (6 Roosters)', '🏇 인게임 더비 레이스 (6두 경주)') : L('🥊 In-Game Rumble Pit (1v1 Arena)', '🥊 인게임 럼블 핏 (1v1 격투)');
+        if (mode === 'derby') {
+          const rivals = MASTER_ROOSTERS.filter(x => x.id !== sel.masterId).sort(() => 0.5 - Math.random()).slice(0, 5);
+          const runners = [
+            { name: L(sel.name, sel.koName) + ' ★', color: sel.colorBase, prog: 0, isMe: true, score: calcDerivedStats(sel).raceScore },
+            ...rivals.map(rv => ({ name: L(rv.name, rv.koName), color: rv.colorBase, prog: 0, isMe: false, score: 72 })),
+          ];
+          mBody.innerHTML = `
+            <div style="font-size:0.75rem;font-weight:800;margin-bottom:8px;">🏁 130M Track · ${L('Live Simulation', '실시간 인게임 주행')}</div>
+            ${runners.map((rn, i) => `<div class="lane-row"><span style="width:92px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${rn.name}</span><div class="lane-track"><div class="lane-runner" id="lane${i}" style="width:2%;background:${rn.color};"></div></div></div>`).join('')}
+            <div id="leagueOutcome" style="margin-top:10px;font-size:0.8rem;font-weight:800;"></div>
+          `;
+          let finished = false;
+          const iv = setInterval(() => {
+            if (!backdrop.classList.contains('open')) { clearInterval(iv); return; }
+            if (finished) return;
+            let winner = null;
+            runners.forEach((rn, i) => {
+              const spdBoost = (rn.score / 75) * (sel.fatigue >= 70 && rn.isMe ? 0.85 : 1.0);
+              rn.prog = Math.min(100, rn.prog + (3.2 + Math.random() * 4.5) * spdBoost);
+              const el = document.getElementById('lane' + i);
+              if (el) el.style.width = rn.prog + '%';
+              if (rn.prog >= 100 && !winner) winner = rn;
+            });
+            if (winner) {
+              finished = true;
+              clearInterval(iv);
+              const sorted = [...runners].sort((a, b) => b.prog - a.prog);
+              const rank = sorted.findIndex(x => x.isMe) + 1;
+              const prize = rank === 1 ? 3500 : rank <= 3 ? 1500 : 500;
+              const gained = addGold(prize);
+              sel.fatigue = Math.min(100, sel.fatigue + 25);
+              if (sel.fatigue >= 90 && Math.random() < 0.3) sel.injured = true;
+              state.metrics.races += 1;
+              state.metrics.dailyDone.D3 += 1;
+              state.metrics.dailyDone.D5 += 1;
+              if (rank === 1) {
+                state.metrics.raceWins += 1;
+                if (sel.raceStyle === '추입') state.metrics.closerWin += 1;
+                state.metrics.weeklyDone.W2 += 1;
+              }
+              playSfx('coin');
+              evaluateTitles();
+              saveState();
+              renderAll();
+              document.getElementById('leagueOutcome').innerHTML = `
+                🎉 ${L(`Finished #${rank}! Earned +${gained.toLocaleString()} Gold (Fatigue +25)`, `최종 ${rank}위! +${gained.toLocaleString()} Gold 획득 (피로도 +25)`)}
+                ${rank === 1 ? `<br><button class="btn-game btn-cyan" id="btnAd2x" style="margin-top:8px;width:100%;" type="button">📺 ${L('Watch Ad for 2x Gold Bonus!', '광고 보고 우승 상금 2배 받기!')}</button>` : ''}
+              `;
+              const ad2 = document.getElementById('btnAd2x');
+              if (ad2) ad2.addEventListener('click', () => {
+                const extra = addGold(prize);
+                state.metrics.doubleAds += 1;
+                playSfx('coin');
+                evaluateTitles();
+                saveState();
+                renderHud();
+                ad2.disabled = true;
+                ad2.textContent = L(`Claimed +${extra.toLocaleString()} Bonus Gold!`, `보너스 +${extra.toLocaleString()} Gold 지급 완료!`);
+              });
+            }
+          }, 90);
+        } else {
+          const foe = MASTER_ROOSTERS.filter(x => x.id !== sel.masterId)[Math.floor(Math.random() * 29)];
+          let myHp = calcDerivedStats(sel).hp + (state.equippedTitle === 'T13' ? 20 : 0);
+          const myMax = myHp;
+          let foeHp = 880, foeMax = 880;
+          mBody.innerHTML = `
+            <div class="card"><div class="card-row"><b>${L(sel.name, sel.koName)}</b><span id="myHpTxt">${myHp} HP</span></div><div class="progress-bar"><div class="progress-fill" id="myHpBar" style="width:100%;"></div></div></div>
+            <div class="card"><div class="card-row"><b>${L(foe.name, foe.koName)}</b><span id="foeHpTxt">${foeHp} HP</span></div><div class="progress-bar"><div class="progress-fill" id="foeHpBar" style="width:100%;background:#ef4444;"></div></div></div>
+            <div id="pitLog" style="font-size:0.75rem;font-weight:800;margin-top:8px;"></div>
+          `;
+          const iv = setInterval(() => {
+            if (!backdrop.classList.contains('open')) { clearInterval(iv); return; }
+            const myDmg = 90 + Math.round(Math.random() * 85) + Math.round(sel.STR * 0.6);
+            const foeDmg = 75 + Math.round(Math.random() * 80);
+            foeHp = Math.max(0, foeHp - myDmg);
+            if (foeHp > 0) myHp = Math.max(0, myHp - foeDmg);
+            document.getElementById('myHpTxt').textContent = `${myHp} HP`;
+            document.getElementById('foeHpTxt').textContent = `${foeHp} HP`;
+            document.getElementById('myHpBar').style.width = `${(myHp / myMax) * 100}%`;
+            document.getElementById('foeHpBar').style.width = `${(foeHp / foeMax) * 100}%`;
+
+            if (foeHp <= 0 || myHp <= 0) {
+              clearInterval(iv);
+              const win = foeHp <= 0;
+              const prize = win ? 3200 : 700;
+              const gained = addGold(prize);
+              sel.fatigue = Math.min(100, sel.fatigue + 25);
+              if (sel.fatigue >= 90 && Math.random() < 0.3) sel.injured = true;
+              state.metrics.pits += 1;
+              state.metrics.dailyDone.D4 += 1;
+              state.metrics.dailyDone.D5 += 1;
+              if (win) {
+                state.metrics.pitWins += 1;
+                state.metrics.weeklyDone.W3 += 1;
+                if (myHp >= myMax * 0.5) state.metrics.solidPitWin += 1;
+              }
+              playSfx('coin');
+              evaluateTitles();
+              saveState();
+              renderAll();
+              document.getElementById('pitLog').innerHTML = `${win ? '🏆 KO VICTORY!' : '💥 DEFEAT'} +${gained.toLocaleString()} Gold`;
+            }
+          }, 260);
+        }
+      } else if (kind === 'profile') {
+        mTitle.textContent = L(`🐓 Rancher Profile & Egg Dex (${state.eggDex.length}/65)`, `🐓 농장주 프로필 & 알 도감 (${state.eggDex.length}/65)`);
+        const dexGrid = MASTER_EGGS.slice(0, 24).map(e => {
+          const got = state.eggDex.includes(e.id);
+          return `<span class="badge" style="${got ? 'background:#dcfce7;color:#166534;' : 'opacity:0.4;'}">${got ? '🥚' : '❓'} ${e.name}</span>`;
+        }).join(' ');
+        mBody.innerHTML = `
+          <div class="card">
+            <div><b>${L('Hatches', '총 부화')}:</b> ${state.metrics.hatches} · <b>${L('Trainings', '훈련')}:</b> ${state.metrics.trainings}</div>
+            <div><b>${L('Race Wins', '경주 우승')}:</b> ${state.metrics.raceWins}/${state.metrics.races} · <b>${L('Pit Wins', '격투 승')}:</b> ${state.metrics.pitWins}/${state.metrics.pits}</div>
+          </div>
+          <div class="card">
+            <div style="font-size:0.78rem;font-weight:900;margin-bottom:6px;">📖 ${L('65-Egg Encyclopedia Preview (First 24)', '65종 알 도감 (상위 24종 미리보기)')}</div>
+            <div style="display:flex;flex-wrap:wrap;gap:4px;">${dexGrid}</div>
+          </div>`;
+      } else if (kind === 'shopTopup' || kind === 'settings') {
+        mTitle.textContent = kind === 'shopTopup' ? L('💎 Casual Resource Pouch (Demo Free Refill)', '💎 재화 충전소 (데모 무료 보충)') : L('⚙️ App Settings', '⚙️ 앱 환경 설정');
+        mBody.innerHTML = `
+          <div class="card">
+            <div style="font-size:0.78rem;font-weight:900;margin-bottom:8px;">${L('Demo Resource Helpers', '데모 테스트용 재화 보충')}</div>
+            <div class="btn-grid-2">
+              <button class="btn-game btn-amber" id="btnRefillGold" type="button">+10,000 💰 Gold</button>
+              <button class="btn-game btn-cyan" id="btnRefillGem" type="button">+500 💎 Gem</button>
+            </div>
+            <button class="btn-game btn-green" id="btnRefillFeed" style="width:100%;margin-top:6px;" type="button">+30 🌾 Feed</button>
+          </div>
+          <div class="card">
+            <div class="btn-grid-2">
+              <button class="btn-game btn-slate" id="btnToggleLangModal" type="button">🌐 ${L('Switch to 한국어', 'Switch to English')}</button>
+              <button class="btn-game btn-coral" id="btnResetDemo" type="button">🔄 ${L('Reset Save', '세이브 초기화')}</button>
+            </div>
+          </div>`;
+        document.getElementById('btnRefillGold').addEventListener('click', () => { addGold(10000); playSfx('coin'); saveState(); renderHud(); });
+        document.getElementById('btnRefillGem').addEventListener('click', () => { state.gem += 500; playSfx('coin'); saveState(); renderHud(); });
+        document.getElementById('btnRefillFeed').addEventListener('click', () => { state.feed += 30; playSfx('coin'); saveState(); renderHud(); });
+        document.getElementById('btnToggleLangModal').addEventListener('click', () => {
+          state.lang = state.lang === 'en' ? 'ko' : 'en';
+          saveState();
+          renderAll();
+          openModal('settings');
+        });
+        document.getElementById('btnResetDemo').addEventListener('click', () => {
+          localStorage.removeItem(STORE_KEY);
+          state = makeDefaultState();
+          saveState();
+          Stage3D.syncRoosterUnits();
+          closeModal();
+          setTab('ranch');
+        });
+      }
+    }
+
+    function setTab(tab) {
+      state.activeTab = tab;
+      document.querySelectorAll('.dock-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
+      const sheet = document.getElementById('mainSheet');
+      sheet.classList.remove('collapsed');
+      document.getElementById('btnReopenSheet').style.display = 'none';
+      Stage3D.switchZoneMode(tab);
+      saveState();
+      renderAll();
+    }
+
+    function renderAll() {
+      renderHud();
+      renderSheet();
+    }
+
+    // Event bindings
+    document.querySelectorAll('.dock-btn').forEach(b => b.addEventListener('click', () => { playSfx('tap'); setTab(b.dataset.tab); }));
+    document.getElementById('btnLang').addEventListener('click', () => {
+      state.lang = state.lang === 'en' ? 'ko' : 'en';
+      saveState();
+      renderAll();
+    });
+    document.getElementById('btnSfx').addEventListener('click', () => {
+      state.sfx = !state.sfx;
+      saveState();
+      renderHud();
+    });
+    document.getElementById('btnFullscreen').addEventListener('click', () => {
+      state.fullscreen = !state.fullscreen;
+      document.getElementById('appViewport').classList.toggle('fullscreen-mode', state.fullscreen);
+      setTimeout(() => Stage3D.resize(), 40);
+    });
+    document.getElementById('btnSettings').addEventListener('click', () => openModal('settings'));
+    document.getElementById('btnProfile').addEventListener('click', () => openModal('profile'));
+    document.querySelectorAll('.currency-chip').forEach(c => c.addEventListener('click', () => openModal('shopTopup')));
+    document.getElementById('btnQuickStamp').addEventListener('click', () => setTab('eggs'));
+    document.getElementById('btnQuickQuests').addEventListener('click', () => openModal('quests'));
+    document.getElementById('btnQuickMarket').addEventListener('click', () => openModal('market'));
+    document.getElementById('btnQuickLeague').addEventListener('click', () => { state.playSub = 'league'; setTab('play'); });
+    document.getElementById('btnCloseModal').addEventListener('click', closeModal);
+    document.getElementById('modalBackdrop').addEventListener('click', e => { if (e.target.id === 'modalBackdrop') closeModal(); });
+    document.getElementById('eggTapCta').addEventListener('click', () => Stage3D.openPendingGachaEgg());
+
+    document.getElementById('btnToggleSheet').addEventListener('click', () => {
+      document.getElementById('mainSheet').classList.add('collapsed');
+      document.getElementById('btnReopenSheet').style.display = 'block';
+    });
+    document.getElementById('btnReopenSheet').addEventListener('click', () => {
+      document.getElementById('mainSheet').classList.remove('collapsed');
+      document.getElementById('btnReopenSheet').style.display = 'none';
+    });
+
+    // Hatch Countdown Loop (1s)
+    setInterval(() => {
+      let changed = false;
+      const now = Date.now();
+      state.hatchSlots.forEach(s => {
+        if (s && !s.done && now >= s.endAt) {
+          s.done = true;
+          changed = true;
+          playSfx('chirp');
+        }
+      });
+      if (changed) {
+        Stage3D.hatchSig = '';
+        if (state.activeTab === 'hatch') Stage3D.syncHatchGroup();
+        saveState();
+      }
+      if (state.activeTab === 'hatch') renderSheet();
+    }, 1000);
+
+    Stage3D.init();
+    setTab(state.activeTab || 'ranch');
+  </script>
+</body>
+</html>

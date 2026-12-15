@@ -1305,6 +1305,34 @@
         "팔레트",
         "Markdown"
       ]
+    },
+    {
+      "id": "demo_farm_casual_app",
+      "title": "Rumble Farm 캐주얼 앱 프로토타입 (풀버전 · 인게임 통합)",
+      "category": "demos",
+      "subcat": "demo",
+      "game_mode": "farm",
+      "src": "Rumble_Farm_캐주얼_앱_프로토타입.html",
+      "dest": "docs/farm/demo/Rumble_Farm_캐주얼_앱_프로토타입.html",
+      "is_final": true,
+      "is_issue": true,
+      "is_demo": true,
+      "badge": "캐주얼앱",
+      "badge_type": "success",
+      "desc": "웹/인게임 비분리 풀스크린 3D 캐주얼 모바일 앱 프로토타입 (Gold/Gem/Feed, 3스탬프 무료알·거래소 8%·퀘스트/업적/칭호 20종·실사 병아리·인게임 Derby/Pit 리그 완결)",
+      "tags": [
+        "농장",
+        "캐주얼앱",
+        "풀버전",
+        "인게임통합",
+        "3D",
+        "프로토타입"
+      ],
+      "related_doc_ids": [
+        "demo_farm_prototype",
+        "doc_farm_mvp_html",
+        "doc_rooster_color_proposal_html"
+      ]
     }
   ]
 }

@@ -58,7 +58,8 @@
     "doc_exception_messages_md",
     "data_exception_messages_csv",
     "doc_rooster_color_proposal_html",
-    "doc_rooster_color_proposal_md"
+    "doc_rooster_color_proposal_md",
+    "demo_farm_casual_app"
   ],
   "pinned_doc_ids": [
     "doc_total_mvp_html",
@@ -67,7 +68,8 @@
     "demo_farm_prototype",
     "doc_exception_messages_html",
     "data_exception_messages_csv",
-    "doc_rooster_color_proposal_html"
+    "doc_rooster_color_proposal_html",
+    "demo_farm_casual_app"
   ],
-  "exported_at": "2026-12-15T10:18:00.000Z"
+  "exported_at": "2026-12-15T10:45:00.000Z"
 }
