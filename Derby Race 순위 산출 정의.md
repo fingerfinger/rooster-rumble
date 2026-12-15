@@ -1,7 +1,7 @@
 # ROOSTER RUMBLE: Derby Race - 순위 산출 정의 (v2.0.0)
 
 문서 상태: 신규 정의 문서  
-작성일: 2026-06-16 (통합 기준선 개정: 2026-12-04)  
+작성일: 2026-06-16 (통합 기준선 개정: 2026-12-04 · 색상 팔레트 현행화: 2026-12-15)  
 대상 범위: Derby Race 서버 결과 계산, 순위 확정, 정산 연동  
 기준 문서: `ROOSTER RUMBLE_Derby Race_순위선정.md` v1.7.9  
 예시 코드: `ROOSTER RUMBLE_Derby Race_순위 산출 정의_예시코드.js`
@@ -597,81 +597,83 @@
 
 ### 13.1 선수 색상 데이터
 
-각 색상이 적용되는 세부 부위 정의는 다음과 같습니다.
-- **베이스**: 몸통, 몸쪽 날개 부위
-- **서브1**: 날개 끝, 꼬리 끝
+> **현행화 (2026-12-15)**: 전 모드 공통 **선수 30두 자연 깃털 색상 개선안 (`v1.1.0`)** 반영 — `베이스`·`서브1`은 마스터 CSV(`03`·`04`·`05`) `color_base`/`color_sub`와 100% 일치하며, 다리와 벼슬(`서브2`·`서브3`)도 원색·형광 톤을 제거해 실제 닭·투계 질감 기준으로 정돈.
+
+각 색상이 적용되는 세부 부위 정의:
+- **베이스**: 몸통, 몸쪽 날개 부위 (`color_base`)
+- **서브1**: 목깃, 날개 끝, 꼬리 끝 (`color_sub`)
 - **서브2**: 다리, 부리
 - **서브3**: 벼슬과 부리 아래 고기수염
 
 | NO. | 이름 | 스타일 | 베이스 (HEX) | 서브1 (HEX) | 서브2 (HEX) | 서브3 (HEX) |
 | :-- | :--- | :--- | :--- | :--- | :--- | :--- |
-| 1 | 블레이징 윙 (Blazing Wing) | 도주 | **Coal Black (#111111)** | **Blazing Red (#FF2E2E)** | **Fire Orange (#FF8C00)** | **Blazing Red (#FF2E2E)** |
-| 2 | 썬더 스트라이크 (Thunder Strike) | 도주 | **Thunder Yellow (#FFE600)** | **Electric Red (#D60000)** | **Charcoal Gray (#333333)** | **Thunder Yellow (#FFE600)** |
-| 3 | 래피드 로드 (Rapid Road) | 도주 | **Rapid Orange (#FFA500)** | **Fiery Gold (#FFF000)** | **Rust Orange (#D35400)** | **Rapid Orange (#E67E22)** |
-| 4 | 윈드 러너 (Wind Runner) | 도주 | **Wind Turquoise (#00D2FC)** | **Sky Blue (#005BC5)** | **Sand Yellow (#F1C40F)** | **Sky Blue (#005BC5)** |
-| 5 | 페더 대시 (Feather Dash) | 도주 | **Feather Mint (#A3FFF0)** | **Soft White (#FFFFFF)** | **Pastel Pink (#F5B7B1)** | **Soft White (#FFFFFF)** |
-| 6 | 나이트 호크 (Night Hawk) | 추입 | **Night Black (#1B1C25)** | **Shadow Violet (#7F00FF)** | **Gunmetal Navy (#2C3E50)** | **Shadow Violet (#7F00FF)** |
-| 7 | 섀도우 페더 (Shadow Feather) | 추입 | **Shadow Charcoal (#555555)** | **Crimson Red (#FF4E00)** | **Slate Gray (#7F8C8D)** | **Crimson Red (#FF4E00)** |
-| 8 | 사일런트 킬러 (Silent Killer) | 추입 | **Silent Violet (#4A0E4E)** | **Obsidian Black (#000000)** | **Dark Purple (#1A051C)** | **Burgundy Red (#800020)** |
-| 9 | 아이언 힐 (Iron Heel) | 추입 | **Iron Steel (#8C92AC)** | **Rusty Bronze (#8A7355)** | **Steel Gray (#34495E)** | **Crimson Red (#D60000)** |
-| 10 | 라스트 스퍼터 (Last Spurter) | 추입 | **Spurter Crimson (#A30000)** | **Blood Red (#400000)** | **Dark Brown (#5D4037)** | **Spurter Crimson (#A30000)** |
-| 11 | 레드 불릿 (Red Bullet) | 선행 | **Bullet Scarlet (#FF6B6B)** | **Steel Gray (#CCCCCC)** | **Light Silver (#BDC3C7)** | **Blazing Red (#FF2E2E)** |
-| 12 | 스피디 피닉스 (Speedy Phoenix) | 선행 | **Phoenix Amber (#FF7F50)** | **Solar Yellow (#FFD700)** | **Flame Orange (#E67E22)** | **Solar Yellow (#FFD700)** |
-| 13 | 에어로 대시 (Aero Dash) | 선행 | **Aero Sky (#87CEEB)** | **Cloud White (#F5F5F5)** | **Misty Rose (#FFE4E1)** | **Electric Red (#D60000)** |
-| 14 | 골든 크레스트 (Golden Crest) | 선행 | **Golden Yellow (#FFDF00)** | **Ruby Red (#B22222)** | **Brass Gold (#9A7D0A)** | **Ruby Red (#B22222)** |
-| 15 | 스프린트 마스터 (Sprint Master) | 선행 | **Sprint Green (#00FF7F)** | **Ivory Cream (#F0F8FF)** | **Silver White (#E5E8E8)** | **Sprint Green (#00FF7F)** |
-| 16 | 아이언 Cluck (Iron Cluck) | 자재 | **Iron Gray (#BDC3C7)** | **Dark Steel (#34495E)** | **Charcoal Navy (#2C3E50)** | **Metallic Red (#C0392B)** |
-| 17 | 골리앗 (Goliath) | 자재 | **Goliath Brown (#8B4513)** | **Brick Red (#CD853F)** | **Chocolate Brown (#4E342E)** | **Brick Red (#CD853F)** |
-| 18 | 엔듀어런스 (Endurance) | 자재 | **Endurance Emerald (#00A86B)** | **Pale Gold (#F4D03F)** | **Deep Jade (#117864)** | **Pale Gold (#F4D03F)** |
-| 19 | 스톤 벽 (Stone Wall) | 자재 | **Stone Slate (#3E4A59)** | **Granite Gray (#7F8C8D)** | **Stone Gray (#566573)** | **Electric Red (#D60000)** |
-| 20 | 마라토너 (Marathoner) | 자재 | **Marathon Navy (#0F52BA)** | **Deep Ocean (#1C2833)** | **Steel Blue (#1A5276)** | **Electric Red (#D60000)** |
-| 21 | 서니 Cluck (Sunny Cluck) | 선입 | **Sunny Peach (#FFC0CB)** | **Vanilla Cream (#FFFDD0)** | **Light Peach (#FADBD8)** | **Vanilla Cream (#FFFDD0)** |
-| 22 | 이븐 킬 (Even Keel) | 선입 | **Even Sage (#98FF98)** | **Sand Beige (#E5E7E9)** | **Light Mint (#D5F5E3)** | **Electric Red (#D60000)** |
-| 23 | 블루 리본 (Blue Ribbon) | 선입 | **Ribbon Blue (#0000FF)** | **Lemon Yellow (#FFFF00)** | **Orange Yellow (#F39C12)** | **Lemon Yellow (#FFFF00)** |
-| 24 | 스태빌리티 (Stability) | 선입 | **Stability Olive (#8FBC8F)** | **Soft Khaki (#D3D3D3)** | **Mint Green (#58D68D)** | **Electric Red (#D60000)** |
-| 25 | 퍼펙트 밸런스 (Perfect Balance) | 선입 | **Balance Teal (#008080)** | **Coral Pink (#FF6B81)** | **Viridian Teal (#16A085)** | **Coral Pink (#FF6B81)** |
-| 26 | 매드 루스터 (Mad Rooster) | 변칙 | **Mad Magenta (#FF1493)** | **Midnight Black (#1C1C1C)** | **Neon Orange (#D35400)** | **Electric Red (#D60000)** |
-| 27 | 와일드 카드 (Wild Card) | 변칙 | **Wild Purple (#BA55D3)** | **Neon Yellow (#ADFF2F)** | **Deep Purple (#7D3C98)** | **Neon Yellow (#ADFF2F)** |
-| 28 | 러시안 룰렛 (Russian Roulette) | 변칙 | **Roulette DarkRed (#5C061C)** | **Carbon Black (#2C3E50)** | **Dark Carbon (#1A252F)** | **Electric Red (#D60000)** |
-| 29 | 카오스 (Chaos) | 변칙 | **Chaos Indigo (#4B0082)** | **Psychedelic Violet (#EE82EE)** | **Mystery Purple (#5B2C6F)** | **Psychedelic Violet (#EE82EE)** |
-| 30 | 더스트 스퍼 (Dust Spur) | 변칙 | **Dust Gold (#DAA520)** | **Desert Orange (#D2691E)** | **Rust Brown (#873600)** | **Desert Orange (#D2691E)** |
+| 1 | 블레이징 윙 (Blazing Wing) | 도주 | **Charcoal Ink (#232024)** | **Copper Red (#B83A2D)** | **Warm Bronze (#8F704B)** | **Crimson Comb (#B8322E)** |
+| 2 | 썬더 스트라이크 (Thunder Strike) | 도주 | **Antique Gold (#D49B2A)** | **Mahogany Red (#7A2824)** | **Charcoal Slate (#3E4652)** | **Deep Comb Red (#A62C28)** |
+| 3 | 래피드 로드 (Rapid Road) | 도주 | **Ginger Copper (#C86A2B)** | **Wheat Cream (#EBD29B)** | **Golden Ochre (#D49A3A)** | **Crimson Comb (#B8322E)** |
+| 4 | 윈드 러너 (Wind Runner) | 도주 | **Andalusian Slate (#5F7D95)** | **Silver Mist (#D9E2EA)** | **Honey Ochre (#C79A4B)** | **Crimson Comb (#B8322E)** |
+| 5 | 페더 대시 (Feather Dash) | 도주 | **Warm Ivory (#ECE6DA)** | **Celadon Gray (#A8BDB5)** | **Honey Ochre (#C79A4B)** | **Crimson Comb (#B8322E)** |
+| 6 | 나이트 호크 (Night Hawk) | 추입 | **Raven Charcoal (#1F242D)** | **Deep Amethyst (#4E3D6B)** | **Slate Gray (#525864)** | **Burgundy Comb (#8E2934)** |
+| 7 | 섀도우 페더 (Shadow Feather) | 추입 | **Ash Charcoal (#3D3A3C)** | **Marans Copper (#B85A2A)** | **Slate Gray (#525864)** | **Deep Comb Red (#A62C28)** |
+| 8 | 사일런트 킬러 (Silent Killer) | 추입 | **Deep Plum (#3A2433)** | **Obsidian Slate (#1E2024)** | **Charcoal Slate (#3E4652)** | **Burgundy Comb (#8E2934)** |
+| 9 | 아이언 힐 (Iron Heel) | 추입 | **Steel Pewter (#6E7480)** | **Warm Bronze (#A6845E)** | **Slate Gray (#525864)** | **Deep Comb Red (#A62C28)** |
+| 10 | 라스트 스퍼터 (Last Spurter) | 추입 | **Rhode Mahogany (#7D2622)** | **Dark Espresso (#381E1C)** | **Warm Bronze (#8F704B)** | **Crimson Comb (#B8322E)** |
+| 11 | 레드 불릿 (Red Bullet) | 선행 | **Red Pyle (#A83B32)** | **Ivory Silver (#DED7CC)** | **Golden Ochre (#D49A3A)** | **Crimson Comb (#B8322E)** |
+| 12 | 스피디 피닉스 (Speedy Phoenix) | 선행 | **Terracotta Red (#BA4F2D)** | **Burnt Gold (#D9A74A)** | **Golden Ochre (#D49A3A)** | **Deep Comb Red (#A62C28)** |
+| 13 | 에어로 대시 (Aero Dash) | 선행 | **Splash Blue-Gray (#7A94A8)** | **Cream Linen (#F0EBE1)** | **Honey Ochre (#C79A4B)** | **Crimson Comb (#B8322E)** |
+| 14 | 골든 크레스트 (Golden Crest) | 선행 | **Sebright Gold (#C99A3B)** | **Deep Chestnut (#8F2D26)** | **Golden Ochre (#D49A3A)** | **Deep Comb Red (#A62C28)** |
+| 15 | 스프린트 마스터 (Sprint Master) | 선행 | **Peacock Emerald (#27574B)** | **Natural Ivory (#E5DFD2)** | **Honey Ochre (#C79A4B)** | **Crimson Comb (#B8322E)** |
+| 16 | 아이언 클럭 (Iron Cluck) | 자재 | **Wyandotte Silver (#9FA6AD)** | **Steel Indigo (#354352)** | **Slate Gray (#525864)** | **Deep Comb Red (#A62C28)** |
+| 17 | 골리앗 (Goliath) | 자재 | **Brahma Chestnut (#6E3F24)** | **Honey Ochre (#C48F56)** | **Warm Bronze (#8F704B)** | **Deep Comb Red (#A62C28)** |
+| 18 | 엔듀어런스 (Endurance) | 자재 | **Junglefowl Green (#2E5242)** | **Antique Gold (#C9A44C)** | **Slate Gray (#525864)** | **Crimson Comb (#B8322E)** |
+| 19 | 스톤 월 (Stone Wall) | 자재 | **Barred Granite (#444B54)** | **Chalk Silver (#9A9E9F)** | **Charcoal Slate (#3E4652)** | **Crimson Comb (#B8322E)** |
+| 20 | 마라토너 (Marathoner) | 자재 | **Sumatra Navy (#2C4363)** | **Obsidian Slate (#222730)** | **Slate Gray (#525864)** | **Deep Comb Red (#A62C28)** |
+| 21 | 써니 클럭 (Sunny Cluck) | 선입 | **Buff Apricot (#D8A47F)** | **Vanilla Cream (#F3E7CE)** | **Honey Ochre (#C79A4B)** | **Crimson Comb (#B8322E)** |
+| 22 | 이븐 킬 (Even Keel) | 선입 | **Sage Celadon (#5B7366)** | **Linen White (#E6E2D8)** | **Honey Ochre (#C79A4B)** | **Crimson Comb (#B8322E)** |
+| 23 | 블루 리본 (Blue Ribbon) | 선입 | **Royal Indigo (#2E4A6F)** | **Champion Gold (#D6AD4E)** | **Golden Ochre (#D49A3A)** | **Crimson Comb (#B8322E)** |
+| 24 | 스태빌리티 (Stability) | 선입 | **Olive Khaki (#6A745C)** | **Oatmeal Beige (#D9D2C5)** | **Warm Bronze (#8F704B)** | **Deep Comb Red (#A62C28)** |
+| 25 | 퍼펙트 밸런스 (Perfect Balance) | 선입 | **Peacock Teal (#285C60)** | **Warm Terracotta (#C4634C)** | **Warm Bronze (#8F704B)** | **Deep Comb Red (#A62C28)** |
+| 26 | 매드 루스터 (Mad Rooster) | 변칙 | **Crimson Wine (#8E2944)** | **Raven Charcoal (#242226)** | **Charcoal Slate (#3E4652)** | **Burgundy Comb (#8E2934)** |
+| 27 | 와일드 카드 (Wild Card) | 변칙 | **Amethyst Plum (#5C3B66)** | **Olive Gold (#B89B42)** | **Warm Bronze (#8F704B)** | **Burgundy Comb (#8E2934)** |
+| 28 | 러시안 룰렛 (Russian Roulette) | 변칙 | **Deep Burgundy (#6B1D2A)** | **Steel Blue (#3B4D61)** | **Charcoal Slate (#3E4652)** | **Crimson Comb (#B8322E)** |
+| 29 | 카오스 (Chaos) | 변칙 | **Iridescent Violet (#3D2952)** | **Rose Mauve (#A86B8C)** | **Charcoal Slate (#3E4652)** | **Burgundy Comb (#8E2934)** |
+| 30 | 더스트 스퍼 (Dust Spur) | 변칙 | **Desert Gold (#B88A3E)** | **Sienna Leather (#8C4E27)** | **Warm Bronze (#8F704B)** | **Deep Comb Red (#A62C28)** |
 
 ### 13.2 알파 수탉 30종 디자인 컨셉 명세
 
-*수탉 외형 디자인 컨셉 및 비주얼 상세 설명*
+*수탉 외형 디자인 컨셉 및 비주얼 상세 설명 (자연 깃털 5대 계열 적용)*
 
 | ID | 이름 | 주행 스타일 | 디자인 컨셉 및 비주얼 설명 |
 | :-: | :--- | :---: | :--- |
-| **1** | Blazing Wing | 도주 | 차콜 블랙 몸통과 불타는 듯한 주황 다리, 강렬한 레드 벼슬 |
-| **2** | Thunder Strike | 도주 | 옐로우 바디와 강렬한 레드 꼬리, 다크 그레이 다리와 황금 벼슬 |
-| **3** | Rapid Road | 도주 | 쾌속의 오렌지 바디에 밝은 노랑 날개깃, 오렌지빛 다리와 벼슬 |
-| **4** | Wind Runner | 도주 | 청록 바디와 날렵한 노랑 발, 시원한 딥 블루 벼슬과 꼬리깃 |
-| **5** | Feather Dash | 도주 | 부드러운 민트색 바디, 화사한 핑크 발 및 화이트 벼슬/날개깃 |
-| **6** | Night Hawk | 추입 | 미드나잇 블랙에 네이비 다리, 네온 퍼플 벼슬과 꼬리깃 조화 |
-| **7** | Shadow Feather | 추입 | 어두운 그레이 바디, 은회색 다리와 형광 오렌지 벼슬의 포인트 |
-| **8** | Silent Killer | 추입 | 다크 바이올렛 바디에 딥 퍼플 다리, 버건디 벼슬 and 블랙 꼬리 |
-| **9** | Iron Heel | 추입 | 스틸 그레이 바디와 무쇠 다리, 브론즈 날개깃과 붉은 벼슬 |
-| **10** | Last Spurter | 추입 | 블러드 레드 바디와 흙빛 다리, 어두운 적갈색 꼬리와 붉은 벼슬 |
-| **11** | Red Bullet | 선행 | 스칼렛 레드 바디에 실버 다리/날개깃, 선명한 레드 벼슬 |
-| **12** | Speedy Phoenix | 선행 | 코랄 주황 바디, 불꽃 주황 다리와 황금빛 벼슬/날개깃 |
-| **13** | Aero Dash | 선행 | 에어로 블루 바디에 소프트 핑크 다리, 화이트 깃털과 붉은 벼슬 |
-| **14** | Golden Crest | 선행 | 옐로우 골드 바디와 황동빛 다리, 딥 버건디 벼슬과 꼬리깃 대비 |
-| **15** | Sprint Master | 선행 | 스프링 그린 벼슬/바디와 연하늘 날개깃, 실버 화이트 다리 |
-| **16** | Iron Cluck | 자재 | 실버 바디에 다크 메탈 다리, 아스팔트 네이비 날개와 진적색 벼슬 |
-| **17** | Goliath | 자재 | 새들 브라운 바디와 다크 초콜릿 다리, 오렌지 브라운 벼슬/깃털 |
-| **18** | Endurance | 자재 | 제이드 그린 바디에 진청록 다리, 밝은 골드 벼슬 and 꼬리깃 |
-| **19** | Stone Wall | 자재 | 슬레이트 블루 바디와 석재 그레이 다리, 붉은 벼슬과 회색 깃털 |
-| **20** | Marathoner | 자재 | 사파이어 블루 바디에 스틸 블루 다리, 블랙 꼬리와 붉은 벼슬 |
-| **21** | Sunny Cluck | 선입 | 화사한 벚꽃 핑크 바디와 로즈 다리, 소프트 바닐라 벼슬/깃털 |
-| **22** | Even Keel | 선입 | 세이지 민트 바디에 라이트 민트 다리, 실버 날개와 붉은 벼슬 |
-| **23** | Blue Ribbon | 선입 | 코발트 블루 바디와 오렌지 다리, 샛노란 벼슬과 꼬리깃의 원색 대비 |
-| **24** | Stability | 선입 | 다크 올리브 그린 바디에 민트 그린 다리, 연회색 깃털과 붉은 벼슬 |
-| **25** | Perfect Balance | 선입 | 틸 청록색 바디에 비리디언 다리, 핑크레드 벼슬과 날개깃 밸런스 |
-| **26** | Mad Rooster | 변칙 | 형광 핫핑크 바디에 네온 주황 다리, 차콜 꼬리와 붉은 벼슬 |
-| **27** | Wild Card | 변칙 | 퍼플 바디에 딥 퍼플 다리, 형광 라임 벼슬과 날개깃 변칙 대비 |
-| **28** | Russian Roulette | 변칙 | 다크 버건디 바디와 다크 카본 다리, 네이비 꼬리와 붉은 벼슬 |
-| **29** | Chaos | 변칙 | 인디고 블루 바디에 딥 퍼플 다리, 싸이키델릭 마젠타 벼슬/꼬리깃 |
-| **30** | Dust Spur | 변칙 | 황사 골드 바디와 다크 루스트 다리, 빈티지 오렌지브라운 벼슬/깃털 |
+| **1** | Blazing Wing | 도주 | 블랙 브레스티드 레드 투계 — 먹빛 흑갈 몸통, 적동 목깃과 진홍 벼슬·청동 다리 |
+| **2** | Thunder Strike | 도주 | 골든 레이스드 브라운 — 묵직한 황금 갈기, 마호가니 꼬리와 슬레이트 다리 |
+| **3** | Rapid Road | 도주 | 버프·진저 게임파울 — 구리 생강빛 몸통에 밀짚 크림 목깃, 황토 다리와 진홍 벼슬 |
+| **4** | Wind Runner | 도주 | 블루 안달루시안 실버 — 청회 깃털에 은빛 바람결 목깃, 허니 오커 다리·부리 |
+| **5** | Feather Dash | 도주 | 실버 화이트 피닉스 — 따뜻한 아이보리 몸통과 은은한 청옥빛 꼬리·진홍 벼슬 |
+| **6** | Night Hawk | 추입 | 아얌 체마니 인디고 — 까마귀 먹색 몸통에 은은한 자수정 광택 깃털과 슬레이트 다리 |
+| **7** | Shadow Feather | 추입 | 블랙 코퍼 마란스 — 숯빛 회갈 몸통에 실제 구리빛 목깃 포인트, 단단한 회색 다리 |
+| **8** | Silent Killer | 추입 | 딥 플럼 오스트랄롭 — 짙은 자두빛 흑자주 몸통, 차콜 광택 꼬리와 버건디 벼슬 |
+| **9** | Iron Heel | 추입 | 스틸 그레이 & 브론즈 — 강철 회색 몸통에 따뜻한 청동 안장깃과 진홍 벼슬 |
+| **10** | Last Spurter | 추입 | 로드아일랜드 딥 레드 — 윤기 도는 마호가니 적갈 몸통과 에스프레소 꼬리깃 |
+| **11** | Red Bullet | 선행 | 레드 파일 투계 — 강렬한 적갈색 안장·등깃에 아이보리 실버 날개·꼬리 대비 |
+| **12** | Speedy Phoenix | 선행 | 오나가도리 봉황 적금 — 테라코타 적주황 몸통과 번트 골드 장식 꼬리깃 |
+| **13** | Aero Dash | 선행 | 스플래시 블루 오핑턴 — 옅은 하늘회빛 몸통에 크림 화이트 날개·진홍 벼슬 |
+| **14** | Golden Crest | 선행 | 골든 시브라이트 — 황금빛 깃털 몸통에 짙은 적갈색 깃털 테두리와 붉은 벼슬 |
+| **15** | Sprint Master | 선행 | 공작 에메랄드 게임파울 — 짙은 공작 청록 꼬리·몸통에 자연 아이보리 목깃 조화 |
+| **16** | Iron Cluck | 자재 | 실버 레이스드 와이언도트 — 은회색 몸통에 짙은 남회색 깃털 결이 살아난 실루엣 |
+| **17** | Goliath | 자재 | 브라흐마 체스트넛 — 묵직한 밤색(체스트넛) 몸통에 허니 황토 목깃을 더한 대형 투계 |
+| **18** | Endurance | 자재 | 적색야계 정글파울 — 포레스트 그린 광택 몸통에 앤틱 골드 목깃과 진홍 벼슬 |
+| **19** | Stone Wall | 자재 | 바드 플리머스 록 — 화강암 슬레이트 몸통과 석회 은빛 줄무늬 톤, 붉은 벼슬 |
+| **20** | Marathoner | 자재 | 딥 네이비 수마트라 — 깊은 청람색 광택 깃털에 먹색 슬레이트 꼬리와 진홍 벼슬 |
+| **21** | Sunny Cluck | 선입 | 버프 오핑턴 살구금 — 햇살 같은 살구 버프 몸통에 바닐라 크림 목깃·날개깃 |
+| **22** | Even Keel | 선입 | 세이지 & 리넨 — 차분한 세이지 청회록 몸통과 자연 리넨 화이트 날개 조화 |
+| **23** | Blue Ribbon | 선입 | 로열 블루 & 챔피언 골드 — 깊은 로열 인디고 몸통에 품격 있는 황금 목깃·꼬리 |
+| **24** | Stability | 선입 | 올리브 에거 — 차분한 올리브 카키 몸통에 따뜻한 오트밀 베이지 날개깃과 진홍 벼슬 |
+| **25** | Perfect Balance | 선입 | 피콕 틸 & 테라코타 — 공작 청록 몸통에 따뜻한 적토 보색 날개깃의 균형 배색 |
+| **26** | Mad Rooster | 변칙 | 크림슨 와인 & 레이븐 — 강렬한 버건디 로즈 몸통과 까마귀 블랙 꼬리·어두운 다리 |
+| **27** | Wild Card | 변칙 | 아메시스트 플럼 & 골드 — 왕실 자수정 깃털에 올리브 골드 포인트로 이국적 화려함 유지 |
+| **28** | Russian Roulette | 변칙 | 다크 버건디 & 스틸 블루 — 아레나 시인성을 보정한 딥 와인과 청강색 꼬리 대비 |
+| **29** | Chaos | 변칙 | 이리데슨트 바이올렛 & 모브 — 심해 자주빛 몸통에 장미빛 모브 광택 꼬리 포인트 |
+| **30** | Dust Spur | 변칙 | 데저트 골드 & 시에나 — 사막 모래금빛 몸통에 짙은 시에나 가죽 갈색 꼬리·다리 |
 
 ### 13.3 선수 예시 이미지 리스트
 
