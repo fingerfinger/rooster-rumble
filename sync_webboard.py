@@ -74,7 +74,7 @@ def copy_with_path_fix(src_path, dst_path, docs_dir):
 def read_text_content(file_path, max_len=500000):
     """마크다운/텍스트 파일의 본문을 읽어 반환 (로컬 CORS 방지용)"""
     try:
-        with open(file_path, "r", encoding="utf-8", errors="ignore") as f:
+        with open(file_path, "r", encoding="utf-8-sig", errors="ignore") as f:
             text = f.read()
             if len(text) > max_len:
                 return text[:max_len] + "\n\n... (내용이 너무 길어 일부만 표시됩니다) ..."

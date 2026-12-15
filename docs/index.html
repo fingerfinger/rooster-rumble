@@ -2517,7 +2517,7 @@
   </div>
 
   <audio id="coreAudioPlayer" preload="none"></audio>
-  <script src="board_data.js?v=261215185904"></script>
+  <script src="board_data.js?v=261215190537"></script>
 
   <script>
     let activeMenuId = 'view_issues';
@@ -4024,16 +4024,58 @@
       modal.classList.add('active');
     }
 
+    function parseCsvRows(csvText) {
+      const text = String(csvText || '').replace(/^\uFEFF/, '').replace(/\r\n/g, '\n').replace(/\r/g, '\n').trim();
+      if (!text) return [];
+      const rows = [];
+      let row = [];
+      let cell = '';
+      let inQuotes = false;
+
+      for (let i = 0; i < text.length; i++) {
+        const ch = text[i];
+        if (inQuotes) {
+          if (ch === '"') {
+            if (text[i + 1] === '"') {
+              cell += '"';
+              i++;
+            } else {
+              inQuotes = false;
+            }
+          } else {
+            cell += ch;
+          }
+        } else if (ch === '"') {
+          inQuotes = true;
+        } else if (ch === ',') {
+          row.push(cell);
+          cell = '';
+        } else if (ch === '\n') {
+          row.push(cell);
+          rows.push(row);
+          row = [];
+          cell = '';
+        } else {
+          cell += ch;
+        }
+      }
+      if (cell.length > 0 || row.length > 0) {
+        row.push(cell);
+        rows.push(row);
+      }
+      return rows;
+    }
+
     function renderCsvTable(csvText) {
       const modalBody = document.getElementById('modalBody');
-      const rows = csvText.trim().split('\n').map(r => r.split(','));
+      const rows = parseCsvRows(csvText);
       if (rows.length === 0) return;
-      let table = '<div class="md-content-scroll"><table style="width:100%; border-collapse:collapse; color:#e6edf3; font-size:0.85rem;"><thead><tr>';
-      rows[0].forEach(th => table += `<th style="background:#1e2436; padding:8px 12px; border:1px solid #30363d; text-align:left;">${escapeHtml(th.trim())}</th>`);
+      let table = '<div class="md-content-scroll" style="overflow-x:auto;"><table style="width:100%; border-collapse:collapse; color:#e6edf3; font-family:\'Pretendard\', -apple-system, BlinkMacSystemFont, system-ui, sans-serif; font-size:0.85rem; line-height:1.5;"><thead><tr>';
+      rows[0].forEach(th => table += `<th style="background:#1e2436; padding:10px 12px; border:1px solid #30363d; text-align:left; white-space:nowrap;">${escapeHtml(th.trim())}</th>`);
       table += '</tr></thead><tbody>';
       for (let i = 1; i < rows.length; i++) {
         table += '<tr style="border-bottom:1px solid #21262d;">';
-        rows[i].forEach(td => table += `<td style="padding:6px 12px; border:1px solid #242b3d;">${escapeHtml(td.trim())}</td>`);
+        rows[i].forEach(td => table += `<td style="padding:8px 12px; border:1px solid #242b3d; vertical-align:top; word-break:keep-all; overflow-wrap:anywhere;">${escapeHtml(td.trim())}</td>`);
         table += '</tr>';
       }
       table += '</tbody></table></div>';

@@ -1,4 +1,4 @@
-id,mode,category,ui_type,trigger_condition,title_en,message_en,title_ko,message_ko,action_hint,ref_doc
+﻿id,mode,category,ui_type,trigger_condition,title_en,message_en,title_ko,message_ko,action_hint,ref_doc
 ERR_COMMON_DUP_LOGIN,COMMON,계정/세션,Modal,동일 계정 타 기기 로그인으로 기존 세션 강제 종료 시,Session Ended,"Your account was logged in from another device. If this wasn't you, please change your password immediately.",접속이 종료되었습니다,다른 기기에서 로그인되어 현재 접속이 종료되었습니다. 본인이 아니라면 비밀번호를 즉시 변경해 주세요.,확인 클릭 시 로그인 화면 또는 포털로 이동,planner-questions P14
 ERR_COMMON_ACCOUNT_BANNED,COMMON,계정/세션,FullScreen/Modal,운영 정책 위반 또는 관리자 제재로 계정 차단 시,Access Restricted,Your account has been restricted. Please contact support for assistance.,접속이 제한되었습니다,계정 이용이 제한된 상태입니다. 고객센터에 문의해 주세요.,게임 진입 차단 및 고객센터 안내,planner-questions P14
 ERR_COMMON_AUTH_PENDING,COMMON,계정/세션,FullScreen/Modal,신규/전환 계정 서버 인증 승인 대기 상태 시,Verification Pending,Your account is awaiting verification. Please try again shortly.,계정 인증 대기 중,계정 확인이 진행 중입니다. 잠시 후 다시 시도해 주세요.,재시도 버튼 또는 포털 복귀 제공,planner-questions P14
