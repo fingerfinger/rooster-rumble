@@ -1186,6 +1186,79 @@
         "demo_farm_prototype",
         "doc_farm_mvp_html"
       ]
+    },
+    {
+      "id": "doc_exception_messages_html",
+      "title": "ROOSTER RUMBLE 예외 상황 메시지 마스터 (다국어)",
+      "category": "docs",
+      "subcat": "core",
+      "game_mode": "common",
+      "src": "ROOSTER_RUMBLE_예외_상황_메시지_마스터.html",
+      "dest": "docs/common/core/ROOSTER_RUMBLE_예외_상황_메시지_마스터.html",
+      "is_final": true,
+      "is_issue": true,
+      "badge": "필독·마스터",
+      "badge_type": "primary",
+      "desc": "공통(계정·네트워크·포인트) 및 Derby Race · Rumble Pit · Rumble Farm 예외 상황 35종 다국어 메시지 뷰어 (EN 기본 / KO, CSV·JSON 내보내기)",
+      "tags": [
+        "통합",
+        "공통",
+        "예외처리",
+        "에러메시지",
+        "다국어",
+        "주요이슈"
+      ],
+      "related_doc_ids": [
+        "data_exception_messages_csv",
+        "doc_exception_messages_md",
+        "doc_total_mvp_html"
+      ]
+    },
+    {
+      "id": "doc_exception_messages_md",
+      "title": "ROOSTER RUMBLE 예외 상황 메시지 마스터 (Markdown)",
+      "category": "docs",
+      "subcat": "core",
+      "game_mode": "common",
+      "src": "ROOSTER_RUMBLE_예외_상황_메시지_마스터.md",
+      "dest": "docs/common/core/ROOSTER_RUMBLE_예외_상황_메시지_마스터.md",
+      "is_final": true,
+      "badge": "원본",
+      "badge_type": "info",
+      "desc": "전 모드 예외 상황 메시지 키 규약 및 35종 다국어 표준 문구 마크다운 원본 (v2.0.0)",
+      "tags": [
+        "통합",
+        "공통",
+        "예외처리",
+        "에러메시지",
+        "Markdown"
+      ]
+    },
+    {
+      "id": "data_exception_messages_csv",
+      "title": "예외 상황 다국어 메시지 마스터 CSV (10_exception_messages_master.csv)",
+      "category": "data",
+      "subcat": "data",
+      "game_mode": "common",
+      "src": "data/10_exception_messages_master.csv",
+      "dest": "docs/common/data/10_exception_messages_master.csv",
+      "is_final": true,
+      "is_issue": true,
+      "badge": "CSV마스터",
+      "badge_type": "warning",
+      "desc": "개발팀 i18n 바로 적용용 11열·35행 UTF-8 예외 메시지 마스터 CSV (COMMON 10 / RACE 8 / PIT 8 / FARM 9)",
+      "tags": [
+        "통합",
+        "공통",
+        "데이터",
+        "CSV",
+        "예외처리",
+        "주요이슈"
+      ],
+      "related_doc_ids": [
+        "doc_exception_messages_html",
+        "doc_exception_messages_md"
+      ]
     }
   ]
 }

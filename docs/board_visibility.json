@@ -53,13 +53,18 @@
     "guide_pit_user_html",
     "guide_farm_user_html",
     "guide_farm_dev_html",
-    "auto_rumble_farm_프로토타입_개발_제작_가이드_md"
+    "auto_rumble_farm_프로토타입_개발_제작_가이드_md",
+    "doc_exception_messages_html",
+    "doc_exception_messages_md",
+    "data_exception_messages_csv"
   ],
   "pinned_doc_ids": [
     "doc_total_mvp_html",
     "doc_pit_anim_status_md",
     "sb_pit_sfx_html",
-    "demo_farm_prototype"
+    "demo_farm_prototype",
+    "doc_exception_messages_html",
+    "data_exception_messages_csv"
   ],
-  "exported_at": "2026-12-14T07:20:00.000Z"
+  "exported_at": "2026-12-15T09:58:00.000Z"
 }

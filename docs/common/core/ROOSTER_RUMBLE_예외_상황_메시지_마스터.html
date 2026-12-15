@@ -1,0 +1,1359 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ROOSTER RUMBLE 예외 상황 메시지 마스터 (v2.0.0)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=JetBrains+Mono:wght@500;600&family=Pretendard:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-page: #0b0d12;
+      --bg-panel: #141821;
+      --bg-elevated: #1b2130;
+      --bg-hover: #21293b;
+      --border: rgba(255, 255, 255, 0.09);
+      --border-strong: rgba(245, 184, 46, 0.45);
+      --text-primary: #f3f6fc;
+      --text-secondary: #9aa5b8;
+      --text-muted: #6c778b;
+      --gold: #f5b82e;
+      --gold-dim: rgba(245, 184, 46, 0.14);
+      --red: #e53935;
+      --red-dim: rgba(229, 57, 53, 0.16);
+      --blue: #2979ff;
+      --blue-dim: rgba(41, 121, 255, 0.16);
+      --cyan: #22d3ee;
+      --cyan-dim: rgba(34, 211, 238, 0.14);
+      --green: #22c55e;
+      --green-dim: rgba(34, 197, 94, 0.14);
+      --shadow: 0 12px 32px rgba(0, 0, 0, 0.42);
+    }
+
+    [data-theme="light"] {
+      --bg-page: #f3f5f9;
+      --bg-panel: #ffffff;
+      --bg-elevated: #f8fafc;
+      --bg-hover: #eef2f7;
+      --border: rgba(15, 23, 42, 0.10);
+      --border-strong: rgba(217, 119, 6, 0.45);
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+      --gold: #d97706;
+      --gold-dim: rgba(217, 119, 6, 0.12);
+      --red: #dc2626;
+      --red-dim: rgba(220, 38, 38, 0.10);
+      --blue: #2563eb;
+      --blue-dim: rgba(37, 99, 235, 0.10);
+      --cyan: #0891b2;
+      --cyan-dim: rgba(8, 145, 178, 0.10);
+      --green: #16a34a;
+      --green-dim: rgba(22, 163, 74, 0.10);
+      --shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg-page);
+      color: var(--text-primary);
+      font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+      line-height: 1.5;
+      overflow-x: hidden;
+    }
+
+    .container {
+      max-width: 1380px;
+      margin: 0 auto;
+      padding: 20px 20px 56px;
+    }
+
+    /* Header */
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 18px 22px;
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--gold);
+      border-radius: 14px;
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      min-width: 0;
+    }
+
+    .rr-shield {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      background: linear-gradient(145deg, #e53935, #991b1b);
+      border: 2px solid var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 800;
+      font-size: 1.25rem;
+      letter-spacing: 0.04em;
+      color: #fff;
+      flex-shrink: 0;
+      box-shadow: 0 4px 14px rgba(229, 57, 53, 0.35);
+    }
+
+    .title-wrap {
+      min-width: 0;
+    }
+
+    .title-badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+
+    .pill-tag {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      background: var(--gold-dim);
+      color: var(--gold);
+      border: 1px solid var(--border-strong);
+    }
+
+    .pill-version {
+      background: var(--red-dim);
+      color: #ff6b6b;
+      border: 1px solid rgba(229, 57, 53, 0.4);
+    }
+
+    [data-theme="light"] .pill-version {
+      color: #dc2626;
+    }
+
+    h1 {
+      margin: 0;
+      font-family: 'Barlow Condensed', 'Pretendard', sans-serif;
+      font-size: 1.55rem;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      color: var(--text-primary);
+    }
+
+    .subtitle {
+      margin: 2px 0 0;
+      font-size: 0.86rem;
+      color: var(--text-secondary);
+    }
+
+    .toolbar-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 13px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--bg-elevated);
+      color: var(--text-primary);
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.16s ease;
+      white-space: nowrap;
+    }
+
+    .btn:hover {
+      background: var(--bg-hover);
+      border-color: var(--border-strong);
+      transform: translateY(-1px);
+    }
+
+    .btn-gold {
+      background: var(--gold);
+      color: #111318;
+      border-color: var(--gold);
+      font-weight: 700;
+    }
+
+    .btn-gold:hover {
+      background: #ffc53d;
+      color: #111318;
+      border-color: #ffc53d;
+    }
+
+    /* KPI Strip */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .kpi-card {
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .kpi-label {
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .kpi-value {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 1.85rem;
+      font-weight: 800;
+      line-height: 1.1;
+      color: var(--text-primary);
+    }
+
+    .kpi-card.is-gold .kpi-value { color: var(--gold); }
+    .kpi-card.is-blue .kpi-value { color: var(--blue); }
+    .kpi-card.is-cyan .kpi-value { color: var(--cyan); }
+    .kpi-card.is-red .kpi-value { color: var(--red); }
+    .kpi-card.is-green .kpi-value { color: var(--green); }
+
+    /* Filter Bar */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 16px;
+    }
+
+    .mode-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .tab-btn {
+      padding: 7px 13px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg-elevated);
+      color: var(--text-secondary);
+      font-family: 'Barlow Condensed', 'Pretendard', sans-serif;
+      font-size: 0.92rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .tab-btn:hover {
+      color: var(--text-primary);
+      background: var(--bg-hover);
+    }
+
+    .tab-btn.active {
+      background: var(--gold);
+      color: #111318;
+      border-color: var(--gold);
+    }
+
+    .search-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex: 1 1 280px;
+      max-width: 440px;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 8px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg-elevated);
+      color: var(--text-primary);
+      font-size: 0.86rem;
+      outline: none;
+    }
+
+    .search-input:focus {
+      border-color: var(--gold);
+    }
+
+    .result-count {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+      white-space: nowrap;
+    }
+
+    /* Table / Cards */
+    .table-wrap {
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      table-layout: fixed;
+    }
+
+    thead th {
+      background: var(--bg-elevated);
+      color: var(--text-secondary);
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      text-align: left;
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    tbody tr {
+      border-bottom: 1px solid var(--border);
+      transition: background 0.14s ease;
+    }
+
+    tbody tr:last-child {
+      border-bottom: none;
+    }
+
+    tbody tr:hover {
+      background: var(--bg-hover);
+    }
+
+    td {
+      padding: 14px;
+      vertical-align: top;
+      font-size: 0.85rem;
+      word-break: break-word;
+    }
+
+    .col-key { width: 22%; }
+    .col-cond { width: 20%; }
+    .col-en { width: 25%; }
+    .col-ko { width: 25%; }
+    .col-copy { width: 8%; }
+
+    .mode-badge {
+      display: inline-block;
+      padding: 2px 7px;
+      border-radius: 5px;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      margin-right: 6px;
+    }
+
+    .mode-COMMON { background: var(--blue-dim); color: #60a5fa; }
+    .mode-RACE { background: var(--cyan-dim); color: var(--cyan); }
+    .mode-PIT { background: var(--red-dim); color: #ff6b6b; }
+    .mode-FARM { background: var(--green-dim); color: var(--green); }
+
+    [data-theme="light"] .mode-COMMON { color: #1d4ed8; }
+    [data-theme="light"] .mode-PIT { color: #dc2626; }
+
+    .ui-badge {
+      display: inline-block;
+      padding: 2px 7px;
+      border-radius: 5px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+    }
+
+    .key-code {
+      display: block;
+      margin-top: 7px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--gold);
+    }
+
+    .cat-line {
+      margin-top: 4px;
+      font-size: 0.76rem;
+      color: var(--text-muted);
+    }
+
+    .cond-text {
+      color: var(--text-primary);
+      font-weight: 500;
+    }
+
+    .hint-text {
+      margin-top: 6px;
+      font-size: 0.76rem;
+      color: var(--text-secondary);
+    }
+
+    .ref-text {
+      margin-top: 4px;
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .msg-title {
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: var(--text-primary);
+      margin-bottom: 4px;
+    }
+
+    .msg-body {
+      color: var(--text-secondary);
+      font-size: 0.83rem;
+      line-height: 1.48;
+    }
+
+    .copy-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .copy-btn {
+      padding: 5px 7px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--bg-elevated);
+      color: var(--text-secondary);
+      font-size: 0.73rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.14s ease;
+      text-align: center;
+      white-space: nowrap;
+    }
+
+    .copy-btn:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+      background: var(--gold-dim);
+    }
+
+    .empty-box {
+      padding: 48px 20px;
+      text-align: center;
+      color: var(--text-secondary);
+      display: none;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: #141821;
+      color: #f8fafc;
+      border: 1px solid var(--gold);
+      border-left: 4px solid var(--gold);
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: all 0.2s ease;
+      z-index: 999;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Responsive */
+    @media (max-width: 1024px) {
+      .kpi-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+      table, thead, tbody, th, td, tr {
+        display: block;
+      }
+      thead {
+        display: none;
+      }
+      tbody tr {
+        padding: 14px;
+        border-bottom: 1px solid var(--border);
+      }
+      td {
+        width: 100% !important;
+        padding: 6px 0;
+      }
+      .copy-stack {
+        flex-direction: row;
+        flex-wrap: wrap;
+        margin-top: 6px;
+      }
+      .copy-btn {
+        flex: 1 1 auto;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .container {
+        padding: 12px 12px 44px;
+      }
+      .topbar {
+        padding: 14px;
+      }
+      h1 {
+        font-size: 1.3rem;
+      }
+      .kpi-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .toolbar-actions {
+        width: 100%;
+      }
+      .toolbar-actions .btn {
+        flex: 1 1 auto;
+        justify-content: center;
+      }
+      .search-wrap {
+        max-width: 100%;
+        width: 100%;
+      }
+      .toast {
+        left: 12px;
+        right: 12px;
+        bottom: 14px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="topbar">
+      <div class="brand">
+        <div class="rr-shield">RR</div>
+        <div class="title-wrap">
+          <div class="title-badge-row">
+            <span class="pill-tag pill-version">주요 이슈 · 필독</span>
+            <span class="pill-tag">v2.0.0 Master</span>
+            <span class="pill-tag">EN Default / KO Sync</span>
+          </div>
+          <h1>ROOSTER RUMBLE 예외 상황 메시지 마스터</h1>
+          <p class="subtitle">공통(계정·네트워크·포인트) 및 Derby Race · Rumble Pit · Rumble Farm 35종 다국어 표준 문구</p>
+        </div>
+      </div>
+      <div class="toolbar-actions">
+        <button class="btn btn-gold" id="btnExportCsv" type="button">CSV 내보내기</button>
+        <button class="btn" id="btnExportJson" type="button">JSON 내보내기</button>
+        <button class="btn" id="btnToggleTheme" type="button">라이트 모드</button>
+      </div>
+    </header>
+
+    <section class="kpi-grid" aria-label="영역별 메시지 통계">
+      <div class="kpi-card is-gold">
+        <span class="kpi-label">전체 마스터 키</span>
+        <span class="kpi-value" id="kpiTotal">35</span>
+      </div>
+      <div class="kpi-card is-blue">
+        <span class="kpi-label">COMMON (공통)</span>
+        <span class="kpi-value" id="kpiCommon">10</span>
+      </div>
+      <div class="kpi-card is-cyan">
+        <span class="kpi-label">RACE (Derby Race)</span>
+        <span class="kpi-value" id="kpiRace">8</span>
+      </div>
+      <div class="kpi-card is-red">
+        <span class="kpi-label">PIT (Rumble Pit)</span>
+        <span class="kpi-value" id="kpiPit">8</span>
+      </div>
+      <div class="kpi-card is-green">
+        <span class="kpi-label">FARM (Rumble Farm)</span>
+        <span class="kpi-value" id="kpiFarm">9</span>
+      </div>
+    </section>
+
+    <section class="filter-bar">
+      <div class="mode-tabs" role="tablist" aria-label="모드 필터">
+        <button class="tab-btn active" data-mode="ALL" type="button">All (35)</button>
+        <button class="tab-btn" data-mode="COMMON" type="button">Common (10)</button>
+        <button class="tab-btn" data-mode="RACE" type="button">Derby Race (8)</button>
+        <button class="tab-btn" data-mode="PIT" type="button">Rumble Pit (8)</button>
+        <button class="tab-btn" data-mode="FARM" type="button">Rumble Farm (9)</button>
+      </div>
+      <div class="search-wrap">
+        <input
+          id="searchInput"
+          class="search-input"
+          type="search"
+          placeholder="키(ERR_), 영문, 한글, 조건 검색 (예: CANCELED, 포인트)..."
+          aria-label="예외 메시지 검색"
+        />
+        <span class="result-count" id="resultCount">35 / 35</span>
+      </div>
+    </section>
+
+    <main class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th class="col-key">Key / 분류 / UI</th>
+            <th class="col-cond">발동 조건 &amp; 처리</th>
+            <th class="col-en">영문 (Default)</th>
+            <th class="col-ko">한글 (KO)</th>
+            <th class="col-copy">복사</th>
+          </tr>
+        </thead>
+        <tbody id="msgTableBody"></tbody>
+      </table>
+      <div class="empty-box" id="emptyState">
+        검색 조건과 일치하는 예외 메시지가 없습니다. 필터 또는 검색어를 변경해 주세요.
+      </div>
+    </main>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const MASTER_MESSAGES = [
+  {
+    "id": "ERR_COMMON_DUP_LOGIN",
+    "mode": "COMMON",
+    "category": "계정/세션",
+    "ui_type": "Modal",
+    "trigger_condition": "동일 계정 타 기기 로그인으로 기존 세션 강제 종료 시",
+    "title_en": "Session Ended",
+    "message_en": "Your account was logged in from another device. If this wasn't you, please change your password immediately.",
+    "title_ko": "접속이 종료되었습니다",
+    "message_ko": "다른 기기에서 로그인되어 현재 접속이 종료되었습니다. 본인이 아니라면 비밀번호를 즉시 변경해 주세요.",
+    "action_hint": "확인 클릭 시 로그인 화면 또는 포털로 이동",
+    "ref_doc": "planner-questions P14"
+  },
+  {
+    "id": "ERR_COMMON_ACCOUNT_BANNED",
+    "mode": "COMMON",
+    "category": "계정/세션",
+    "ui_type": "FullScreen/Modal",
+    "trigger_condition": "운영 정책 위반 또는 관리자 제재로 계정 차단 시",
+    "title_en": "Access Restricted",
+    "message_en": "Your account has been restricted. Please contact support for assistance.",
+    "title_ko": "접속이 제한되었습니다",
+    "message_ko": "계정 이용이 제한된 상태입니다. 고객센터에 문의해 주세요.",
+    "action_hint": "게임 진입 차단 및 고객센터 안내",
+    "ref_doc": "planner-questions P14"
+  },
+  {
+    "id": "ERR_COMMON_AUTH_PENDING",
+    "mode": "COMMON",
+    "category": "계정/세션",
+    "ui_type": "FullScreen/Modal",
+    "trigger_condition": "신규/전환 계정 서버 인증 승인 대기 상태 시",
+    "title_en": "Verification Pending",
+    "message_en": "Your account is awaiting verification. Please try again shortly.",
+    "title_ko": "계정 인증 대기 중",
+    "message_ko": "계정 확인이 진행 중입니다. 잠시 후 다시 시도해 주세요.",
+    "action_hint": "재시도 버튼 또는 포털 복귀 제공",
+    "ref_doc": "planner-questions P14"
+  },
+  {
+    "id": "ERR_COMMON_SESSION_EXPIRED",
+    "mode": "COMMON",
+    "category": "계정/세션",
+    "ui_type": "Modal",
+    "trigger_condition": "인증 토큰(JWT/Session) 유효 시간 만료 시",
+    "title_en": "Session Expired",
+    "message_en": "Please log in again to continue.",
+    "title_ko": "세션이 만료되었습니다",
+    "message_ko": "계속하려면 다시 로그인해 주세요.",
+    "action_hint": "로그인 화면 리다이렉트",
+    "ref_doc": "공통 보안 규약"
+  },
+  {
+    "id": "ERR_COMMON_NETWORK_TIMEOUT",
+    "mode": "COMMON",
+    "category": "네트워크",
+    "ui_type": "Modal/Toast",
+    "trigger_condition": "웹소켓/API 응답 5초 이상 무응답 또는 오프라인 감지 시",
+    "title_en": "Connection Unstable",
+    "message_en": "Network connection lost. Please check your connection and try again.",
+    "title_ko": "네트워크 불안정",
+    "message_ko": "네트워크 연결이 불안정합니다. 연결 상태를 확인 후 다시 시도해 주세요.",
+    "action_hint": "UI 락 해제 후 재연결 시도 또는 로비 복귀",
+    "ref_doc": "Derby Race MVP §9.3 / Rumble Pit MVP §7.3"
+  },
+  {
+    "id": "ERR_COMMON_SETTLE_CONFLICT",
+    "mode": "COMMON",
+    "category": "정산/통신",
+    "ui_type": "Modal",
+    "trigger_condition": "DB 잠금 대기 2초 초과 및 409 Conflict 반환 시",
+    "title_en": "Request Delayed",
+    "message_en": "Settlement is currently in progress. Please try again in a moment.",
+    "title_ko": "요청 처리 지연",
+    "message_ko": "동시 정산 요청으로 처리가 지연되었습니다. 잠시 후 다시 시도해 주세요.",
+    "action_hint": "트랜잭션 롤백 완료 안내 및 재시도 유도",
+    "ref_doc": "Derby Race MVP §6.4 / Rumble Pit MVP §7.3"
+  },
+  {
+    "id": "ERR_COMMON_MAINTENANCE",
+    "mode": "COMMON",
+    "category": "서버",
+    "ui_type": "FullScreen/Modal",
+    "trigger_condition": "정기 점검 또는 긴급 서버 점검(503) 상태 시",
+    "title_en": "Server Maintenance",
+    "message_en": "Service is temporarily unavailable. Please try again later.",
+    "title_ko": "서버 점검 중",
+    "message_ko": "일시적으로 서비스를 이용할 수 없습니다. 잠시 후 다시 시도해 주세요.",
+    "action_hint": "서비스 진입 차단 및 점검 공지 표시",
+    "ref_doc": "통합 MVP 운영 규약"
+  },
+  {
+    "id": "ERR_COMMON_INSUFFICIENT_POINTS",
+    "mode": "COMMON",
+    "category": "포인트",
+    "ui_type": "Modal",
+    "trigger_condition": "보유 게임 Points < 베팅/훈련/가차 필요 금액 시",
+    "title_en": "Insufficient Points",
+    "message_en": "Not enough Points. Convert Cashable to Points to continue.",
+    "title_ko": "포인트가 부족합니다",
+    "message_ko": "게임 포인트가 부족합니다. 상금 포인트를 전환한 뒤 이용해 주세요.",
+    "action_hint": "상단 HUD Cashable->Points 내부 환전 모달 연결",
+    "ref_doc": "planner-questions P9 / 통합 MVP"
+  },
+  {
+    "id": "ERR_COMMON_CONVERT_INVALID",
+    "mode": "COMMON",
+    "category": "포인트",
+    "ui_type": "Toast",
+    "trigger_condition": "Cashable->Points 전환 시 최소 단위 미달 또는 한도 초과 시",
+    "title_en": "Invalid Conversion Amount",
+    "message_en": "Please enter an amount within the allowed limit.",
+    "title_ko": "전환 금액 오류",
+    "message_ko": "허용된 최소 단위 및 한도 내에서 입력해 주세요.",
+    "action_hint": "입력창 포커스 유지 및 허용 범위 표시",
+    "ref_doc": "planner-questions P9"
+  },
+  {
+    "id": "ERR_COMMON_DUP_REQUEST",
+    "mode": "COMMON",
+    "category": "UI/통신",
+    "ui_type": "Toast/Spinner",
+    "trigger_condition": "이전 API 처리 중 동일 버튼 중복 클릭/연타 시",
+    "title_en": "Processing Request",
+    "message_en": "Your previous request is still being processed.",
+    "title_ko": "요청 처리 중",
+    "message_ko": "이전 요청을 처리 중입니다. 잠시만 기다려 주세요.",
+    "action_hint": "중복 전송 차단 및 버튼 비활성화 유지",
+    "ref_doc": "Rumble Pit MVP §7.3"
+  },
+  {
+    "id": "ERR_RACE_CANCELED",
+    "mode": "RACE",
+    "category": "경기상태",
+    "ui_type": "Banner/Badge",
+    "trigger_condition": "출전표 오류(동일 닭 중복 등)로 경주 무효 처리 시",
+    "title_en": "RACE CANCELED",
+    "message_en": "This race has been canceled.",
+    "title_ko": "경기 취소",
+    "message_ko": "이 경기는 취소되어 진행되지 않습니다.",
+    "action_hint": "베팅 패널 차단 및 다음 예정 경기로 안내",
+    "ref_doc": "planner-questions P15"
+  },
+  {
+    "id": "ERR_RACE_BET_CLOSED",
+    "mode": "RACE",
+    "category": "베팅",
+    "ui_type": "Toast/Lock",
+    "trigger_condition": "경주 시작 30초 전 베팅 마감 구간 진입 시",
+    "title_en": "Betting Closed",
+    "message_en": "Betting is closed. The race is about to start.",
+    "title_ko": "베팅 마감",
+    "message_ko": "베팅이 마감되었습니다. 곧 경기가 시작됩니다.",
+    "action_hint": "베팅 패널 잠금 및 준비 연출 화면 진입",
+    "ref_doc": "planner-questions P5"
+  },
+  {
+    "id": "ERR_RACE_BET_NOT_OPEN",
+    "mode": "RACE",
+    "category": "베팅",
+    "ui_type": "Toast",
+    "trigger_condition": "로비 허용 범위(가까운 3경기) 외 미오픈 경기 선택 시",
+    "title_en": "Betting Not Open Yet",
+    "message_en": "Betting for this race is not open yet.",
+    "title_ko": "베팅 오픈 전",
+    "message_ko": "아직 베팅이 열리지 않은 경기입니다.",
+    "action_hint": "출전표 열람만 허용, 베팅 버튼 비활성화",
+    "ref_doc": "planner-questions P4"
+  },
+  {
+    "id": "ERR_RACE_BET_LIMIT",
+    "mode": "RACE",
+    "category": "베팅",
+    "ui_type": "InlineTooltip",
+    "trigger_condition": "단승/복승 베팅 입력 금액이 최소/최대 한도 벗어날 시",
+    "title_en": "Invalid Bet Amount",
+    "message_en": "Bet amount must be within the min/max limit.",
+    "title_ko": "베팅 금액 한도 오류",
+    "message_ko": "최소·최대 베팅 한도 내에서 입력해 주세요.",
+    "action_hint": "입력창 테두리 적색 강조 및 Confirm 차단",
+    "ref_doc": "planner-questions P7"
+  },
+  {
+    "id": "INFO_RACE_ODDS_CHANGED",
+    "mode": "RACE",
+    "category": "배당",
+    "ui_type": "Notice/Toast",
+    "trigger_condition": "실시간 배당률 갱신 또는 베팅 전 배당 변동 고지 시",
+    "title_en": "Odds Updated",
+    "message_en": "Odds may change until betting closes.",
+    "title_ko": "배당률 변동 안내",
+    "message_ko": "베팅 마감 전까지 배당률이 변동될 수 있습니다.",
+    "action_hint": "배당 보드 갱신 쿨타임/배지 표시",
+    "ref_doc": "planner-questions P8"
+  },
+  {
+    "id": "INFO_RACE_NO_UPCOMING",
+    "mode": "RACE",
+    "category": "스케줄",
+    "ui_type": "EmptyState",
+    "trigger_condition": "23:40 마지막 경기 종료 후 익일 스케줄 대기 공백 구간 시",
+    "title_en": "No Upcoming Races",
+    "message_en": "Today's races have ended. Next race starts at {time}.",
+    "title_ko": "예정된 경기가 없습니다",
+    "message_ko": "오늘 경기가 종료되었습니다. 다음 경기는 {time}에 시작됩니다.",
+    "action_hint": "다음 경기 시작 시각({time}) 표기",
+    "ref_doc": "planner-questions P1"
+  },
+  {
+    "id": "INFO_RACE_ALREADY_FINISHED",
+    "mode": "RACE",
+    "category": "복귀/상태",
+    "ui_type": "Toast",
+    "trigger_condition": "앱 백그라운드 복귀 시 경주가 이미 종료된 경우",
+    "title_en": "Race Finished",
+    "message_en": "This race has already ended. Showing results.",
+    "title_ko": "경기 종료",
+    "message_ko": "경기가 이미 종료되어 결과 화면으로 이동합니다.",
+    "action_hint": "주행 연출 스킵 후 결과 정산 화면 강제 전환",
+    "ref_doc": "Derby Race MVP §9.3"
+  },
+  {
+    "id": "ERR_RACE_ALREADY_CLAIMED",
+    "mode": "RACE",
+    "category": "정산",
+    "ui_type": "Toast",
+    "trigger_condition": "이미 수령 완료된 경기 당첨금 중복 수령 요청 시",
+    "title_en": "Already Claimed",
+    "message_en": "This payout has already been claimed.",
+    "title_ko": "이미 수령 완료",
+    "message_ko": "이미 수령이 완료된 당첨금입니다.",
+    "action_hint": "수령 상태 UI 동기화 갱신",
+    "ref_doc": "planner-questions P11"
+  },
+  {
+    "id": "ERR_PIT_CANCELED",
+    "mode": "PIT",
+    "category": "경기상태",
+    "ui_type": "Banner/Badge",
+    "trigger_condition": "매치업/대진 데이터 오류로 격투 경기 취소 처리 시",
+    "title_en": "MATCH CANCELED",
+    "message_en": "This match has been canceled.",
+    "title_ko": "경기 취소",
+    "message_ko": "이 경기는 취소되어 진행되지 않습니다.",
+    "action_hint": "베팅 차단 및 기 베팅금 환불 처리",
+    "ref_doc": "planner-questions P15 확장"
+  },
+  {
+    "id": "ERR_PIT_PRE_BET_CLOSED",
+    "mode": "PIT",
+    "category": "베팅",
+    "ui_type": "Toast/Lock",
+    "trigger_condition": "1라운드 시작 10초 전 프리매치 사전 베팅 마감 시",
+    "title_en": "Pre-Match Betting Closed",
+    "message_en": "Pre-match betting is closed. Live betting opens next round.",
+    "title_ko": "사전 베팅 마감",
+    "message_ko": "사전 베팅이 마감되었습니다. 다음 라운드 라이브 베팅을 이용해 주세요.",
+    "action_hint": "사전 베팅 패널 잠금 및 라운드 전환 대기",
+    "ref_doc": "Rumble Pit MVP §6.1"
+  },
+  {
+    "id": "ERR_PIT_LIVE_BET_LOCKED",
+    "mode": "PIT",
+    "category": "베팅",
+    "ui_type": "RedToast/Lock",
+    "trigger_condition": "라운드 종료 5초 전 라이브 베팅 잠금(is_locked==true) 시",
+    "title_en": "Live Betting Locked",
+    "message_en": "Betting is locked for the final 5 seconds of the round.",
+    "title_ko": "라이브 베팅 마감",
+    "message_ko": "라운드 종료 5초 전으로 베팅이 잠겼습니다.",
+    "action_hint": "베팅 패널 잠금 및 금액 미차감 유지",
+    "ref_doc": "Rumble Pit MVP §7.3"
+  },
+  {
+    "id": "ERR_PIT_ROUND_DUP_BET",
+    "mode": "PIT",
+    "category": "베팅",
+    "ui_type": "Toast",
+    "trigger_condition": "동일 라운드 내 이미 베팅 완료 상태에서 재베팅 시도 시",
+    "title_en": "Bet Limit Reached",
+    "message_en": "You can only place one bet per round.",
+    "title_ko": "라운드 중복 베팅 불가",
+    "message_ko": "라운드당 1회만 베팅할 수 있습니다.",
+    "action_hint": "해당 라운드 추가 베팅 버튼 비활성화",
+    "ref_doc": "Rumble Pit MVP §6.3"
+  },
+  {
+    "id": "ERR_PIT_BET_TIMEOUT_REFUND",
+    "mode": "PIT",
+    "category": "통신/환불",
+    "ui_type": "WarningModal",
+    "trigger_condition": "인플레이 베팅 트랜잭션 5초 타임아웃 또는 마감 후 도착 시",
+    "title_en": "Bet Canceled & Refunded",
+    "message_en": "Connection timed out. Your bet was canceled and refunded.",
+    "title_ko": "베팅 취소 및 환불",
+    "message_ko": "통신 지연으로 베팅이 취소되었으며 금액이 자동 환불되었습니다.",
+    "action_hint": "포인트 자동 환불 반영 및 잔액 HUD 갱신",
+    "ref_doc": "Rumble Pit MVP §6.1 / §7.3"
+  },
+  {
+    "id": "ERR_PIT_ROOSTER_INJURED",
+    "mode": "PIT",
+    "category": "출전제약",
+    "ui_type": "WarningModal",
+    "trigger_condition": "부상 상태(is_injured==true) 닭 아레나 출전 시도 시",
+    "title_en": "Rooster Injured",
+    "message_en": "Injured roosters cannot enter. Heal at the Spa first.",
+    "title_ko": "부상 선수 출전 불가",
+    "message_ko": "부상 중인 선수는 출전할 수 없습니다. 스파 치료를 먼저 진행해 주세요.",
+    "action_hint": "럼블팜 스파 케어 화면 이동 유도 버튼 제공",
+    "ref_doc": "Rumble Pit MVP §7.3"
+  },
+  {
+    "id": "ERR_PIT_ENTRY_COOLDOWN",
+    "mode": "PIT",
+    "category": "출전제약",
+    "ui_type": "Toast",
+    "trigger_condition": "직전 경기 참전 후 30분(1경기) 연속 참전 쿨다운 중 시도 시",
+    "title_en": "Cooldown Active",
+    "message_en": "This rooster is resting. Available again in {time}.",
+    "title_ko": "출전 대기 중",
+    "message_ko": "연속 참전 제한으로 휴식 중입니다. ({time} 후 출전 가능)",
+    "action_hint": "남은 대기 시간({time}) 카운트다운 표시",
+    "ref_doc": "Rumble Pit MVP §2.2"
+  },
+  {
+    "id": "INFO_PIT_MATCH_DRAW",
+    "mode": "PIT",
+    "category": "결과",
+    "ui_type": "ResultBanner",
+    "trigger_condition": "시간 종료 후 무승부 예외 판정 규칙 충족 시",
+    "title_en": "MATCH DRAW",
+    "message_en": "Time expired. Result decided by draw rules.",
+    "title_ko": "무승부",
+    "message_ko": "경기 시간이 종료되어 무승부 규칙에 따라 판정되었습니다.",
+    "action_hint": "무승부 정산 결과 및 배당 반환 내역 표시",
+    "ref_doc": "Rumble Pit MVP §3.3"
+  },
+  {
+    "id": "ERR_FARM_CHICK_LOCKED",
+    "mode": "FARM",
+    "category": "육성제약",
+    "ui_type": "Toast/Lock",
+    "trigger_condition": "미성체 병아리(stage==chick)로 경기·훈련·교배·케어 시도 시",
+    "title_en": "Chick Still Growing",
+    "message_en": "Raise this chick to an adult before racing, training, breeding, or care.",
+    "title_ko": "병아리 성장 필요",
+    "message_ko": "성체로 성장하기 전에는 경기·훈련·교배·케어를 이용할 수 없습니다.",
+    "action_hint": "성장 버튼(Grow to Adult) 하이라이트 유도",
+    "ref_doc": "Rumble Farm VIP 프로토타입"
+  },
+  {
+    "id": "ERR_FARM_INCUBATOR_FULL",
+    "mode": "FARM",
+    "category": "부화",
+    "ui_type": "Modal",
+    "trigger_condition": "부화 슬롯 전부 점유 상태에서 신규 알 가차/부화 등록 시도 시",
+    "title_en": "Incubator Full",
+    "message_en": "All slots are full. Hatch an egg or expand slots first.",
+    "title_ko": "부화 슬롯 부족",
+    "message_ko": "인큐베이터 슬롯이 가득 찼습니다. 부화를 완료하거나 슬롯을 확장해 주세요.",
+    "action_hint": "부화장 탭 이동 또는 슬롯 해금 안내",
+    "ref_doc": "Rumble Farm MVP §9.2"
+  },
+  {
+    "id": "ERR_FARM_ROOSTER_INJURED",
+    "mode": "FARM",
+    "category": "부상제약",
+    "ui_type": "WarningModal",
+    "trigger_condition": "부상 상태 닭으로 훈련 또는 경기 출전 시도 시",
+    "title_en": "Rooster Injured",
+    "message_en": "Cannot proceed while injured. Visit the Spa to recover.",
+    "title_ko": "부상 상태 진행 불가",
+    "message_ko": "부상 상태에서는 진행할 수 없습니다. 스파에서 먼저 회복해 주세요.",
+    "action_hint": "케어(Care) 스파 치료 바로가기 제공",
+    "ref_doc": "Rumble Farm MVP §9.2"
+  },
+  {
+    "id": "ERR_FARM_FATIGUE_MAX",
+    "mode": "FARM",
+    "category": "피로도",
+    "ui_type": "Toast",
+    "trigger_condition": "피로도 100% 도달 상태에서 훈련 또는 교배 실행 시도 시",
+    "title_en": "Too Fatigued",
+    "message_en": "Fatigue is maxed out. Let your rooster rest or recover first.",
+    "title_ko": "피로도 한계",
+    "message_ko": "피로도가 가득 찼습니다. 휴식 또는 회복 후 다시 시도해 주세요.",
+    "action_hint": "사료/스파/자연휴식 회복 탭 안내",
+    "ref_doc": "Rumble Farm MVP §6"
+  },
+  {
+    "id": "ERR_FARM_BREED_LIMIT",
+    "mode": "FARM",
+    "category": "교배제약",
+    "ui_type": "WarningModal",
+    "trigger_condition": "생애 교배 횟수 5회 소진 개체로 교배 시도 시",
+    "title_en": "Breeding Limit Reached",
+    "message_en": "This rooster has reached its lifetime limit of 5 breedings.",
+    "title_ko": "교배 한도 소진",
+    "message_ko": "생애 교배 한도(5회)를 모두 소진한 은퇴 종계입니다. (경기 출전 가능)",
+    "action_hint": "은퇴 종계 배지 표시 및 다른 개체 선택 유도",
+    "ref_doc": "Rumble Farm MVP §9.2"
+  },
+  {
+    "id": "ERR_FARM_BREED_INVALID_PAIR",
+    "mode": "FARM",
+    "category": "교배제약",
+    "ui_type": "Toast",
+    "trigger_condition": "교배 시 동일 개체 중복 선택 또는 부모 2마리 미지정 시",
+    "title_en": "Invalid Breeding Pair",
+    "message_en": "Please select two different adult roosters.",
+    "title_ko": "교배 대상 오류",
+    "message_ko": "서로 다른 성체 닭 2마리를 선택해 주세요.",
+    "action_hint": "다른 성체 닭 선택 유도",
+    "ref_doc": "Rumble Farm VIP 프로토타입"
+  },
+  {
+    "id": "ERR_FARM_FREE_FEED_LIMIT",
+    "mode": "FARM",
+    "category": "케어",
+    "ui_type": "Toast",
+    "trigger_condition": "VIP 일일 무료 사료 급여 횟수(일 3회) 모두 소진 시",
+    "title_en": "Daily Limit Reached",
+    "message_en": "Today's free feedings are used up. Resets tomorrow.",
+    "title_ko": "일일 무료 횟수 소진",
+    "message_ko": "오늘의 무료 사료 급여 횟수를 모두 사용했습니다.",
+    "action_hint": "유료 스파 또는 자연 휴식 대체 안내",
+    "ref_doc": "Rumble Farm MVP §6.2"
+  },
+  {
+    "id": "ERR_FARM_ALREADY_BUSY",
+    "mode": "FARM",
+    "category": "작업중복",
+    "ui_type": "Toast",
+    "trigger_condition": "훈련·부화 등 타 활동 진행 중 중복 명령 입력 시",
+    "title_en": "Already In Progress",
+    "message_en": "This rooster is already busy with another activity.",
+    "title_ko": "진행 중인 작업 있음",
+    "message_ko": "이미 다른 훈련 또는 작업이 진행 중입니다.",
+    "action_hint": "진행 완료 대기 또는 완료 카드 포커스",
+    "ref_doc": "Rumble Farm VIP 프로토타입"
+  },
+  {
+    "id": "INFO_FARM_OFFLINE_SYNCED",
+    "mode": "FARM",
+    "category": "동기화",
+    "ui_type": "Toast",
+    "trigger_condition": "네트워크 단절 중 완료된 로컬 타이머 건 서버 재접속 멱등 동기화 시",
+    "title_en": "Progress Synced",
+    "message_en": "Completed training and hatching results have been synced.",
+    "title_ko": "진행 내역 동기화 완료",
+    "message_ko": "연결이 끊긴 사이 완료된 훈련·부화 결과를 반영했습니다.",
+    "action_hint": "성장/훈련 결과 UI 즉시 최신화",
+    "ref_doc": "Rumble Farm MVP §9.2"
+  }
+];
+
+    let currentMode = "ALL";
+    let searchQuery = "";
+
+    const tbody = document.getElementById("msgTableBody");
+    const emptyState = document.getElementById("emptyState");
+    const resultCount = document.getElementById("resultCount");
+    const searchInput = document.getElementById("searchInput");
+    const toastEl = document.getElementById("toast");
+    const btnTheme = document.getElementById("btnToggleTheme");
+    let toastTimer = null;
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function showToast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toastEl.classList.remove("show"), 2000);
+    }
+
+    async function copyText(text, label) {
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(text);
+        } else {
+          const ta = document.createElement("textarea");
+          ta.value = text;
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand("copy");
+          ta.remove();
+        }
+        showToast(`${label} 복사 완료`);
+      } catch (err) {
+        showToast("복사에 실패했습니다.");
+      }
+    }
+
+    function getFilteredRows() {
+      const q = searchQuery.trim().toLowerCase();
+      return MASTER_MESSAGES.filter((item) => {
+        if (currentMode !== "ALL" && item.mode !== currentMode) return false;
+        if (!q) return true;
+        const haystack = [
+          item.id,
+          item.mode,
+          item.category,
+          item.ui_type,
+          item.trigger_condition,
+          item.title_en,
+          item.message_en,
+          item.title_ko,
+          item.message_ko,
+          item.action_hint,
+          item.ref_doc,
+        ]
+          .join(" ")
+          .toLowerCase();
+        return haystack.includes(q);
+      });
+    }
+
+    function renderTable() {
+      const rows = getFilteredRows();
+      resultCount.textContent = `${rows.length} / ${MASTER_MESSAGES.length}`;
+      if (rows.length === 0) {
+        tbody.innerHTML = "";
+        emptyState.style.display = "block";
+        return;
+      }
+      emptyState.style.display = "none";
+
+      tbody.innerHTML = rows
+        .map(
+          (r, idx) => `
+          <tr>
+            <td class="col-key">
+              <div>
+                <span class="mode-badge mode-${escapeHtml(r.mode)}">${escapeHtml(r.mode)}</span>
+                <span class="ui-badge">${escapeHtml(r.ui_type)}</span>
+              </div>
+              <code class="key-code">${escapeHtml(r.id)}</code>
+              <div class="cat-line">${escapeHtml(r.category)}</div>
+            </td>
+            <td class="col-cond">
+              <div class="cond-text">${escapeHtml(r.trigger_condition)}</div>
+              <div class="hint-text">→ ${escapeHtml(r.action_hint)}</div>
+              <div class="ref-text">${escapeHtml(r.ref_doc)}</div>
+            </td>
+            <td class="col-en">
+              <div class="msg-title">${escapeHtml(r.title_en)}</div>
+              <div class="msg-body">${escapeHtml(r.message_en)}</div>
+            </td>
+            <td class="col-ko">
+              <div class="msg-title">${escapeHtml(r.title_ko)}</div>
+              <div class="msg-body">${escapeHtml(r.message_ko)}</div>
+            </td>
+            <td class="col-copy">
+              <div class="copy-stack">
+                <button class="copy-btn" type="button" data-copy-idx="${idx}" data-copy-type="key">키 복사</button>
+                <button class="copy-btn" type="button" data-copy-idx="${idx}" data-copy-type="en">영문 복사</button>
+                <button class="copy-btn" type="button" data-copy-idx="${idx}" data-copy-type="ko">한글 복사</button>
+              </div>
+            </td>
+          </tr>`
+        )
+        .join("");
+
+      tbody.querySelectorAll(".copy-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const row = rows[Number(btn.dataset.copyIdx)];
+          const t = btn.dataset.copyType;
+          if (t === "key") {
+            copyText(row.id, `Key (${row.id})`);
+          } else if (t === "en") {
+            copyText(`${row.title_en}\n${row.message_en}`, "영문 문구");
+          } else {
+            copyText(`${row.title_ko}\n${row.message_ko}`, "한글 문구");
+          }
+        });
+      });
+    }
+
+    function csvEscape(val) {
+      const s = String(val ?? "");
+      if (/[",\n\r]/.test(s)) {
+        return '"' + s.replace(/"/g, '""') + '"';
+      }
+      return s;
+    }
+
+    function exportCsv() {
+      const headers = [
+        "id",
+        "mode",
+        "category",
+        "ui_type",
+        "trigger_condition",
+        "title_en",
+        "message_en",
+        "title_ko",
+        "message_ko",
+        "action_hint",
+        "ref_doc",
+      ];
+      const lines = [headers.join(",")];
+      MASTER_MESSAGES.forEach((row) => {
+        lines.push(headers.map((h) => csvEscape(row[h])).join(","));
+      });
+      const blob = new Blob(["\uFEFF" + lines.join("\r\n")], {
+        type: "text/csv;charset=utf-8;",
+      });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "10_exception_messages_master.csv";
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+      showToast("CSV 파일 내보내기 완료");
+    }
+
+    function exportJson() {
+      const payload = { en: {}, ko: {} };
+      MASTER_MESSAGES.forEach((row) => {
+        payload.en[row.id] = {
+          mode: row.mode,
+          uiType: row.ui_type,
+          title: row.title_en,
+          message: row.message_en,
+        };
+        payload.ko[row.id] = {
+          mode: row.mode,
+          uiType: row.ui_type,
+          title: row.title_ko,
+          message: row.message_ko,
+        };
+      });
+      const blob = new Blob([JSON.stringify(payload, null, 2)], {
+        type: "application/json;charset=utf-8;",
+      });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "rooster_rumble_exception_messages_i18n.json";
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+      showToast("JSON i18n 번들 내보내기 완료");
+    }
+
+    function applyTheme(theme) {
+      document.documentElement.setAttribute("data-theme", theme);
+      btnTheme.textContent = theme === "dark" ? "라이트 모드" : "다크 모드";
+      try {
+        localStorage.setItem("rr_theme", theme);
+      } catch (e) {}
+    }
+
+    document.querySelectorAll(".tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        currentMode = btn.dataset.mode;
+        renderTable();
+      });
+    });
+
+    searchInput.addEventListener("input", (e) => {
+      searchQuery = e.target.value;
+      renderTable();
+    });
+
+    document.getElementById("btnExportCsv").addEventListener("click", exportCsv);
+    document.getElementById("btnExportJson").addEventListener("click", exportJson);
+    btnTheme.addEventListener("click", () => {
+      const cur = document.documentElement.getAttribute("data-theme") || "dark";
+      applyTheme(cur === "dark" ? "light" : "dark");
+    });
+
+    try {
+      const savedTheme = localStorage.getItem("rr_theme");
+      if (savedTheme === "light" || savedTheme === "dark") {
+        applyTheme(savedTheme);
+      }
+    } catch (e) {}
+
+    renderTable();
+  </script>
+</body>
+</html>
