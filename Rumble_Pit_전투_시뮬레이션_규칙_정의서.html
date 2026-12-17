@@ -9,7 +9,7 @@
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/contrib/auto-render.min.js"
     onload="renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}]});"></script>
-<style>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet"><style>
 :root {
   --bg-primary: #0f172a;
   --bg-secondary: #1e293b;
@@ -415,6 +415,20 @@ code {
   aside.sidebar { display: none; }
   main.content { margin-left: 0; padding: 20px; }
 }
+
+/* === Phase 6 High-Contrast Spec Polish (html-doc-builder compliant) === */
+:root{--bg-primary:#0d1117;--bg-secondary:#121822;--bg-card:#18202e;--bg-accent:#222c3f;--text-main:#ffffff;--text-heading:#ffffff;--text-body:#e2e8f0;--text-muted:#cbd5e1;--text-dim:#94a3b8;--border:#2b364a;}
+[data-theme="light"]{--bg-primary:#eef2f6;--bg-secondary:#ffffff;--bg-card:#ffffff;--bg-accent:#f1f5f9;--text-main:#0f172a;--text-heading:#0f172a;--text-body:#1e293b;--text-muted:#334155;--text-dim:#475569;--border:#cbd5e1;}
+body{font-family:'Pretendard',-apple-system,BlinkMacSystemFont,'Malgun Gothic',sans-serif;}
+.sidebar{border-right-color:var(--border);}
+.toc-item.active,.toc-subitem.active,.nav-link.active{font-weight:700;box-shadow:inset 3px 0 0 var(--primary);}
+table{font-variant-numeric:tabular-nums;}
+table th,table td{border-color:var(--border);}
+table tbody tr:hover td{background:rgba(255,255,255,0.03);}
+[data-theme="light"] table tbody tr:hover td{background:#f8fafc;}
+.formula-box,.math-box,.katex-display{font-variant-numeric:tabular-nums;}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--primary);outline-offset:2px;}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:0.01ms !important;transition-duration:0.01ms !important;scroll-behavior:auto !important;}}
 </style>
 </head>
 <body>

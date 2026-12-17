@@ -126,7 +126,58 @@
     .shot-mobile-grid .shot-box { max-width: 260px; margin: 0 auto; }
   }
   code { font-family: var(--font-mono); font-size: 0.84em; background: rgba(255,255,255,0.08); padding: 1px 5px; border-radius: 4px; color: #fff; }
-</style>
+
+    /* === Phase 4 User Guide High-Contrast Polish === */
+    :root {
+      --panel: #141a26;
+      --panel-2: #1c2435;
+      --border: #2c3850;
+      --border-subtle: #2c3850;
+      --text: #ffffff;
+      --sub: #cbd5e1;
+    }
+    .hero {
+      border: 1px solid var(--border);
+      border-top: 3px solid #f5b82e;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.42);
+    }
+    .qf-item, .step-card, .tips-box {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.3);
+    }
+    .step-card {
+      border-top: 2px solid #3c4d6b;
+    }
+    .step-head {
+      border-bottom: 1px solid var(--border);
+    }
+    .shot-box {
+      background: #090c12;
+      border: 1px solid var(--border);
+    }
+    .qf-num, .step-pill, .pt {
+      font-variant-numeric: tabular-nums;
+    }
+    .lang-btn {
+      border: 1px solid var(--border);
+      color: var(--sub);
+    }
+    .lang-btn.active {
+      color: #0b0d12;
+      font-weight: 800;
+    }
+    button:focus-visible, a:focus-visible {
+      outline: 2px solid #f5b82e;
+      outline-offset: 2px;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
 </head>
 <body>
 <div class="wrap">

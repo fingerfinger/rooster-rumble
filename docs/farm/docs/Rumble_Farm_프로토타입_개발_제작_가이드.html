@@ -119,6 +119,23 @@
     .layout { grid-template-columns: 1fr; padding: 16px 12px 48px; }
     .toc { position: static; }
   }
+
+    /* === Phase 5B Farm Dev Guide High-Contrast Polish === */
+    :root {
+      --bg: #0b0e14;
+      --panel: #141a26;
+      --panel-2: #1c2435;
+      --recessed: #0c1018;
+      --border: #2c3850;
+      --border-gold: #f5b82e;
+      --text: #ffffff;
+      --sub: #cbd5e1;
+    }
+    table { font-variant-numeric: tabular-nums; }
+    button:focus-visible, a:focus-visible { outline: 2px solid #f5b82e; outline-offset: 2px; }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+    }
 </style>
 </head>
 <body>

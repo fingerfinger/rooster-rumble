@@ -3,7 +3,11 @@
 <head>
   <meta charset="UTF-8">
   <title>ROOSTER RUMBLE - QA 체크리스트</title>
-  <style>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
     @page {
       size: A4 portrait;
       margin: 14mm 14mm 14mm 14mm;
@@ -216,7 +220,25 @@
       font-size: 7.5pt;
       color: #94a3b8;
     }
-  </style>
+  
+    /* === Phase 5B QA Light Studio Polish === */
+    :root {
+      --bg: #eef2f6;
+      --card-bg: #ffffff;
+      --border: #cbd5e1;
+      --border-dark: #94a3b8;
+      --text-main: #0f172a;
+      --text-sub: #334155;
+      --text-muted: #475569;
+    }
+    body { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; background: #eef2f6; color: #0f172a; }
+    table { font-variant-numeric: tabular-nums; }
+    table tbody tr:hover td { background: #f8fafc; }
+    button:focus-visible, a:focus-visible, input:focus-visible { outline: 2px solid #0284c7; outline-offset: 2px; }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+    }
+</style>
 </head>
 <body>
 

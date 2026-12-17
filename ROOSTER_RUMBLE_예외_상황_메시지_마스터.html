@@ -570,6 +570,49 @@
         bottom: 14px;
       }
     }
+
+    /* === Phase 4 Master Viewer High-Contrast Polish === */
+    :root {
+      --bg-page: #0b0e14;
+      --bg-panel: #131926;
+      --bg-elevated: #1b2336;
+      --bg-hover: #232d45;
+      --border: #2c3852;
+      --border-strong: #f5b82e;
+      --text-primary: #ffffff;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+    }
+    [data-theme="light"] {
+      --bg-page: #eef2f6;
+      --bg-panel: #ffffff;
+      --bg-elevated: #f8fafc;
+      --bg-hover: #eef2f7;
+      --border: #cbd5e1;
+      --border-strong: #d97706;
+      --text-primary: #0f172a;
+      --text-secondary: #334155;
+      --text-muted: #475569;
+    }
+    .panel, .kpi-card, .card, .roster-card {
+      border-color: var(--border);
+    }
+    .kpi-value, .card-no, .hex-chip, .key-code, td, th {
+      font-variant-numeric: tabular-nums;
+    }
+    table tbody tr:hover td {
+      background: var(--bg-hover);
+    }
+    button:focus-visible, input:focus-visible, select:focus-visible, a:focus-visible {
+      outline: 2px solid var(--gold);
+      outline-offset: 2px;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
   </style>
 </head>
 <body>
