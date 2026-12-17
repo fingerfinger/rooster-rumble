@@ -1,4 +1,4 @@
-# ROOSTER RUMBLE 예외 상황 다국어 메시지 마스터 (v2.0.0)
+# ROOSTER RUMBLE 예외 상황 다국어 메시지 마스터 (v2.1.0)
 
 > **문서 용도**: 공통(계정·네트워크·포인트) 및 3개 게임 모드(Derby Race · Rumble Pit · Rumble Farm) 클라이언트/서버 예외 상황 표준 출력 문구 단일 기준서 (`en` 기본 / `ko` 대응)
 > **마스터 CSV 연동**: [10_exception_messages_master.csv](data/10_exception_messages_master.csv) (UTF-8, 총 35건)

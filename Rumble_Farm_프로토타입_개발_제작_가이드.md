@@ -1,11 +1,11 @@
 # ROOSTER RUMBLE: Rumble Farm 프로토타입 개발·제작 인수인계 가이드
 
-* **문서 버전**: `v1.0.0` (통합 MVP `v2.0.0` · VIP Lounge 3D Prototype 기준)
-* **최종 수정일**: 2026-12-11
+* **문서 버전**: `v2.1.0` (통합 MVP `v2.1.0` · VIP Lounge 3D Prototype 기준)
+* **최종 수정일**: 2026-12-17
 * **대상 독자**: 클라이언트 엔지니어(Three.js / React / WebGL), 백엔드 엔지니어, 테크니컬 아티스트(TA), QA 파트
 * **관련 산출물**:
   * 실행 프로토타입: `Rumble_Farm_프로토타입.html` (`docs/farm/demo/Rumble_Farm_프로토타입.html`)
-  * 기획 원천 명세: `Rumble Farm MVP 구성안.md` (`v2.0.0`)
+  * 기획 원천 명세: `Rumble Farm MVP 구성안.md` (`v2.1.0`)
   * 연동 마스터 CSV (6종): `data/03_roosters_base_stats_1st.csv`, `data/04_roosters_derby_stats_2nd.csv`, `data/05_roosters_pit_stats_2nd.csv`, `data/06_egg_gacha_master_list_65.csv`, `data/08_derby_race_style_master.csv`, `data/09_rumble_pit_style_master.csv`
 
 ---
