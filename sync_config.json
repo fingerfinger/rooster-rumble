@@ -469,6 +469,27 @@
       ]
     },
     {
+      "id": "doc_derby_odds_easy_md",
+      "title": "Derby Race 배당률 쉬운 요약 가이드",
+      "category": "docs",
+      "subcat": "docs",
+      "game_mode": "race",
+      "src": "Derby Race 배당률 쉬운 요약 가이드.md",
+      "dest": "docs/race/docs/Derby Race 배당률 쉬운 요약 가이드.md",
+      "is_final": true,
+      "is_issue": true,
+      "badge": "쉬운요약",
+      "badge_type": "success",
+      "desc": "수학 기호·어려운 전문 용어 없이 사칙연산과 비유·계산기 예시만으로 3분 만에 이해하는 배당률 요약 안내서 (v2.1.0)",
+      "tags": [
+        "경주",
+        "배당률",
+        "쉬운요약",
+        "단승식",
+        "복승식"
+      ]
+    },
+    {
       "id": "doc_derby_sound_md",
       "title": "Derby Race 인게임 사운드 구성안",
       "category": "docs",
