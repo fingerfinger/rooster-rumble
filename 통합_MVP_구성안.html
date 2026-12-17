@@ -1313,6 +1313,11 @@
 <li><strong>[연산식 설명]</strong>: 1위, 2위, 3위 도착 순위를 정확히 일치시켜 적중 시 베팅 금액에 확정 삼쌍승 배당률을 곱하여 정산금 지급</li>
 <li><strong>[계산 예시]</strong>: 베팅 금액 500 Gold, 삼쌍승 배당률 85.00배 적중 시: $500 \times 85.00 = 42,500\text{ Gold}$ 정산 지급</li>
 </ul>
+<div class="formula-card"><div class="formula-desc">
+<div class="formula-desc-item"><span class="tag">[한글 개념식 (공통 정산금)]</span></div>
+<pre style="margin: 6px 0;">예상 배당금 = 내 베팅 금액 × 현재 화면 표시 배당률
+최종 정산금 = 내 베팅 금액 × 마감 확정 배당률   [소수점 첫째 자리 반올림, 10,000 초과 시 Max Payout 상한 10,000 고정]</pre>
+</div></div>
 <h4>■ 단승식 / 복승식 하이브리드 배당률 산출 및 수수료 보정 수식</h4>
 <ul>
 <li><strong>모델 개요</strong>: 1단계(출전 6두 스탯/Harville 확률 기반 초기 배당)와 2단계(단승·복승 독립 분리 풀 연동 실시간 변동 배당)를 결합한 하이브리드 배당 모델 적용 (상세 명세: <code>Derby Race 배당률 산출 정의.md</code>)</li>
@@ -1324,7 +1329,8 @@
 <div class="formula-card"><div class="formula-body">$$p_i = \frac{W_i}{\sum_{k=1}^{6} W_k}, \qquad O_{\text{Win}}(i) = \text{Clamp}\left(\frac{\left(S_{\text{Win}} + \sum_{k=1}^{6} B_{\text{Win}}(k)\right) \times (1 - h)}{S_{\text{Win}} \cdot p_i + B_{\text{Win}}(i)},\;\; 1.01,\;\; 99.00\right)$$</div>
 <div class="formula-desc">
 <div class="formula-desc-item"><span class="tag">[한글 개념식]</span></div>
-<pre style="margin: 6px 0;">선수 초기 승률 = 해당 선수의 가중 능력치 ÷ 출전 6마리 가중 능력치 총합
+<pre style="margin: 6px 0;">선수 초기 승률 = 해당 선수의 가중 능력치 ÷ 출전 6마리 가중 능력치 총합   [6마리 총합 = 1.0]
+초기 단승 배당률(B=0) = (1 - 수수료 10%) ÷ 선수 초기 승률   [1.01배 ~ 99.00배 제한]
 단승 유효 총 풀 = 단승 기본 시드 풀(10,000) + 유저 전체 단승 베팅 합계
 특정 닭 유효 베팅금 = (단승 기본 시드 풀 × 해당 닭 초기 승률) + 해당 닭 유저 베팅금
 실시간 단승 배당률 = (단승 유효 총 풀 × 90%) ÷ 특정 닭 유효 베팅금   [1.01배 ~ 99.00배 제한]</pre>
@@ -1346,7 +1352,8 @@
 <div class="formula-desc">
 <div class="formula-desc-item"><span class="tag">[한글 개념식]</span></div>
 <pre style="margin: 6px 0;">복승 조합 확률(A, B) = (A 1등 확률 × 남은 5마리 중 B 2등 확률)
-                      + (B 1등 확률 × 남은 5마리 중 A 2등 확률)
+                      + (B 1등 확률 × 남은 5마리 중 A 2등 확률)   [15조합 총합 = 1.0]
+초기 복승 배당률(B=0) = (1 - 수수료 10%) ÷ 복승 조합 확률(A, B)   [1.01배 ~ 99.00배 제한]
 복승 유효 총 풀 = 복승 기본 시드 풀(15,000) + 유저 전체 복승 베팅 합계 (15조합 전체)
 특정 조합 유효 베팅금 = (복승 기본 시드 풀 × 해당 조합 초기 확률) + 해당 조합 유저 베팅금
 실시간 복승 배당률 = (복승 유효 총 풀 × 90%) ÷ 특정 조합 유효 베팅금   [1.01배 ~ 99.00배 제한]</pre>
@@ -2313,7 +2320,11 @@ graph TD
 <ol>
 <li><strong>라이브 동적 배당률 산출 공식</strong>:</li>
 </ol>
-<div class="formula-card"><div class="formula-body">$$\text{선수A 라이브 배당률} = \text{Clamp}\left(\text{선수A 기본 배당률} \times \left(\frac{\text{선수B 잔여 체력}}{\text{선수A 잔여 체력}}\right), \;\; 1.01, \;\; 50.00\right)$$</div></div>
+<div class="formula-card"><div class="formula-body">$$\text{선수A 라이브 배당률} = \text{Clamp}\left(\text{선수A 기본 배당률} \times \left(\frac{\text{선수B 잔여 체력}}{\text{선수A 잔여 체력}}\right), \;\; 1.01, \;\; 50.00\right)$$</div>
+<div class="formula-desc">
+<div class="formula-desc-item"><span class="tag">[한글 개념식]</span></div>
+<pre style="margin: 6px 0;">선수A 라이브 배당률 = 선수A 기본 배당률 × (상대 선수B 잔여 체력 ÷ 선수A 잔여 체력)   [최소 1.01배 ~ 최대 50.00배 제한]</pre>
+</div></div>
 <ul>
 <li><strong>[연산식 설명]</strong>: 라운드 종료 시점 두 선수의 잔여 체력 비율을 기본 배당률에 곱하여 실시간 배당률 재산출 후, 1.01배 ~ 50.00배 범위로 제한 고정</li>
 <li><strong>[계산 예시]</strong>: 선수A 기본 배당 <code>2.00배</code>, 선수A 잔여 체력 <code>400</code>, 선수B 잔여 체력 <code>800</code> 기준: $2.00 \times \left(\frac{800}{400}\right) = 2.00 \times 2.0 = 4.00\text{배}$ 라이브 배당 산출 적용</li>
