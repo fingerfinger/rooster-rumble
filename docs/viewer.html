@@ -8,7 +8,10 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Pretendard:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
   <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
-  <script src="board_data.js?v=261217143209"></script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+  <script src="board_data.js?v=261217143643"></script>
 
   <style>
     :root {
@@ -66,6 +69,15 @@
       background: #ffffff !important;
       color: #1e293b !important;
       border: 1px solid #e2e8f0 !important;
+    }
+    [data-theme="light"] .math-block {
+      background: #f8fafc;
+      border-color: #cbd5e1;
+      border-left-color: var(--accent-cyan);
+    }
+    [data-theme="light"] .mermaid-wrap {
+      background: #ffffff;
+      border-color: #e2e8f0;
     }
 
     /* Root Font Size & Settings Scaling */
@@ -248,6 +260,34 @@
     .gh-alert-note { border-color: #58a6ff; background: rgba(88, 166, 255, 0.08); color: #c9d1d9; }
     .gh-alert-tip { border-color: #3fb950; background: rgba(63, 185, 80, 0.08); color: #c9d1d9; }
     .gh-alert-warning { border-color: #d29922; background: rgba(210, 153, 34, 0.08); color: #c9d1d9; }
+
+    /* KaTeX & Mermaid */
+    .math-block {
+      background: #161b22;
+      border: 1px solid #30363d;
+      border-left: 4px solid var(--accent-cyan);
+      border-radius: 6px;
+      padding: 14px 18px;
+      margin: 1em 0;
+      text-align: center;
+      overflow-x: auto;
+    }
+    .math-inline .katex {
+      font-size: 1.02em;
+    }
+    .mermaid-wrap {
+      background: #161b22;
+      border: 1px solid #30363d;
+      border-radius: 8px;
+      padding: 16px;
+      margin: 1.2em 0;
+      text-align: center;
+      overflow-x: auto;
+    }
+    .mermaid-wrap svg {
+      max-width: 100%;
+      height: auto;
+    }
 
     /* TOC Sidebar */
     .toc-sidebar {
@@ -593,9 +633,88 @@
       return str.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
     }
 
+    function renderKatex(expr, displayMode) {
+      const cleaned = expr.trim();
+      if (window.katex && typeof window.katex.renderToString === 'function') {
+        try {
+          return window.katex.renderToString(cleaned, {
+            displayMode,
+            throwOnError: false,
+            strict: false
+          });
+        } catch (e) {
+          return escapeHtml(cleaned);
+        }
+      }
+      return escapeHtml(displayMode ? `$$${cleaned}$$` : `$${cleaned}$`);
+    }
+
+    function isLikelyMathInline(expr) {
+      const trimmed = expr.trim();
+      if (!trimmed) return false;
+      // 단순 달러 가격 표기($1.00 ~ $100.00 등) 오인 방지: 금액 패턴 뒤에 일반 문장이 이어지고 수식 기호가 없는 경우만 제외
+      if (/^[\d,]+(?:\.\d{2})?(?:\s*[~)\]]|\s+[가-힣a-zA-Z]{2,})/.test(trimmed) && !/[\\=_^{}+\-*/<>]|\\frac|\\sum|\\text/.test(trimmed)) {
+        return false;
+      }
+      return true;
+    }
+
+    function getCleanHeadingText(el) {
+      const clone = el.cloneNode(true);
+      clone.querySelectorAll('.katex-mathml').forEach(node => node.remove());
+      return clone.textContent.trim();
+    }
+
     function renderMarkdown(rawText) {
-      // Process alerts
-      let processed = rawText.replace(
+      const mermaidBlocks = [];
+      const codeBlocks = [];
+      const inlineCodes = [];
+      const mathBlocks = [];
+      const mathInlines = [];
+
+      let text = rawText;
+
+      // 1. 펜스드 코드 블록 보호 (mermaid 별도 분리)
+      text = text.replace(/```([^\n`]*)\r?\n([\s\S]*?)```/g, (match, lang, code) => {
+        if (lang.trim().toLowerCase() === 'mermaid') {
+          const idx = mermaidBlocks.length;
+          mermaidBlocks.push(code.trim());
+          return `\n\n%%MERMAIDBLOCK${idx}%%\n\n`;
+        }
+        const idx = codeBlocks.length;
+        codeBlocks.push(match);
+        return `%%CODEBLOCK${idx}%%`;
+      });
+
+      // 2. 인라인 코드 보호 (`$0.01` 등 보호)
+      text = text.replace(/`([^`\n]+)`/g, (match) => {
+        const idx = inlineCodes.length;
+        inlineCodes.push(match);
+        return `%%INLINECODE${idx}%%`;
+      });
+
+      // 3. 디스플레이 수식 ($$...$$) 추출·보호
+      text = text.replace(/\$\$([\s\S]+?)\$\$/g, (match, expr) => {
+        const idx = mathBlocks.length;
+        mathBlocks.push(expr);
+        return `%%MATHBLOCK${idx}%%`;
+      });
+
+      // 4. 인라인 수식 ($...$) 추출·보호 (가격 오인 방지 필터 적용)
+      text = text.replace(/(?<!\\)\$(?!\s)([^$\n]+?)(?<!\s)\$/g, (match, expr) => {
+        if (!isLikelyMathInline(expr)) {
+          return match;
+        }
+        const idx = mathInlines.length;
+        mathInlines.push(expr);
+        return `%%MATHINLINE${idx}%%`;
+      });
+
+      // 5. 코드 블록·인라인 코드 복원 후 Alert 처리 및 marked.parse() 실행
+      text = text.replace(/%%INLINECODE(\d+)%%/g, (_, idx) => inlineCodes[Number(idx)]);
+      text = text.replace(/%%CODEBLOCK(\d+)%%/g, (_, idx) => codeBlocks[Number(idx)]);
+
+      let processed = text.replace(
         /> \[!(NOTE|TIP|IMPORTANT|WARNING|CAUTION)\]\n((?:> .*(?:\n|$))*)/gi,
         (match, type, content) => {
           const typeLower = type.toLowerCase();
@@ -605,11 +724,47 @@
       );
 
       marked.setOptions({ gfm: true, breaks: true });
-      document.getElementById('articleBody').innerHTML = marked.parse(processed);
+      let htmlOut = marked.parse(processed);
 
-      // TOC
+      // 6. KaTeX 렌더링 및 복원 (<p> 래핑 우선 제거)
+      htmlOut = htmlOut.replace(/<p>\s*%%MATHBLOCK(\d+)%%\s*<\/p>/g, (_, idx) => {
+        return `<div class="math-block">${renderKatex(mathBlocks[Number(idx)], true)}</div>`;
+      });
+      htmlOut = htmlOut.replace(/%%MATHBLOCK(\d+)%%/g, (_, idx) => {
+        return `<div class="math-block">${renderKatex(mathBlocks[Number(idx)], true)}</div>`;
+      });
+      htmlOut = htmlOut.replace(/%%MATHINLINE(\d+)%%/g, (_, idx) => {
+        return `<span class="math-inline">${renderKatex(mathInlines[Number(idx)], false)}</span>`;
+      });
+
+      // 7. Mermaid 블록 복원 (<p> 래핑 우선 제거)
+      htmlOut = htmlOut.replace(/<p>\s*%%MERMAIDBLOCK(\d+)%%\s*<\/p>/g, (_, idx) => {
+        return `<div class="mermaid-wrap"><div class="mermaid">${escapeHtml(mermaidBlocks[Number(idx)])}</div></div>`;
+      });
+      htmlOut = htmlOut.replace(/%%MERMAIDBLOCK(\d+)%%/g, (_, idx) => {
+        return `<div class="mermaid-wrap"><div class="mermaid">${escapeHtml(mermaidBlocks[Number(idx)])}</div></div>`;
+      });
+
+      const articleEl = document.getElementById('articleBody');
+      articleEl.innerHTML = htmlOut;
+
+      // Mermaid 렌더링
+      if (mermaidBlocks.length > 0 && window.mermaid) {
+        const curTheme = document.documentElement.getAttribute('data-theme') || 'dark';
+        window.mermaid.initialize({
+          startOnLoad: false,
+          theme: curTheme === 'light' ? 'default' : 'dark',
+          securityLevel: 'loose'
+        });
+        const nodes = articleEl.querySelectorAll('.mermaid');
+        if (nodes.length > 0 && typeof window.mermaid.run === 'function') {
+          window.mermaid.run({ nodes }).catch(err => console.warn('Mermaid render error:', err));
+        }
+      }
+
+      // 8. TOC (.katex-mathml 중복 텍스트 제거)
       setTimeout(() => {
-        const headings = document.getElementById('articleBody').querySelectorAll('h1, h2, h3');
+        const headings = articleEl.querySelectorAll('h1, h2, h3');
         const toc = document.getElementById('tocList');
         if (headings.length === 0) {
           toc.innerHTML = '<span style="font-size:0.75rem; color:var(--text-muted);">목차 없음</span>';
@@ -620,7 +775,8 @@
           const id = `sec-${idx}`;
           h.id = id;
           const tag = h.tagName.toLowerCase();
-          html += `<a href="#${id}" class="toc-link toc-${tag}" onclick="document.getElementById('${id}').scrollIntoView({behavior:'smooth'}); return false;">${h.textContent.trim()}</a>`;
+          const titleText = getCleanHeadingText(h);
+          html += `<a href="#${id}" class="toc-link toc-${tag}" onclick="document.getElementById('${id}').scrollIntoView({behavior:'smooth'}); return false;">${escapeHtml(titleText)}</a>`;
         });
         toc.innerHTML = html;
       }, 50);

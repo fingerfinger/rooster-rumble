@@ -1,9 +1,9 @@
 // ROOSTER RUMBLE 웹보드 자동 생성 데이터 (v2.2 마크다운 본문 임베딩)
-// 생성 일시: 2026-12-17 14:32:09
+// 생성 일시: 2026-12-17 14:36:43
 window.BOARD_DATA = {
   "project_title": "ROOSTER RUMBLE 아카이브 & 웹보드",
   "project_subtitle": "프로젝트 최종 확정 산출물 포털",
-  "last_sync": "2026-12-17 14:32:09",
+  "last_sync": "2026-12-17 14:36:43",
   "total_items": 99,
   "menu_sections": [
     {
