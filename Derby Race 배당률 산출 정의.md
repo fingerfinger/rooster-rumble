@@ -9,7 +9,7 @@
 
 | 버전 (Version) | 개정일 (Date) | 주요 개정 내역 및 상세 변경 사항 | 관련 절 바로가기 |
 | :---: | :---: | :--- | :--- |
-| **v2.1.0** | 2026-12-17 | **통합 기준선 제정 및 스킬 표준 적용**: 단승식(Win 6종)·복승식(Quinella 15조합 Harville) 하이브리드 배당 공식, 분리 풀·가상 시드 풀, Mermaid 흐름도, `[한글 개념식]`·`[연산식 설명]` 및 Python 검증 수치 명세 | [[#3. 1단계: 초기 기준 확률 및 초기 배당률 산출\|3장 초기 확률]] |
+| **v2.1.0** | 2026-12-17 | **통합 기준선 제정, 개발자 상세 해설 및 운영 명세 통합**: 단승식(Win 6종)·복승식(Quinella 15조합 Harville)·삼쌍승식(Trifecta 추후 120순열) 수식, 기호-변수 번역 사전, 단계별 계산 절차 및 의사코드, 베팅 한도·VIP 재화·Claim Payout·5단계 상태머신·REST API·DB 스키마·예외/환불 규정 통합 | [[#3. 1단계: 초기 기준 확률 및 초기 배당률 산출\|3장 초기 확률]] |
 
 ---
 
@@ -17,17 +17,27 @@
 
 - [1. 개요 및 설계 원칙](#1.%20개요%20및%20설계%20원칙)
 - [2. 승식별 구조 및 배당 대상 정의](#2.%20승식별%20구조%20및%20배당%20대상%20정의)
+  - [2.1 승식별 비교 매트릭스 (현행 2종 + 추후 삼쌍승식 1종)](#2.1%20승식별%20비교%20매트릭스%20(현행%202종%20+%20추후%20삼쌍승식%201종))
+  - [2.2 수학 기호 ➔ 개발자 코드 변수 번역 사전 (필독)](#2.2%20수학%20기호%20➔%20개발자%20코드%20변수%20번역%20사전%20(필독))
 - [3. 1단계: 초기 기준 확률 및 초기 배당률 산출](#3.%201단계:%20초기%20기준%20확률%20및%20초기%20배당률%20산출)
   - [3.1 단승식(Win) 초기 승률 및 초기 배당률 공식](#3.1%20단승식(Win)%20초기%20승률%20및%20초기%20배당률%20공식)
   - [3.2 복승식(Quinella) Harville 조합 확률 및 초기 배당률 공식](#3.2%20복승식(Quinella)%20Harville%20조합%20확률%20및%20초기%20배당률%20공식)
+  - [3.3 삼쌍승식(Trifecta) Harville 순열 확률 및 초기 배당률 (추후 업데이트 예정)](#3.3%20삼쌍승식(Trifecta)%20Harville%20순열%20확률%20및%20초기%20배당률%20(추후%20업데이트%20예정))
 - [4. 2단계: 베팅 풀 연동 실시간 동적 배당률 산출](#4.%202단계:%20베팅%20풀%20연동%20실시간%20동적%20배당률%20산출)
   - [4.1 단승/복승 독립 풀 분리 및 가상 시드 풀 구조](#4.1%20단승/복승%20독립%20풀%20분리%20및%20가상%20시드%20풀%20구조)
   - [4.2 단승식(Win) 실시간 동적 배당률 공식 및 경계 조건](#4.2%20단승식(Win)%20실시간%20동적%20배당률%20공식%20및%20경계%20조건)
   - [4.3 복승식(Quinella) 실시간 동적 배당률 공식 및 경계 조건](#4.3%20복승식(Quinella)%20실시간%20동적%20배당률%20공식%20및%20경계%20조건)
   - [4.4 수수료율, Clamp, 단수 처리 및 운영 모드 전환 정책](#4.4%20수수료율,%20Clamp,%20단수%20처리%20및%20운영%20모드%20전환%20정책)
-- [5. 3단계: 갱신 주기, 배당 확정 시점 및 정산금 산출](#5.%203단계:%20갱신%20주기,%20배당%20확정%20시점%20및%20정산금%20산출)
+- [5. 3단계: 갱신 주기, 배당 확정, 한도 및 정산 수령](#5.%203단계:%20갱신%20주기,%20배당%20확정,%20한도%20및%20정산%20수령)
+  - [5.1 실시간 갱신 주기, 배당 확정 시점 및 정산금 산출](#5.1%20실시간%20갱신%20주기,%20배당%20확정%20시점%20및%20정산금%20산출)
+  - [5.2 베팅 한도, 다중 베팅, VIP 재화 분리 및 Claim Payout 정산 연동](#5.2%20베팅%20한도,%20다중%20베팅,%20VIP%20재화%20분리%20및%20Claim%20Payout%20정산%20연동)
 - [6. 실전 수치 시뮬레이션 예시 (Python 검증 완료)](#6.%20실전%20수치%20시뮬레이션%20예시%20(Python%20검증%20완료))
-- [7. 서버 데이터 및 WebSocket 규격](#7.%20서버%20데이터%20및%20WebSocket%20규격)
+  - [6.4 언어 중립 구현 참조 의사코드 (Pseudocode)](#6.4%20언어%20중립%20구현%20참조%20의사코드%20(Pseudocode))
+- [7. 서버 아키텍처, API, DB 및 예외 처리 규격](#7.%20서버%20아키텍처,%20API,%20DB%20및%20예외%20처리%20규격)
+  - [7.1 경주 및 배당 정산 5단계 상태 머신](#7.1%20경주%20및%20배당%20정산%205단계%20상태%20머신)
+  - [7.2 REST API 3종 및 WebSocket 실시간 동기화 규격](#7.2%20REST%20API%203종%20및%20WebSocket%20실시간%20동기화%20규격)
+  - [7.3 논리 DB 스키마(`t_derby_bet_payout`) 및 멱등성 제어](#7.3%20논리%20DB%20스키마(t_derby_bet_payout)%20및%20멱등성%20제어)
+  - [7.4 예외 처리, 타임아웃 및 환불 정책 (5종)](#7.4%20예외%20처리,%20타임아웃%20및%20환불%20정책%20(5종))
 - [8. QA 검증 체크리스트](#8.%20QA%20검증%20체크리스트)
 
 ---
@@ -54,18 +64,42 @@ flowchart LR
 
 ## 2. 승식별 구조 및 배당 대상 정의
 
-| 구분 | 단승식 (`Win`) | 복승식 (`Quinella`) |
-| :--- | :--- | :--- |
-| **예측 대상** | 최종 **1위** 수탉 1마리 | 순서 무관 최종 **1·2위** 수탉 2마리 조합 |
-| **배당 대상 개수** | **6개** (게이트/선수 번호 `1` ~ `6`) | **15조합** ($\binom{6}{2} = 15$) |
-| **정규화 식별 키** | 단일 번호 `1` ~ `6` (또는 선수 ID) | 오름차순 문자열 `"i-j"` ($1 \le i < j \le 6$, 예: `"1-2"`, `"5-6"`) |
-| **초기 확률 산출** | 가중 능력치 비율 $p_i$ (또는 1,000회 시뮬레이션 승률) | Harville 2두 조합 확률 $q_{i,j}$ (또는 1,000회 시뮬레이션 입상률) |
-| **변동 풀 기준** | 단승 독립 풀 ($P_{\text{Win}} = \sum_{k=1}^6 B_{\text{Win}}(k)$) | 복승 독립 풀 ($P_{\text{Quin}} = \sum_{1 \le a < b \le 6} B_{\text{Quin}}(a, b)$) |
-| **기본 수수료율 ($h$)** | `10%` (`0.10`, 목표 RTP `90%`) | `10%` (`0.10`, 목표 RTP `90%`) |
-| **배당률 보정 범위** | `1.01x ~ 99.00x` (소수점 셋째 자리 반올림, 둘째 자리 표기) | `1.01x ~ 99.00x` (소수점 셋째 자리 반올림, 둘째 자리 표기) |
-| **적중 판정 기준** | `rank == 1`인 선수와 베팅 선수 일치 | `{rank1_id, rank2_id}` 집합과 `{bet_id_a, bet_id_b}` 집합 일치 |
+### 2.1 승식별 비교 매트릭스 (현행 2종 + 추후 삼쌍승식 1종)
+
+| 구분 | 단승식 (`Win`) | 복승식 (`Quinella`) | 삼쌍승식 (`Trifecta`) *(추후 업데이트)* |
+| :--- | :--- | :--- | :--- |
+| **예측 대상** | 최종 **1위** 수탉 1마리 | 순서 무관 최종 **1·2위** 수탉 2마리 조합 | 최종 **1·2·3위** 수탉 3마리 **순서 포함** 적중 |
+| **배당 대상 개수** | **6개** (게이트 번호 `1` ~ `6`) | **15조합** ($\binom{6}{2} = 15$) | **120순열** ($6 \times 5 \times 4 = 120$) |
+| **정규화 식별 키** | 단일 번호 `1` ~ `6` | 오름차순 문자열 `"i-j"` ($1 \le i < j \le 6$, 예: `"1-2"`, `"5-6"`) | 순서 유지 문자열 `"i-j-k"` ($i \ne j \ne k$, 예: `"1-2-3"`) |
+| **초기 확률 산출** | 가중 능력치 비율 $p_i$ (또는 1,000회 시뮬레이션 승률) | Harville 2두 조합 확률 $q_{i,j}$ (또는 1,000회 시뮬레이션 입상률) | Harville 3두 순열 확률 $t_{i,j,k}$ |
+| **변동 풀 기준** | 단승 독립 풀 ($P_{\text{Win}} = \sum_{k=1}^6 B_{\text{Win}}(k)$) | 복승 독립 풀 ($P_{\text{Quin}} = \sum_{1 \le a < b \le 6} B_{\text{Quin}}(a, b)$) | 삼쌍 독립 풀 ($P_{\text{Tri}} = \sum B_{\text{Tri}}(a, b, c)$) |
+| **기본 수수료율 ($h$)** | `10%` (`0.10`, 목표 RTP `90%`) | `10%` (`0.10`, 목표 RTP `90%`) | `10%` (`0.10`, 목표 RTP `90%`) |
+| **배당률 보정 범위** | `1.01x ~ 99.00x` (소수점 셋째 자리 반올림, 둘째 자리 표기) | `1.01x ~ 99.00x` (소수점 셋째 자리 반올림, 둘째 자리 표기) | `1.01x ~ 99.00x` (고배당 특성상 상한 조정 가능) |
+| **적중 판정 기준** | `rank == 1`인 선수와 베팅 선수 일치 | `{rank1_id, rank2_id}` 집합과 `{bet_id_a, bet_id_b}` 집합 일치 | `rank1 == bet[0] && rank2 == bet[1] && rank3 == bet[2]` |
 
 - **복승 조합 키 정규화 규칙**: 클라이언트 `[3, 1]` 순서 선택 시에도 서버·배당 엔진에서 오름차순 정규화(`min(a, b) + "-" + max(a, b)` ➔ `"1-3"`)로 단일 조합 키 생성 및 집계 (중복 조합 생성 방지)
+- **삼쌍승식 순열 키 규칙 (추후 적용)**: 순서가 다르므로 정규화 정렬 미적용 (`"1-2-3"`과 `"1-3-2"` 별개 티켓 취급, 동일 번호 중복 선택 불허)
+
+### 2.2 수학 기호 ➔ 개발자 코드 변수 번역 사전 (필독)
+
+수학 수식 독해 없이 코드로 바로 옮길 수 있도록 문서 전체에서 사용하는 수학 기호와 코드 변수 대응표 제공:
+
+| 수학 기호 | 코드 변수명 예시 | 자료형 | 쉬운 말 뜻풀이 | 구현 시 주의사항 |
+| :---: | :--- | :---: | :--- | :--- |
+| $W_i$ | `weightedStats[i]` | `float` | `i`번 닭의 컨디션·트랙 반영 최종 능력치 | 배열 길이 `6` (`i`는 1번~6번 닭, 0-indexed 시 `0..5`) |
+| $\sum_{k=1}^{6} W_k$ | `totalWeight` | `float` | 6마리 능력치를 전부 더한 값 (`for k` 합계) | 정수(`int`)가 아닌 실수(`float/double`)로 합산 |
+| $p_i$ | `winProbs[i]` | `float` | `i`번 닭의 초기 1등 확률 (`0.0 ~ 1.0`) | 6개 원소 총합 `1.0` (`sum == 1.0 ± 1e-6`) |
+| $q_{i,j}$ | `quinellaProbs["i-j"]` | `float` | `i`·`j`번 닭이 순서 무관 1·2위 할 확률 | `i < j`인 **15개 키만 생성** (30개 중복 생성 금지) |
+| $t_{i,j,k}$ | `trifectaProbs["i-j-k"]` | `float` | `i`=1등, `j`=2등, `k`=3등 순서대로 들어올 확률 | 추후 삼쌍승식용, `i != j != k`인 **120개 키** |
+| $\binom{6}{2}$ | `15` (상수) | `int` | 6마리 중 순서 없이 2마리를 고르는 경우의 수 | 공식 외울 필요 없이 루프 `i=1..5, j=i+1..6` 실행 시 `15개` |
+| $h$ | `houseEdge` (`0.10`) | `float` | 운영사(하우스) 수수료율 `10%` | `1 - h`는 유저 환급률(`0.90`, 90% 돌려주는 비율) |
+| $S_{\text{Win}}$, $S_{\text{Quin}}$ | `seedPoolWin`, `seedPoolQuin` | `float` | 초반 배당 안정용 가상 시드 풀 (`10000`, `15000`) | 실제 유저 돈이 아닌 서버 가중치 상수 (정산 분배 제외) |
+| $P_{\text{Win}}$, $P_{\text{Quin}}$ | `realPoolWin`, `realPoolQuin` | `number` | 현재까지 유저들이 실제로 건 승식별 총액 | **단승 풀과 복승 풀 절대 합산 금지** (완전 분리 변수) |
+| $B_{\text{Win}}(i)$, $B_{\text{Quin}}(i,j)$ | `winBets[i]`, `quinellaBets["i-j"]` | `number` | 특정 닭 1마리 또는 특정 조합 1개에 걸린 실제 베팅 합계 | 아직 아무도 안 걸었으면 `0` (시드 풀이 분모 `0` 방어) |
+| $\text{Clamp}(x, a, b)$ | `Math.min(Math.max(x, a), b)` | `float` | 계산값 `x`가 `a`보다 작으면 `a`, `b`보다 크면 `b`로 고정 | 이 문서에서는 `1.01 ~ 99.00` 제한. **반올림보다 먼저 실행** |
+| $\text{Round}_2(x)$ | `roundHalfUp(x, 2)` | `float` | 소수점 셋째 자리에서 사사오입 반올림해 둘째 자리 표기 | JavaScript `toFixed(2)` 오차 주의, `ROUND_HALF_UP` 유틸 사용 |
+| $\text{Round}_1(x)$ | `roundHalfUp(x, 1)` | `number` | 최종 지급금 소수 둘째 자리 반올림 (정수 재화 시 정수 처리) | 서버/DB 통화 단위 정책(소수 1자리 vs 정수)에 맞춰 반올림 |
+| $\epsilon$ | `EPSILON` (`0.001`) | `float` | 시뮬레이션 1,000회 중 0승 발생 시 `0 나눗셈` 방지 최소값 | `max(prob, EPSILON)` 보정 후 전체 합 `1.0`으로 재나눗셈 |
 
 ---
 
@@ -102,6 +136,16 @@ flowchart LR
      초기 단승 배당률 = (1 - 수수료 10%) ÷ 선수 초기 승률   [소수점 둘째 자리 반올림, 최소 1.01배 ~ 최대 99.00배 제한]
      ```
    - **[연산식 설명]**: 능력치가 높은 강세 마필일수록 1위 확률 상승에 따른 낮은 배당률 책정, 능력치가 낮은 약체 마필일수록 1위 확률 하락에 따른 높은 배당률 책정. 전체 환급 비율(`90%`)을 승률로 나누어 출발 배당 산출
+   - **[개발자용 단계별 계산 절차 (Step-by-Step)]**:
+     1. 출전 닭 6마리의 가중 능력치 배열 `W[0..5]`를 실수(`float`)로 더하여 총합 `totalWeight` 산출
+     2. `for i = 0..5` 반복으로 각 닭 초기 승률 `p[i] = W[i] / totalWeight` 계산 (총합 `1.0` 확인)
+     3. 환급률 `rtp = 1.0 - 0.10` (`0.90`)을 각 닭 승률 `p[i]`로 나눈 원시 배당 `rawOdds = rtp / p[i]` 계산
+     4. `clamped = Math.min(Math.max(rawOdds, 1.01), 99.00)`로 상·하한 범위 먼저 고정
+     5. `initWinOdds[i] = roundHalfUp(clamped, 2)` 실행으로 소수점 둘째 자리 초기 단승 배당률 확정
+   - **[구현 시 자주 하는 실수]**:
+     - **정수 나눗셈 함정**: Java/C#/Python2 등에서 `W[i]`가 정수형일 때 `W[i] / totalWeight` 결과 `0` 반환 위험 ➔ 반드시 실수(`double` / `float`) 캐스팅 수행
+     - **반올림-제한 순서 착오**: `Round_2` 후 `Clamp` 실행 시 경계값 오차 발생 가능 ➔ 반드시 `Clamp` 먼저 실행 후 `Round_2` 수행
+     - **0 나눗셈 예외**: 시뮬레이션 `0`승 발생 시 `p[i] = 0` 그대로 나눗셈하면 `Infinity`/`ZeroDivisionError` 발생 ➔ `Math.max(p[i], 0.001)` 보정 후 전체 합 재나눗셈 필수
 
 ### 3.2 복승식(Quinella) Harville 조합 확률 및 초기 배당률 공식
 
@@ -135,10 +179,39 @@ flowchart LR
      초기 복승 배당률 = (1 - 수수료 10%) ÷ 복승 조합 확률(A, B)   [소수점 둘째 자리 반올림, 최소 1.01배 ~ 최대 99.00배 제한]
      ```
    - **[연산식 설명]**: 순서 없이 A와 B의 1·2위 동반 입상 두 경우(`A 1등 → B 2등`, `B 1등 → A 2등`)의 확률 합산. 1등 제외 나머지 5마리 중 2등 선발 구조이므로 잔여 확률(`1 - 1등 확률`)로 나누어 2등 확률 계산
+   - **[개발자용 단계별 계산 절차 (Step-by-Step)]**:
+     1. 2중 반복문 작성 시 두 번째 반복문은 반드시 `j = i + 1`부터 시작 (`for i = 0..4`: `for j = i+1..5`) ➔ 정확히 **15개 조합**만 생성
+     2. 경우 ①(`i`가 1등, `j`가 2등): `case1 = p[i] * (p[j] / (1.0 - p[i]))` 계산
+     3. 경우 ②(`j`가 1등, `i`가 2등): `case2 = p[j] * (p[i] / (1.0 - p[j]))` 계산
+     4. 합산 조합 확률 `q["i-j"] = case1 + case2` 저장 (1-based 게이트 번호 기준 키 `"1-2"`, ..., `"5-6"` 생성)
+     5. 원시 배당 `rawOdds = (1.0 - 0.10) / q["i-j"]` 산출 후 `Clamp(1.01, 99.00)` ➔ `Round_2` 적용
+   - **[구현 시 자주 하는 실수]**:
+     - **30개 중복 생성 오류**: `for j = 0..5 (i != j)`로 순회 시 `"1-2"`와 `"2-1"`이 별도 계산되어 15조합 확률 총합이 `2.0`으로 2배 증가 ➔ 반드시 `i < j` 조건 유지
+     - **키 미정규화 버그**: 클라이언트가 `[3, 1]` 순서로 클릭한 요청을 `"3-1"` 키로 저장 시 `"1-3"` 맵 조회 실패 (`undefined`) ➔ API 진입부에서 `min-max` 정렬 유틸 강제 통과
+     - **분모 `1 - p[i]` 누락**: 단순 `p[i] * p[j] * 2` 계산 시 15조합 합이 `1.0` 미만(`약 0.83`)으로 축소되어 배당 과다 책정 ➔ 반드시 잔여 확률 `(1 - p[1등])` 나눗셈 포함
 
 4. **수학적 정합성**:
    - 15개 조합 확률 총합 $\sum_{1 \le i < j \le 6} q_{i,j} = 1.0$ 유지
    - 두 선수 확률의 곱 구조로 약체 조합일수록 $q_{i,j}$ 감소 및 초기 배당률 상승 (단승 `4.48x ~ 6.80x` 구간 대비 복승 `9.64x ~ 20.02x` 구간 형성)
+
+### 3.3 삼쌍승식(Trifecta) Harville 순열 확률 및 초기 배당률 (추후 업데이트 예정)
+
+추후 업데이트 시 1·2·3위 순서를 정확히 맞히는 삼쌍승식(`120`개 순열)에 동일 Harville 비복원 순차 추출 확장 적용:
+
+$$t_{i,j,k} = p_i \cdot \frac{p_j}{1 - p_i} \cdot \frac{p_k}{1 - p_i - p_j}, \qquad (i \ne j,\; j \ne k,\; i \ne k,\; 120\text{순열})$$
+
+$$O_{\text{Tri, init}}(i, j, k) = \text{Round}_2\left(\text{Clamp}\left(\frac{1 - h}{t_{i,j,k}},\; 1.01,\; 99.00\right)\right)$$
+
+- **[한글 개념식]**:
+  ```text
+  삼쌍 순열 확률(A→B→C) = A 1등 확률 × (남은 5두 중 B 2등 확률) × (남은 4두 중 C 3등 확률)
+  초기 삼쌍 배당률 = (1 - 수수료 10%) ÷ 삼쌍 순열 확률(A→B→C)   [120개 순열 총합 = 1.0]
+  ```
+- **[연산식 설명]**: 순서 무관 복승식과 달리 `A 1등 → B 2등 → C 3등` 단일 순서 확률만 계산하며, 3등 선택 시에는 1·2등을 제외한 나머지 4마리의 잔여 확률(`1 - A확률 - B확률`)로 나누는 3단계 비복원 확률 구조
+- **[구현 주의사항 (추후 도입 시)]**:
+  - 3중 루프 작성 시 `if (i == j || j == k || i == k) continue;`로 중복 출주 번호 제외 (정확히 `6 × 5 × 4 = 120개` 생성)
+  - 복승식과 달리 순서가 중요하므로 오름차순 정렬 **금지** (`"1-2-3"`과 `"1-3-2"` 별개 키 유지)
+  - 3등 분모 `(1 - p[i] - p[j])` 계산 시 부동소수 오차로 `<= 0` 방지용 `Math.max(..., 1e-6)` 하한 가드 적용 및 추후 고배당 특성에 맞춘 `Clamp` 상한 조정 가능
 
 ---
 
@@ -171,6 +244,16 @@ $$O_{\text{Win}}(i) = \text{Round}_2\left(\text{Clamp}\left(\frac{(S_{\text{Win}
   실시간 단승 배당률 = (단승 유효 총 풀 × 90%) ÷ 특정 닭 유효 베팅금   [1.01배 ~ 99.00배 제한]
   ```
 - **[연산식 설명]**: 무베팅 경기 초반에는 가상 기본 시드 풀 덕분에 초기 배당률 유지. 특정 마필에 베팅 집중 시 분모 확대로 해당 마필 배당률 하락 및 비인기 마필 배당률 상승
+- **[개발자용 단계별 계산 절차 (Step-by-Step)]**:
+  1. 실제 유저들이 단승(Win)에 건 금액 총합 `realPoolWin = sum(winBets[0..5])` 계산 (**복승 풀 제외**)
+  2. 유효 총 풀(분자 재료) `effectiveTotal = seedPoolWin(10000) + realPoolWin` 계산 후 `rtp(0.90)` 곱셈 ➔ `numerator = effectiveTotal * 0.90`
+  3. 각 닭 `i = 0..5`마다 시드 지분 `(seedPoolWin * winProbs[i])`에 해당 닭 실제 베팅금 `winBets[i]` 합산 ➔ `denominator = (seedPoolWin * winProbs[i]) + winBets[i]`
+  4. 나눗셈 `rawOdds = numerator / denominator` 수행
+  5. `clamped = clamp(rawOdds, 1.01, 99.00)` ➔ `roundHalfUp(clamped, 2)` 적용으로 6개 단승 배당 배열 완성
+- **[구현 시 자주 하는 실수]**:
+  - **승식 풀 혼합 오류**: `realPoolWin` 계산 시 복승 풀(`realPoolQuin`) 금액 합산 ➔ 단승·복승 풀은 반드시 별도 변수/DB 집계 컬럼으로 분리
+  - **분자 시드 풀 누락**: 분자를 `realPoolWin * 0.90`으로만 계산하고 분모에는 `seedPoolWin * p[i]`를 두는 불일치 시, 무베팅 상태에서 배당이 `0.00x`로 붕괴 ➔ 분자에도 반드시 `seedPoolWin + realPoolWin` 적용
+  - **무베팅 방어 불필요 중복 분기**: `if (winBets[i] == 0) return 99.0` 같은 하드코딩 분기 추가 시 초기 확률 배당 무력화 ➔ `seedPoolWin * p[i] > 0`으로 자연 산출 유지
 - **경계 조건 검증**:
   1. **무베팅 상태 ($P_{\text{Win}} = 0$, $B_{\text{Win}}(i) = 0$)**: $\frac{S_{\text{Win}} \cdot (1 - h)}{S_{\text{Win}} \cdot p_i} = \frac{1 - h}{p_i}$로 1단계 초기 배당률과 일치 및 `0 나눗셈` 방지
   2. **대규모 풀 수렴 ($P_{\text{Win}} \gg S_{\text{Win}}$)**: 시드 풀 비중 축소에 따른 표준 파리뮤추얼 $\frac{P_{\text{Win}} \cdot (1 - h)}{B_{\text{Win}}(i)}$ 수렴
@@ -189,6 +272,16 @@ $$O_{\text{Quin}}(i, j) = \text{Round}_2\left(\text{Clamp}\left(\frac{(S_{\text{
   실시간 복승 배당률 = (복승 유효 총 풀 × 90%) ÷ 특정 조합 유효 베팅금   [1.01배 ~ 99.00배 제한]
   ```
 - **[연산식 설명]**: 단승 풀과 완전 분리된 복승 전용 풀 기준 산출. 유저 베팅 `0원` 조합도 기본 시드 풀의 분모 유지로 `0 나눗셈` 오류 회피 및 인기 조합 쏠림 시 비인기·무베팅 조합 배당 상승
+- **[개발자용 단계별 계산 절차 (Step-by-Step)]**:
+  1. 실제 유저들이 복승 15조합에 건 금액 총합 `realPoolQuin = sum(quinellaBets.values())` 계산 (**단승 풀 제외**)
+  2. 유효 총 풀에 환급률 곱셈 ➔ `numerator = (seedPoolQuin(15000) + realPoolQuin) * 0.90`
+  3. 15개 정규화 키(`"1-2"` ~ `"5-6"`) 순회하며 각 조합 `key`의 유효 베팅금 `denominator = (seedPoolQuin * quinellaProbs[key]) + (quinellaBets[key] || 0)` 계산
+  4. 나눗셈 `rawOdds = numerator / denominator` 수행
+  5. `clamped = clamp(rawOdds, 1.01, 99.00)` ➔ `roundHalfUp(clamped, 2)` 적용으로 15조합 배당 맵 완성
+- **[구현 시 자주 하는 실수]**:
+  - **Harville 확률 대신 단승 확률 대입**: 분모 시드 항에 `q["i-j"]` 대신 `p[i]`나 `(p[i]+p[j])/2` 대입 시 복승 15조합 전체 확률 합 불일치 ➔ 반드시 3.2절 `quinellaProbs[key]` 사용
+  - **없는 키 `undefined` NaN 전파**: 아무도 베팅하지 않은 조합(예: `"5-6"`) 조회 시 `quinellaBets["5-6"]`이 `undefined`/`null`이면 연산 전체 `NaN` ➔ 반드시 `?? 0` 기본값 폴백 적용
+  - **배열 순서 불일치**: WebSocket/API에서 `odds_quinella[15]` 배열 전송 시 클라이언트 매핑 순서 오류 ➔ 사전식 오름차순 `[1-2, 1-3, ..., 5-6]` 고정 규약 준수
 - **경계 조건 검증**:
   1. **무베팅 조합 ($B_{\text{Quin}}(i, j) = 0$)**: 분모 $S_{\text{Quin}} \cdot q_{i,j} > 0$ 유지 및 타 조합 유입에 따른 $P_{\text{Quin}}$ 증가 시 최대 `99.00x` 상한까지 확장
   2. **인기 조합 집중 시**: 분모 $B_{\text{Quin}}(1, 2)$ 증가폭이 분자 $P_{\text{Quin}}$ 증가폭을 상회하여 해당 조합 배당률 하락
@@ -213,7 +306,9 @@ $$O_{\text{Quin}}(i, j) = \text{Round}_2\left(\text{Clamp}\left(\frac{(S_{\text{
 
 ---
 
-## 5. 3단계: 갱신 주기, 배당 확정 시점 및 정산금 산출
+## 5. 3단계: 갱신 주기, 배당 확정, 한도 및 정산 수령
+
+### 5.1 실시간 갱신 주기, 배당 확정 시점 및 정산금 산출
 
 1. **실시간 갱신 및 표시 정책**:
    - 베팅 접수 시 분리 풀·배당률 즉시 재연산 및 WebSocket 이벤트 `derby:odds_update` **최소 1초 스로틀링** 간격 브로드캐스트
@@ -230,11 +325,42 @@ $$O_{\text{Quin}}(i, j) = \text{Round}_2\left(\text{Clamp}\left(\frac{(S_{\text{
    - **[한글 개념식]**:
      ```text
      예상 배당금 = 내 베팅 금액 × 현재 화면 표시 배당률
-     최종 정산금 = 내 베팅 금액 × 마감 확정 배당률   [단, 10,000 초과 시 최대 상한 10,000 고정]
+     최종 정산금 = 내 베팅 금액 × 마감 확정 배당률   [단, MaxPayout 상한 초과 시 상한액 고정]
      ```
-   - **[연산식 설명]**: 마감 전 현재 배당 기준 예상 금액 표기 후, 경기 시작 30초 전 마감 시점 확정 배당률과 베팅 금액을 곱해 실제 지급액 산출. 상한(`10,000`) 초과 시 상한액 고정 지급
-   - **현행 단일 최대 지급 상한 (`MaxPayout`)**: 단일 베팅 건당 `10,000 Credit` (VIP 라운지 `10,000 Cashable [$100.00]`)
-   - 예상 배당금 또는 정산금의 `MaxPayout` 초과 시 UI 내 `MAX PAYOUT APPLIED` 뱃지 노출 및 상한값 강제 고정
+   - **[연산식 설명]**: 마감 전 현재 배당 기준 예상 금액 표기 후, 경기 시작 30초 전 마감 시점 확정 배당률과 베팅 금액을 곱해 실제 지급액 산출. 상한(`MaxPayout`) 초과 시 상한액 고정 지급
+   - **[개발자용 단계별 계산 절차 (Step-by-Step)]**:
+     1. 적중 여부 판정 (`Win`: `bet.target == race.rank1` / `Quinella`: `bet.targetKey == normalize(race.rank1, race.rank2)`)
+     2. 미적중 시 `payout = 0`, `claim_status = 'LOST'` 종료 (후속 상한 계산 생략)
+     3. 적중 시 원시 정산금 `rawPayout = roundHalfUp(bet.amount * finalOdds, 1)` 계산 (정수 재화 모드 시 서버 정수 반올림/절사 정책 적용)
+     4. 적용 대상 `MaxPayout`(현행 `10,000` 또는 라운지 차등 상한)과 비교하여 `isMaxCapped = (rawPayout > maxPayout)` 플래그 기록
+     5. `finalPayout = Math.min(rawPayout, maxPayout)` 확정 및 `isMaxCapped == true` 시 클라이언트 UI `MAX PAYOUT APPLIED` 뱃지 노출
+
+### 5.2 베팅 한도, 다중 베팅, VIP 재화 분리 및 Claim Payout 정산 연동
+
+1. **플랫폼/라운지별 베팅 한도 및 최대 지급 상한(`MaxPayout`)**:
+   - **현행 통합 MVP 기본 규격**: 최소 베팅 `10 Credit/Gold` ~ 최대 베팅 `10,000 Credit/Gold`, 단일 건 최대 지급 상한 `MaxPayout = 10,000`
+   - **VIP 라운지(웹) 전용 규격**: 최소 `100 Points` (`$1.00`) ~ 최대 `10,000 Points` (`$100.00`), 단일 건 `MaxPayout = 10,000 Cashable` (`$100.00`)
+   - **추후 등급별 라운지 차등 한도 확장표** (`Derby Race 베팅 및 배당 정의 §3.3` 연동):
+
+| 라운지 / 등급 구분 | 베팅 통화 단위 | 최소 ~ 최대 베팅액 | 단일 적중 `MaxPayout` 상한 | 비고 |
+| :--- | :--- | :---: | :---: | :--- |
+| **현행 통합 MVP (공통)** | `Credit` / `Gold` | `10` ~ `10,000` | **`10,000`** | 전 기본 레이스 공통 적용 |
+| **VIP 라운지 (웹 전용)** | `Points` ➔ `Cashable` | `100` ~ `10,000 Points` (`$1.00~$100.00`) | **`10,000 Cashable`** (`$100.00`) | 지갑 분리·단방향 환전 정책 |
+| **Rookie (추후 차등)** | `Credit` / `Gold` | `10` ~ `500` | **`2,000`** | 입문 라운지 리스크 제한 |
+| **Standard (추후 차등)** | `Credit` / `Gold` | `10` ~ `10,000` | **`10,000`** | 현행 기본 규격과 동일 |
+| **High Stakes (추후 차등)** | `Credit` / `Gold` | `500` ~ `50,000` | **`100,000`** | 고액 라운지 확장 규격 |
+
+2. **다중 베팅, 선차감 및 마감 취소 불가 규칙**:
+   - **승식별 1인 1슬롯 제한**: 동일 경주(`race_id`) 내 유저 1명당 **단승식(`Win`) 최대 1건 + 복승식(`Quinella`) 최대 1건** 동시 보유 허용 (동일 승식 중복 베팅 시 `400 Bad Request` 거부)
+   - **원자적 선차감(`Pre-deduction`)**: `Confirm Bet` 버튼 탭(`POST /api/v1/derby/bet`) 성공 즉시 유저 지갑(`Points` / `Credit` / `Gold`)에서 베팅액 원자적 선차감 및 유효 마권 생성
+   - **마감 및 취소 금지**: 경기 시작 정각 **30초 전** `BettingClosed` 전이와 동시에 모든 신규 베팅 차단. 이미 확정 체결된 마권은 마감 전이라도 유저 임의 취소/환불 불가 (예외 환불은 7.4절 서버 장애·경기 취소 시에만 발동)
+3. **VIP 이중 재화(`Points` / `Cashable`) 분리 및 1:1 단방향 환전**:
+   - **재화 역할 분리**: `Points`는 베팅 투입 전용(출금 불가), `Cashable`은 적중 정산금 적립 및 현금성 정산 가능 재화
+   - **단방향 1:1 환전**: 상단 HUD 공통 버튼 `[환전: Cashable ➔ Points]`를 통해 `Cashable` 잔액을 `Points`로 `1:1` 비율 즉시 전환 가능. 반대로 `Points ➔ Cashable` 역방향 직접 환전은 시스템 규격상 영구 차단(반드시 경기 베팅 적중을 통해서만 `Cashable` 획득)
+4. **수동 정산 수령(`Claim Payout`) 3단계 상태 전이 및 소멸 기한**:
+   - **자동 지급 지양 및 수동 수령 원칙**: 경기 종료 정산 확정(`PayoutCommitted`) 후 유저 지갑에 즉시 합산하지 않고 `Unclaimed` 대기 상태로 적재. 유저가 Result 탭에서 `[Claim]` 또는 `[Claim All]` 실행 시 지갑 입금 완료
+   - **수령 상태 머신**: `Unclaimed` (수령 대기) ➔ `Processing` (DB Row Lock 처리 중) ➔ `Claimed` (입금 완료) / **경기 종료 30일 경과 시 `Expired` 자동 소멸**
+   - **단건 및 일괄 수령**: `POST /api/v1/derby/claim` 호출 시 `payout_tx_ids[]` 배열에 1건(단건) 또는 여러 건(`Claim All`)을 담아 원자적 트랜잭션으로 일괄 수령 처리 (`Unclaimed` 조건행만 업데이트하여 중복 수령 방어)
 
 ---
 
@@ -307,13 +433,133 @@ $$O_{\text{Quin}}(i, j) = \text{Round}_2\left(\text{Clamp}\left(\frac{(S_{\text{
 | **복승 적중** | `Quinella` · 1-2 | `1,000` | `3.89x` | `3,890` | **`3,890`** (상한 이내) |
 | **고배당 상한 초과** | `Quinella` · 5-6 | `500` | `60.05x` | `30,025` | **`10,000`** (`MAX PAYOUT APPLIED`) |
 
+### 6.4 언어 중립 구현 참조 의사코드 (Pseudocode)
+
+TypeScript, Python, Go, C#, Java 등 어느 서버/클라이언트 언어에서도 수식 오독 없이 동일 수치(`§6.1~§6.3`)를 재현할 수 있는 참조 구현 로직:
+
+```text
+// 0. 공통 수학 유틸리티 (부동소수 사사오입 + 범위 고정)
+function clamp(value: float, minVal: float, maxVal: float) -> float:
+    if value < minVal: return minVal
+    if value > maxVal: return maxVal
+    return value
+
+function roundHalfUp(value: float, decimals: int) -> float:
+    factor = 10 ^ decimals
+    // 이진 부동소수 오차 보정용 미세값(1e-9) 가산 후 버림 반올림
+    return floor(value * factor + 0.5 + 1e-9) / factor
+
+function normalizeQuinellaKey(gateA: int, gateB: int) -> string:
+    // 예: (3, 1) -> "1-3" (오름차순 단일 키 강제 정규화)
+    return min(gateA, gateB) + "-" + max(gateA, gateB)
+
+// 1. 초기 확률 산출 (1단계: 단승 p[6] + 복승 Harville q[15])
+function calcInitialProbs(weightedStats: float[6]) -> (winProbs: float[6], quinProbs: map<string, float>):
+    totalWeight = 0.0
+    for k from 0 to 5:
+        totalWeight += weightedStats[k]
+
+    winProbs = float[6]
+    for i from 0 to 5:
+        winProbs[i] = weightedStats[i] / totalWeight
+
+    quinProbs = empty map
+    // 주의: j는 반드시 i + 1부터 시작해 15개 조합만 생성
+    for i from 0 to 4:
+        for j from (i + 1) to 5:
+            pA = winProbs[i]
+            pB = winProbs[j]
+            qAB = pA * (pB / (1.0 - pA)) + pB * (pA / (1.0 - pB))
+            key = (i + 1) + "-" + (j + 1)   // 1-based 게이트 번호 키 "1-2" .. "5-6"
+            quinProbs[key] = qAB
+
+    return (winProbs, quinProbs)
+
+// 2. 실시간 단승 배당 산출 (2단계-A: 단승 독립 풀)
+function calcWinOdds(
+    winProbs: float[6],
+    winBets: number[6],
+    seedPoolWin: float = 10000.0,
+    houseEdge: float = 0.10
+) -> float[6]:
+    realPoolWin = 0.0
+    for i from 0 to 5:
+        realPoolWin += winBets[i]
+
+    numerator = (seedPoolWin + realPoolWin) * (1.0 - houseEdge)
+    oddsWin = float[6]
+    for i from 0 to 5:
+        denominator = (seedPoolWin * winProbs[i]) + winBets[i]
+        rawOdds = numerator / denominator
+        oddsWin[i] = roundHalfUp(clamp(rawOdds, 1.01, 99.00), 2)
+
+    return oddsWin
+
+// 3. 실시간 복승 배당 산출 (2단계-B: 복승 독립 풀)
+function calcQuinellaOdds(
+    quinProbs: map<string, float>,
+    quinBets: map<string, number>,
+    seedPoolQuin: float = 15000.0,
+    houseEdge: float = 0.10
+) -> map<string, float>:
+    realPoolQuin = 0.0
+    for each (key, betAmount) in quinBets:
+        realPoolQuin += betAmount
+
+    numerator = (seedPoolQuin + realPoolQuin) * (1.0 - houseEdge)
+    oddsQuin = empty map
+    for each (key, qProb) in quinProbs:
+        betOnPair = quinBets[key] ?? 0.0    // 무베팅 조합도 0으로 안전 처리
+        denominator = (seedPoolQuin * qProb) + betOnPair
+        rawOdds = numerator / denominator
+        oddsQuin[key] = roundHalfUp(clamp(rawOdds, 1.01, 99.00), 2)
+
+    return oddsQuin
+
+// 4. 최종 적중 정산금 및 상한(MaxPayout) 산출 (3단계)
+function calcFinalPayout(
+    betAmount: number,
+    confirmedOdds: float,
+    maxPayout: number = 10000
+) -> (finalPayout: number, isMaxPayoutApplied: boolean):
+    rawPayout = roundHalfUp(betAmount * confirmedOdds, 1)
+    if rawPayout > maxPayout:
+        return (maxPayout, true)    // UI 'MAX PAYOUT APPLIED' 뱃지 표기
+    return (rawPayout, false)
+```
+
 ---
 
-## 7. 서버 데이터 및 WebSocket 규격
+## 7. 서버 아키텍처, API, DB 및 예외 처리 규격
 
-- **배당 갱신 이벤트 (`derby:odds_update`, Server ➔ Client)**:
-  - **발송 조건**: 베팅 접수 시 1초 스로틀링 브로드캐스트 + `BettingClosed` 시점 `is_final: true` 최종 패킷 1회 확정 발송
-  - **페이로드 규격**:
+### 7.1 경주 및 배당 정산 5단계 상태 머신
+
+단일 경기(`race_id`)는 서버 주도 5단계 상태로 전이하며, 배당 갱신·동결·정산 및 예외 취소 흐름을 엄격히 구분:
+
+```mermaid
+flowchart LR
+    S1["1. BettingOpen<br>초기 배당 제시 · 실시간 베팅/변동 허용"] -->|"시작 30초 전"| S2["2. BettingClosed<br>신규 베팅 차단 · is_final=true 배당 동결"]
+    S2 -->|"레이스 종료(20초 주행)"| S3["3. RaceResultComputed<br>1~6위 순위 확정 · 적중 마권 및 MaxPayout 산출"]
+    S3 -->|"정산 원장 기록"| S4["4. PayoutCommitted<br>t_derby_bet_payout 적재(Unclaimed) · 멱등키 고정"]
+    S4 -->|"유저 결과 공개"| S5["5. ResultPublished<br>Result 탭 노출 · 유저 Claim/Claim All 수령"]
+    S1 -.->|"서버 장애/중단 시"| C["RACE CANCELED<br>유효 마권 전액 자동 환불"]
+    S2 -.->|"경기 중단 시"| C
+```
+
+### 7.2 REST API 3종 및 WebSocket 실시간 동기화 규격
+
+1. **REST API 엔드포인트 3종 (`통합 MVP 구성안 §5.4` 공통 명세 일치)**:
+
+| 번호 | 기능 | Method & Endpoint | 주요 요청(Request) 파라미터 | 주요 응답(Response) 필드 |
+| :---: | :--- | :--- | :--- | :--- |
+| **8** | 경주 스케줄 및 배당 조회 | `GET /api/v1/derby/schedule` | `date` (`YYYY-MM-DD`) | `races[]` (`race_id`, `start_time`, `status`, `chickens[]`, `odds_win[6]`, `odds_quinella[15]`, `pool_win`, `pool_quinella`) |
+| **9** | 경주 베팅 접수 | `POST /api/v1/derby/bet` | `race_id`, `bet_type` (`WIN`\|`QUINELLA`), `targets[]`, `amount`, `currency_type` | `payout_tx_id`, `confirmed_odds` (`expected_odds` + 마감 재정산 안내), `remaining_credit` |
+| **10** | 경주 배당금 수령 (`Claim`) | `POST /api/v1/derby/claim` | `payout_tx_ids[]` (단건 또는 일괄 `Claim All`) | `total_payout_amount`, `claimed_ids[]`, `updated_credit_balance` |
+
+2. **WebSocket 배당 갱신 이벤트 (`derby:odds_update`, Server ➔ Client)**:
+   - **발송 조건**: 베팅 접수 시 **최소 1초 스로틀링** 브로드캐스트 + `BettingClosed` 시점 `is_final: true` 최종 패킷 1회 확정 발송
+   - **역순 패킷 드롭 규칙**: 클라이언트는 수신한 `incoming.odds_version <= current.odds_version` 패킷 즉시 폐기 (`is_final == true` 수신 후 UI 배당 변경 잠금)
+   - **페이로드 규격**:
 
 | 필드명 | 자료형 | 설명 |
 | :--- | :--- | :--- |
@@ -324,6 +570,34 @@ $$O_{\text{Quin}}(i, j) = \text{Round}_2\left(\text{Clamp}\left(\frac{(S_{\text{
 | `pool_quinella` | `number` | 현재 복승식 실제 누적 베팅 풀 합계 |
 | `odds_win` | `number[6]` | 1~6번 게이트 단승 배당률 길이 6 배열 (소수점 둘째 자리) |
 | `odds_quinella` | `Record<string, number>` (또는 15개 정렬 배열) | `"1-2"` ~ `"5-6"` 오름차순 키 15조합 복승 배당률 맵 (배열 전송 시 사전식 오름차순 `[1-2, 1-3, ..., 5-6]` 고정) |
+
+### 7.3 논리 DB 스키마(`t_derby_bet_payout`) 및 멱등성 제어
+
+베팅·정산·수령 전 과정을 추적하는 핵심 논리 테이블 `t_derby_bet_payout` 주요 컬럼 정의:
+
+| 컬럼명 | 자료형 | 제약 및 기본값 | 설명 |
+| :--- | :--- | :--- | :--- |
+| `payout_tx_id` | `VARCHAR(64)` | `PK` | 마권 및 정산 원장 고유 식별자 (`betSlipId` 겸용) |
+| `race_id` | `VARCHAR(32)` | `INDEX` | 대상 경기 ID (`R-YYYYMMDD-NN`) |
+| `user_id` | `BIGINT` | `INDEX` | 베팅 유저 식별자 (`(race_id, user_id, bet_type)` 복합 유니크로 승식별 1건 제한 강제) |
+| `bet_type` | `ENUM` | `'WIN' \| 'QUINELLA'` | 승식 구분 (추후 `'TRIFECTA'` 확장) |
+| `target_key` | `VARCHAR(16)` | `NOT NULL` | 단승 `"1"`~`"6"`, 복승 오름차순 `"1-2"`~`"5-6"` |
+| `bet_amount` | `BIGINT / DECIMAL` | `NOT NULL` | 투입 베팅 금액 (VIP는 `Points`, 모바일은 `Credit/Gold`) |
+| `confirmed_odds` | `DECIMAL(6,2)` | `NULL` (마감 전) | `BettingClosed` 시점 확정 배당률 (`is_final = true`) |
+| `payout_amount` | `BIGINT / DECIMAL` | `DEFAULT 0` | `MaxPayout` 상한 적용 후 최종 지급 가능 금액 |
+| `claim_status` | `ENUM` | `'PENDING' \| 'LOST' \| 'UNCLAIMED' \| 'PROCESSING' \| 'CLAIMED' \| 'EXPIRED' \| 'REFUNDED'` | 베팅~정산~수령 수명주기 상태 |
+| `idempotency_key` | `VARCHAR(128)` | `UNIQUE` | 정산/지급 중복 방지 키: `payout:{raceId}:{userId}:{betSlipId}` |
+| `expired_at` | `TIMESTAMP` | `NULL` | 경기 종료 + `30일` 미수령 자동 소멸 기준 시각 |
+
+### 7.4 예외 처리, 타임아웃 및 환불 정책 (5종)
+
+| 번호 | 예외 상황 | 서버 감지 기준 | 처리 및 복구 규칙 | 유저 안내 / HTTP 코드 |
+| :---: | :--- | :--- | :--- | :--- |
+| **1** | **베팅 API 응답 타임아웃** | `POST /api/v1/derby/bet` 처리 `5초` 초과 | 미체결 마권 자동 취소 및 선차감 금액 지갑 즉시 자동 환불 | 타임아웃 환불 안내 (`504` / 재시도 유도) |
+| **2** | **중복 수령·DB Lock 경합** | `Claim` 트랜잭션 Row Lock `2초` 경합 또는 중복 요청 | `Processing` 선점 외 후속 요청 즉시 롤백 및 중복 입금 방어 | `409 Conflict` (`"이미 처리 중이거나 수령 완료된 정산 건"`) |
+| **3** | **잔액 부족 및 한도 초과** | `balance < amount` 또는 최소/최대 한도·승식 중복 위반 | 지갑 차감 없이 요청 거부, 기존 슬롯 상태 보존 | `400 Bad Request` / 부족 사유 코드 반환 |
+| **4** | **마감 이후 지연 베팅 유입** | 서버 시각 `>= BettingClosed` (시작 30초 전 이후 도착) | 네트워크 지연 도착 요청 모두 거절, 풀 합산 제외 | `422 Unprocessable Entity` (`"베팅 마감"`) |
+| **5** | **경기 중단 / 장애 취소** | 레이스 시뮬레이션·엔진 치명 오류 발생 | 상태 `RACE CANCELED` 전환 및 해당 경기 유효 마권 전액 자동 환불(`REFUNDED`) | 공지 모달 + 전액 환불 영수증 푸시 |
 
 ---
 
@@ -336,6 +610,10 @@ $$O_{\text{Quin}}(i, j) = \text{Round}_2\left(\text{Clamp}\left(\frac{(S_{\text{
 | 3 | 무베팅 초기값 일치 | $B=0$일 때 실시간 동적 배당률과 초기 배당률 일치 | §4.2, §4.3 |
 | 4 | 단승/복승 풀 독립성 | 복승 베팅금 투입 시 단승 6개 배당률 불변, 단승 베팅금 투입 시 복승 15조합 배당률 불변 | §4.1 |
 | 5 | 0 나눗셈 방어 | 특정 조합 베팅금 `0` 상태에서도 타 조합 베팅 시 오류 없이 배당 산출 | §4.3 |
-| 6 | 복승 조합 키 정규화 | `[3, 1]` 선택과 `[1, 3]` 선택이 서버에서 동일 키 `"1-3"`으로 합산·조회 | §2 |
-| 7 | Clamp 및 반올림 | 극단값 투입 시 `1.01x ~ 99.00x` 범위 내 고정 및 소수점 둘째 자리 반올림 일관 유지 | §4.4 |
-| 8 | 마감 확정 및 상한 적용 | `is_final: true` 배당 기준 정산 및 상한(`10,000`) 초과 시 `MAX PAYOUT APPLIED` 적용 | §5, §6.3 |
+| 6 | 복승 조합 키 정규화 | `[3, 1]` 선택과 `[1, 3]` 선택이 서버에서 동일 키 `"1-3"`으로 합산·조회 | §2.1 |
+| 7 | Clamp 및 반올림 | 극단값 투입 시 `1.01x ~ 99.00x` 범위 내 고정 및 소수점 둘째 자리 반올림 일관 유지 | §4.4, §6.4 |
+| 8 | 의사코드 수치 정합성 | `§6.4` 의사코드 실행 결과가 `§6.1~§6.3` Python 기준 수치(`3.00x`, `3.89x`, `60.05x`)와 정확히 일치 | §6.1~§6.4 |
+| 9 | 한도·다중베팅·VIP 분리 | 최소/최대 한도, 승식당 1건 중복 차단, `Cashable ➔ Points` 1:1 단방향 전환 및 역전환 차단 확인 | §5.2 |
+| 10 | 마감 확정 및 상한 적용 | `is_final: true` 배당 기준 정산 및 `MaxPayout`(`10,000` 또는 라운지 상한) 초과 시 `MAX PAYOUT APPLIED` 적용 | §5.1, §5.2 |
+| 11 | 수령 3단계 및 멱등성 | `Unclaimed ➔ Processing ➔ Claimed` 전이, 30일 `Expired`, `2초` DB Lock 동시 요청 시 `409 Conflict` 중복 차단 | §5.2, §7.3, §7.4 |
+| 12 | 타임아웃 및 경기 취소 환불 | 배팅 `5초` 타임아웃 자동 환불, `BettingClosed` 후 차단, `RACE CANCELED` 시 전액 자동 환불 확인 | §7.1, §7.4 |

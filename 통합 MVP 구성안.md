@@ -547,6 +547,7 @@
      실시간 단승 배당률 = (단승 유효 총 풀 × 90%) ÷ 특정 닭 유효 베팅금   [1.01배 ~ 99.00배 제한]
      ```
    * **[연산식 설명]**: 경기 초반 강세 마필일수록 높은 승률로 인한 낮은 배당 출발, 베팅 진행에 따른 특정 마필 집중 시 분모 확대에 따른 해당 마필 배당률 하락 및 비인기 마필 배당률 상승 구조
+   * **[개발자 구현 핵심 포인트]**: $W_i$=`weightedStats[i]`, $p_i$=`winProbs[i]`, $S_{\text{Win}}$=`10000`, $B_{\text{Win}}(i)$=`winBets[i]`. 정수 나눗셈 함정 방지를 위한 `float` 캐스팅 필수 및 `Clamp(1.01, 99.00)` 우선 실행 후 `Round_2` 적용 (전체 기호 사전·의사코드: `Derby Race 배당률 산출 정의.md §2.2, §6.4`)
    * **[계산 예시 (Python 검증 완료)]**: 1번 가중 능력치 `88.0`(총합 `438.0`, $p_1 \approx 0.200913$), $S_{\text{Win}}=10{,}000$, 수수료율 $h=0.10$ 기준:
      - **무베팅 초기 배당 ($B=0$)**: $\frac{10{,}000 \times 0.90}{10{,}000 \times 0.200913} = 4.4795 \rightarrow \mathbf{4.48\text{배}}$
      - **실시간 변동 ($P_{\text{Win}}=20{,}000$, 1번 베팅금 $7{,}000$)**: $\frac{30{,}000 \times 0.90}{2{,}009.13 + 7{,}000} = 2.9970 \rightarrow \mathbf{3.00\text{배}}$
@@ -569,6 +570,7 @@
      실시간 복승 배당률 = (복승 유효 총 풀 × 90%) ÷ 특정 조합 유효 베팅금   [1.01배 ~ 99.00배 제한]
      ```
    * **[연산식 설명]**: 순서 무관 A·B 1·2위 동반 입상 두 경우 합산 기반 초기 조합 확률 계산 및 단승 풀과 분리된 복승 전용 풀 기준 실시간 배당 산출. `0원` 조합의 기본 시드 풀 분모 유지에 따른 오류 회피 및 인기 조합 집중 시 무베팅 조합 배당 상승 구조
+   * **[개발자 구현 핵심 포인트]**: 2중 루프 `i < j` 조건으로 정확히 **15조합** 생성, 요청 `[3, 1]`은 `"1-3"` (`min-max`) 정규화, 미베팅 조합 `?? 0` 폴백 및 단승 풀($P_{\text{Win}}$)과 복승 풀($P_{\text{Quin}}$) 분리 집계 유지 (전체 의사코드: `Derby Race 배당률 산출 정의.md §3.2, §6.4`)
    * **[계산 예시 (Python 검증 완료)]**: 1-2번 조합($p_1 \approx 0.200913$, $p_2 \approx 0.187215$, $q_{1,2} \approx 0.093349$), $S_{\text{Quin}}=15{,}000$, $h=0.10$ 기준:
      - **무베팅 초기 배당 ($B=0$)**: $\frac{15{,}000 \times 0.90}{15{,}000 \times 0.093349} = 9.6413 \rightarrow \mathbf{9.64\text{배}}$
      - **실시간 변동 ($P_{\text{Quin}}=30{,}000$, 1-2 조합 베팅금 $9{,}000$)**: $\frac{45{,}000 \times 0.90}{1{,}400.24 + 9{,}000} = 3.8941 \rightarrow \mathbf{3.89\text{배}}$
@@ -1474,7 +1476,7 @@ $$\text{승자 파이트 머니}(B) = \left(\text{참가비}(E) \times 1.30\righ
 | **6-A** | 무료 회복 (닭장 휴식·영양 사료) | `POST /api/v1/farm/care/rest`<br>`POST /api/v1/farm/care/feed` | `rooster_id` (VIP 사료 `0P`, 일 3회 무료) | `fatigue_rate_per_hour` (`-10`) / `fatigue_reduced` (`-20`) |
 | **7** | 프리미엄 스파 입욕 *(유료 회복)* | `POST /api/v1/farm/spa/enter` | `rooster_id`, `currency_type` (`POINTS`/`GEM`/`GOLD`, VIP `100P`) | `result_state` ('IDLE'), `fatigue` (0), `is_injured` (false) |
 | **7-A** | 유저 알 거래소 *(모바일 전용)* | `POST /api/v1/farm/market/trade` | `action` (`LIST`/`BUY`), `egg_instance_id`, `price_gold` | `fee_gold` (8%, `[큰손]` 7%), `settled_gold` |
-| **8** | 경주 스케줄/배당 조회 | `GET /api/v1/derby/schedule` | `date` (YYYY-MM-DD) | `races[]` (race_id, start_time, chickens[], fixed_odds[]) |
+| **8** | 경주 스케줄/배당 조회 | `GET /api/v1/derby/schedule` | `date` (YYYY-MM-DD) | `races[]` (`race_id`, `start_time`, `status`, `chickens[]`, `odds_win[6]`, `odds_quinella[15]`, `pool_win`, `pool_quinella`) |
 | **9** | 경주 베팅 접수 | `POST /api/v1/derby/bet` | `race_id`, `bet_type`, `targets[]`, `amount` | `payout_tx_id`, `confirmed_odds`, `remaining_credit` |
 | **10** | 경주 배당금 수령 | `POST /api/v1/derby/claim` | `payout_tx_ids[]` (단건 또는 일괄) | `total_payout_amount`, `updated_credit_balance` |
 | **11** | 격투 대진표/라이브 조회| `GET /api/v1/pit/matches` | `date` (YYYY-MM-DD) | `matches[]` (match_id, red_corner, blue_corner, live_odds) |
