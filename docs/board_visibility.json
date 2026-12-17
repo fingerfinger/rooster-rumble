@@ -7,6 +7,9 @@
     "doc_mode_summary_html",
     "doc_pt_summary_html",
     "doc_derby_ranking_md",
+    "doc_derby_betting_md",
+    "doc_derby_odds_md",
+    "doc_derby_mvp_md",
     "doc_derby_sound_md",
     "doc_derby_voice_guide_md",
     "sb_derby_main_html",
@@ -63,6 +66,7 @@
   ],
   "pinned_doc_ids": [
     "doc_total_mvp_html",
+    "doc_derby_odds_md",
     "doc_pit_anim_status_md",
     "sb_pit_sfx_html",
     "demo_farm_prototype",
@@ -71,5 +75,5 @@
     "doc_rooster_color_proposal_html",
     "demo_farm_casual_app"
   ],
-  "exported_at": "2026-12-15T10:45:00.000Z"
+  "exported_at": "2026-12-17T04:50:00.000Z"
 }

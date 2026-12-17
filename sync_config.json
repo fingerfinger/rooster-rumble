@@ -230,7 +230,7 @@
       "is_issue": true,
       "badge": "최종확정",
       "badge_type": "primary",
-      "desc": "경주/격투/농장 3개 모드 전체 루프 및 VIP 단일 포인트(Points/Cashable) 마스터 기획서 (v1.6.0)",
+      "desc": "경주/격투/농장 3개 모드 전체 루프 및 VIP 단일 포인트(Points/Cashable) 마스터 기획서 (v2.1.0)",
       "tags": [
         "통합",
         "MVP",
@@ -250,7 +250,7 @@
       "is_final": true,
       "badge": "최종확정",
       "badge_type": "info",
-      "desc": "통합 MVP 구성안 마크다운 원본 문서 (v1.6.0 최신본)",
+      "desc": "통합 MVP 구성안 마크다운 원본 문서 (v2.1.0 최신본)",
       "tags": [
         "통합",
         "MVP",
@@ -438,12 +438,34 @@
       "is_final": true,
       "badge": "최종확정",
       "badge_type": "info",
-      "desc": "단승식, 연승식, 쌍승식 등 베팅 옵션별 배당 계산 로직",
+      "desc": "단승식(Win)·복승식(Quinella) 베팅 규칙, 하이브리드 배당 정산 및 다중 접속 제어 정의 (v1.3.0)",
       "tags": [
         "경주",
         "베팅",
         "배당",
-        "수학"
+        "정산"
+      ]
+    },
+    {
+      "id": "doc_derby_odds_md",
+      "title": "Derby Race 배당률 산출 정의",
+      "category": "docs",
+      "subcat": "docs",
+      "game_mode": "race",
+      "src": "Derby Race 배당률 산출 정의.md",
+      "dest": "docs/race/docs/Derby Race 배당률 산출 정의.md",
+      "is_final": true,
+      "is_issue": true,
+      "badge": "최종확정",
+      "badge_type": "primary",
+      "desc": "단승식(Win 6종)·복승식(Quinella 15조합) 초기 스탯/Harville 조합 확률 및 분리 풀 실시간 변동 배당 산출 공식 명세 (v1.0.0)",
+      "tags": [
+        "경주",
+        "배당률",
+        "단승식",
+        "복승식",
+        "수식",
+        "하이브리드"
       ]
     },
     {

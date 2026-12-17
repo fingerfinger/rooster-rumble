@@ -1,7 +1,7 @@
 # 🐓 ROOSTER RUMBLE: 통합 MVP 세부 기획 구성안
 
-* **현재 문서 버전**: `v2.0.0` (통합 파이프라인 최신화 기준선)
-* **마지막 개정일**: 2026-12-04
+* **현재 문서 버전**: `v2.1.0` (통합 파이프라인 최신화 기준선)
+* **마지막 개정일**: 2026-12-17
 * **문서 정체성**: 3개 모드(경주, 격투, 육성) 통합 MVP 실무 작업 지시용 세부 기획 명세서
 
 ### ■ 문서 개정 이력 (Revision History)
@@ -34,6 +34,7 @@
 | **v1.6.2** | 2026-12-04 | **[선수 30두 컬러 팔레트 마스터 CSV(`10_roosters_color_palette.csv`) 추가 및 10종 세트 동기화]**<br>상단 마스터 CSV 목록·8장 볼륨 산정표 및 HTML 뷰어를 **`10종/10세트`**(`10_roosters_color_palette.csv` 포함)로 현행화 | • [[#8.3 3대 모드 합산 총 에셋 볼륨 산정 및 마일스톤 로드맵\|8.3절 에셋 볼륨]] |
 | **v1.6.3** | 2026-12-04 | **[선수 컬러 2필드 통합·9종 CSV 복원]** 별도 컬러 파일(`10_roosters_color_palette.csv`) 분리를 철회하고, `03`·`04`·`05` 각 모드 선수 CSV 테이블에 `color_base`, `color_sub` 2개 필드 통합 (`9종/9세트` 복원) | • [[#8.3 3대 모드 합산 총 에셋 볼륨 산정 및 마일스톤 로드맵\|8.3절 에셋 볼륨]] |
 | **v2.0.0** | 2026-12-04 | **[v2.0.0 전 문서 단일 기준선 통합]** 3개 모드(육성·경주·격투), 9종 영문 소문자 CSV(`color_base`/`color_sub` 포함), VIP 단일 포인트(`Points`/`Cashable`) 및 9대 전투 기술 규격을 통합 기준선 `v2.0.0`으로 일괄 정합화 | • [[#8.3 3대 모드 합산 총 에셋 볼륨 산정 및 마일스톤 로드맵\|8.3절 에셋 볼륨]] |
+| **v2.1.0** | 2026-12-17 | **[더비 레이스 단승식·복승식 하이브리드 배당률 산출 공식 통일]** 단승(Win 6종)·복승(Quinella 15조합 Harville) 초기 확률 기반 + 단승/복승 독립 분리 풀·가상 시드 풀 연동 실시간 변동 배당 수식 정립, 마감 확정 정책 및 `derby:odds_update` 페이로드(`pool_win`/`pool_quinella`/`is_final`) 확장 (`Derby Race 배당률 산출 정의 v1.0.0` 연계) | • [[#3.3 [온라인 전용] 승자 베팅 종목, 배당금 계산 규칙 및 베팅 UI/UX 조작 명세\|3.3절 경주 배당·베팅]] |
 
 #### ■ 마스터 데이터 CSV 파일 9종 데이터 세트
 * **01. 경주 타임 스케줄 (72회)**: [01_derby_race_daily_schedule_72.csv](data/01_derby_race_daily_schedule_72.csv)
@@ -519,22 +520,34 @@
    * **[연산식 설명]**: 1위, 2위, 3위 도착 순위를 정확히 일치시켜 적중 시 베팅 금액에 확정 삼쌍승 배당률을 곱하여 정산금 지급
    * **[계산 예시]**: 베팅 금액 500 Gold, 삼쌍승 배당률 85.00배 적중 시: $500 \times 85.00 = 42,500\text{ Gold}$ 정산 지급
 
-#### ■ 동적 배당률 및 수수료 보정 수식
+#### ■ 단승식 / 복승식 하이브리드 배당률 산출 및 수수료 보정 수식
 
-1. **기본 배당률 산출 공식**:
-   $$\text{기본 배당률} = \frac{\text{총 베팅 풀} \times (1 - \text{수수료율})}{\text{해당 선수 베팅금}}$$
-   * **[연산식 설명]**: 전체 베팅 금액(총 베팅 풀)에서 플랫폼 수수료(10%)를 제외한 순수 환급 풀을 해당 대상의 총 베팅금으로 나누어 기본 배당률 산출
-   * **[계산 예시]**: 총 베팅 풀 10,000 Gold, 수수료율 10%(0.10), 1번 선수 베팅금 2,000 Gold 기준: $\frac{10,000 \times (1 - 0.10)}{2,000} = \frac{9,000}{2,000} = 4.50\text{배}$ 산출 적용
+* **모델 개요**: 1단계(출전 6두 스탯/Harville 확률 기반 초기 배당)와 2단계(단승·복승 독립 분리 풀 연동 실시간 변동 배당)를 결합한 하이브리드 배당 모델 적용 (상세 명세: [[Derby Race 배당률 산출 정의]])
+* **풀 분리 및 가상 시드 풀 원칙**: 단승 풀($P_{\text{Win}}$)과 복승 풀($P_{\text{Quin}}$)을 상호 독립 분리 운용하며, 경기 오픈 직후 `0 나눗셈` 및 초반 급변 방지를 위해 초기 확률 비율의 가상 시드 풀(기본 권장: $S_{\text{Win}}=10{,}000$, $S_{\text{Quin}}=15{,}000$) 결합 적용
 
-2. **최종 배당률 보정 (Clamp) 공식**:
-   $$\text{최종 배당률} = \text{Clamp}\left(\text{기본 배당률}, \;\; 1.01, \;\; 99.00\right)$$
-   * **[연산식 설명]**: 산출된 기본 배당률을 최소 1.01배 ~ 최대 99.00배 범위로 제한 고정 (원금 미만 손실 방지 및 비정상 고배당 리스크 제어)
-   * **[계산 예시]**:
-     - 집중 베팅으로 기본 배당률 0.95배 산출 시: 최소 하한선 **1.01배** 강제 보정
-     - 소액 분산 베팅으로 기본 배당률 150.00배 산출 시: 최대 상한선 **99.00배** 강제 보정
+1. **단승식 (Win, 6개 대상) 초기 승률 및 실시간 배당률 공식**:
+   - **초기 승률 ($p_i$)**: 출전 6두의 컨디션 보정 가중 능력치 $W_i$ 비율 산출 (또는 1,000회 내부 시뮬레이션 승률)
+     $$p_i = \frac{W_i}{\sum_{k=1}^{6} W_k}, \qquad \sum_{i=1}^{6} p_i = 1.0$$
+   - **실시간 단승 배당률 ($O_{\text{Win}}(i)$)**:
+     $$O_{\text{Win}}(i) = \text{Clamp}\left(\frac{\left(S_{\text{Win}} + \sum_{k=1}^{6} B_{\text{Win}}(k)\right) \times (1 - h)}{S_{\text{Win}} \cdot p_i + B_{\text{Win}}(i)},\;\; 1.01,\;\; 99.00\right)$$
+   * **[계산 예시 (Python 검증 완료)]**: 1번 가중 능력치 `88.0`(총합 `438.0`, $p_1 \approx 0.200913$), $S_{\text{Win}}=10{,}000$, 수수료율 $h=0.10$ 기준:
+     - **무베팅 초기 배당 ($B=0$)**: $\frac{10{,}000 \times 0.90}{10{,}000 \times 0.200913} = 4.4795 \rightarrow \mathbf{4.48\text{배}}$
+     - **실시간 변동 ($P_{\text{Win}}=20{,}000$, 1번 베팅금 $7{,}000$)**: $\frac{30{,}000 \times 0.90}{2{,}009.13 + 7{,}000} = 2.9970 \rightarrow \mathbf{3.00\text{배}}$
 
-3. **수수료율 기준**:
-   * **[연산식 설명]**: 총 베팅 풀 대상 **10% (`0.10`)** 정액 차감 적용
+2. **복승식 (Quinella, 15조합 대상) Harville 조합 확률 및 실시간 배당률 공식**:
+   - **Harville 2두 조합 확률 ($q_{i,j}$, $1 \le i < j \le 6$, 오름차순 키 `"i-j"` 정규화)**:
+     $$q_{i,j} = p_i \cdot \frac{p_j}{1 - p_i} + p_j \cdot \frac{p_i}{1 - p_j}, \qquad \sum_{1 \le i < j \le 6} q_{i,j} = 1.0$$
+   - **실시간 복승 배당률 ($O_{\text{Quin}}(i, j)$)**:
+     $$O_{\text{Quin}}(i, j) = \text{Clamp}\left(\frac{\left(S_{\text{Quin}} + \sum_{1 \le a < b \le 6} B_{\text{Quin}}(a, b)\right) \times (1 - h)}{S_{\text{Quin}} \cdot q_{i,j} + B_{\text{Quin}}(i, j)},\;\; 1.01,\;\; 99.00\right)$$
+   * **[계산 예시 (Python 검증 완료)]**: 1-2번 조합($p_1 \approx 0.200913$, $p_2 \approx 0.187215$, $q_{1,2} \approx 0.093349$), $S_{\text{Quin}}=15{,}000$, $h=0.10$ 기준:
+     - **무베팅 초기 배당 ($B=0$)**: $\frac{15{,}000 \times 0.90}{15{,}000 \times 0.093349} = 9.6413 \rightarrow \mathbf{9.64\text{배}}$
+     - **실시간 변동 ($P_{\text{Quin}}=30{,}000$, 1-2 조합 베팅금 $9{,}000$)**: $\frac{45{,}000 \times 0.90}{1{,}400.24 + 9{,}000} = 3.8941 \rightarrow \mathbf{3.89\text{배}}$
+     - **무베팅 비인기 조합 5-6 ($q_{5,6} \approx 0.044962$, 베팅금 $0$)**: $\frac{45{,}000 \times 0.90}{674.43 + 0} = 60.0501 \rightarrow \mathbf{60.05\text{배}}$
+
+3. **최종 배당률 보정 (Clamp), 반올림 및 마감 확정 정책**:
+   * **보정 범위**: 최소 `1.01배` ~ 최대 `99.00배` (`Clamp`) 고정 및 소수점 셋째 자리 반올림(`ROUND_HALF_UP`) 후 둘째 자리 표기
+   * **수수료율 ($h$)**: 총 베팅 풀 대상 **10% (`0.10`, 목표 RTP `90%`)** 정액 차감 적용 (추후 레이스 타입별 차등 RTP `88~96%` 확장 가능)
+   * **정산 기준 배당**: 경기 시작 30초 전 베팅 강제 마감(`BettingClosed`) 시점의 **최종 동결 배당률(`is_final = true`)** 로 일괄 정산 (단, 서버 정책 `AT_BET` 설정 시 체결 스냅샷 적용 가능)
 
 #### ■ 베팅 한도 및 다중 베팅 규칙
 * **최소 베팅 금액**: 단일 베팅 건당 **10 Credit / Gold** (**VIP 라운지**: **100 Points [$1.00]**)
@@ -1443,7 +1456,7 @@ $$\text{승자 파이트 머니}(B) = \left(\text{참가비}(E) \times 1.30\righ
 | 이벤트 채널 식별자 | 패킷 전송 방향 | 발송 주기 및 트리거 조건 | 페이로드(Payload) 주요 데이터 스펙 |
 | :--- | :---: | :--- | :--- |
 | **`derby:telemetry`** | Server ➔ Client | 레이스 진행 20초간 초당 10회 브로드캐스트 | `race_id`, `elapsed_ms`, `positions[]` (닭ID, 0~130m 주행거리, 순위) |
-| **`derby:odds_update`** | Server ➔ Client | 베팅 접수 시 배당 변동 즉시 (1초 스로틀링) | `race_id`, `odds_win[]`, `odds_quinella[]`, `total_pool` |
+| **`derby:odds_update`** | Server ➔ Client | 베팅 접수 시 배당 변동 즉시 (1초 스로틀링) 및 마감 확정(`is_final: true`) 시 | `race_id`, `odds_version`, `is_final`, `pool_win`, `pool_quinella`, `odds_win[6]`, `odds_quinella[15]` |
 | **`pit:combat_tick`** | Server ➔ Client | 실시간 액션 타임라인 기반 (0.1초 프레임 시뮬레이션), 이동/기술 시전/격돌/피격/캔슬 이벤트 발생 시 즉시 전송 (유휴 상태 시 1.0초 주기 동기화 브로드캐스트) | `match_id`, `round`, `tick_index`, `timestamp_ms`, `distance_state` ('CLOSE'/'MID'/'LONG'), `wall_zone`, `red_move_id`, `blue_move_id`, `red_skill_id`, `blue_skill_id`, `red_combo_step`, `blue_combo_step`, `clash_result` ('NORMAL'/'CANCEL'/'GUARD_BREAK'), `damage_dealt`, `remaining_hps[]` |
 | **`pit:live_odds`** | Server ➔ Client | 라운드 종료 15초 휴식 시작 시 및 종료 5초 전 락 | `match_id`, `round`, `red_live_odds`, `blue_live_odds`, `is_locked` (Boolean) |
 | **`farm:hatch_ready`** | Server ➔ Client | 인큐베이터 부화 타이머 만료 또는 유료 즉시 부화 시 | `user_id`, `slot_id`, `egg_instance_id`, `ready_at` |
