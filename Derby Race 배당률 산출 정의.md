@@ -111,6 +111,11 @@ flowchart LR
 
    $$p_i = \frac{W_i}{\sum_{k=1}^{6} W_k}, \qquad \sum_{i=1}^{6} p_i = 1.0$$
 
+   - **[공식 기호 풀이]**:
+     - $p_i$ (`winProbs[i]`): `i`번 닭의 초기 1등 확률 (`0.0 ~ 1.0`)
+     - $W_i$ (`weightedStats[i]`): `i`번 닭의 컨디션·트랙 반영 최종 능력치
+     - $\sum_{k=1}^{6} W_k$ (`totalWeight`): 출전 6마리 능력치를 전부 더한 총합 (`for k` 합계)
+     - $\sum_{i=1}^{6} p_i = 1.0$: 6마리 초기 승률을 전부 더한 총합은 항상 `1.0` (`100%`)
    - **[한글 개념식]**:
      ```text
      선수 초기 승률 = 해당 선수의 가중 능력치 ÷ 출전 6마리 가중 능력치 총합   [6마리 승률 총합 = 1.0 (100%)]
@@ -127,6 +132,9 @@ flowchart LR
 2. **정밀 시뮬레이션 옵션 (1,000회 반복)**:
    - 실전 난수 변동 폭(`기질`, `집중력`, `변칙 스타일` 특성) 반영 필요 시, `BettingOpen` 직전 동일 레이스 조건 서버 내부 시뮬레이션 `1,000회` 반복 실행을 통한 실측 1위 횟수 비율 $p_i = \frac{\text{1위 횟수}_i}{1000}$ 적용 가능
    - 시뮬레이션 결과 특정 선수 1위 횟수 `0` 발생 시 극단값 방지를 위한 최소 스무딩 하한($\epsilon = 0.001$) 보정 및 재정규화 적용
+   - **[공식 기호 풀이]**:
+     - $p_i$ (`winProbs[i]`): 1,000회 시뮬레이션 기준 `i`번 닭의 실측 1등 확률 (`0.0 ~ 1.0`)
+     - $\epsilon$ (`EPSILON`, `0.001`): 시뮬레이션 중 `0승` 발생 시 `0 나눗셈` 오류 방지용 최소 보정 하한값
    - **[한글 개념식]**:
      ```text
      시뮬레이션 단승 승률 = (해당 선수의 1위 기록 횟수 ÷ 1,000회)   [0회 발생 시 최소 하한 0.001 보정 후 재정규화]
@@ -138,7 +146,12 @@ flowchart LR
 
    $$O_{\text{Win, init}}(i) = \text{Round}_2\left(\text{Clamp}\left(\frac{1 - h}{p_i},\; 1.01,\; 99.00\right)\right)$$
 
-   - 여기서 $h$는 하우스 수수료율(`0.10`, $1 - h = \text{목표 RTP } 0.90$)
+   - **[공식 기호 풀이]**:
+     - $O_{\text{Win, init}}(i)$ (`initWinOdds[i]`): 경기 오픈 시점 `i`번 닭의 초기 단승 배당률
+     - $h$ (`houseEdge`, `0.10`): 운영사(하우스) 수수료율 `10%` ➔ $1 - h$ 는 유저 환급률 `0.90` (`90%`)
+     - $p_i$ (`winProbs[i]`): `i`번 닭의 초기 1등 확률
+     - $\text{Clamp}(x, 1.01, 99.00)$ (`Math.min(Math.max(x, 1.01), 99.00)`): 계산값이 `1.01` 미만이면 `1.01`, `99.00` 초과면 `99.00`으로 범위 고정 (반올림보다 먼저 실행)
+     - $\text{Round}_2(x)$ (`roundHalfUp(x, 2)`): 소수점 셋째 자리에서 사사오입 반올림해 둘째 자리 표기
    - **[한글 개념식]**:
      ```text
      초기 단승 배당률 = (1 - 수수료 10%) ÷ 선수 초기 승률   [소수점 둘째 자리 반올림, 최소 1.01배 ~ 최대 99.00배 제한]
@@ -173,6 +186,11 @@ flowchart LR
 
    $$q_{i,j} = p_i \cdot \frac{p_j}{1 - p_i} + p_j \cdot \frac{p_i}{1 - p_j}, \qquad \sum_{1 \le i < j \le 6} q_{i,j} = 1.0$$
 
+   - **[공식 기호 풀이]**:
+     - $q_{i,j}$ (`quinellaProbs["i-j"]`): `i`·`j`번 닭이 순서 무관 1·2위 동반 입상할 확률 (`i < j`인 15개 키만 생성)
+     - $p_i$, $p_j$ (`winProbs[i]`, `winProbs[j]`): 각각 `i`번 닭, `j`번 닭의 초기 1등 확률
+     - $1 - p_i$, $1 - p_j$: 1등 확정 닭을 제외한 나머지 5마리의 잔여 승률 총합 (2등 확률 계산 분모)
+     - $\sum_{1 \le i < j \le 6} q_{i,j} = 1.0$: 중복 없는 15조합($\binom{6}{2} = 15$) 확률을 모두 더한 총합은 항상 `1.0` (`100%`)
    - **[한글 개념식]**:
      ```text
      복승 조합 확률(A, B) = (A가 1등할 확률 × 남은 5마리 중 B가 2등할 확률)
@@ -189,6 +207,12 @@ flowchart LR
 
    $$O_{\text{Quin, init}}(i, j) = \text{Round}_2\left(\text{Clamp}\left(\frac{1 - h}{q_{i,j}},\; 1.01,\; 99.00\right)\right)$$
 
+   - **[공식 기호 풀이]**:
+     - $O_{\text{Quin, init}}(i, j)$ (`initQuinOdds["i-j"]`): 경기 오픈 시점 `"i-j"` 조합의 초기 복승 배당률
+     - $h$ (`houseEdge`, `0.10`): 운영사(하우스) 수수료율 `10%` ➔ $1 - h$ 는 유저 환급률 `0.90` (`90%`)
+     - $q_{i,j}$ (`quinellaProbs["i-j"]`): `"i-j"` 조합의 Harville 1·2위 동반 입상 확률
+     - $\text{Clamp}(x, 1.01, 99.00)$ (`Math.min(Math.max(x, 1.01), 99.00)`): 배당 범위 `1.01 ~ 99.00` 우선 고정
+     - $\text{Round}_2(x)$ (`roundHalfUp(x, 2)`): 소수점 셋째 자리 사사오입 반올림 후 둘째 자리 표기
    - **[한글 개념식]**:
      ```text
      초기 복승 배당률 = (1 - 수수료 10%) ÷ 복승 조합 확률(A, B)   [소수점 둘째 자리 반올림, 최소 1.01배 ~ 최대 99.00배 제한]
@@ -250,6 +274,14 @@ flowchart LR
 
 $$O_{\text{Win}}(i) = \text{Round}_2\left(\text{Clamp}\left(\frac{(S_{\text{Win}} + P_{\text{Win}}) \times (1 - h)}{S_{\text{Win}} \cdot p_i + B_{\text{Win}}(i)},\; 1.01,\; 99.00\right)\right)$$
 
+- **[공식 기호 풀이]**:
+  - $O_{\text{Win}}(i)$ (`oddsWin[i]`): 현재 시점 `i`번 닭의 실시간 단승 배당률
+  - $S_{\text{Win}}$ (`seedPoolWin`, `10000`): 초반 배당 안정 및 `0 나눗셈` 방지용 단승 가상 시드 풀
+  - $P_{\text{Win}}$ (`realPoolWin`): 현재까지 유저들이 단승(6두 전체)에 실제로 건 총액 (복승 풀 완전 분리)
+  - $h$ (`houseEdge`, `0.10`): 운영사 수수료율 `10%` ➔ $1 - h$ 는 유저 환급률 `0.90` (`90%`)
+  - $p_i$ (`winProbs[i]`): `i`번 닭의 1단계 초기 승률 (시드 풀 배분 비율)
+  - $B_{\text{Win}}(i)$ (`winBets[i]`): `i`번 닭 1마리에 걸린 실제 유저 단승 베팅 합계 (아무도 안 걸었으면 `0`)
+  - $\text{Clamp}(x, 1.01, 99.00)$ / $\text{Round}_2(x)$: `1.01 ~ 99.00` 범위 우선 고정 후 소수점 둘째 자리 사사오입 반올림(`roundHalfUp(x, 2)`)
 - **[한글 개념식]**:
   ```text
   단승 유효 총 풀 = 단승 기본 시드 풀(10,000) + 유저 전체 단승 베팅 합계
@@ -286,6 +318,14 @@ $$O_{\text{Win}}(i) = \text{Round}_2\left(\text{Clamp}\left(\frac{(S_{\text{Win}
 
 $$O_{\text{Quin}}(i, j) = \text{Round}_2\left(\text{Clamp}\left(\frac{(S_{\text{Quin}} + P_{\text{Quin}}) \times (1 - h)}{S_{\text{Quin}} \cdot q_{i,j} + B_{\text{Quin}}(i, j)},\; 1.01,\; 99.00\right)\right)$$
 
+- **[공식 기호 풀이]**:
+  - $O_{\text{Quin}}(i, j)$ (`oddsQuin["i-j"]`): 현재 시점 `"i-j"` 조합의 실시간 복승 배당률
+  - $S_{\text{Quin}}$ (`seedPoolQuin`, `15000`): 15조합 분산 대응 및 무베팅 조합 보호용 복승 가상 시드 풀
+  - $P_{\text{Quin}}$ (`realPoolQuin`): 현재까지 유저들이 복승(15조합 전체)에 실제로 건 총액 (단승 풀 완전 분리)
+  - $h$ (`houseEdge`, `0.10`): 운영사 수수료율 `10%` ➔ $1 - h$ 는 유저 환급률 `0.90` (`90%`)
+  - $q_{i,j}$ (`quinellaProbs["i-j"]`): `"i-j"` 조합의 1단계 Harville 초기 확률 (시드 풀 배분 비율)
+  - $B_{\text{Quin}}(i, j)$ (`quinellaBets["i-j"]`): `"i-j"` 조합에 걸린 실제 유저 복승 베팅 합계 (무베팅 시 `0`)
+  - $\text{Clamp}(x, 1.01, 99.00)$ / $\text{Round}_2(x)$: `1.01 ~ 99.00` 범위 우선 고정 후 소수점 둘째 자리 사사오입 반올림(`roundHalfUp(x, 2)`)
 - **[한글 개념식]**:
   ```text
   복승 유효 총 풀 = 복승 기본 시드 풀(15,000) + 유저 전체 복승 베팅 합계 (15조합 전체)
@@ -350,6 +390,12 @@ $$O_{\text{Quin}}(i, j) = \text{Round}_2\left(\text{Clamp}\left(\frac{(S_{\text{
 
    $$\text{최종 정산금} = \min\left(\text{Round}_1\left(\text{베팅 금액} \times O_{\text{확정 배당률}}\right),\;\; \text{MaxPayout}\right)$$
 
+   - **[공식 기호 풀이]**:
+     - $O_{\text{현재 표시 배당률}}$ (`currentOdds`): 마감 전 화면에 실시간 표시 중인 임시 배당률 (추가 베팅 유입 시 변동)
+     - $O_{\text{확정 배당률}}$ (`confirmedOdds`): 경기 시작 30초 전 마감(`is_final = true`) 시점에 동결 확정된 최종 배당률
+     - $\text{Round}_1(x)$ (`roundHalfUp(x, 1)`): 최종 지급금 소수 둘째 자리 반올림 후 첫째 자리 표기 (정수 재화 정책 시 서버 정수 처리)
+     - $\min(A, B)$ (`Math.min(A, B)`): 계산 정산금 `A`와 지급 상한 `B` 중 더 작은 값을 선택해 상한 초과 지급 차단
+     - $\text{MaxPayout}$ (`maxPayout`, 현행 `10,000`): 단일 적중 건당 최대 지급 상한액
    - **[한글 개념식]**:
      ```text
      예상 배당금 = 내 베팅 금액 × 현재 화면 표시 배당률
