@@ -4,23 +4,26 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>🥊 ROOSTER RUMBLE — Rumble Pit SFX-Pit v4.0 (26종 상용 스튜디오 실사 폴리 · UFC/권투 아레나 사운드보드)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
   <style>
     :root {
-      --bg-dark: #0a0e17;
-      --bg-card: #131b2e;
-      --bg-card-hover: #1c2742;
-      --border-color: #243354;
+      --bg-dark: #0b0e14;
+      --bg-card: #141a28;
+      --bg-card-hover: #1c2538;
+      --border-color: #2c3852;
       --border-highlight: #ff5722;
       --primary-red: #ff334b;
       --primary-orange: #ff6b35;
       --accent-gold: #ffb703;
-      --accent-cyan: #00f2fe;
+      --accent-cyan: #38bdf8;
       --accent-green: #10b981;
-      --accent-purple: #a855f7;
-      --text-main: #f1f5f9;
-      --text-muted: #94a3b8;
-      --text-dim: #64748b;
+      --accent-purple: #2dd4bf;
+      --text-main: #ffffff;
+      --text-muted: #cbd5e1;
+      --text-dim: #94a3b8;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
@@ -382,6 +385,187 @@
       transition: all 0.25s ease; pointer-events: none; z-index: 1000;
     }
     .toast.show { opacity: 1; transform: translateY(0); }
+
+    /* === Arena Foley Mastering Console Redesign (Phase 3) === */
+    body {
+      background-color: var(--bg-dark);
+      background-image: radial-gradient(rgba(148, 163, 184, 0.14) 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+
+    header.header {
+      background: #111622;
+      border: 1px solid var(--border-color);
+      border-top: 3px solid var(--primary-red);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+    }
+    .header-controls {
+      background: #090d14;
+      border: 1px solid var(--border-color);
+    }
+    .ab-switch-bar {
+      background: #111622;
+      border: 1px solid var(--border-color);
+    }
+    .ab-toggle-group {
+      background: #080b12;
+      border-color: var(--border-color);
+    }
+
+    /* Clean Solid Rack Hero & Contrast Panels */
+    .hero-panel {
+      background: #121826;
+      border: 1px solid var(--border-color);
+      border-top: 3px solid var(--primary-orange);
+    }
+    .hero-panel.demo {
+      background: #151724;
+      border: 1px solid var(--border-color);
+      border-top: 3px solid var(--primary-red);
+    }
+    .contrast-bar {
+      background: #111824;
+      border: 1px solid var(--border-color);
+      border-top: 3px solid var(--accent-cyan);
+    }
+    .contrast-btn {
+      background: #090d14;
+      border-color: var(--border-color);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Filter Tabs */
+    .filter-btn {
+      background: #141a28;
+      border-color: var(--border-color);
+      color: var(--text-muted);
+    }
+    .filter-btn:hover {
+      background: #1e283d;
+      color: #ffffff;
+    }
+    .filter-btn.active {
+      background: #dc2626;
+      border-color: #ef4444;
+      color: #ffffff;
+      box-shadow: 0 4px 14px rgba(220, 38, 38, 0.35);
+    }
+
+    /* Arena Foley Channel Cards */
+    .grid {
+      gap: 18px;
+    }
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-top: 2px solid #38496b;
+      padding: 18px;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+    }
+    .card:hover {
+      background: var(--bg-card-hover);
+      border-color: #4f648f;
+      border-top-color: var(--primary-orange);
+    }
+    .card.is-new {
+      border-top-color: var(--accent-purple);
+    }
+    .card.playing {
+      background: #1e1820;
+      border-color: var(--primary-orange);
+      border-top: 3px solid var(--primary-red);
+      box-shadow: 0 0 24px rgba(255, 107, 53, 0.28);
+    }
+    .card-id {
+      display: inline-block;
+      background: #080c14;
+      border: 1px solid var(--border-color);
+      padding: 2px 7px;
+      border-radius: 5px;
+      margin-bottom: 4px;
+    }
+    .card-title {
+      font-size: 1.04rem;
+      color: #ffffff;
+    }
+    .card-meta {
+      font-family: 'JetBrains Mono', monospace;
+      font-variant-numeric: tabular-nums;
+      color: var(--text-dim);
+    }
+    .card-meta span {
+      background: #090d14;
+      border-color: var(--border-color);
+    }
+    .card-desc {
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      line-height: 1.55;
+    }
+
+    /* Recessed OLED Meter Tray & Transport */
+    .wave-box {
+      height: 30px;
+      background: #070a10;
+      border: 1px solid #24314a;
+      border-radius: 7px;
+      padding: 4px 8px;
+    }
+    .card.playing .wave-box {
+      border-color: rgba(255, 107, 53, 0.65);
+      box-shadow: inset 0 0 12px rgba(255, 107, 53, 0.16);
+    }
+    .card-player {
+      padding-top: 8px;
+      border-top: 1px solid var(--border-color);
+    }
+    .time-display {
+      color: var(--text-dim);
+    }
+
+    /* Simulator & Specs Table */
+    .simulator-panel {
+      background: #111622;
+      border: 1px solid var(--border-color);
+      border-top: 3px solid var(--primary-orange);
+    }
+    .combo-card {
+      background: #0b0f17;
+      border: 1px solid var(--border-color);
+    }
+    .specs-panel {
+      background: #111622;
+      border: 1px solid var(--border-color);
+    }
+    .specs-table {
+      font-variant-numeric: tabular-nums;
+    }
+    .specs-table th {
+      background: #090d14;
+      color: #fdba74;
+      border-bottom: 1px solid var(--border-color);
+    }
+    .specs-table td {
+      color: #e2e8f0;
+      border-bottom: 1px solid var(--border-color);
+    }
+    .specs-table tbody tr:hover td {
+      background: rgba(255, 255, 255, 0.03);
+    }
+
+    button:focus-visible,
+    a:focus-visible,
+    input:focus-visible {
+      outline: 2px solid var(--primary-orange);
+      outline-offset: 2px;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
   </style>
 </head>
 <body>

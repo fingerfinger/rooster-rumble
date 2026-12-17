@@ -4,24 +4,27 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>🏇 ROOSTER RUMBLE - Derby Race 경주 사운드보드</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
   <style>
     :root {
-      --bg-dark: #070d18;
-      --bg-card: #0f172a;
-      --bg-card-hover: #1e293b;
-      --border-color: #1e293b;
+      --bg-dark: #0b0f17;
+      --bg-card: #131926;
+      --bg-card-hover: #1a2335;
+      --border-color: #2b3852;
       --border-highlight: #10b981;
       --primary-green: #10b981;
       --primary-blue: #3b82f6;
       --accent-gold: #f59e0b;
-      --accent-cyan: #06b6d4;
-      --accent-purple: #a855f7;
+      --accent-cyan: #38bdf8;
+      --accent-purple: #2dd4bf;
       --accent-orange: #f97316;
       --accent-red: #ef4444;
-      --text-main: #f8fafc;
-      --text-muted: #94a3b8;
-      --text-dim: #64748b;
+      --text-main: #ffffff;
+      --text-muted: #cbd5e1;
+      --text-dim: #94a3b8;
     }
     * {
       box-sizing: border-box;
@@ -574,6 +577,216 @@
     .toast.show {
       transform: translateY(0);
       opacity: 1;
+    }
+
+    /* === Studio Mastering Console Redesign (Phase 3) === */
+    body {
+      background-color: var(--bg-dark);
+      background-image: radial-gradient(rgba(148, 163, 184, 0.14) 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+
+    header.header {
+      background: #101622;
+      border: 1px solid var(--border-color);
+      border-top: 3px solid var(--primary-green);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+    }
+    .header-controls {
+      background: #090d14;
+      border: 1px solid var(--border-color);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+    }
+
+    /* Clean Solid Rack Top Panels */
+    .top-panel.demo-panel {
+      background: #111824;
+      border: 1px solid var(--border-color);
+      border-top: 3px solid var(--primary-green);
+    }
+    .top-panel.bgm-panel {
+      background: #111824;
+      border: 1px solid var(--border-color);
+      border-top: 3px solid var(--accent-gold);
+    }
+    .panel-body {
+      background: #090d14;
+      border: 1px solid var(--border-color);
+    }
+    .tab-pill {
+      background: #182030;
+      border: 1px solid var(--border-color);
+      color: var(--text-muted);
+    }
+    .tab-pill:hover {
+      background: #222d44;
+      color: #ffffff;
+    }
+    .tab-pill.active {
+      background: #059669;
+      border-color: #10b981;
+      color: #ffffff;
+    }
+
+    /* Filter Bar */
+    .filter-btn {
+      background: #131926;
+      border: 1px solid var(--border-color);
+      color: var(--text-muted);
+    }
+    .filter-btn:hover {
+      background: #1c263b;
+      color: #ffffff;
+      border-color: var(--primary-green);
+    }
+    .filter-btn.active {
+      background: #059669;
+      border-color: #10b981;
+      color: #ffffff;
+      box-shadow: 0 4px 14px rgba(16, 185, 129, 0.28);
+    }
+
+    /* Mastering Channel Cards */
+    .grid {
+      gap: 18px;
+    }
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-top: 2px solid #374666;
+      padding: 18px 20px;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+    }
+    .card:hover {
+      background: var(--bg-card-hover);
+      border-color: #4b618b;
+      border-top-color: var(--primary-green);
+    }
+    .card.playing {
+      background: #102022;
+      border-color: var(--primary-green);
+      border-top: 3px solid var(--primary-green);
+      box-shadow: 0 0 24px rgba(16, 185, 129, 0.28);
+    }
+    .card-id {
+      display: inline-block;
+      font-family: 'JetBrains Mono', monospace;
+      background: #080c14;
+      border: 1px solid var(--border-color);
+      padding: 2px 7px;
+      border-radius: 5px;
+      color: var(--accent-cyan);
+      margin-bottom: 4px;
+    }
+    .card-title {
+      font-size: 1.04rem;
+      color: #ffffff;
+    }
+    .card-meta {
+      font-family: 'JetBrains Mono', monospace;
+      font-variant-numeric: tabular-nums;
+      color: var(--text-dim);
+    }
+    .card-script {
+      background: #090d14;
+      border: 1px solid var(--border-color);
+      border-left: 3px solid var(--accent-cyan);
+      padding: 9px 12px;
+      border-radius: 6px;
+    }
+    .script-eng {
+      color: #7dd3fc;
+      font-size: 0.88rem;
+    }
+    .script-kor {
+      color: var(--text-muted);
+      font-size: 0.82rem;
+    }
+    .card-desc {
+      color: var(--text-muted);
+      font-size: 0.84rem;
+      line-height: 1.55;
+    }
+
+    /* Recessed OLED Meter Tray */
+    .wave-box {
+      height: 32px;
+      background: #070a10;
+      border: 1px solid #222e46;
+      border-radius: 7px;
+      padding: 4px 8px;
+    }
+    .wave-bar {
+      background: #2f3e5c;
+    }
+    .card.playing .wave-box {
+      border-color: rgba(16, 185, 129, 0.6);
+      box-shadow: inset 0 0 12px rgba(16, 185, 129, 0.16);
+    }
+
+    /* Transport Footer */
+    .card-player {
+      padding-top: 10px;
+      border-top: 1px solid var(--border-color);
+    }
+    .time-display {
+      font-family: 'JetBrains Mono', monospace;
+      font-variant-numeric: tabular-nums;
+      color: var(--text-dim);
+    }
+    .btn-play:active,
+    .btn-play-lg:active,
+    .btn-combo-trigger:active,
+    .btn-global:active {
+      transform: scale(0.97);
+    }
+
+    /* Simulator & Specs Panels */
+    .simulator-panel {
+      background: #101622;
+      border: 1px solid var(--border-color);
+      border-top: 3px solid var(--primary-blue);
+    }
+    .combo-card {
+      background: #0b0f17;
+      border: 1px solid var(--border-color);
+    }
+    .combo-card:hover {
+      background: #141d2e;
+      border-color: var(--primary-blue);
+    }
+    .specs-panel {
+      background: #101622;
+      border: 1px solid var(--border-color);
+    }
+    .specs-table {
+      font-variant-numeric: tabular-nums;
+    }
+    .specs-table th {
+      background: #090d14;
+      color: var(--text-muted);
+      border-bottom: 1px solid var(--border-color);
+    }
+    .specs-table td {
+      color: #e2e8f0;
+      border-bottom: 1px solid var(--border-color);
+    }
+    .specs-table tbody tr:hover td {
+      background: rgba(255, 255, 255, 0.03);
+    }
+
+    button:focus-visible,
+    a:focus-visible,
+    input:focus-visible {
+      outline: 2px solid var(--primary-green);
+      outline-offset: 2px;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
     }
   </style>
 </head>

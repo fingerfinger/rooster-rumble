@@ -1,9 +1,9 @@
 // ROOSTER RUMBLE 웹보드 자동 생성 데이터 (v2.2 마크다운 본문 임베딩)
-// 생성 일시: 2026-12-17 16:54:41
+// 생성 일시: 2026-12-17 17:22:47
 window.BOARD_DATA = {
   "project_title": "ROOSTER RUMBLE 아카이브 & 웹보드",
   "project_subtitle": "프로젝트 최종 확정 산출물 포털",
-  "last_sync": "2026-12-17 16:54:41",
+  "last_sync": "2026-12-17 17:22:47",
   "total_items": 100,
   "menu_sections": [
     {
@@ -669,9 +669,9 @@ window.BOARD_DATA = {
         "demo_derby_3d"
       ],
       "exists": true,
-      "file_size": "122.4 KB",
-      "bytes": 125300,
-      "updated_at": "2026-09-29 19:33",
+      "file_size": "128.1 KB",
+      "bytes": 131172,
+      "updated_at": "2026-12-17 17:21",
       "ext": "html",
       "url": "race/audio/Derby_Race_사운드보드.html",
       "related_docs": [
@@ -728,9 +728,9 @@ window.BOARD_DATA = {
         "doc_derby_mvp_md"
       ],
       "exists": true,
-      "file_size": "21.7 KB",
-      "bytes": 22204,
-      "updated_at": "2026-10-22 15:42",
+      "file_size": "25.6 KB",
+      "bytes": 26213,
+      "updated_at": "2026-12-17 17:22",
       "ext": "html",
       "url": "race/audio/Derby_Race_보이스_261022_청음보드.html",
       "related_docs": [
@@ -773,9 +773,9 @@ window.BOARD_DATA = {
         "청음"
       ],
       "exists": true,
-      "file_size": "19.3 KB",
-      "bytes": 19781,
-      "updated_at": "2026-10-22 14:09",
+      "file_size": "22.9 KB",
+      "bytes": 23433,
+      "updated_at": "2026-12-17 17:22",
       "ext": "html",
       "url": "race/audio/Derby_Race_보이스_후보_청음보드.html",
       "is_hidden": true,
@@ -1325,9 +1325,9 @@ window.BOARD_DATA = {
         "demo_pit_web_lobby"
       ],
       "exists": true,
-      "file_size": "60.3 KB",
-      "bytes": 61786,
-      "updated_at": "2026-11-20 16:29",
+      "file_size": "65.2 KB",
+      "bytes": 66746,
+      "updated_at": "2026-12-17 17:22",
       "ext": "html",
       "url": "pit/audio/Rumble_Pit_SFX_사운드보드.html",
       "related_docs": [
