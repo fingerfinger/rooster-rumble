@@ -4,27 +4,32 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>🥊 ROOSTER RUMBLE - Rumble Pit 웹 로비</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;1,700;1,800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
   <style>
     :root {
-      --bg-dark: #070a12;
-      --bg-surface: #0f1523;
-      --bg-card: #151d30;
-      --bg-card-hover: #1c2640;
-      --border-color: #212c45;
+      --bg-dark: #0b0e14;
+      --bg-surface: #131926;
+      --bg-card: #1a2234;
+      --bg-card-hover: #222d44;
+      --border-color: #2c3850;
       --border-highlight: #ff334b;
       --primary-red: #ff334b;
       --primary-blue: #2563eb;
       --primary-orange: #ff6b35;
       --accent-gold: #fbbf24;
-      --accent-cyan: #06b6d4;
-      --accent-green: #10b981;
-      --accent-purple: #a855f7;
-      --text-main: #f8fafc;
-      --text-muted: #94a3b8;
-      --text-dim: #64748b;
+      --accent-cyan: #38bdf8;
+      --accent-green: #22c55e;
+      --accent-purple: #38bdf8;
+      --text-main: #ffffff;
+      --text-muted: #cbd5e1;
+      --text-dim: #94a3b8;
       --red-corner: #ef4444;
       --blue-corner: #3b82f6;
+      --font-display: 'Barlow Condensed', 'Pretendard', sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
     }
     * {
       box-sizing: border-box;
@@ -157,7 +162,7 @@
       border-radius: 6px;
     }
     .wallet-item.gold { color: var(--accent-gold); }
-    .wallet-item.gem { color: #a855f7; }
+    .wallet-item.gem { color: #38bdf8; }
     .wallet-item.credit {
       color: #38bdf8;
       background: rgba(6, 182, 212, 0.12);
@@ -957,6 +962,232 @@
     }
     .toast.success { border-color: var(--accent-green); }
     .toast.error { border-color: var(--primary-red); }
+
+    /* === RUMBLE PIT TV Broadcast HUD High-Contrast Upgrade === */
+    body {
+      background:
+        radial-gradient(60% 38% at 18% 0%, rgba(239, 68, 68, 0.08), transparent 65%),
+        radial-gradient(60% 38% at 82% 0%, rgba(59, 130, 246, 0.08), transparent 65%),
+        var(--bg-dark);
+    }
+
+    header.top-hud {
+      background: #101624;
+      border-color: var(--border-color);
+      border-top: 2px solid var(--primary-red);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+    }
+    .brand-logo {
+      font-family: var(--font-display);
+      font-size: 1.38rem;
+      letter-spacing: 0.02em;
+    }
+    .wallet-group {
+      background: #0b0e14;
+      border: 1px solid var(--border-color);
+    }
+    .wallet-item {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .tab-controller {
+      border-bottom-color: var(--border-color);
+    }
+    .main-tab-btn {
+      color: var(--text-muted);
+      font-size: 0.96rem;
+    }
+    .main-tab-btn.active {
+      background: var(--bg-card);
+      color: #ffffff;
+      border-bottom: 3px solid var(--primary-red);
+    }
+    .badge-pill-live {
+      background: #dc2626;
+      color: #ffffff;
+      animation: none;
+    }
+    .badge-pill-count {
+      background: var(--bg-surface);
+      color: var(--text-muted);
+      border: 1px solid var(--border-color);
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Match Cards */
+    .match-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+    }
+    .match-card:hover {
+      border-color: #475878;
+    }
+    .match-card.active-match {
+      background: var(--bg-surface);
+      border-color: #ef4444;
+      border-top: 3px solid #ef4444;
+      box-shadow: 0 8px 24px rgba(239, 68, 68, 0.16);
+    }
+    .match-card-top {
+      border-bottom: 1px solid var(--border-color);
+    }
+    .match-no {
+      font-family: var(--font-display);
+      font-size: 1.05rem;
+      letter-spacing: 0.03em;
+    }
+    .match-rule-info {
+      color: var(--text-dim);
+      font-size: 0.82rem;
+    }
+    .status-live {
+      background: #dc2626;
+      color: #ffffff;
+      border-color: #ef4444;
+    }
+    .status-upcoming {
+      background: rgba(56, 189, 248, 0.16);
+      color: #7dd3fc;
+      border-color: #38bdf8;
+    }
+    .status-result {
+      background: rgba(34, 197, 94, 0.16);
+      color: #86efac;
+      border-color: #22c55e;
+    }
+
+    /* 1v1 Corner Contrast */
+    .fighter-side {
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: #0f1420;
+      border: 1px solid var(--border-color);
+    }
+    .fighter-side.left {
+      border-left: 3px solid var(--red-corner);
+    }
+    .fighter-side.right {
+      border-right: 3px solid var(--blue-corner);
+    }
+    .fighter-odds-tag,
+    .corner-odds,
+    .payout-value,
+    .amount-input,
+    .btn-chip {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+    }
+    .vs-center {
+      font-family: var(--font-display);
+      font-size: 1.65rem;
+      color: #cbd5e1;
+    }
+    .match-card-actions {
+      background: #0d111a;
+      border: 1px solid var(--border-color);
+    }
+
+    /* Quick Bet Slip Panel */
+    aside.bet-slip-panel {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-top: 3px solid var(--accent-gold);
+    }
+    .market-tabs {
+      background: #0b0e14;
+      border: 1px solid var(--border-color);
+    }
+    .market-btn {
+      color: var(--text-muted);
+      font-size: 0.78rem;
+    }
+    .market-btn.active {
+      background: var(--bg-card-hover);
+      color: #ffffff;
+      border: 1px solid #475878;
+    }
+    .corner-card {
+      background: var(--bg-card);
+      border-color: var(--border-color);
+    }
+    .corner-card.red.selected {
+      background: #24161e;
+      border-color: var(--red-corner);
+    }
+    .corner-card.blue.selected {
+      background: #151e30;
+      border-color: var(--blue-corner);
+    }
+    .amount-box,
+    .payout-board {
+      background: #0b0e14;
+      border: 1px solid var(--border-color);
+    }
+    .btn-chip {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+    }
+    .btn-chip:hover {
+      background: var(--bg-card-hover);
+      border-color: var(--accent-gold);
+    }
+    .btn-confirm-bet:active:not(:disabled),
+    .btn-action-primary:active,
+    .btn-chip:active {
+      transform: scale(0.98);
+    }
+
+    /* History Table & Bottom Nav */
+    .history-table {
+      font-variant-numeric: tabular-nums;
+    }
+    .history-table th {
+      background: #0b0e14;
+      color: var(--text-muted);
+      border-bottom: 1px solid var(--border-color);
+    }
+    .history-table td {
+      border-bottom: 1px solid var(--border-color);
+      color: #e2e8f0;
+    }
+    .history-table tbody tr:hover td {
+      background: rgba(255, 255, 255, 0.03);
+    }
+    nav.bottom-nav {
+      background: #0c1018;
+      border-top: 1px solid var(--border-color);
+    }
+    .nav-item {
+      color: var(--text-muted);
+    }
+    .nav-item.active {
+      color: #ff6b35;
+    }
+
+    /* Focus Accessibility & Responsive */
+    button:focus-visible,
+    a:focus-visible,
+    input:focus-visible {
+      outline: 2px solid var(--accent-gold);
+      outline-offset: 2px;
+    }
+    @media (max-width: 640px) {
+      .app-wrapper { padding: 10px 12px 76px; }
+      header.top-hud { padding: 10px 12px; top: 6px; }
+      .matchup-row { grid-template-columns: 1fr; gap: 8px; }
+      .fighter-side.right { flex-direction: row; text-align: left; border-right: 1px solid var(--border-color); border-left: 3px solid var(--blue-corner); }
+      .vs-center { font-size: 1.1rem; padding: 2px 0; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
   </style>
 </head>
 <body>

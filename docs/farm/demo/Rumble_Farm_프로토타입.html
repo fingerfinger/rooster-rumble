@@ -20,26 +20,26 @@
 :root {
   --bg-canvas: #0b0d12;
   --bg-surface: #11141c;
-  --bg-panel: #141821;
-  --bg-panel-2: #1b2130;
-  --bg-recessed: #0a0c12;
-  --bg-slate: #131722;
-  --border: rgba(255, 255, 255, 0.11);
-  --border-subtle: rgba(255, 255, 255, 0.08);
-  --border-strong: rgba(245, 184, 46, 0.45);
+  --bg-panel: #151b26;
+  --bg-panel-2: #1d2536;
+  --bg-recessed: #0c1018;
+  --bg-slate: #161d2b;
+  --border: #334155;
+  --border-subtle: #263144;
+  --border-strong: rgba(245, 184, 46, 0.62);
   --stub-khaki: #181c26;
   --stub-text: #f5b82e;
   --lime: #f5b82e;
   --lime-hover: #ffc94d;
-  --lime-muted: rgba(245, 184, 46, 0.14);
+  --lime-muted: rgba(245, 184, 46, 0.16);
   --gold: #f5b82e;
   --gold-hover: #ffc84a;
   --rust: #e53935;
   --crimson: #e53935;
   --cobalt: #2979ff;
-  --text-main: #f4f6fa;
-  --text-sub: #94a0b8;
-  --text-muted: #5c667d;
+  --text-main: #ffffff;
+  --text-sub: #cbd5e1;
+  --text-muted: #94a3b8;
   --font-display: 'Barlow Condensed', 'Pretendard', -apple-system, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
   --font-body: 'Pretendard', -apple-system, sans-serif;
@@ -53,7 +53,6 @@ html, body {
   font-family: var(--font-body);
   overflow: hidden;
   user-select: none;
-  -webkit-font-smoothing: antialiased;
 }
 
 /* Rumble Pit TV Deep Slate & Corner Spotlight Vignette */
@@ -679,6 +678,82 @@ select.vip-select:focus, input.vip-input:focus { border-color: var(--gold); }
   .vip-modal-head, .vip-modal-body { padding: 14px; }
   .stat-row-grid { grid-template-columns: 1fr; }
   .toast-bar { left: 12px; right: 12px; bottom: 12px; text-align: center; }
+}
+
+/* === Desktop 3D Console High-Contrast Readability Polish === */
+.top-hud {
+  background: #0f141f;
+  border-bottom: 1px solid var(--border);
+}
+.wallet-strip,
+.seg-bar,
+.settings-panel,
+.stake-box {
+  background: var(--bg-recessed);
+  border-color: var(--border);
+}
+.nav-tab {
+  color: var(--text-sub);
+}
+.nav-tab.active {
+  color: var(--gold);
+  border-bottom-color: var(--gold);
+}
+.ticket-card,
+.bc-card,
+.rooster-card,
+.action-row {
+  background: var(--bg-panel);
+  border-color: var(--border-subtle);
+}
+.ticket-card:hover,
+.rooster-card:hover,
+.action-row:hover {
+  border-color: var(--border);
+}
+.rooster-card.selected {
+  border-color: var(--gold);
+  background: linear-gradient(90deg, rgba(245, 184, 46, 0.12) 0%, var(--bg-panel) 60%);
+}
+.ticket-stub {
+  background: var(--bg-recessed);
+  border-right-color: var(--border-subtle);
+}
+.prog-track {
+  height: 6px;
+  background: var(--bg-recessed);
+  border: 1px solid var(--border-subtle);
+}
+.corner-box {
+  border-color: var(--border);
+}
+.vip-modal {
+  background: var(--bg-panel);
+  border-color: var(--border);
+}
+.chip-btn {
+  background: var(--bg-panel-2);
+  border-color: var(--border);
+  font-variant-numeric: tabular-nums;
+}
+.stat-kv {
+  border-bottom-color: var(--border-subtle);
+}
+.stat-kv .k {
+  color: var(--text-sub);
+}
+button:focus-visible,
+select:focus-visible,
+input:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
 </style>
 </head>
