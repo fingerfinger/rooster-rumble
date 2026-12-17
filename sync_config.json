@@ -930,6 +930,58 @@
       ]
     },
     {
+      "id": "doc_pit_sequence_redesign_html",
+      "title": "Rumble Pit 전투 시퀀스 구성 개편안 (인터랙티브 HTML)",
+      "category": "docs",
+      "subcat": "docs",
+      "game_mode": "pit",
+      "src": "Rumble_Pit_전투_시퀀스_구성_개편안.html",
+      "dest": "docs/pit/docs/Rumble_Pit_전투_시퀀스_구성_개편안.html",
+      "is_final": false,
+      "badge": "개편안·HTML",
+      "badge_type": "warning",
+      "desc": "격투 모드 시퀀스 방식 전투 구성 개편 상세 구성안 (4-Act 서사, 18종 시퀀스, 4-Beat 규격, JIT 보안, CSV 3종 내장)",
+      "tags": [
+        "격투",
+        "시퀀스",
+        "개편안",
+        "연출",
+        "4-Act",
+        "HTML"
+      ],
+      "related_doc_ids": [
+        "doc_pit_sequence_redesign_md",
+        "doc_pit_sim_rules_html",
+        "doc_pit_actions_md",
+        "doc_pit_anim_status_md"
+      ]
+    },
+    {
+      "id": "doc_pit_sequence_redesign_md",
+      "title": "Rumble Pit 전투 시퀀스 구성 개편안 (Markdown)",
+      "category": "docs",
+      "subcat": "docs",
+      "game_mode": "pit",
+      "src": "Rumble_Pit_전투_시퀀스_구성_개편안.md",
+      "dest": "docs/pit/docs/Rumble_Pit_전투_시퀀스_구성_개편안.md",
+      "is_final": false,
+      "badge": "개편안·MD",
+      "badge_type": "info",
+      "desc": "격투 모드 시퀀스 방식 전투 구성 개편 상세 구성안 마크다운 원본 (v2.1.0)",
+      "tags": [
+        "격투",
+        "시퀀스",
+        "개편안",
+        "Markdown"
+      ],
+      "related_doc_ids": [
+        "doc_pit_sequence_redesign_html",
+        "doc_pit_sim_rules_html",
+        "doc_pit_actions_md",
+        "doc_pit_anim_status_md"
+      ]
+    },
+    {
       "id": "sb_pit_sfx_html",
       "title": "Rumble Pit SFX 사운드보드 (v4.0 스튜디오 실사 폴리)",
       "category": "audio",
