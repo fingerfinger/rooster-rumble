@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ROOSTER RUMBLE: 격투 모드(Rumble Pit) 전투 시뮬레이션 규칙 정의서 (v2.1.0)</title>
+<title>ROOSTER RUMBLE: 격투 모드(Rumble Pit) 전투 시뮬레이션 규칙 정의서 (v2.2.0)</title>
 <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css">
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js"></script>
@@ -437,7 +437,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(-
   <div class="sidebar-header">
     <div class="sidebar-title">
       <h2>🥊 ROOSTER RUMBLE</h2>
-      <p>전투 시뮬레이션 규칙 정의서 (v2.1.0)</p>
+      <p>전투 시뮬레이션 규칙 정의서 (v2.2.0)</p>
     </div>
     <button id="theme-toggle" class="theme-toggle-btn" onclick="toggleTheme()" title="화이트/다크 테마 전환">
       <span id="theme-icon">☀️</span><span id="theme-text">화이트</span>
@@ -548,7 +548,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(-
   <header class="doc-header">
     <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px;">
       <h1>🥊 ROOSTER RUMBLE: 격투 모드(Rumble Pit) 전투 시뮬레이션 규칙 정의서</h1>
-      <span style="display: inline-block; padding: 5px 14px; font-size: 0.86rem; font-weight: 700; color: var(--primary); background: var(--primary-tint); border: 1px solid var(--primary); border-radius: 6px;">문서 버전: v2.1.0</span>
+      <span style="display: inline-block; padding: 5px 14px; font-size: 0.86rem; font-weight: 700; color: var(--primary); background: var(--primary-tint); border: 1px solid var(--primary); border-radius: 6px;">문서 버전: v2.2.0</span>
     </div>
     <div class="doc-meta-grid">
       <div class="doc-meta-card">
@@ -644,7 +644,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(-
               • <a href="#sec-1-1" style="color: var(--primary); font-weight: 600;">1.1절 9대 기술·4대 상성</a><br>
               • <a href="#sec-6-3" style="color: var(--primary); font-weight: 600;">6.3절 다운/KO 분리</a>
             </td></tr>
-<tr><td class="text-center"><strong>v2.1.0</strong></td><td class="text-center">2026-12-17</td><td><strong>[v2.1.0 전 문서 단일 기준선 통합]</strong><br>더비 레이스 단승/복승 순수 파리뮤추얼 배당 공식·<code>[한글 개념식]</code>·<code>[연산식 설명]</code> 및 스킬 표준 반영에 따른 전 공개 문서 기준선 <strong><code>v2.1.0</code></strong> 일괄 동기화</td><td>
+<tr><td class="text-center"><strong>v2.2.0</strong></td><td class="text-center">2026-12-18</td><td><strong>[v2.2.0 전 문서 단일 기준선 통합]</strong><br>더비 레이스 단승/복승 순수 파리뮤추얼 배당 공식·<code>[한글 개념식]</code>·<code>[연산식 설명]</code> 및 스킬 표준 반영에 따른 전 공개 문서 기준선 <strong><code>v2.2.0</code></strong> 일괄 동기화</td><td>
               • <a href="#sec-1-1" style="color: var(--primary); font-weight: 600;">1.1절 9대 기술·4대 상성</a><br>
               • <a href="#sec-6-3" style="color: var(--primary); font-weight: 600;">6.3절 다운/KO 분리</a>
             </td></tr>
@@ -1545,10 +1545,9 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(-
           <li>얼굴 표정이나 인간형 팔 동작 대신 <strong>목 뻗어 쪼기, 슬라이딩 발톱 할퀴기, 도약 발톱 급습, 광폭 날개·발버둥 난타, 목 움츠리고 깃털 부풀리기, 바닥에 납작 엎드리기, 공중 맞발톱 쳐내기</strong> 등 비의인화 닭의 큼직한 카툰풍 실루엣 변화와 <strong>아케이드 섬광·스파크 이펙트</strong>를 사용하여, 유저가 화면만 보고도 현재 공방 상태를 즉각 구별할 수 있도록 표현</li>
         </ul>
       </li>
-      <li><strong>히트스톱·슬로우 모션·딥 다이브 줌인 전면 배제 (<code>QA 05번 및 통과 체크 2번</code>)</strong>:
+      <li><strong>고정 시간 예산 및 연출 프로파일 (<code>Presentation_Profile</code> 2종)</strong>:
         <ul>
-          <li>맞발톱 쳐내기 성공, 가드 브레이크, 크리티컬 강타가 발생하더라도 <strong>인위적인 프레임 정지(히트스톱), 슬로우 모션, 급격한 딥 다이브 카메라 줌인을 일체 적용하지 않음</strong></li>
-          <li>타격 연출이 승패 판정 순간을 가리거나 경기를 멈춘 것처럼 보이지 않도록 객관적인 관전 카메라 시점을 일관되게 유지</li>
+          <li>시퀀스 내 마이크로 히트스톱(<code>0.06s~0.12s</code>)은 시퀀스 총 길이 내부 예산에서 소화하며, <code>STANDARD_BROADCAST</code>(기본)와 <code>COMPETITIVE_CLEAN</code>(무왜곡) 이중 프로파일 지원</li>
         </ul>
       </li>
       <li><strong>크리티컬 한정 단발성 화면 혈흔 연출 (<code>QA 04번 및 통과 체크 3번</code>)</strong>:

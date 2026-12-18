@@ -1,0 +1,19 @@
+seq_id,category,title,tier,duration_ms,entry_dist,exit_dist,attacker_clip,defender_clip,primary_cue,tension_min,tension_max,allow_styles,note
+SEQ_A01,A_INTRO,아레나 입장·초기 대치,Tier 1,3000,LONG,MID,05_Walk_34f+01_Idle_60f,05_Walk_34f+01_Idle_60f,F01,0,30,ALL,등장 컷신(F_INTRO_A/B) 및 카운트다운(F_VS) 전환
+SEQ_A02,A_INTRO,원형 탐색·간격 재조정,Tier 1,2500,ANY,TARGET,05_Walk_34f/07_Run_22f,06_B_Walk_34f,-,10,65,ALL,시간 예산 ±750ms 신축 보정 및 거리 재배치용
+SEQ_A03,A_INTRO,라운드 휴식·체력 이월 회복,Tier 1,15000,CENTER,CENTER,01_Idle_60f,01_Idle_60f,-,0,20,ALL,2라운드 체력 이월제 15초 휴식(REC/400 회복 및 2R 배당 리밸런싱)
+SEQ_B01,B_OFFENSE,전진 부리 속사 연타(공1),Tier 1,3800,MID,CLOSE,08_Jump_F_atk+11_Attack_40f,21_Hit_25f,F03,20,75,Infighter;Balanced;Technician,근접 교전 진입용 기본 속사 연타
+SEQ_B02,B_OFFENSE,2연타 콤보 돌파(공+공),Tier 1,4000,CLOSE,CLOSE,11_Attack_x2,21_Hit_25f+16_Up_Land_crit,F04;F05,35,90,Infighter;Brawler;Balanced,Beat2(40%)·Beat3(60%) 분할 타격 및 가드 압박
+SEQ_B03,B_OFFENSE,비상 발톱 도약 급습(공3),Tier 1,4500,LONG,MID,12_Jump_Attack_crit,16_Up_Land_crit,F05,30,85,Outfighter;Balanced;Brawler,중·원거리 기습 도약 강타 및 치명타 보정
+SEQ_B04,B_OFFENSE,광폭 난타·벽면 몰림(공4),Tier 1,5000,CLOSE,WALL,11_Attack_x2+12_Jump_Attack_crit,15_Down_Land_30f,F05;Wall,45,95,Brawler;Infighter,수비자 외곽 벽면(WALL) 넉백 및 FX_Wall_01 트리거
+SEQ_C01,C_DEFENSE,사이드 홉 회피·즉시 반격(방2+공),Tier 1,4200,CLOSE,MID,09_Jump_L_Mirror_48f+08_Jump_F_atk,11_Attack_40f,F05,30,85,Outfighter;Technician;Balanced,회피 후 1.5배 카운터 및 벽면 몰림 탈출
+SEQ_C02,C_DEFENSE,깃털 버티기 가드·돌파 반격(방1+공),Tier 2,4400,CLOSE,CENTER,Guard_Brace+08_Jump_F_atk,11_Attack_x2,F03,30,80,Brawler;Balanced,신규 모션 수령 전 06_B_Walk_34f+08_Jump_F_atk Tier 1 대체
+SEQ_C03,C_DEFENSE,동시 격돌 크로스 카운터(Clash),Tier 1,4400,CLOSE,MID,12_Jump_Attack_crit+21_Hit_25f,12_Jump_Attack_crit+21_Hit_25f,Clash,40,95,ALL,상호 피격 및 1.5m 넉백(KO 구간 시 Winner Survival Clamp 1 HP 적용)
+SEQ_C04,C_DEFENSE,맞발톱 쳐내기 패링(방3 1.8배 역습),Tier 2,4500,CLOSE,MID,Spur_Parry+12_Jump_Attack_crit,Standing_Groggy,F05,45,95,Technician;Outfighter,상대 연속기 강제 캔슬 및 1.8배 확정 카운터
+SEQ_D01,D_SPECIAL,가드 브레이크·스탠딩 그로기,Tier 2,4600,CLOSE,CLOSE,12_Jump_Attack_crit+11_Attack_x2,Guard_Break+Standing_Groggy,GuardBreak,55,95,Brawler;Infighter,가드 내구도 0 도달 시 방어 붕괴 및 1.5배 관통
+SEQ_D02,D_SPECIAL,특공 F33 머리 잡아 바닥 찍기(3대 분기),Tier 1_PROTO,4800,CLOSE,CENTER,12_Jump_Attack_crit+20_Win_B_60f,13_Down_Land_60f/15_Down_Land_30f,F33,65,100,Infighter;Brawler;Balanced,Tier1 좌표동기화 프로토타입 이후 Tier2 2인 페어 교체
+SEQ_D03,D_SPECIAL,특방 F34 잡힌 머리 풀고 반격,Tier 2,4500,CLOSE,MID,Pair_Break_Counter,Pair_Grab_Fail,F34,55,95,Technician;Outfighter,F33 피격 유예 구간 탈출 및 역공 우선권 탈취
+SEQ_E01,E_CLIMAX,라스트 스탠드 1 HP 생존·투혼 반격,Tier 1,5400,WALL,MID,21_Hit_25f+20_Win_B_60f+11_Attack_x2,21_Hit_25f+16_Up_Land_crit,F10;LastStand,70,100,ALL,HP 1 클램핑 생존 직후 F_LOW_PUSH 투혼 반격
+SEQ_E02,E_CLIMAX,막판 10초 클라이맥스 난타전,Tier 1,5000,CLOSE,CLOSE,11_Attack_x2+08_Jump_F_atk,11_Attack_40f+21_Hit_25f,F08;F11,80,100,ALL,잔여 10초 LT_EdgeDim + Climax_Rumble 동시 가동
+SEQ_F01,F_FINISH,브루탈 KO 피니셔·승자 포효·하이라이트,Tier 1,3400,ANY,KO,20_Win_B_60f,13_Down_Land_60f,KO,85,100,ALL,1R/2R KO 확정 시 F_PULL_BACK -> F_WINNER -> 6초 F_HIGHLIGHT 연계
+SEQ_F02,F_FINISH,2R 판정 종료·판정승(무승부 배제),Tier 1,3000,ANY,CENTER,20_Win_B_60f,06_B_Walk_34f,Decision,75,100,ALL,2R 45초 완주 시 최소 격차 1.5%p 확보 후 F_WINNER 판정승 단일 실행

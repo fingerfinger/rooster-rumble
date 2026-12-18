@@ -63,7 +63,12 @@
     "data_exception_messages_csv",
     "doc_rooster_color_proposal_html",
     "doc_rooster_color_proposal_md",
-    "demo_farm_casual_app"
+    "demo_farm_casual_app",
+    "doc_pit_sequence_redesign_html",
+    "doc_pit_sequence_redesign_md",
+    "data_pit_seq_master_csv",
+    "data_pit_seq_beats_csv",
+    "data_pit_narrative_arcs_csv"
   ],
   "pinned_doc_ids": [
     "doc_total_mvp_html",
@@ -74,7 +79,8 @@
     "doc_exception_messages_html",
     "data_exception_messages_csv",
     "doc_rooster_color_proposal_html",
-    "demo_farm_casual_app"
+    "demo_farm_casual_app",
+    "doc_pit_sequence_redesign_html"
   ],
-  "exported_at": "2026-12-17T04:50:00.000Z"
+  "exported_at": "2026-12-18T07:50:00.000Z"
 }

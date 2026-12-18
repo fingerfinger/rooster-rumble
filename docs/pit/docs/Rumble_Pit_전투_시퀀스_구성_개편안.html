@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ROOSTER RUMBLE: 격투 모드(Rumble Pit) 시퀀스 방식 전투 구성 개편 상세 구성안 (v2.1.0)</title>
+<title>ROOSTER RUMBLE: 격투 모드(Rumble Pit) 시퀀스 방식 전투 구성 개편 상세 구성안 (v2.2.0)</title>
 <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css">
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js"></script>
@@ -12,122 +12,50 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
 <style>
 :root {
-  --bg-primary: #0f172a;
-  --bg-secondary: #1e293b;
-  --bg-card: #1e293b;
-  --bg-accent: #334155;
-  --text-main: #f8fafc;
-  --text-heading: #ffffff;
-  --text-body: #cbd5e1;
-  --text-muted: #94a3b8;
-  --text-dim: #64748b;
-  --primary: #f43f5e;
-  --primary-hover: #e11d48;
-  --primary-tint: rgba(244, 63, 94, 0.15);
-  --accent-blue: #38bdf8;
-  --accent-green: #34d399;
-  --accent-amber: #fbbf24;
-  --accent-purple: #c084fc;
-  --border: #334155;
-  --code-bg: #090d16;
-  --code-text: #f43f5e;
-  --inline-code-bg: rgba(51, 65, 85, 0.5);
-  --table-th-bg: rgba(15, 23, 42, 0.7);
-  --table-hover: rgba(51, 65, 85, 0.4);
-  --formula-bg: rgba(30, 41, 59, 0.7);
-  --formula-desc-bg: rgba(15, 23, 42, 0.5);
-  --sidebar-header-bg: rgba(15, 23, 42, 0.6);
-  --modal-overlay: rgba(0, 0, 0, 0.75);
-  --sidebar-width: 320px;
+  --bg-primary: #0f172a; --bg-secondary: #1e293b; --bg-card: #1e293b; --bg-accent: #334155;
+  --text-main: #f8fafc; --text-heading: #ffffff; --text-body: #cbd5e1; --text-muted: #94a3b8; --text-dim: #64748b;
+  --primary: #f43f5e; --primary-hover: #e11d48; --primary-tint: rgba(244, 63, 94, 0.15);
+  --accent-blue: #38bdf8; --accent-green: #34d399; --accent-amber: #fbbf24; --accent-purple: #c084fc;
+  --border: #334155; --code-bg: #090d16; --code-text: #f43f5e; --inline-code-bg: rgba(51, 65, 85, 0.5);
+  --table-th-bg: rgba(15, 23, 42, 0.7); --table-hover: rgba(51, 65, 85, 0.4);
+  --formula-bg: rgba(30, 41, 59, 0.7); --formula-desc-bg: rgba(15, 23, 42, 0.5);
+  --sidebar-header-bg: rgba(15, 23, 42, 0.6); --modal-overlay: rgba(0, 0, 0, 0.75); --sidebar-width: 320px;
 }
 [data-theme="light"] {
-  --bg-primary: #f8fafc;
-  --bg-secondary: #ffffff;
-  --bg-card: #ffffff;
-  --bg-accent: #f1f5f9;
-  --text-main: #0f172a;
-  --text-heading: #0f172a;
-  --text-body: #334155;
-  --text-muted: #64748b;
-  --text-dim: #94a3b8;
-  --primary: #e11d48;
-  --primary-hover: #be123c;
-  --primary-tint: rgba(225, 29, 72, 0.1);
-  --accent-blue: #0284c7;
-  --accent-green: #059669;
-  --accent-amber: #d97706;
-  --accent-purple: #9333ea;
-  --border: #e2e8f0;
-  --code-bg: #f8fafc;
-  --code-text: #be123c;
-  --inline-code-bg: #e2e8f0;
-  --table-th-bg: #f1f5f9;
-  --table-hover: #f8fafc;
-  --formula-bg: #ffffff;
-  --formula-desc-bg: #f8fafc;
-  --sidebar-header-bg: #f8fafc;
-  --modal-overlay: rgba(15, 23, 42, 0.4);
+  --bg-primary: #f8fafc; --bg-secondary: #ffffff; --bg-card: #ffffff; --bg-accent: #f1f5f9;
+  --text-main: #0f172a; --text-heading: #0f172a; --text-body: #334155; --text-muted: #64748b; --text-dim: #94a3b8;
+  --primary: #e11d48; --primary-hover: #be123c; --primary-tint: rgba(225, 29, 72, 0.1);
+  --accent-blue: #0284c7; --accent-green: #059669; --accent-amber: #d97706; --accent-purple: #9333ea;
+  --border: #e2e8f0; --code-bg: #f8fafc; --code-text: #be123c; --inline-code-bg: #e2e8f0;
+  --table-th-bg: #f1f5f9; --table-hover: #f8fafc;
+  --formula-bg: #ffffff; --formula-desc-bg: #f8fafc;
+  --sidebar-header-bg: #f8fafc; --modal-overlay: rgba(15, 23, 42, 0.4);
 }
 * { box-sizing: border-box; margin: 0; padding: 0; }
-body {
-  font-family: "Pretendard", -apple-system, BlinkMacSystemFont, system-ui, Roboto, sans-serif;
-  background-color: var(--bg-primary);
-  color: var(--text-main);
-  line-height: 1.65;
-  display: flex;
-  min-height: 100vh;
-  transition: background-color 0.2s ease, color 0.2s ease;
-}
-aside.sidebar {
-  position: fixed; top: 0; left: 0; width: var(--sidebar-width); height: 100vh;
-  background-color: var(--bg-secondary); border-right: 1px solid var(--border);
-  display: flex; flex-direction: column; z-index: 100;
-}
-.sidebar-header {
-  padding: 16px 20px; border-bottom: 1px solid var(--border);
-  background-color: var(--sidebar-header-bg);
-  display: flex; align-items: center; justify-content: space-between;
-}
-.sidebar-title h2 {
-  font-size: 1.02rem; font-weight: 800; color: var(--primary);
-  border: none; padding: 0; margin: 0; display: flex; align-items: center; gap: 6px;
-}
+body { font-family: "Pretendard", -apple-system, BlinkMacSystemFont, system-ui, Roboto, sans-serif; background-color: var(--bg-primary); color: var(--text-main); line-height: 1.65; display: flex; min-height: 100vh; }
+aside.sidebar { position: fixed; top: 0; left: 0; width: var(--sidebar-width); height: 100vh; background-color: var(--bg-secondary); border-right: 1px solid var(--border); display: flex; flex-direction: column; z-index: 100; }
+.sidebar-header { padding: 16px 20px; border-bottom: 1px solid var(--border); background-color: var(--sidebar-header-bg); display: flex; align-items: center; justify-content: space-between; }
+.sidebar-title h2 { font-size: 1.02rem; font-weight: 800; color: var(--primary); border: none; padding: 0; margin: 0; display: flex; align-items: center; gap: 6px; }
 .sidebar-title p { font-size: 0.74rem; color: var(--text-muted); margin: 2px 0 0 0; }
-.theme-toggle-btn {
-  background: var(--bg-accent); border: 1px solid var(--border); color: var(--text-main);
-  padding: 6px 10px; border-radius: 6px; cursor: pointer; font-size: 0.8rem; font-weight: 600;
-  display: flex; align-items: center; gap: 5px;
-}
+.theme-toggle-btn { background: var(--bg-accent); border: 1px solid var(--border); color: var(--text-main); padding: 6px 10px; border-radius: 6px; cursor: pointer; font-size: 0.8rem; font-weight: 600; display: flex; align-items: center; gap: 5px; }
 .theme-toggle-btn:hover { background: var(--primary-tint); border-color: var(--primary); color: var(--primary); }
 .sidebar-toolbar { padding: 10px 16px; border-bottom: 1px solid var(--border); display: flex; flex-direction: column; gap: 8px; }
-.sidebar-search input {
-  width: 100%; padding: 7px 10px; background-color: var(--bg-primary); border: 1px solid var(--border);
-  border-radius: 6px; color: var(--text-main); font-size: 0.82rem; outline: none;
-}
+.sidebar-search input { width: 100%; padding: 7px 10px; background-color: var(--bg-primary); border: 1px solid var(--border); border-radius: 6px; color: var(--text-main); font-size: 0.82rem; outline: none; }
 .sidebar-search input:focus { border-color: var(--primary); }
 .sidebar-actions { display: flex; justify-content: space-between; gap: 6px; }
-.action-btn {
-  flex: 1; padding: 4px 8px; background: var(--bg-primary); border: 1px solid var(--border);
-  border-radius: 4px; color: var(--text-muted); font-size: 0.72rem; font-weight: 600; cursor: pointer; text-align: center;
-}
+.action-btn { flex: 1; padding: 4px 8px; background: var(--bg-primary); border: 1px solid var(--border); border-radius: 4px; color: var(--text-muted); font-size: 0.72rem; font-weight: 600; cursor: pointer; text-align: center; }
 .action-btn:hover { color: var(--text-main); border-color: var(--primary); background: var(--bg-accent); }
 nav.toc-nav { flex: 1; overflow-y: auto; padding: 12px 10px; }
 .toc-nav ul { list-style: none; padding-left: 0; margin: 0; }
 .toc-group { margin-bottom: 4px; border-radius: 6px; }
 .toc-group-header { display: flex; align-items: center; justify-content: space-between; border-radius: 6px; }
 .toc-group-header:hover { background-color: var(--bg-accent); }
-.toc-group-header a.nav-h1 {
-  flex: 1; display: block; padding: 7px 10px; color: var(--text-main); text-decoration: none;
-  font-size: 0.83rem; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-}
+.toc-group-header a.nav-h1 { flex: 1; display: block; padding: 7px 10px; color: var(--text-main); text-decoration: none; font-size: 0.83rem; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .toc-toggle-icon { padding: 6px 10px; cursor: pointer; color: var(--text-dim); font-size: 0.7rem; user-select: none; transition: transform 0.2s; }
 .toc-group.open .toc-toggle-icon { transform: rotate(90deg); }
 .toc-subgroup { display: none; padding-left: 10px; margin: 2px 0 4px 12px; border-left: 2px solid var(--border); }
 .toc-group.open .toc-subgroup { display: block; }
-.toc-subgroup a {
-  display: block; padding: 5px 8px; color: var(--text-muted); text-decoration: none; font-size: 0.79rem;
-  border-radius: 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-}
+.toc-subgroup a { display: block; padding: 5px 8px; color: var(--text-muted); text-decoration: none; font-size: 0.79rem; border-radius: 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .toc-subgroup a:hover { color: var(--text-main); background-color: var(--bg-accent); }
 .toc-nav a.active { color: var(--primary) !important; background-color: var(--primary-tint); font-weight: 700; }
 main.content { margin-left: var(--sidebar-width); flex: 1; padding: 36px 48px; max-width: 1280px; }
@@ -138,52 +66,25 @@ header.doc-header h1 { font-size: 1.95rem; font-weight: 800; color: var(--text-h
 .doc-meta-label { font-size: 0.74rem; color: var(--text-muted); font-weight: 600; }
 .doc-meta-val { font-size: 0.88rem; color: var(--text-heading); font-weight: 700; margin-top: 2px; }
 section { margin-bottom: 52px; scroll-margin-top: 28px; }
-h2 {
-  font-size: 1.4rem; font-weight: 800; color: var(--text-heading);
-  border-bottom: 2px solid var(--primary); padding-bottom: 8px; margin-bottom: 22px;
-  display: flex; align-items: center; gap: 10px;
-}
+h2 { font-size: 1.4rem; font-weight: 800; color: var(--text-heading); border-bottom: 2px solid var(--primary); padding-bottom: 8px; margin-bottom: 22px; display: flex; align-items: center; gap: 10px; }
 h3 { font-size: 1.13rem; font-weight: 700; color: var(--primary); margin: 26px 0 12px 0; scroll-margin-top: 28px; }
 h4 { font-size: 0.96rem; font-weight: 700; color: var(--accent-amber); margin: 18px 0 10px 0; }
 p, ul, ol { margin-bottom: 12px; color: var(--text-body); font-size: 0.92rem; }
 ul, ol { padding-left: 22px; }
 li { margin-bottom: 6px; }
-.table-container {
-  width: 100%; overflow-x: auto; margin: 14px 0 22px 0;
-  background-color: var(--bg-card); border: 1px solid var(--border); border-radius: 8px;
-}
+.table-container { width: 100%; overflow-x: auto; margin: 14px 0 22px 0; background-color: var(--bg-card); border: 1px solid var(--border); border-radius: 8px; }
 table { width: 100%; border-collapse: collapse; font-size: 0.85rem; text-align: left; }
 th, td { padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top; }
 th { background-color: var(--table-th-bg); color: var(--primary); font-weight: 700; white-space: nowrap; }
 tr:last-child td { border-bottom: none; }
 tr:hover td { background-color: var(--table-hover); }
 .text-center { text-align: center; }
-code {
-  font-family: "JetBrains Mono", "Consolas", monospace;
-  background-color: var(--inline-code-bg); padding: 2px 6px; border-radius: 4px; color: var(--code-text); font-size: 0.84em;
-}
-pre {
-  background-color: var(--code-bg); border: 1px solid var(--border); border-radius: 8px;
-  padding: 16px; overflow-x: auto; margin: 12px 0 20px 0;
-  font-family: "JetBrains Mono", "Consolas", monospace; font-size: 0.82rem; color: var(--text-main); line-height: 1.55;
-}
-.formula-card {
-  background-color: var(--formula-bg); border: 1px solid var(--border); border-left: 4px solid var(--accent-blue);
-  border-radius: 8px; padding: 16px 20px; margin: 14px 0 22px 0;
-}
-.formula-box {
-  background-color: var(--formula-desc-bg); border: 1px solid var(--border); border-radius: 6px;
-  padding: 12px 16px; margin: 10px 0; overflow-x: auto; font-variant-numeric: tabular-nums;
-}
-.callout-card {
-  background-color: var(--formula-bg); border: 1px solid var(--border); border-left: 4px solid var(--primary);
-  border-radius: 8px; padding: 14px 18px; margin: 14px 0 20px 0;
-}
+code { font-family: "JetBrains Mono", "Consolas", monospace; background-color: var(--inline-code-bg); padding: 2px 6px; border-radius: 4px; color: var(--code-text); font-size: 0.84em; }
+.formula-card { background-color: var(--formula-bg); border: 1px solid var(--border); border-left: 4px solid var(--accent-blue); border-radius: 8px; padding: 16px 20px; margin: 14px 0 22px 0; }
+.formula-box { background-color: var(--formula-desc-bg); border: 1px solid var(--border); border-radius: 6px; padding: 12px 16px; margin: 10px 0; overflow-x: auto; font-variant-numeric: tabular-nums; }
+.callout-card { background-color: var(--formula-bg); border: 1px solid var(--border); border-left: 4px solid var(--primary); border-radius: 8px; padding: 14px 18px; margin: 14px 0 20px 0; }
 .callout-title { font-size: 0.92rem; font-weight: 700; color: var(--accent-amber); margin-bottom: 6px; }
-.svg-diagram-box {
-  background-color: var(--bg-card); border: 1px solid var(--border); border-radius: 10px;
-  padding: 20px; margin: 16px 0 24px 0; text-align: center; overflow-x: auto;
-}
+.svg-diagram-box { background-color: var(--bg-card); border: 1px solid var(--border); border-radius: 10px; padding: 20px; margin: 16px 0 24px 0; text-align: center; overflow-x: auto; }
 .svg-diagram-title { font-size: 0.88rem; font-weight: 700; color: var(--text-muted); margin-bottom: 12px; }
 .grid-2col { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 14px; margin: 14px 0 22px 0; }
 .info-card { background-color: var(--bg-card); border: 1px solid var(--border); border-radius: 8px; padding: 16px; }
@@ -200,145 +101,44 @@ pre {
 .csv-card-title { font-size: 0.94rem; font-weight: 700; color: var(--text-heading); }
 .csv-card-desc { font-size: 0.82rem; color: var(--text-muted); }
 .csv-btn-row { display: flex; gap: 8px; flex-wrap: wrap; }
-.btn {
-  padding: 6px 12px; border-radius: 6px; border: 1px solid var(--border);
-  background: var(--bg-accent); color: var(--text-main); font-size: 0.78rem; font-weight: 600; cursor: pointer;
-}
+.btn { padding: 6px 12px; border-radius: 6px; border: 1px solid var(--border); background: var(--bg-accent); color: var(--text-main); font-size: 0.78rem; font-weight: 600; cursor: pointer; }
 .btn:hover { border-color: var(--primary); color: var(--primary); }
 .btn-primary { background: var(--primary); border-color: var(--primary); color: #ffffff; }
 .btn-primary:hover { background: var(--primary-hover); color: #ffffff; }
-.modal-overlay {
-  position: fixed; inset: 0; background: var(--modal-overlay);
-  display: none; align-items: center; justify-content: center; z-index: 1500; padding: 24px;
-}
+.modal-overlay { position: fixed; inset: 0; background: var(--modal-overlay); display: none; align-items: center; justify-content: center; z-index: 1500; padding: 24px; }
 .modal-overlay.active { display: flex; }
-.modal-content {
-  background: var(--bg-secondary); border: 1px solid var(--border); border-radius: 10px;
-  width: 100%; max-width: 1080px; max-height: 85vh; display: flex; flex-direction: column; overflow: hidden;
-}
-.modal-header {
-  padding: 14px 20px; border-bottom: 1px solid var(--border);
-  display: flex; align-items: center; justify-content: space-between; gap: 12px;
-}
+.modal-content { background: var(--bg-secondary); border: 1px solid var(--border); border-radius: 10px; width: 100%; max-width: 1080px; max-height: 85vh; display: flex; flex-direction: column; overflow: hidden; }
+.modal-header { padding: 14px 20px; border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 .modal-body { padding: 16px 20px; overflow: auto; flex: 1; }
 .modal-search-bar { display: flex; gap: 10px; align-items: center; margin-bottom: 12px; }
-.modal-search-bar input {
-  flex: 1; padding: 7px 10px; border-radius: 6px; border: 1px solid var(--border);
-  background: var(--bg-primary); color: var(--text-main); font-size: 0.84rem;
-}
-.toast {
-  position: fixed; bottom: 24px; right: 24px; background-color: var(--bg-secondary);
-  border: 1px solid var(--primary); color: var(--text-main); padding: 10px 18px;
-  border-radius: 8px; box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.2); font-size: 0.85rem; font-weight: 600;
-  display: flex; align-items: center; gap: 8px; z-index: 2000; opacity: 0; transform: translateY(20px);
-  transition: opacity 0.25s, transform 0.25s; pointer-events: none;
-}
+.modal-search-bar input { flex: 1; padding: 7px 10px; border-radius: 6px; border: 1px solid var(--border); background: var(--bg-primary); color: var(--text-main); font-size: 0.84rem; }
+.toast { position: fixed; bottom: 24px; right: 24px; background-color: var(--bg-secondary); border: 1px solid var(--primary); color: var(--text-main); padding: 10px 18px; border-radius: 8px; box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.2); font-size: 0.85rem; font-weight: 600; display: flex; align-items: center; gap: 8px; z-index: 2000; opacity: 0; transform: translateY(20px); transition: opacity 0.25s, transform 0.25s; pointer-events: none; }
 .toast.show { opacity: 1; transform: translateY(0); }
-@media (max-width: 960px) {
-  aside.sidebar { position: static; width: 100%; height: auto; }
-  body { flex-direction: column; }
-  main.content { margin-left: 0; padding: 24px 18px; }
-}
+@media (max-width: 960px) { aside.sidebar { position: static; width: 100%; height: auto; } body { flex-direction: column; } main.content { margin-left: 0; padding: 24px 18px; } }
 </style>
 </head>
 <body>
 <aside class="sidebar">
   <div class="sidebar-header">
-    <div class="sidebar-title">
-      <h2>🎬 Rumble Pit 개편안</h2>
-      <p>시퀀스 방식 전투 구성 (v2.1.0)</p>
-    </div>
-    <button class="theme-toggle-btn" onclick="toggleTheme()" type="button">
-      <span id="theme-icon">☀️</span><span id="theme-text">화이트</span>
-    </button>
+    <div class="sidebar-title"><h2>🎬 Rumble Pit 개편안</h2><p>2R 체력이월 · 시퀀스 (v2.2.0)</p></div>
+    <button class="theme-toggle-btn" onclick="toggleTheme()" type="button"><span id="theme-icon">☀️</span><span id="theme-text">화이트</span></button>
   </div>
   <div class="sidebar-toolbar">
-    <div class="sidebar-search">
-      <input type="text" id="toc-filter" placeholder="목차 검색 (예: 4-Beat, F33, JIT)" oninput="filterTOC()" />
-    </div>
-    <div class="sidebar-actions">
-      <button class="action-btn" onclick="expandAllTOC()" type="button">전체 펼치기</button>
-      <button class="action-btn" onclick="collapseAllTOC()" type="button">전체 접기</button>
-    </div>
+    <div class="sidebar-search"><input type="text" id="toc-filter" placeholder="목차 검색 (예: 10%, 무승부, S03)" oninput="filterTOC()" /></div>
+    <div class="sidebar-actions"><button class="action-btn" onclick="expandAllTOC()" type="button">전체 펼치기</button><button class="action-btn" onclick="collapseAllTOC()" type="button">전체 접기</button></div>
   </div>
   <nav class="toc-nav">
     <ul>
-      <li class="toc-group open" id="grp-1">
-        <div class="toc-group-header"><a class="nav-h1" href="#sec-1">1. 개편 배경 및 패러다임 전환</a><span class="toc-toggle-icon" onclick="toggleGroupManual('grp-1')">▶</span></div>
-        <div class="toc-subgroup">
-          <a href="#sec-1-1">1.1 현행 자유 공방 4대 한계</a>
-          <a href="#sec-1-2">1.2 As-Is vs To-Be 비교</a>
-        </div>
-      </li>
-      <li class="toc-group open" id="grp-2">
-        <div class="toc-group-header"><a class="nav-h1" href="#sec-2">2. 2-Layer 아키텍처·정책 정렬</a><span class="toc-toggle-icon" onclick="toggleGroupManual('grp-2')">▶</span></div>
-        <div class="toc-subgroup">
-          <a href="#sec-2-1">2.1 2-Layer 역할 분리</a>
-          <a href="#sec-2-2">2.2 경기 포맷 이중 호환</a>
-          <a href="#sec-2-3">2.3 QA 연출 정책 정렬</a>
-        </div>
-      </li>
-      <li class="toc-group" id="grp-3">
-        <div class="toc-group-header"><a class="nav-h1" href="#sec-3">3. 4막 서사 구조 및 6대 아크</a><span class="toc-toggle-icon" onclick="toggleGroupManual('grp-3')">▶</span></div>
-        <div class="toc-subgroup">
-          <a href="#sec-3-1">3.1 4막(4-Act) 시간·텐션 배분</a>
-          <a href="#sec-3-2">3.2 6대 서사 아크 카탈로그</a>
-          <a href="#sec-3-3">3.3 모멘텀 디렉터 편성 규칙</a>
-        </div>
-      </li>
-      <li class="toc-group" id="grp-4">
-        <div class="toc-group-header"><a class="nav-h1" href="#sec-4">4. 표준 시퀀스 카탈로그 18종</a><span class="toc-toggle-icon" onclick="toggleGroupManual('grp-4')">▶</span></div>
-        <div class="toc-subgroup">
-          <a href="#sec-4-1">4.1 Tier 1 vs Tier 2 이원화</a>
-          <a href="#sec-4-2">4.2 6대 카테고리 18종 스펙</a>
-        </div>
-      </li>
-      <li class="toc-group" id="grp-5">
-        <div class="toc-group-header"><a class="nav-h1" href="#sec-5">5. 4-Beat 및 좌표 페어링 규격</a><span class="toc-toggle-icon" onclick="toggleGroupManual('grp-5')">▶</span></div>
-        <div class="toc-subgroup">
-          <a href="#sec-5-1">5.1 단일 시퀀스 4-Beat 해부</a>
-          <a href="#sec-5-2">5.2 Pair Anchor Sync·벽 클램핑</a>
-          <a href="#sec-5-3">5.3 4대 CSV 연동·쿨다운</a>
-        </div>
-      </li>
-      <li class="toc-group" id="grp-6">
-        <div class="toc-group-header"><a class="nav-h1" href="#sec-6">6. 서버 편성 알고리즘·수식</a><span class="toc-toggle-icon" onclick="toggleGroupManual('grp-6')">▶</span></div>
-        <div class="toc-subgroup">
-          <a href="#sec-6-1">6.1 4단계 컴파일러 파이프라인</a>
-          <a href="#sec-6-2">6.2 핵심 수식 3종 (KaTeX)</a>
-          <a href="#sec-6-3">6.3 경계값 및 예외 처리</a>
-        </div>
-      </li>
-      <li class="toc-group" id="grp-7">
-        <div class="toc-group-header"><a class="nav-h1" href="#sec-7">7. 패킷·JIT 보안·마스터 CSV</a><span class="toc-toggle-icon" onclick="toggleGroupManual('grp-7')">▶</span></div>
-        <div class="toc-subgroup">
-          <a href="#sec-7-1">7.1 WebSocket 패킷 3종</a>
-          <a href="#sec-7-2">7.2 인플레이 JIT 보안 설계</a>
-          <a href="#sec-7-3">7.3 신규 마스터 CSV 3종 도구</a>
-        </div>
-      </li>
-      <li class="toc-group" id="grp-8">
-        <div class="toc-group-header"><a class="nav-h1" href="#sec-8">8. 실전 45초 풀 워크스루</a><span class="toc-toggle-icon" onclick="toggleGroupManual('grp-8')">▶</span></div>
-        <div class="toc-subgroup">
-          <a href="#sec-8-1">8.1 매치 프로필 및 아크 선정</a>
-          <a href="#sec-8-2">8.2 11개 시퀀스 풀 타임라인</a>
-          <a href="#sec-8-3">8.3 시간·HP 무결성 검증</a>
-        </div>
-      </li>
-      <li class="toc-group" id="grp-9">
-        <div class="toc-group-header"><a class="nav-h1" href="#sec-9">9. 기존 자산 영향도·클립 매핑</a><span class="toc-toggle-icon" onclick="toggleGroupManual('grp-9')">▶</span></div>
-        <div class="toc-subgroup">
-          <a href="#sec-9-1">9.1 기존 6종 자산 영향도</a>
-          <a href="#sec-9-2">9.2 보유 25종 클립 매핑</a>
-        </div>
-      </li>
-      <li class="toc-group" id="grp-10">
-        <div class="toc-group-header"><a class="nav-h1" href="#sec-10">10. 추진 로드맵 및 QA 게이트</a><span class="toc-toggle-icon" onclick="toggleGroupManual('grp-10')">▶</span></div>
-        <div class="toc-subgroup">
-          <a href="#sec-10-1">10.1 3단계 추진 로드맵</a>
-          <a href="#sec-10-2">10.2 개발·아트·QA 인수 기준</a>
-        </div>
-      </li>
+      <li class="toc-group open" id="grp-1"><div class="toc-group-header"><a class="nav-h1" href="#sec-1">1. 개편 배경 및 패러다임 전환</a><span class="toc-toggle-icon" onclick="toggleGroupManual('grp-1')">▶</span></div><div class="toc-subgroup"><a href="#sec-1-1">1.1 자유 공방·3R제의 4대 한계</a><a href="#sec-1-2">1.2 2R 시퀀스 방식 비교</a></div></li>
+      <li class="toc-group open" id="grp-2"><div class="toc-group-header"><a class="nav-h1" href="#sec-2">2. 2-Layer · 2라운드 포맷</a><span class="toc-toggle-icon" onclick="toggleGroupManual('grp-2')">▶</span></div><div class="toc-subgroup"><a href="#sec-2-1">2.1 2-Layer 역할 분리</a><a href="#sec-2-2">2.2 총 2R 체력 이월제·REC/400</a><a href="#sec-2-3">2.3 QA 연출 정책 정렬</a></div></li>
+      <li class="toc-group" id="grp-3"><div class="toc-group-header"><a class="nav-h1" href="#sec-3">3. 4막 서사 구조 및 6대 아크</a><span class="toc-toggle-icon" onclick="toggleGroupManual('grp-3')">▶</span></div><div class="toc-subgroup"><a href="#sec-3-1">3.1 결말별 4-Act·가드레일</a><a href="#sec-3-2">3.2 6대 서사 아크 카탈로그</a><a href="#sec-3-3">3.3 모멘텀 디렉터 규칙</a></div></li>
+      <li class="toc-group" id="grp-4"><div class="toc-group-header"><a class="nav-h1" href="#sec-4">4. 표준 시퀀스 카탈로그 18종</a><span class="toc-toggle-icon" onclick="toggleGroupManual('grp-4')">▶</span></div><div class="toc-subgroup"><a href="#sec-4-1">4.1 Tier 1 vs Tier 2 이원화</a><a href="#sec-4-2">4.2 6대 카테고리 18종 스펙</a></div></li>
+      <li class="toc-group" id="grp-5"><div class="toc-group-header"><a class="nav-h1" href="#sec-5">5. 4-Beat 및 좌표 페어링 규격</a><span class="toc-toggle-icon" onclick="toggleGroupManual('grp-5')">▶</span></div><div class="toc-subgroup"><a href="#sec-5-1">5.1 단일 시퀀스 4-Beat 해부</a><a href="#sec-5-2">5.2 Pair Anchor Sync·벽 클램핑</a><a href="#sec-5-3">5.3 4대 CSV 연동·쿨다운</a></div></li>
+      <li class="toc-group open" id="grp-6"><div class="toc-group-header"><a class="nav-h1" href="#sec-6">6. 1R 10% · 무승부 0% 수식</a><span class="toc-toggle-icon" onclick="toggleGroupManual('grp-6')">▶</span></div><div class="toc-subgroup"><a href="#sec-6-1">6.1 MaxHP% 예산 정규화</a><a href="#sec-6-2">6.2 핵심 수식 4종 (KaTeX)</a><a href="#sec-6-3">6.3 무승부 0% 3대 배제 규칙</a></div></li>
+      <li class="toc-group" id="grp-7"><div class="toc-group-header"><a class="nav-h1" href="#sec-7">7. 패킷·JIT 보안·마스터 CSV</a><span class="toc-toggle-icon" onclick="toggleGroupManual('grp-7')">▶</span></div><div class="toc-subgroup"><a href="#sec-7-1">7.1 WebSocket 패킷 3종</a><a href="#sec-7-2">7.2 인플레이 JIT 보안 설계</a><a href="#sec-7-3">7.3 data/11~13 CSV 내보내기</a></div></li>
+      <li class="toc-group open" id="grp-8"><div class="toc-group-header"><a class="nav-h1" href="#sec-8">8. 10대 시나리오 · 2R 워크스루</a><span class="toc-toggle-icon" onclick="toggleGroupManual('grp-8')">▶</span></div><div class="toc-subgroup"><a href="#sec-8-1">8.1 435조합 기반 10대 시나리오</a><a href="#sec-8-2">8.2 S03 2라운드 풀 타임라인</a><a href="#sec-8-3">8.3 시간·HP 무결성 검증</a></div></li>
+      <li class="toc-group" id="grp-9"><div class="toc-group-header"><a class="nav-h1" href="#sec-9">9. 기존 자산 영향도·클립 매핑</a><span class="toc-toggle-icon" onclick="toggleGroupManual('grp-9')">▶</span></div><div class="toc-subgroup"><a href="#sec-9-1">9.1 기존 6종 자산 영향도</a><a href="#sec-9-2">9.2 보유 25종 클립 매핑</a></div></li>
+      <li class="toc-group" id="grp-10"><div class="toc-group-header"><a class="nav-h1" href="#sec-10">10. 추진 로드맵 및 QA 게이트</a><span class="toc-toggle-icon" onclick="toggleGroupManual('grp-10')">▶</span></div><div class="toc-subgroup"><a href="#sec-10-1">10.1 3단계 추진 로드맵</a><a href="#sec-10-2">10.2 개발·아트·QA 인수 기준</a></div></li>
     </ul>
   </nav>
 </aside>
@@ -347,53 +147,44 @@ pre {
   <header class="doc-header">
     <h1>🎬 ROOSTER RUMBLE: 격투 모드(Rumble Pit) 시퀀스 방식 전투 구성 개편 상세 구성안</h1>
     <div class="doc-meta-grid">
-      <div class="doc-meta-card"><div class="doc-meta-label">문서 버전</div><div class="doc-meta-val">v2.1.0 (프로젝트 통합 기준선)</div></div>
-      <div class="doc-meta-card"><div class="doc-meta-label">최종 개정일</div><div class="doc-meta-val">2026-12-17</div></div>
-      <div class="doc-meta-card"><div class="doc-meta-label">핵심 아키텍처</div><div class="doc-meta-val">4-Act 서사 · 18종 시퀀스 · 4-Beat</div></div>
-      <div class="doc-meta-card"><div class="doc-meta-label">자산 전략</div><div class="doc-meta-val">Tier 1(보유 25종) + Tier 2(Drop-in)</div></div>
+      <div class="doc-meta-card"><div class="doc-meta-label">문서 버전</div><div class="doc-meta-val">v2.2.0 (전면 개편 확정 기준선)</div></div>
+      <div class="doc-meta-card"><div class="doc-meta-label">라운드 포맷</div><div class="doc-meta-val">45초 × 총 2R 체력 이월제 (휴식 REC/400)</div></div>
+      <div class="doc-meta-card"><div class="doc-meta-label">결말 분포</div><div class="doc-meta-val">1R KO ~10% · 2R KO 66% · 판정 24% · 무승부 0%</div></div>
+      <div class="doc-meta-card"><div class="doc-meta-label">자산 전략</div><div class="doc-meta-val">Tier 1(보유 25종 12개) + Tier 2(6개)</div></div>
     </div>
   </header>
 
   <section id="sec-1">
     <h2>1. 개편 배경 및 패러다임 전환 (As-Is vs To-Be)</h2>
-    <h3 id="sec-1-1">1.1 현행 실시간 자유 공방 구조의 4대 한계</h3>
+    <h3 id="sec-1-1">1.1 현행 실시간 자유 공방 및 3라운드제의 4대 한계</h3>
     <ul>
-      <li><strong>단조로운 공방 및 서사 굴곡 부재</strong>: 기존 0.1초 틱 기반 독립 FSM 방식에서 공격과 피격이 단편적으로 교차하며 체력만 소모되는 반복 연출 지속 및 역전·긴장감 체감 한계</li>
-      <li><strong>기획 사양 대비 3D 애니메이션 자산 괴리</strong>: 9대 기술·6대 이동·6대 콤보·부위별 피격 사양 대비 엔진 보유 자산은 <code>Rooster_001</code> 25종 클립(원본 20종 + 가공 5종)에 국한 및 가드·그로기·벽충돌 모션 미확보 상태</li>
-      <li><strong>관전·베팅 게임 본질과의 부조화</strong>: 직접 조작 대전이 아닌 결과 예측·베팅·관전 중심 스포츠 시뮬레이션임에도 자유 AI 충돌 구조로 인한 앵글 꼬임 및 메쉬 겹침 빈발</li>
-      <li><strong>기구축 연출 파이프라인 활용 분산</strong>: <code>Proto_Editor</code> 4대 CSV(<code>cue_table_v6</code>, <code>camera_frames_v3</code>, <code>shake_presets_v3</code>, <code>fx_names_v5</code>) 및 26종 실사 폴리 SFX 완비에도 불규칙 발동으로 인한 연출 시너지 약화</li>
+      <li><strong>단조로운 공방 및 경기 호흡 지연</strong>: 기존 <code>100ms</code> 틱 자유 공방·<code>3R 2선승제(구 포맷)</code>(최대 165초) 구조에서 반복 타격 위주 전개 및 베팅 회전율 저하</li>
+      <li><strong>고정 감산식의 극단 조합 붕괴</strong>: 30두 실데이터(<code>POW 50~87</code>, <code>DEF 55~88</code>, <code>HP 754~1162</code>) 기준 저화력 조합 피해 <code>1</code> 고착 및 고화력 조합 1R KO <code>50%+</code> 편중</li>
+      <li><strong>3D 애니메이션 자산 괴리</strong>: 엔진 보유 자산 <code>Rooster_001</code> 25종 클립(원본 20 + 가공 5)과 미보유 가드·그로기 기획 간 구현 공백</li>
+      <li><strong>무승부 발생으로 인한 정산 피로</strong>: 동률·동시 KO 시 무승부 타블라 및 원금 환불로 승부 예측 쾌감 저해</li>
     </ul>
 
-    <h3 id="sec-1-2">1.2 패러다임 전환: 시퀀스 기반 전투 아키텍처 비교</h3>
+    <h3 id="sec-1-2">1.2 패러다임 전환: 2라운드 시퀀스 기반 전투 비교</h3>
     <div class="table-container">
       <table>
-        <thead>
-          <tr>
-            <th>비교 항목</th>
-            <th>기존 방식 (As-Is: 실시간 0.1초 틱)</th>
-            <th>개편 방식 (To-Be: 시퀀스 타임라인 조립)</th>
-            <th>기대 효과 및 운영 이점</th>
-          </tr>
-        </thead>
+        <thead><tr><th>비교 항목</th><th>기존 방식 (As-Is)</th><th>개편 방식 (To-Be: v2.2.0)</th><th>기대 효과</th></tr></thead>
         <tbody>
-          <tr><td><strong>연산 최소 단위</strong></td><td><code>0.1초</code> 단위 개별 이동·공격·방어</td><td><code>2.5초 ~ 5.4초</code> 완결형 공방 시퀀스 블록</td><td>패킷량 축소 및 클라이언트 동기화 안정화</td></tr>
-          <tr><td><strong>연출 방식</strong></td><td>액션 결과별 단발 FX·카메라 사후 트리거</td><td>4-Beat 타임라인 내 카메라·쉐이크·FX·SFX 통합 안무</td><td>매 교전마다 방송 중계급 타격감 구현</td></tr>
-          <tr><td><strong>자산 의존도</strong></td><td>미구현 동작(가드 등) 발생 시 연출 공백</td><td><strong>Tier 1(보유 25종 조합) + Tier 2 Drop-in 교체</strong></td><td>보유 자산만으로 즉시 실무 투입 가능</td></tr>
-          <tr><td><strong>2인 좌표 정합</strong></td><td>개별 AI 이동으로 거리 오차·메쉬 관통</td><td>진입 시 <strong>Pair Anchor Sync</strong>로 거리·Yaw 정렬</td><td>부리·발톱 타격 지점과 피격 위치 일치</td></tr>
-          <tr><td><strong>서사 제어력</strong></td><td>난수 누적에 따른 단조로운 체력 감소</td><td><strong>4막(4-Act) + 6대 아크 + 모멘텀 디렉터</strong></td><td>추입마형 대역전극 및 라스트 스탠드 연출</td></tr>
-          <tr><td><strong>베팅 연동</strong></td><td>매 틱 불규칙 변동으로 시인성 저하</td><td>시퀀스 경계 배당 갱신 + 5초 전 베팅 락</td><td>관전 몰입감 및 베팅 타이밍 명료화</td></tr>
-          <tr><td><strong>QA 통제</strong></td><td>연출 중첩 시 멀미·타이머 오차 위험</td><td><strong>고정 시간 예산</strong> + <code>Presentation_Profile</code></td><td>라운드 45.0초 오차 0ms 및 멀미 제어</td></tr>
-          <tr><td><strong>확장성</strong></td><td>FSM 상태 전이·충돌 코드 수정 필요</td><td><code>sequence_master/beats.csv</code> 행 추가</td><td>코드 재빌드 없는 신규 패턴 확장</td></tr>
+          <tr><td><strong>라운드 포맷</strong></td><td><code>45초 × 3R 2선승제</code> (최대 165초)</td><td><strong><code>45초 × 총 2라운드 체력 이월제</code></strong> (최대 105초)</td><td>경기 템포 36% 단축 및 결착력 강화</td></tr>
+          <tr><td><strong>휴식 회복량</strong></td><td><code>MaxHP × (REC÷200(구 공식))</code> (평균 +32%)</td><td><strong><code>MaxHP × (REC / 400)</code> (평균 +15~20%)</strong></td><td>1R 누적 피해 이월 및 2R KO 긴장감</td></tr>
+          <tr><td><strong>1R 종료 비율</strong></td><td>조합별 <code>0% ~ 50%+</code> 불균형 편중</td><td>전 조합 <strong><code>P_R1_KO</code> 평균 ~10% (<code>4%~22%</code>)</strong></td><td>435조합·육성 닭 전수 일관된 1R KO율</td></tr>
+          <tr><td><strong>무승부 처리</strong></td><td>동률·동시 KO 시 무승부 환불</td><td><strong>무승부 <code>0%</code> 완전 배제</strong> (<code>Clamp 1 HP</code>+강제 결착)</td><td>전 정상 경기 Red/Blue 승패 100% 정산</td></tr>
+          <tr><td><strong>전투 연산 단위</strong></td><td><code>100ms</code> 단위 개별 액션</td><td><code>2.5초 ~ 5.4초</code> 완결형 4-Beat 시퀀스 블록</td><td>방송 중계급 카메라·FX·SFX 동기화</td></tr>
+          <tr><td><strong>자산 투입 구조</strong></td><td>미구현 동작 발생 시 공백</td><td><strong>Tier 1(보유 25종 12개) + Tier 2(6개)</strong></td><td>보유 자산만으로 즉시 프로토타입 가동</td></tr>
         </tbody>
       </table>
     </div>
   </section>
 
   <section id="sec-2">
-    <h2>2. 2-Layer 시퀀스 전투 아키텍처 및 연출 정책 정렬</h2>
+    <h2>2. 2-Layer 시퀀스 전투 아키텍처, 2라운드 포맷 및 연출 정책</h2>
     <h3 id="sec-2-1">2.1 2-Layer 역할 분리 및 하위 호환 보존 원칙</h3>
     <div class="svg-diagram-box">
-      <div class="svg-diagram-title">2-Layer 결정론적 시퀀스 컴파일러 ↔ 클라이언트 Sequence Runner 아키텍처</div>
+      <div class="svg-diagram-title">2-Layer 결정론적 시퀀스 컴파일러 ↔ 클라이언트 Sequence Runner (v2.2.0)</div>
       <svg viewBox="0 0 980 280" width="100%" style="max-width:960px;height:auto;" xmlns="http://www.w3.org/2000/svg">
         <defs>
           <marker id="arr1" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#38bdf8"/></marker>
@@ -402,23 +193,23 @@ pre {
         <rect x="16" y="16" width="948" height="110" rx="10" fill="rgba(56,189,248,0.08)" stroke="#38bdf8" stroke-width="1.5"/>
         <text x="32" y="38" fill="#38bdf8" font-size="13" font-weight="700">Layer 1: 서버 결정론적 시퀀스 컴파일러 (Authority)</text>
         <rect x="32" y="50" width="205" height="62" rx="8" fill="#1e293b" stroke="#475569"/>
-        <text x="134" y="75" fill="#f8fafc" font-size="12" font-weight="700" text-anchor="middle">기존 마스터 입력 100% 유지</text>
-        <text x="134" y="95" fill="#94a3b8" font-size="11" text-anchor="middle">스탯·5대 스타일·컨디션·기술슬롯</text>
+        <text x="134" y="75" fill="#f8fafc" font-size="12" font-weight="700" text-anchor="middle">기존 스탯·스타일·슬롯 유지</text>
+        <text x="134" y="95" fill="#94a3b8" font-size="11" text-anchor="middle">스탯 6종 · 스타일 5종 · 컨디션</text>
         <line x1="237" y1="81" x2="265" y2="81" stroke="#38bdf8" stroke-width="2" marker-end="url(#arr1)"/>
         <rect x="268" y="50" width="205" height="62" rx="8" fill="#1e293b" stroke="#475569"/>
-        <text x="370" y="75" fill="#f8fafc" font-size="12" font-weight="700" text-anchor="middle">승패·HP궤적·아크 확정</text>
-        <text x="370" y="95" fill="#94a3b8" font-size="11" text-anchor="middle">6대 서사 아크 중 1종 선정</text>
+        <text x="370" y="75" fill="#f8fafc" font-size="12" font-weight="700" text-anchor="middle">P_R1_KO(~10%)·결말 확정</text>
+        <text x="370" y="95" fill="#94a3b8" font-size="11" text-anchor="middle">1R KO 10% · 2R 90% · 무승부 0%</text>
         <line x1="473" y1="81" x2="501" y2="81" stroke="#38bdf8" stroke-width="2" marker-end="url(#arr1)"/>
         <rect x="504" y="50" width="210" height="62" rx="8" fill="#1e293b" stroke="#475569"/>
-        <text x="609" y="75" fill="#f8fafc" font-size="12" font-weight="700" text-anchor="middle">시퀀스 체인 샘플러</text>
-        <text x="609" y="95" fill="#94a3b8" font-size="11" text-anchor="middle">W_seq + 모멘텀 + No-Repeat(2)</text>
+        <text x="609" y="75" fill="#f8fafc" font-size="12" font-weight="700" text-anchor="middle">MaxHP% 예산·시퀀스 샘플링</text>
+        <text x="609" y="95" fill="#94a3b8" font-size="11" text-anchor="middle">1R 생존(20~78%) · REC/400 회복</text>
         <line x1="714" y1="81" x2="742" y2="81" stroke="#38bdf8" stroke-width="2" marker-end="url(#arr1)"/>
         <rect x="745" y="50" width="205" height="62" rx="8" fill="#1e293b" stroke="#475569"/>
-        <text x="847" y="75" fill="#f8fafc" font-size="12" font-weight="700" text-anchor="middle">Beat 피해량 정규화·서명</text>
+        <text x="847" y="75" fill="#f8fafc" font-size="12" font-weight="700" text-anchor="middle">Clamp(1HP)·최소격차 1.5%p</text>
         <text x="847" y="95" fill="#94a3b8" font-size="11" text-anchor="middle">오차 0 배분 + HMAC-SHA256</text>
 
         <line x1="490" y1="126" x2="490" y2="152" stroke="#f43f5e" stroke-width="2" marker-end="url(#arr2)"/>
-        <text x="505" y="143" fill="#fbbf24" font-size="11" font-weight="700">사전 모드: pit:sequence_manifest | 인플레이 모드: pit:sequence_step (JIT 최대 2개)</text>
+        <text x="505" y="143" fill="#fbbf24" font-size="11" font-weight="700">사전 모드: pit:sequence_manifest | 인플레이 모드: pit:sequence_step (JIT 최대 2블록)</text>
 
         <rect x="16" y="156" width="948" height="110" rx="10" fill="rgba(244,63,94,0.08)" stroke="#f43f5e" stroke-width="1.5"/>
         <text x="32" y="178" fill="#f43f5e" font-size="13" font-weight="700">Layer 2: 클라이언트 Unity Sequence Runner (Presentation)</text>
@@ -428,7 +219,7 @@ pre {
         <line x1="237" y1="221" x2="265" y2="221" stroke="#f43f5e" stroke-width="2" marker-end="url(#arr2)"/>
         <rect x="268" y="190" width="205" height="62" rx="8" fill="#1e293b" stroke="#475569"/>
         <text x="370" y="215" fill="#f8fafc" font-size="12" font-weight="700" text-anchor="middle">Pair Anchor Sync</text>
-        <text x="370" y="235" fill="#94a3b8" font-size="11" text-anchor="middle">중점 앵커·대치거리·반경 3.4m</text>
+        <text x="370" y="235" fill="#94a3b8" font-size="11" text-anchor="middle">중점 앵커 · 반경 3.4m 클램핑</text>
         <line x1="473" y1="221" x2="501" y2="221" stroke="#f43f5e" stroke-width="2" marker-end="url(#arr2)"/>
         <rect x="504" y="190" width="210" height="62" rx="8" fill="#1e293b" stroke="#475569"/>
         <text x="609" y="215" fill="#f8fafc" font-size="12" font-weight="700" text-anchor="middle">4-Beat 타임라인 재생</text>
@@ -436,102 +227,68 @@ pre {
         <line x1="714" y1="221" x2="742" y2="221" stroke="#f43f5e" stroke-width="2" marker-end="url(#arr2)"/>
         <rect x="745" y="190" width="205" height="62" rx="8" fill="#1e293b" stroke="#475569"/>
         <text x="847" y="215" fill="#f8fafc" font-size="12" font-weight="700" text-anchor="middle">HUD·라이브 배당 동기화</text>
-        <text x="847" y="235" fill="#94a3b8" font-size="11" text-anchor="middle">HP·플로팅텍스트·종료5초전락</text>
+        <text x="847" y="235" fill="#94a3b8" font-size="11" text-anchor="middle">1R/2R 표기 · 5초전 베팅락</text>
       </svg>
     </div>
-    <ul>
-      <li><strong>기존 경제·육성·밸런스 로직 100% 하위 호환</strong>: 1차/2차 스탯(<code>POW/DEF/HP/TEC/GRT/REC</code>), 5대 격투 스타일, 컨디션 5등급, 등급별 기술 슬롯(2~5개), 파이트 머니·배당 정산 공식 전면 유지</li>
-      <li><strong>데이터 주도형 분리</strong>: 서버는 <code>sequence_master.csv</code>·<code>narrative_arcs.csv</code> 메타데이터 참조, 클라이언트는 <code>sequence_beats.csv</code>·기존 4대 연출 CSV 참조</li>
-    </ul>
 
-    <h3 id="sec-2-2">2.2 경기 포맷 이중 호환 (3라운드 2선승제 vs 라운지 단판 모드)</h3>
+    <h3 id="sec-2-2">2.2 경기 포맷 개편: 총 2라운드 체력 이월제 및 휴식 회복(REC/400)</h3>
     <div class="table-container">
       <table>
-        <thead><tr><th>운영 포맷</th><th>라운드 구성</th><th>라운드 시간 예산</th><th>휴식 / 결과 연출</th><th>적용 대상 및 편성 특징</th></tr></thead>
+        <thead><tr><th>운영 모드</th><th>라운드 구조</th><th>총 경기 시간</th><th>휴식 회복식</th><th>결말 분포</th></tr></thead>
         <tbody>
-          <tr><td><strong>표준 3라운드 2선승제</strong><br><code>STANDARD_3R</code></td><td>최대 3R (2선승 확정)</td><td><code>45.0초</code> (KO 시 즉시 종료)</td><td>라운드 간 <code>15.0초</code>(<code>SEQ_A03</code>) + 6초 하이라이트</td><td>온라인 정규 매치, 모바일 아레나 (라운드별 아크 차등 배정)</td></tr>
-          <tr><td><strong>라운지 쾌속 단판 모드</strong><br><code>BLITZ_1R</code></td><td>단일 1R 승부</td><td><code>45.0초</code> 또는 <code>60.0초</code></td><td>휴식 없음 + <code>SEQ_F01</code> 및 6초 하이라이트 직행</td><td>오프라인 VIP 라운지 전광판·태블릿 베팅 회전율 최적화</td></tr>
+          <tr><td><strong>표준 2라운드 체력 이월제</strong><br><code>STANDARD_2R_CARRY</code></td><td><strong>45초 × 총 2R</strong> (15s 휴식)</td><td><code>1R KO</code> 34~50s / <code>2R 완주</code> 105s+6s</td><td>$\text{round}(\text{MaxHP} \times \frac{\text{REC}}{400})$ (평균 +15~20%)</td><td>1R KO <strong>~10%</strong> · 2R KO <strong>~66%</strong> · 판정 <strong>~24%</strong> · 무승부 <strong>0%</strong></td></tr>
+          <tr><td><strong>라운지 쾌속 단판 옵션</strong><br><code>BLITZ_1R</code></td><td>단일 1R <code>45s</code> / <code>60s</code></td><td>45~60s + 6s 하이라이트</td><td>미적용</td><td>KO ~75% · 판정 ~25% · 무승부 0%</td></tr>
         </tbody>
       </table>
     </div>
 
     <h3 id="sec-2-3">2.3 QA 연출 정책 정렬 (Presentation_Profile 및 고정 시간 예산)</h3>
-    <div class="callout-card">
-      <div class="callout-title">고정 시간 예산(Fixed Duration Budget) 원칙</div>
-      <ul>
-        <li>시퀀스 내 <code>hitstop_s</code>(<code>0.06s~0.12s</code>)는 시퀀스 총 길이(<code>duration_ms</code>) 내부 예산에서 소화하며, Beat 3 회수 구간 프레임 속도를 미세 보정하여 <strong>라운드 종료 시각(45.0초) 및 베팅 락(종료 5.0초 전)과 오차 0ms 일치</strong></li>
-      </ul>
-    </div>
     <div class="table-container">
       <table>
         <thead><tr><th>프로파일 ID</th><th>히트스톱 (<code>hitstop_s</code>)</th><th>카메라 줌 범위</th><th>KO 후속 연출</th><th>적용 권장 환경</th></tr></thead>
         <tbody>
-          <tr><td><code>STANDARD_BROADCAST</code></td><td><code>0.06s ~ 0.12s</code> 허용 (내부 예산 소화)</td><td><code>F_CLASH</code>, <code>F_COUNTER</code>, <code>F_SLAM_CLOSE</code> 가동</td><td><code>0.4x</code> KO 슬로우(결과창) + 6초 <code>F_HIGHLIGHT</code></td><td>VIP 라운지 전광판, 모바일·웹 표준 관전</td></tr>
-          <tr><td><code>COMPETITIVE_CLEAN</code></td><td><code>0.00s</code> (전면 비활성)</td><td><code>F_TWO_SHOT</code>, <code>F_PUNCH_IN</code> 중심 완만 전환</td><td>등속(<code>1.0x</code>) 즉시 다운 + 결과 직행</td><td>심사·규제 대응 빌드 또는 무왜곡 옵션</td></tr>
+          <tr><td><code>STANDARD_BROADCAST</code></td><td><code>0.06s ~ 0.12s</code> (시퀀스 내 시간 예산 소화)</td><td><code>F_CLASH</code>, <code>F_COUNTER</code>, <code>F_SLAM_CLOSE</code> 가동</td><td><code>0.4x</code> KO 슬로우(결과창) + 6초 <code>F_HIGHLIGHT</code></td><td>VIP 라운지 전광판, 모바일·웹 표준 관전</td></tr>
+          <tr><td><code>COMPETITIVE_CLEAN</code></td><td><code>0.00s</code> (전면 비활성)</td><td><code>F_TWO_SHOT</code>, <code>F_PUNCH_IN</code> 중심 완만 전환</td><td>등속(<code>1.0x</code>) 즉시 다운 + 결과 직행</td><td>무왜곡 관전 옵션 및 심사 대응 빌드</td></tr>
         </tbody>
       </table>
     </div>
   </section>
 
   <section id="sec-3">
-    <h2>3. 4막(4-Act) 전투 서사 구조 및 6대 경기 아크(Narrative Arc)</h2>
-    <h3 id="sec-3-1">3.1 4막(4-Act) 시간·텐션 배분 구조</h3>
-    <div class="svg-diagram-box">
-      <div class="svg-diagram-title">45.0초 표준 라운드 기준 4-Act 서사 구간 및 목표 텐션 곡선</div>
-      <svg viewBox="0 0 960 220" width="100%" style="max-width:940px;height:auto;" xmlns="http://www.w3.org/2000/svg">
-        <rect x="20" y="20" width="145" height="175" rx="8" fill="rgba(56,189,248,0.10)" stroke="#38bdf8"/>
-        <text x="92" y="44" fill="#38bdf8" font-size="13" font-weight="700" text-anchor="middle">Act 1: 오프닝·탐색</text>
-        <text x="92" y="64" fill="#94a3b8" font-size="11" text-anchor="middle">0~15% (0.0~6.5초)</text>
-        <text x="92" y="82" fill="#f8fafc" font-size="11" font-weight="700" text-anchor="middle">텐션 20 ~ 35</text>
-        <text x="92" y="175" fill="#cbd5e1" font-size="10.5" text-anchor="middle">입장·간격 측정(Cat A)</text>
-
-        <rect x="175" y="20" width="350" height="175" rx="8" fill="rgba(251,191,36,0.10)" stroke="#fbbf24"/>
-        <text x="350" y="44" fill="#fbbf24" font-size="13" font-weight="700" text-anchor="middle">Act 2: 주도권 공방·흐름 전환</text>
-        <text x="350" y="64" fill="#94a3b8" font-size="11" text-anchor="middle">15~60% (6.5~27.0초)</text>
-        <text x="350" y="82" fill="#f8fafc" font-size="11" font-weight="700" text-anchor="middle">텐션 45 ~ 70</text>
-        <text x="350" y="175" fill="#cbd5e1" font-size="10.5" text-anchor="middle">연타·회피 반격·벽 압박·크로스 카운터(Cat B, C)</text>
-
-        <rect x="535" y="20" width="245" height="175" rx="8" fill="rgba(192,132,252,0.10)" stroke="#c084fc"/>
-        <text x="657" y="44" fill="#c084fc" font-size="13" font-weight="700" text-anchor="middle">Act 3: 위기·투혼 반전</text>
-        <text x="657" y="64" fill="#94a3b8" font-size="11" text-anchor="middle">60~88% (27.0~39.5초)</text>
-        <text x="657" y="82" fill="#f8fafc" font-size="11" font-weight="700" text-anchor="middle">텐션 75 ~ 92</text>
-        <text x="657" y="175" fill="#cbd5e1" font-size="10.5" text-anchor="middle">가드 파괴·1 HP 생존·역전(Cat B, D, E)</text>
-
-        <rect x="790" y="20" width="150" height="175" rx="8" fill="rgba(244,63,94,0.12)" stroke="#f43f5e"/>
-        <text x="865" y="44" fill="#f43f5e" font-size="13" font-weight="700" text-anchor="middle">Act 4: 피니시·KO</text>
-        <text x="865" y="64" fill="#94a3b8" font-size="11" text-anchor="middle">88~100% (39.5~45.0초)</text>
-        <text x="865" y="82" fill="#f8fafc" font-size="11" font-weight="700" text-anchor="middle">텐션 95 ~ 100</text>
-        <text x="865" y="175" fill="#cbd5e1" font-size="10.5" text-anchor="middle">F33/강타·KO·6초 하이라이트</text>
-
-        <polyline points="40,152 135,142 240,124 350,115 470,118 580,104 710,92 840,88 920,86" fill="none" stroke="#f43f5e" stroke-width="3" stroke-linecap="round"/>
-        <circle cx="92" cy="147" r="4" fill="#38bdf8"/>
-        <circle cx="350" cy="115" r="4" fill="#fbbf24"/>
-        <circle cx="657" cy="96" r="4" fill="#c084fc"/>
-        <circle cx="865" cy="87" r="5" fill="#f43f5e"/>
-      </svg>
+    <h2>3. 2라운드 기반 4막(4-Act) 서사 구조 및 6대 경기 아크</h2>
+    <h3 id="sec-3-1">3.1 결말 유형별 4-Act 시간·텐션·생존 가드레일 배분</h3>
+    <div class="table-container">
+      <table>
+        <thead><tr><th>결말 유형</th><th>목표 비중</th><th>1라운드 (<code>45.0s</code>) 서사 및 가드레일</th><th>휴식 (<code>15.0s</code>)</th><th>2라운드 (<code>45.0s</code>) 서사 및 규칙</th></tr></thead>
+        <tbody>
+          <tr><td><code>OUTCOME_R1_KO</code></td><td><strong>~10.0%</strong></td><td>Act 1~4 압축(7~10 시퀀스, <code>28.0~43.5s</code> KO), 최소 28s 보장</td><td>미진행 (<code>SEQ_F01</code> 직행)</td><td>미진행</td></tr>
+          <tr><td><code>OUTCOME_R2_KO</code></td><td><strong>~66.0%</strong></td><td>Act 1~2.5 전개 · <strong>생존 가드레일 <code>HP 20%~78%</code></strong></td><td><code>SEQ_A03</code> (<code>REC/400</code>)</td><td>Act 3(1HP 반전) ➔ Act 4(<code>22.0~44.5s</code> KO)</td></tr>
+          <tr><td><code>OUTCOME_R2_DECISION</code></td><td><strong>~24.0%</strong></td><td>1R <code>45.0s</code> 완주, <code>HP 35%~80%</code> 접전</td><td><code>SEQ_A03</code> (<code>REC/400</code>)</td><td>2R <code>45.0s</code> 완주, <code>SEQ_E02➔F02</code> (<strong>최소 격차 <code>≥ 1.5%p</code></strong>)</td></tr>
+        </tbody>
+      </table>
     </div>
 
     <h3 id="sec-3-2">3.2 6대 경기 서사 아크(Narrative Arc) 카탈로그</h3>
     <div class="table-container">
       <table>
-        <thead><tr><th>아크 ID</th><th>아크 명칭</th><th>발동 적합 조건</th><th>Act 2~3 체력 굴곡 패턴</th><th>권장 피니시 (Act 4)</th></tr></thead>
+        <thead><tr><th>아크 ID</th><th>아크 명칭</th><th>발동 적합 조건</th><th>1R~2R 체력 굴곡 패턴</th><th>권장 피니시</th></tr></thead>
         <tbody>
-          <tr><td><code>ARC_DOMINANCE</code></td><td><strong>일방 압도전</strong></td><td>전력 격차 <code>≥ 25%</code>, 인파이터/브롤러 우세</td><td>승자 초반 우위 점유, 패자 1회 반격 저지</td><td>조기 KO(30~38초) 또는 대차 판정승</td></tr>
-          <tr><td><code>ARC_SEESAW</code></td><td><strong>시소 접전</strong></td><td>전력 격차 <code>&lt; 10%</code>, 밸런서/테크니션</td><td>양측 리드 <code>2~3회</code> 교차, <code>HP 15%</code> 이내 접전</td><td>막판 10초 클라이맥스(<code>SEQ_E02</code>)➔판정</td></tr>
-          <tr><td><code>ARC_COMEBACK</code></td><td><strong>대역전극 (추입형)</strong></td><td>언더독 승리 시드 또는 아웃파이터 역전</td><td>Act 2까지 <code>30%p</code> 이상 열세 후 Act 3 투혼 반격</td><td>역전 KO(<code>SEQ_D02</code>/<code>SEQ_B03</code>) + <code>FX_Upset_01</code></td></tr>
-          <tr><td><code>ARC_LAST_STAND</code></td><td><strong>1 HP 투지 기적</strong></td><td><code>GRT</code> 상위 선수 극적 생존 시드</td><td><code>HP 1</code> 클램핑 생존 직후 연속 반격</td><td><code>SEQ_E01</code> 연계 고화력 역전 피니시</td></tr>
-          <tr><td><code>ARC_BRUTAL_SLAM</code></td><td><strong>특공 잡기 피니시</strong></td><td>브롤러/인파이터 근접전 (Tier 2 활성)</td><td>근접 가드 대치 후 가드 브레이크·잡기 집중</td><td><code>SEQ_D02</code>(<code>F33</code> 바닥 찍기) KO 플로우 A</td></tr>
-          <tr><td><code>ARC_COUNTER_MASTER</code></td><td><strong>회피·패링 카운터승</strong></td><td>아웃파이터/테크니션(<code>TEC</code> 상위) 승리</td><td>회피(<code>SEQ_C01</code>)·패링(<code>SEQ_C04</code>) 2회 이상 역습</td><td><code>1.8배</code> 확정 카운터 KO</td></tr>
+          <tr><td><code>ARC_DOMINANCE</code></td><td><strong>일방 압도전</strong></td><td>전력 격차 <code>≥ 18%</code>, 인파이터/브롤러</td><td>초반 우위 유지 후 1R 조기 KO(10%) 또는 2R KO</td><td><code>SEQ_B04/D02 ➔ F01</code></td></tr>
+          <tr><td><code>ARC_SEESAW</code></td><td><strong>시소 접전</strong></td><td>전력 격차 <code>&lt; 12%</code>, 밸런서/테크니션</td><td>리드 2~3회 교차, 2R 종료 최소 <code>1.5%p</code> 격차 결착</td><td><code>SEQ_E02 ➔ SEQ_F02</code></td></tr>
+          <tr><td><code>ARC_COMEBACK</code></td><td><strong>대역전극 (추입형)</strong></td><td>언더독 승리 시드 또는 아웃파이터</td><td>1R 생존 가드레일 통과 후 2R 투혼 반격</td><td>2R 역전 KO(<code>D02/B03</code>)</td></tr>
+          <tr><td><code>ARC_LAST_STAND</code></td><td><strong>1 HP 투지 기적</strong></td><td><code>GRT</code> 상위 선수 극적 생존 시드</td><td>2R 중반 <code>HP 1</code> 클램핑 생존 직후 반격</td><td><code>SEQ_E01 ➔ F01</code></td></tr>
+          <tr><td><code>ARC_BRUTAL_SLAM</code></td><td><strong>특공 잡기 피니시</strong></td><td>브롤러/인파이터 근접전 (Tier 2)</td><td>가드 대치 후 브레이크·잡기 공방 집중</td><td><code>SEQ_D02</code>(<code>F33</code>) KO</td></tr>
+          <tr><td><code>ARC_COUNTER_MASTER</code></td><td><strong>회피·패링 카운터승</strong></td><td>아웃파이터/테크니션(<code>TEC</code> 상위)</td><td>회피(<code>C01</code>)·패링(<code>C04</code>) 2회+ 역습 (1R 이변 KO 포함)</td><td><code>1.8배</code> 카운터 KO</td></tr>
         </tbody>
       </table>
     </div>
 
     <h3 id="sec-3-3">3.3 모멘텀 디렉터(Momentum Director) 편성 규칙</h3>
     <ul>
-      <li><strong>열세 측 반전(Swing) 의무 삽입</strong>: <code>ARC_DOMINANCE</code> 제외 전 아크에서 일방 피격 2회 연속 발생 시 다음 시퀀스에 열세 측 회피 반격(<code>SEQ_C01</code>)·크로스 카운터(<code>SEQ_C03</code>)·투혼(<code>SEQ_E01</code>) 중 1종 이상 의무 배정</li>
+      <li><strong>열세 측 반전 의무 삽입</strong>: <code>ARC_DOMINANCE</code> 제외 일방 피격 2회 연속 시 다음 블록에 <code>SEQ_C01/C03/E01</code> 중 1종 이상 배정</li>
       <li><strong>반복 금지 창 (<code>No-Repeat Window = 2</code>)</strong>: 직전 2개 시퀀스와 동일 <code>seq_id</code> 재선택 배제</li>
-      <li><strong>원형 아레나 구역 순환</strong>: <code>WALL</code> 구역 고착 시 <code>CENTER</code> 복귀 성향 시퀀스(<code>SEQ_C01</code>, <code>SEQ_C02</code>, <code>SEQ_D02</code> 플로우 C) 가중치 <code>2.0배</code> 가산</li>
-      <li><strong>종료 5.0초 베팅 락 연동</strong>: 40.0초 지점 경계 시퀀스 완료 시 <code>pit:sequence_odds_sync</code> <code>BET_LOCKED</code> 송신 및 <code>CLOCK_LAST10</code>·<code>LT_EdgeDim</code> 점등</li>
+      <li><strong>원형 아레나 구역 순환</strong>: <code>WALL</code> 고착 시 <code>CENTER</code> 복귀 성향 시퀀스 가중치 <code>2.0배</code> 가산</li>
+      <li><strong>종료 5.0초 베팅 락 연동</strong>: 각 라운드 <code>40.0초</code> 경계 시 <code>BET_LOCKED</code> 송신 및 <code>CLOCK_LAST10</code>·<code>LT_EdgeDim</code> 점등</li>
     </ul>
   </section>
 
@@ -539,18 +296,8 @@ pre {
     <h2>4. 표준 전투 시퀀스 카탈로그 (Master Sequence Library 18종)</h2>
     <h3 id="sec-4-1">4.1 Tier 1(보유 25종 즉시 투입) vs Tier 2(신규 모션 확장) 이원화 기준</h3>
     <div class="grid-2col">
-      <div class="info-card">
-        <h4>Tier 1 · 즉시 투입 (12종)</h4>
-        <ul>
-          <li>보유 중인 <code>Rooster_001</code> 25종 클립(원본 20 + 가공 5) 및 <code>Proto_Editor</code> 4대 CSV 기반 즉시 제작·구동 가능</li>
-        </ul>
-      </div>
-      <div class="info-card">
-        <h4>Tier 2 · 신규 모션 Drop-in 교체 (6종)</h4>
-        <ul>
-          <li>신규 모션(가드 <code>방1</code>, 패링 <code>방3</code>, 그로기, <code>F33/F34</code> 2인 페어 4종) 수령 시 코드 수정 없이 클립 ID만 교체</li>
-        </ul>
-      </div>
+      <div class="info-card"><h4>Tier 1 · 즉시 투입 (12종)</h4><ul><li>보유 중인 <code>Rooster_001</code> 25종 클립(원본 20 + 가공 5)과 <code>Proto_Editor</code> 4대 CSV 기반 즉시 가동</li></ul></div>
+      <div class="info-card"><h4>Tier 2 · 신규 모션 Drop-in 교체 (6종)</h4><ul><li>가드 <code>방1</code>·패링 <code>방3</code>·그로기·<code>F33/F34</code> 2인 페어 수령 시 코드 수정 없이 클립 ID만 교체</li></ul></div>
     </div>
 
     <h3 id="sec-4-2">4.2 6대 카테고리 18종 시퀀스 상세 스펙표</h3>
@@ -558,24 +305,24 @@ pre {
       <table>
         <thead><tr><th>시퀀스 ID</th><th>명칭</th><th>Tier</th><th>길이(ms)</th><th>거리(진입➔종료)</th><th>주체별 사용 클립</th><th>연동 큐 / 카메라 / 쉐이크 / FX / SFX</th></tr></thead>
         <tbody>
-          <tr><td><code>SEQ_A01</code></td><td>아레나 입장·대치</td><td><span class="badge badge-green">Tier 1</span></td><td><code>3,000</code></td><td><code>LONG➔MID</code></td><td>양측 <code>05_Walk_34f</code>+<code>01_Idle_60f</code></td><td><code>F01</code>, <code>F_INTRO_A/B</code>➔<code>F_VS</code>, <code>FX_Intro_01</code>, <code>SFX_PIT_ROUND_START</code></td></tr>
-          <tr><td><code>SEQ_A02</code></td><td>원형 탐색·간격 재조정</td><td><span class="badge badge-green">Tier 1</span></td><td><code>2,500</code></td><td><code>ANY➔TARGET</code></td><td><code>05_Walk</code> / <code>06_B_Walk</code> / <code>07_Run</code></td><td><code>-</code>, <code>F_TWO_SHOT</code>, 흙밟기 앰비언스</td></tr>
-          <tr><td><code>SEQ_A03</code></td><td>라운드 휴식·체력 회복</td><td><span class="badge badge-green">Tier 1</span></td><td><code>15,000</code></td><td><code>CENTER</code></td><td>코너 복귀 <code>01_Idle_60f</code></td><td><code>F_BOTH_WIDE</code>, 회복 UI 펄스, <code>SFX_PIT_BELL_SINGLE</code></td></tr>
-          <tr><td><code>SEQ_B01</code></td><td>전진 부리 속사(<code>공1</code>)</td><td><span class="badge badge-green">Tier 1</span></td><td><code>3,800</code></td><td><code>MID➔CLOSE</code></td><td>공: <code>08_Jump_F_atk</code>+<code>11_Attack</code> / 수: <code>21_Hit</code></td><td><code>F03</code>, <code>F_TWO_SHOT</code>, <code>Hit_S</code>, <code>FX_Hit_01+Attack_01</code>, <code>HIT_POKE</code></td></tr>
-          <tr><td><code>SEQ_B02</code></td><td>2연타 콤보 돌파(<code>공+공</code>)</td><td><span class="badge badge-green">Tier 1</span></td><td><code>4,000</code></td><td><code>CLOSE➔CLOSE</code></td><td>공: <code>11_Attack_x2</code> / 수: <code>21_Hit</code>➔<code>16_Up_Land_crit</code></td><td><code>F04/F05</code>, <code>F_PUNCH_IN</code>, <code>Hit_Double</code>, <code>FX_Crit_01</code>, <code>HIT_SPUR+CRIT</code></td></tr>
-          <tr><td><code>SEQ_B03</code></td><td>비상 발톱 급습(<code>공3</code>)</td><td><span class="badge badge-green">Tier 1</span></td><td><code>4,500</code></td><td><code>LONG➔MID</code></td><td>공: <code>12_Jump_Attack_crit</code> / 수: <code>16_Up_Land_crit</code></td><td><code>F05</code>, <code>F_PUNCH_IN</code>, <code>Crit_L</code>, <code>FX_Crit_01</code>, <code>HIT_WING+CRIT</code></td></tr>
-          <tr><td><code>SEQ_B04</code></td><td>광폭 난타·벽 몰림(<code>공4</code>)</td><td><span class="badge badge-green">Tier 1</span></td><td><code>5,000</code></td><td><code>CLOSE➔WALL</code></td><td>공: <code>11_x2+12_crit</code> / 수: <code>15_Down_Land_30f</code></td><td><code>F05+Wall</code>, <code>F_PUNCH_IN</code>, <code>Crit_L</code>, <code>FX_Wall_01</code>, <code>HIT_WING+CRIT</code></td></tr>
-          <tr><td><code>SEQ_C01</code></td><td>사이드 홉 회피➔반격(<code>방2+공</code>)</td><td><span class="badge badge-green">Tier 1</span></td><td><code>4,200</code></td><td><code>CLOSE/WALL➔MID</code></td><td>역습: <code>09_Mirror+08_atk</code> / 헛침: <code>11_Attack</code></td><td><code>F05</code>, <code>F_COUNTER</code>, <code>Hit_S</code>, <code>FX_Miss_01➔Crit_01</code>, <code>DODGE+HIT_GEN</code></td></tr>
-          <tr><td><code>SEQ_C02</code></td><td>깃털 가드➔돌파 반격(<code>방1+공</code>)</td><td><span class="badge badge-purple">Tier 2</span></td><td><code>4,400</code></td><td><code>CLOSE➔CENTER</code></td><td>신규 <code>Guard_Brace</code> (Tier 1: <code>06_B_Walk+08_atk</code>)</td><td><code>F03</code>, <code>F_TWO_SHOT</code>, <code>Hit_S</code>, <code>FX_Attack_01</code>, <code>GUARD+HIT_GEN</code></td></tr>
-          <tr><td><code>SEQ_C03</code></td><td>동시 격돌 크로스 카운터</td><td><span class="badge badge-green">Tier 1</span></td><td><code>4,400</code></td><td><code>CLOSE➔MID</code></td><td>양측 동시 <code>12_Jump_Attack_crit➔21_Hit</code></td><td><code>Clash</code>, <code>F_CLASH</code>, <code>Crit_L</code>, <code>FX_Clash_01</code>, <code>HIT_CRIT+ROAR</code></td></tr>
-          <tr><td><code>SEQ_C04</code></td><td>맞발톱 패링(<code>방3</code> 1.8배 역습)</td><td><span class="badge badge-purple">Tier 2</span></td><td><code>4,500</code></td><td><code>CLOSE➔MID</code></td><td>신규 <code>Spur_Parry</code>+<code>12_crit</code> / 수: <code>Groggy</code></td><td><code>F05</code>, <code>F_COUNTER</code>, <code>Crit_L</code>, <code>FX_Clash_01+Crit_01</code>, <code>GUARD_GEN+CRIT</code></td></tr>
-          <tr><td><code>SEQ_D01</code></td><td>가드 브레이크➔스탠딩 그로기</td><td><span class="badge badge-purple">Tier 2</span></td><td><code>4,600</code></td><td><code>CLOSE➔CLOSE</code></td><td>공: <code>12_crit+11_x2</code> / 수: 신규 <code>Guard_Break+Groggy</code></td><td><code>GuardBreak</code>, <code>F_COUNTER</code>, <code>Crit_L</code>, <code>FX_GuardBreak_01</code>, <code>HIT_CRIT</code></td></tr>
-          <tr><td><code>SEQ_D02</code></td><td>특공 <code>F33</code> 머리 잡아 찍기</td><td><span class="badge badge-amber">Tier 1 프로토➔2</span></td><td><code>4,800</code></td><td><code>CLOSE➔CENTER</code></td><td><code>12_crit+13_60f/15_30f</code> ➔ 신규 2인 페어</td><td><code>F33</code>, <code>F_SLAM_CLOSE</code>, <code>KO_Slam</code>, <code>FX_Slam_01</code>, <code>SFX_Slam+ROAR</code></td></tr>
-          <tr><td><code>SEQ_D03</code></td><td>특방 <code>F34</code> 머리 풀고 반격</td><td><span class="badge badge-purple">Tier 2</span></td><td><code>4,500</code></td><td><code>CLOSE➔MID</code></td><td>신규 2인 페어 탈출 + 발톱 역습</td><td><code>F34</code>, <code>F_COUNTER</code>, <code>Hit_Double</code>, <code>FX_Clash_01</code>, <code>DODGE+HIT_SPUR</code></td></tr>
-          <tr><td><code>SEQ_E01</code></td><td>라스트 스탠드 1 HP➔투혼 반격</td><td><span class="badge badge-green">Tier 1</span></td><td><code>5,400</code></td><td><code>WALL/CLOSE➔MID</code></td><td><code>21_Hit➔20_Win_B(오라)➔11_Attack_x2</code></td><td><code>F10+LastStand</code>, <code>F_LOW_PUSH</code>, <code>Rally_Rumble</code>, <code>FX_Rally_01</code>, <code>LAST_STAND</code></td></tr>
-          <tr><td><code>SEQ_E02</code></td><td>막판 10초 클라이맥스 난타전</td><td><span class="badge badge-green">Tier 1</span></td><td><code>5,000</code></td><td><code>CLOSE➔CLOSE</code></td><td>양측 교차 <code>11_Attack_x2</code> + <code>08_Jump_F_atk</code></td><td><code>F08+F11</code>, <code>F_TIGHT</code>, <code>Climax_Rumble</code>, <code>LT_EdgeDim</code>, <code>CROWD_ROAR</code></td></tr>
-          <tr><td><code>SEQ_F01</code></td><td>브루탈 KO·포효·6초 하이라이트</td><td><span class="badge badge-green">Tier 1</span></td><td><code>3,400</code></td><td><code>ANY➔KO</code></td><td>패자: <code>13_Down_Land_60f</code> / 승자: <code>20_Win_B_60f</code></td><td><code>KO</code>, <code>F_PULL_BACK➔F_WINNER➔F_HIGHLIGHT</code>, <code>KO_Slam</code>, <code>KO_BELL</code></td></tr>
-          <tr><td><code>SEQ_F02</code></td><td>판정 종료·판정승 / 무승부</td><td><span class="badge badge-green">Tier 1</span></td><td><code>3,000</code></td><td><code>ANY➔CENTER</code></td><td>승: <code>20_Win_B</code> / 패: <code>06_B_Walk</code> / 무: <code>01_Idle</code></td><td><code>Decision/Draw</code>, <code>F_WINNER</code> 또는 <code>F_BOTH_WIDE</code>, <code>FX_Draw_01</code>, <code>BELL_SINGLE</code></td></tr>
+          <tr><td><code>SEQ_A01</code></td><td>아레나 입장·대치</td><td><span class="badge badge-green">Tier 1</span></td><td><code>3,000</code></td><td><code>LONG➔MID</code></td><td>양측 <code>05_Walk_34f</code>+<code>01_Idle_60f</code></td><td><code>F01</code>, <code>F_INTRO_A/B➔F_VS</code>, <code>FX_Intro_01</code>, <code>ROUND_START</code></td></tr>
+          <tr><td><code>SEQ_A02</code></td><td>원형 탐색·간격 재조정</td><td><span class="badge badge-green">Tier 1</span></td><td><code>2,500</code></td><td><code>ANY➔TARGET</code></td><td><code>05_Walk</code> / <code>06_B_Walk</code> / <code>07_Run</code></td><td><code>F_TWO_SHOT</code>, 흙밟기 앰비언스</td></tr>
+          <tr><td><code>SEQ_A03</code></td><td>라운드 휴식·체력 이월 회복</td><td><span class="badge badge-green">Tier 1</span></td><td><code>15,000</code></td><td><code>CENTER</code></td><td>코너 복귀 <code>01_Idle_60f</code></td><td><strong><code>REC/400</code> 회복 + 2R 배당 리밸런싱</strong>, <code>BELL_SINGLE</code></td></tr>
+          <tr><td><code>SEQ_B01</code></td><td>전진 부리 속사(<code>공1</code>)</td><td><span class="badge badge-green">Tier 1</span></td><td><code>3,800</code></td><td><code>MID➔CLOSE</code></td><td><code>08_Jump_F_atk+11_Attack</code> / <code>21_Hit</code></td><td><code>F03</code>, <code>F_TWO_SHOT</code>, <code>Hit_S</code>, <code>HIT_POKE</code></td></tr>
+          <tr><td><code>SEQ_B02</code></td><td>2연타 콤보 돌파(<code>공+공</code>)</td><td><span class="badge badge-green">Tier 1</span></td><td><code>4,000</code></td><td><code>CLOSE➔CLOSE</code></td><td><code>11_Attack_x2</code> / <code>21_Hit➔16_crit</code></td><td><code>F04/F05</code>, <code>F_PUNCH_IN</code>, <code>Hit_Double</code>, <code>HIT_SPUR+CRIT</code></td></tr>
+          <tr><td><code>SEQ_B03</code></td><td>비상 발톱 급습(<code>공3</code>)</td><td><span class="badge badge-green">Tier 1</span></td><td><code>4,500</code></td><td><code>LONG➔MID</code></td><td><code>12_Jump_Attack_crit</code> / <code>16_Up_Land_crit</code></td><td><code>F05</code>, <code>F_PUNCH_IN</code>, <code>Crit_L</code>, <code>HIT_WING+CRIT</code></td></tr>
+          <tr><td><code>SEQ_B04</code></td><td>광폭 난타·벽 몰림(<code>공4</code>)</td><td><span class="badge badge-green">Tier 1</span></td><td><code>5,000</code></td><td><code>CLOSE➔WALL</code></td><td><code>11_x2+12_crit</code> / <code>15_Down_Land_30f</code></td><td><code>F05+Wall</code>, <code>F_PUNCH_IN</code>, <code>FX_Wall_01</code>, <code>HIT_WING+CRIT</code></td></tr>
+          <tr><td><code>SEQ_C01</code></td><td>사이드 홉 회피➔반격(<code>방2+공</code>)</td><td><span class="badge badge-green">Tier 1</span></td><td><code>4,200</code></td><td><code>CLOSE/WALL➔MID</code></td><td><code>09_Mirror+08_atk</code> / <code>11_Attack</code></td><td><code>F05</code>, <code>F_COUNTER</code>, <code>FX_Miss_01➔Crit_01</code>, <code>DODGE+HIT_GEN</code></td></tr>
+          <tr><td><code>SEQ_C02</code></td><td>깃털 가드➔돌파 반격(<code>방1+공</code>)</td><td><span class="badge badge-purple">Tier 2</span></td><td><code>4,400</code></td><td><code>CLOSE➔CENTER</code></td><td>신규 <code>Guard_Brace</code> (Tier 1: <code>06_B_Walk+08_atk</code>)</td><td><code>F03</code>, <code>F_TWO_SHOT</code>, <code>GUARD+HIT_GEN</code></td></tr>
+          <tr><td><code>SEQ_C03</code></td><td>동시 격돌 크로스 카운터</td><td><span class="badge badge-green">Tier 1</span></td><td><code>4,400</code></td><td><code>CLOSE➔MID</code></td><td>양측 동시 <code>12_Jump_Attack_crit➔21_Hit</code></td><td><code>Clash</code>, <code>F_CLASH</code>, <code>FX_Clash_01</code>, <strong>승자 1 HP 클램핑</strong></td></tr>
+          <tr><td><code>SEQ_C04</code></td><td>맞발톱 패링(<code>방3</code> 1.8배 역습)</td><td><span class="badge badge-purple">Tier 2</span></td><td><code>4,500</code></td><td><code>CLOSE➔MID</code></td><td>신규 <code>Spur_Parry+12_crit</code> / <code>Groggy</code></td><td><code>F05</code>, <code>F_COUNTER</code>, <code>Crit_L</code>, <code>GUARD_GEN+CRIT</code></td></tr>
+          <tr><td><code>SEQ_D01</code></td><td>가드 브레이크➔스탠딩 그로기</td><td><span class="badge badge-purple">Tier 2</span></td><td><code>4,600</code></td><td><code>CLOSE➔CLOSE</code></td><td><code>12_crit+11_x2</code> / <code>Guard_Break+Groggy</code></td><td><code>GuardBreak</code>, <code>F_COUNTER</code>, <code>FX_GuardBreak_01</code></td></tr>
+          <tr><td><code>SEQ_D02</code></td><td>특공 <code>F33</code> 머리 잡아 찍기</td><td><span class="badge badge-amber">Tier 1➔2</span></td><td><code>4,800</code></td><td><code>CLOSE➔CENTER</code></td><td><code>12_crit+13_60f/15_30f</code> ➔ 2인 페어</td><td><code>F33</code>, <code>F_SLAM_CLOSE</code>, <code>KO_Slam</code>, <code>FX_Slam_01</code></td></tr>
+          <tr><td><code>SEQ_D03</code></td><td>특방 <code>F34</code> 머리 풀고 반격</td><td><span class="badge badge-purple">Tier 2</span></td><td><code>4,500</code></td><td><code>CLOSE➔MID</code></td><td>신규 2인 페어 탈출 + 발톱 역습</td><td><code>F34</code>, <code>F_COUNTER</code>, <code>FX_Clash_01</code>, <code>DODGE+HIT_SPUR</code></td></tr>
+          <tr><td><code>SEQ_E01</code></td><td>라스트 스탠드 1 HP➔투혼 반격</td><td><span class="badge badge-green">Tier 1</span></td><td><code>5,400</code></td><td><code>WALL/CLOSE➔MID</code></td><td><code>21_Hit➔20_Win_B(오라)➔11_x2</code></td><td><code>F10+LastStand</code>, <code>F_LOW_PUSH</code>, <code>FX_Rally_01</code></td></tr>
+          <tr><td><code>SEQ_E02</code></td><td>막판 10초 클라이맥스 난타전</td><td><span class="badge badge-green">Tier 1</span></td><td><code>5,000</code></td><td><code>CLOSE➔CLOSE</code></td><td>양측 교차 <code>11_Attack_x2</code> + <code>08_Jump_F_atk</code></td><td><code>F08+F11</code>, <code>F_TIGHT</code>, <code>Climax_Rumble</code>, <code>LT_EdgeDim</code></td></tr>
+          <tr><td><code>SEQ_F01</code></td><td>브루탈 KO·포효·6초 하이라이트</td><td><span class="badge badge-green">Tier 1</span></td><td><code>3,400</code></td><td><code>ANY➔KO</code></td><td>패자: <code>13_Down_Land_60f</code> / 승자: <code>20_Win_B_60f</code></td><td><code>KO</code>, <code>F_PULL_BACK➔F_WINNER➔F_HIGHLIGHT</code>, <code>KO_BELL</code></td></tr>
+          <tr><td><code>SEQ_F02</code></td><td><strong>2R 판정 종료·판정승 (단일화)</strong></td><td><span class="badge badge-green">Tier 1</span></td><td><code>3,000</code></td><td><code>ANY➔CENTER</code></td><td>승자: <code>20_Win_B_60f</code> / 패자: <code>06_B_Walk_34f</code></td><td><code>Decision</code>, <code>F_WINNER</code>, <code>BELL_SINGLE+ROAR</code> <em>(무승부 제거)</em></td></tr>
         </tbody>
       </table>
     </div>
@@ -585,217 +332,206 @@ pre {
     <h2>5. 단일 시퀀스 내부 4-Beat 구조 및 이음새 제거(Seamless Handover) 규격</h2>
     <h3 id="sec-5-1">5.1 단일 시퀀스 4-Beat 타임라인 해부</h3>
     <div class="svg-diagram-box">
-      <div class="svg-diagram-title">단일 전투 시퀀스 내부 4-Beat 타임라인 구조 (예: 4.0s ~ 4.8s 블록)</div>
+      <div class="svg-diagram-title">단일 전투 시퀀스 내부 4-Beat 타임라인 구조 (4.0s ~ 4.8s 블록)</div>
       <svg viewBox="0 0 960 150" width="100%" style="max-width:940px;height:auto;" xmlns="http://www.w3.org/2000/svg">
         <rect x="20" y="24" width="200" height="104" rx="8" fill="rgba(56,189,248,0.12)" stroke="#38bdf8"/>
         <text x="120" y="50" fill="#38bdf8" font-size="13" font-weight="700" text-anchor="middle">Beat 1: 예고·앵커 정렬</text>
         <text x="120" y="70" fill="#fbbf24" font-size="11" text-anchor="middle">0.3s ~ 0.7s</text>
         <text x="120" y="92" fill="#cbd5e1" font-size="11" text-anchor="middle">Pair Anchor 보간</text>
         <text x="120" y="110" fill="#cbd5e1" font-size="11" text-anchor="middle">Crossfade 0.15~0.20s</text>
-
         <rect x="235" y="24" width="210" height="104" rx="8" fill="rgba(244,63,94,0.14)" stroke="#f43f5e"/>
         <text x="340" y="50" fill="#f43f5e" font-size="13" font-weight="700" text-anchor="middle">Beat 2: 충돌·임팩트</text>
         <text x="340" y="70" fill="#fbbf24" font-size="11" text-anchor="middle">0.2s ~ 0.6s</text>
         <text x="340" y="92" fill="#cbd5e1" font-size="11" text-anchor="middle">hitstop_s + Shake + FX + SFX</text>
         <text x="340" y="110" fill="#cbd5e1" font-size="11" text-anchor="middle">HP·가드바 즉시 차감</text>
-
         <rect x="460" y="24" width="265" height="104" rx="8" fill="rgba(192,132,252,0.12)" stroke="#c084fc"/>
         <text x="592" y="50" fill="#c084fc" font-size="13" font-weight="700" text-anchor="middle">Beat 3: 리액션·후속 분기</text>
         <text x="592" y="70" fill="#fbbf24" font-size="11" text-anchor="middle">0.5s ~ 1.2s</text>
         <text x="592" y="92" fill="#cbd5e1" font-size="11" text-anchor="middle">피격·그로기·넉다운·카운터</text>
-        <text x="592" y="110" fill="#cbd5e1" font-size="11" text-anchor="middle">플로팅 데미지·단발 혈흔(크리)</text>
-
+        <text x="592" y="110" fill="#cbd5e1" font-size="11" text-anchor="middle">플로팅 데미지·단발 혈흔</text>
         <rect x="740" y="24" width="200" height="104" rx="8" fill="rgba(52,211,153,0.12)" stroke="#34d399"/>
         <text x="840" y="50" fill="#34d399" font-size="13" font-weight="700" text-anchor="middle">Beat 4: 회수·거리 보간</text>
         <text x="840" y="70" fill="#fbbf24" font-size="11" text-anchor="middle">0.4s ~ 0.8s</text>
-        <text x="840" y="92" fill="#cbd5e1" font-size="11" text-anchor="middle">종료 거리·벽 클램핑(3.4m)</text>
+        <text x="840" y="92" fill="#cbd5e1" font-size="11" text-anchor="middle">종료 거리·반경 3.4m 클램핑</text>
         <text x="840" y="110" fill="#cbd5e1" font-size="11" text-anchor="middle">카메라 복귀·배당 갱신</text>
       </svg>
     </div>
-
     <h3 id="sec-5-2">5.2 2인 좌표 페어링(Pair Anchor Sync), 루트 모션 및 원형 벽면 클램핑</h3>
     <ul>
-      <li><strong>Pair Anchor Sync</strong>: 시퀀스 시작 시 두 선수 중점 $M = (P_R + P_B)/2$ 및 대치 축 벡터를 기준으로 Beat 1 동안 <code>entry_distance</code>(<code>CLOSE=0.95m</code>, <code>MID=1.80m</code>, <code>LONG=3.00m</code>) 선형 보간</li>
-      <li><strong>루트 모션 오차 보정 및 Crossfade</strong>: 시퀀스 재생 중 <code>Apply Root Motion</code> 비활성화 후 <code>sequence_beats.csv</code> 키프레임 커브로 좌표 제어 및 시퀀스 경계 <code>0.15s~0.25s</code> Crossfade 적용</li>
-      <li><strong>원형 벽면 클램핑</strong>: 경기장 반경 <code>4.0m</code>(직경 <code>8.0m</code>) 내 유효 이동 반경을 <strong><code>3.40m</code></strong>로 제한하여 외곽 벽면 초과 시 클램핑 및 <code>FX_Wall_01</code> 출력</li>
+      <li><strong>Pair Anchor Sync</strong>: 두 선수 중점 $M = (P_R+P_B)/2$·대치 축 벡터 기준 <code>entry_distance</code>(<code>0.95m / 1.80m / 3.00m</code>) 선형 보간</li>
+      <li><strong>루트 모션 오차 보정</strong>: <code>Apply Root Motion</code> 비활성화 후 <code>12_pit_sequence_beats.csv</code> 커브 제어 및 <code>0.15~0.25s</code> Crossfade</li>
+      <li><strong>원형 벽면 클램핑</strong>: 경기장 반경 <code>4.0m</code> 내 유효 이동 반경 <strong><code>3.40m</code></strong> 제한 및 초과 시 <code>FX_Wall_01</code> 출력</li>
     </ul>
-
     <h3 id="sec-5-3">5.3 Proto_Editor 4대 CSV 연동 및 연속 연출 쿨다운 제어</h3>
     <ul>
-      <li><code>sequence_beats.csv</code>의 <code>cue_id</code>가 기존 <code>cue_table_v6.csv</code>(<code>F01~F34</code>)를 직접 호출하여 에디터 튜닝값 즉시 반영</li>
-      <li><code>cooldown_s</code>(<code>F05=5s</code>, <code>F08=6s</code>, <code>F10=3s</code>) 및 <code>min_gap_s</code>(<code>F_LOW_PUSH=3.0s</code>) 중첩 시 카메라 컷 생략 후 <code>fallback_shake</code>로 대체</li>
+      <li><code>12_pit_sequence_beats.csv</code>의 <code>cue_id</code>가 <code>cue_table_v6.csv</code>(<code>F01~F34</code>) 직접 호출 및 <code>cooldown_s</code>·<code>min_gap_s</code> 중첩 시 <code>fallback_shake</code> 대체</li>
     </ul>
   </section>
 
   <section id="sec-6">
-    <h2>6. 서버 결정론적 시퀀스 편성 알고리즘 및 핵심 수식</h2>
-    <h3 id="sec-6-1">6.1 4단계 서버 시퀀스 컴파일러 파이프라인</h3>
+    <h2>6. 전 조합 1R 10% 정규화 · 무승부 0% 배제 · 서버 편성 수식</h2>
+    <h3 id="sec-6-1">6.1 4단계 서버 시퀀스 컴파일러 및 MaxHP% 예산 정규화</h3>
     <ol>
-      <li><strong>1단계 (결과 확정)</strong>: 기존 스탯·상성·컨디션·시드 난수 기반 승자, 종료 방식(KO/판정), 목표 종료 시간($T_{\text{end}} \le 45.0\text{s}$) 산출</li>
-      <li><strong>2단계 (아크 및 HP 궤적 배분)</strong>: 6대 서사 아크 중 1종 선정 후 Act 1~4별 양측 목표 HP 소모량 배분</li>
-      <li><strong>3단계 (시퀀스 체인 샘플링)</strong>: 4-Act 비율, 텐션 지수($T_{\text{idx}}$), 거리 상태, <code>No-Repeat(2)</code> 기반 $W_{\text{seq}}$ 가중치 샘플링</li>
-      <li><strong>4단계 (Beat별 피해량 분배·검증)</strong>: 타격 Beat 가중치별 정수 분할 및 마지막 Beat 잔차 흡수로 총합 오차 0 검증</li>
+      <li><strong>1단계 (P_R1_KO &amp; 결말 선확정)</strong>: 435조합·육성 전 조합 대상 <code>1R KO ~10%</code> · <code>2R KO ~66%</code> · <code>2R 판정 ~24%</code>(<code>무승부 0%</code>) 확정</li>
+      <li><strong>2단계 (MaxHP% 목표 궤적 설정)</strong>: 고정 감산식 편중 제거, 라운드·Act별 목표 HP 손실률(%) 배분</li>
+      <li><strong>3단계 (시퀀스 체인 샘플링)</strong>: <code>W_seq</code> + 모멘텀 디렉터 + <code>1R 생존 가드레일(20%~78%)</code> 적용</li>
+      <li><strong>4단계 (Beat별 정규화 &amp; 강제 결착)</strong>: <code>Winner Clamp(1 HP)</code> + 최소 격차 <code>1.5%p</code> + 합계 오차 0 검증</li>
     </ol>
 
-    <h3 id="sec-6-2">6.2 시퀀스 편성·텐션·피해 배분 핵심 수식 3종</h3>
+    <h3 id="sec-6-2">6.2 1R 약 10% 조기 종료 정규화 · 무승부 배제 · 편성 핵심 수식 4종</h3>
     <div class="formula-card">
-      <h4>1) 시퀀스 선택 가중치 점수 ($W_{\text{seq}}$)</h4>
+      <h4>1) 전 조합 1라운드 조기 종료 확률 ($P_{\text{R1\_KO}}$)</h4>
+      <div class="formula-box">$$P_{\text{R1\_KO}} = \text{clamp}\!\left(0.102 \times M_{\text{gap}} \times M_{\text{leth}} \times M_{\text{style}},\;\; 0.04,\;\; 0.22\right)$$</div>
+      <div class="formula-box">$$M_{\text{gap}} = 1 + 1.8(\Delta\text{CPI} - 0.066), \quad M_{\text{leth}} = \left(\frac{\max(\text{Leth}_A, \text{Leth}_B)}{0.078}\right)^{0.55}, \quad M_{\text{style}} = \frac{\text{Agg}_A + \text{Agg}_B}{2 \times 1.024}$$</div>
+      <ul>
+        <li><strong>[한글 개념식]</strong>: 1R 조기 종료 확률 = 범위제한(기준확률 0.102 × 전력격차 보정 × 치명도 보정 × 스타일공격성 보정, 최소 4%, 최대 22%)</li>
+        <li><strong>[연산식 설명]</strong>: 30두 435조합 평균 <strong><code>10.21%</code></strong>(중앙 <code>9.93%</code>, <code>6.76%~16.47%</code>), 일일 48경기 평균 <strong><code>9.26%</code></strong>, 팜 극단 조합 상한 <strong><code>22.00%</code></strong> 통제</li>
+        <li><strong>[계산 예시]</strong>: <code>S03</code>(<code>#11 Red Bullet</code> vs <code>#1 Blazing Wing</code>) ➔ $\Delta\text{CPI}=0.033$, $P_{\text{R1\_KO}} = \mathbf{9.7\%}$</li>
+      </ul>
+    </div>
+
+    <div class="formula-card">
+      <h4>2) 라운드 간 15초 휴식 체력 회복량 ($\text{Heal}_{\text{rest}}$)</h4>
+      <div class="formula-box">$$\text{Heal}_{\text{rest}} = \min\!\left(\text{round}\!\left(\text{MaxHP} \times \frac{\text{REC}}{400}\right),\;\; \text{MaxHP} - \text{HP}_{\text{R1\_end}}\right)$$</div>
+      <ul>
+        <li><strong>[한글 개념식]</strong>: 라운드 간 휴식 회복량 = min(반올림(최대 체력 × 회복력 ÷ 400), 최대 체력 − 1R 종료 잔여 체력)</li>
+        <li><strong>[연산식 설명]</strong>: 기존 <code>REC÷200(구 공식)</code>(평균 +32%)에서 <code>REC/400</code>(평균 +15~20%)으로 조정하여 1R 누적 피해 이월</li>
+        <li><strong>[계산 예시]</strong>: <code>#11 Red Bullet</code>(<code>MaxHP 880, REC 60</code>, 1R 종료 <code>246</code>) ➔ $\text{round}(880 \times 60 / 400) = \mathbf{+132\text{ HP}} \implies \mathbf{378\text{ HP}}$</li>
+      </ul>
+    </div>
+
+    <div class="formula-card">
+      <h4>3) 시퀀스 선택 가중치 점수 ($W_{\text{seq}}$)</h4>
       <div class="formula-box">$$W_{\text{seq}} = B_{\text{style}} \times M_{\text{arc}} \times M_{\text{dist}} \times M_{\text{tension}} \times P_{\text{repeat}}$$</div>
       <ul>
-        <li><strong>[한글 개념식]</strong>: 시퀀스 선택 가중치 = 스타일 기본 적합도 × 서사 아크 보정 배율 × 진입 거리 일치 배율 × 텐션 구간 일치 배율 × 반복 감쇄 페널티</li>
-        <li><strong>[연산식 설명]</strong>: $B_{\text{style}}$(1.0~2.0), $M_{\text{arc}}$(0.5~2.2), $M_{\text{dist}}$(일치 1.5 / 불일치 0.7), $M_{\text{tension}}$(범위 내 1.4 / 범위 외 0.4), $P_{\text{repeat}}$(직전 2회 0.0 / 최근 4회 0.5 / 미포함 1.0)</li>
-        <li><strong>[계산 예시]</strong>: <code>SEQ_B04</code> 후보($B_{\text{style}}=1.5, M_{\text{arc}}=1.6, M_{\text{dist}}=1.5, M_{\text{tension}}=1.4, P_{\text{repeat}}=1.0$) ➔ $1.5 \times 1.6 \times 1.5 \times 1.4 \times 1.0 = \mathbf{5.04}$</li>
+        <li><strong>[한글 개념식]</strong>: 시퀀스 선택 가중치 = 스타일 적합도 × 서사 아크 보정 × 진입 거리 일치 배율 × 텐션 구간 일치 배율 × 반복 감쇄 페널티</li>
+        <li><strong>[연산식 설명]</strong>: $B_{\text{style}}$(1.0~2.0), $M_{\text{arc}}$(0.5~2.2), $M_{\text{dist}}$(일치 1.5/불일치 0.7), $M_{\text{tension}}$(범위 내 1.4/외 0.4), $P_{\text{repeat}}$(직전2회 0.0)</li>
+        <li><strong>[계산 예시]</strong>: <code>SEQ_B04</code> 후보($1.5 \times 1.6 \times 1.5 \times 1.4 \times 1.0$) = <strong><code>5.04</code></strong></li>
       </ul>
     </div>
 
     <div class="formula-card">
-      <h4>2) 라운드 서사 텐션 지수 ($T_{\text{idx}}$)</h4>
-      <div class="formula-box">$$T_{\text{idx}} = \min\left(100, \;\; 20 + 45 \times \left(\frac{t_{\text{elapsed}}}{T_{\text{round}}}\right) + 25 \times \left(1 - \frac{|\text{HP}_R - \text{HP}_B|}{\max(\text{HP}_{R,0}, \text{HP}_{B,0})}\right) + B_{\text{crisis}}\right)$$</div>
+      <h4>4) 시퀀스 Beat별 타격 피해량 정규화 배분식 ($D_{\text{beat}, k}$)</h4>
+      <div class="formula-box">$$D_{\text{beat}, k} = \begin{cases} \text{round}\!\left(D_{\text{seq}} \times \frac{r_k}{\sum_{j=1}^{m} r_j}\right), & 1 \le k < m \\[8pt] D_{\text{seq}} - \sum_{j=1}^{m-1} D_{\text{beat}, j}, & k = m \end{cases}$$</div>
       <ul>
-        <li><strong>[한글 개념식]</strong>: 라운드 서사 텐션 지수 = min(100, 기본 20 + 시간 경과 기여분(최대 45) + 체력 근접도 기여분(최대 25) + 위기·역전 보너스)</li>
-        <li><strong>[연산식 설명]</strong>: $t_{\text{elapsed}}$(경과 초), $T_{\text{round}}$(45.0초), $\text{HP}_{R,0}, \text{HP}_{B,0}$(초기 HP), $B_{\text{crisis}}$(HP 25% 이하 또는 막판 10초 +15 / Last Stand +20)</li>
-        <li><strong>[계산 예시]</strong>: $t_{\text{elapsed}}=27.0$, $\text{HP}_R=279/778$, $\text{HP}_B=562/726$, $B_{\text{crisis}}=0$ ➔ $20 + 27.0 + 25 \times (1 - 283/778) = \mathbf{62.91}$</li>
+        <li><strong>[한글 개념식]</strong>: 일반 Beat 피해량 = 반올림(시퀀스 총 피해 × Beat 가중치 ÷ 합), 마지막 Beat 피해량 = 총 피해 − 이전 Beat 합</li>
+        <li><strong>[연산식 설명]</strong>: 마지막 타격 Beat($k=m$)에서 반올림 잔차 전량 흡수해 목표 $D_{\text{seq}}$ 대비 오차 0 유지</li>
+        <li><strong>[계산 예시]</strong>: <code>SEQ_B02</code>($D_{\text{seq}}=112, r_1=0.40, r_2=0.60$) ➔ $D_{\text{beat},1}=\mathbf{45}$, $D_{\text{beat},2}=112-45=\mathbf{67}$</li>
       </ul>
     </div>
 
-    <div class="formula-card">
-      <h4>3) 시퀀스 Beat별 타격 피해량 정규화 배분식 ($D_{\text{beat}, k}$)</h4>
-      <div class="formula-box">$$D_{\text{beat}, k} = \begin{cases} \text{round}\left(D_{\text{seq}} \times \frac{r_k}{\sum_{j=1}^{m} r_j}\right), & 1 \le k < m \\[8pt] D_{\text{seq}} - \sum_{j=1}^{m-1} D_{\text{beat}, j}, & k = m \end{cases}$$</div>
-      <ul>
-        <li><strong>[한글 개념식]</strong>: 일반 타격 Beat 피해량 = 반올림(시퀀스 총 피해량 × 해당 Beat 가중치 ÷ 가중치 합), 마지막 Beat 피해량 = 총 피해량 − 이전 Beat 배분 합</li>
-        <li><strong>[연산식 설명]</strong>: $D_{\text{seq}}$(시퀀스 할당 정수 피해), $m$(타격 Beat 수), $r_k$($k$번째 Beat 가중치). 마지막 Beat($k=m$)에서 반올림 잔차 전량 흡수</li>
-        <li><strong>[계산 예시]</strong>: <code>SEQ_B02</code> $D_{\text{seq}}=278$, $r_1=0.40, r_2=0.60$ ➔ $D_{\text{beat},1} = \text{round}(278 \times 0.40) = \mathbf{111}$, $D_{\text{beat},2} = 278 - 111 = \mathbf{167}$ (합계 278, 오차 0)</li>
-      </ul>
-    </div>
-
-    <h3 id="sec-6-3">6.3 경계값 및 예외 상황 처리 매트릭스</h3>
+    <h3 id="sec-6-3">6.3 무승부 0% 3대 배제 규칙 및 경계값 처리 매트릭스</h3>
     <div class="table-container">
       <table>
-        <thead><tr><th>경계값 / 예외 상황</th><th>트리거 조건</th><th>서버 컴파일러 및 클라이언트 처리 규칙</th></tr></thead>
+        <thead><tr><th>규칙 / 경계값</th><th>적용 대상</th><th>강제 처리 규칙</th></tr></thead>
         <tbody>
-          <tr><td><strong>시간 예산 과부족 보정</strong></td><td>누적 시간과 <code>45.0초</code> 간 <code>±0.5~1.5s</code> 차이</td><td>인접 <code>SEQ_A02</code> Beat 1·4 길이를 <code>±750ms</code> 범위 내 신축하여 <code>45,000ms</code> 정렬</td></tr>
-          <tr><td><strong>조기 KO 발생 절단</strong></td><td>45초 이전 수비자 잔여 <code>HP = 0</code> 도달</td><td>후속 편성 즉시 중단 후 말미에 <code>SEQ_F01</code>(KO 3.4초) 직결</td></tr>
-          <tr><td><strong>최소 피해 및 1 HP 클램핑</strong></td><td>피해량 <code>&lt; 1</code> 또는 Last Stand 발동</td><td>최소 피해 <code>1</code> 보장; Last Stand 시 피해량 상한을 <code>현재 HP - 1</code>로 클램핑</td></tr>
-          <tr><td><strong>동시 KO / 무승부 판정</strong></td><td><code>SEQ_C03</code> 동시 <code>HP = 0</code> 또는 종료 동률</td><td>잔여 HP 비율 ➔ 총 누적 피해 ➔ 20ms 이내 동시 KO 시 무승부(<code>SEQ_F02</code>)</td></tr>
-          <tr><td><strong>패킷 지연/누락 방어</strong></td><td>인플레이 <code>pit:sequence_step</code> 수신 지연</td><td>선행 버퍼 소진 시 <code>SEQ_A02</code> 루프 대기 후 타임스탬프 보간 재동기화</td></tr>
+          <tr><td><strong>① Winner Survival Clamp</strong></td><td><code>SEQ_C03</code> 동시 크로스 카운터 등</td><td>선확정 승자 잔여 HP 최소 <strong><code>1 HP</code> 하한</strong> 고정; 패자만 <code>0 HP</code> 다운</td></tr>
+          <tr><td><strong>② Minimum Decision Margin</strong></td><td><code>OUTCOME_R2_DECISION</code> 2R 판정승</td><td>승·패자 잔여 HP 비율 격차 <strong>최소 <code>1.5%p</code> 이상</strong> 강제 확보</td></tr>
+          <tr><td><strong>③ Fail-Safe 4단계 강제 결착</strong></td><td>부동소수점 예외 동률 시</td><td>① 2R 잔여 HP% ➔ ② 총 누적 피해 ➔ ③ 치명타·특공·패링 횟수 ➔ ④ 최종 Beat <code>+1</code> 보정</td></tr>
+          <tr><td><strong>④ 1R 생존 가드레일</strong></td><td><code>OUTCOME_R2_KO / DECISION</code> 1R</td><td>1R 종료 시 양측 잔여 HP <code>20%~78%</code> 범위 유지</td></tr>
+          <tr><td><strong>⑤ 시간 예산 과부족 보정</strong></td><td>누적 길이와 <code>45.0s</code> 차이 시</td><td>인접 <code>SEQ_A02</code> Beat 1·4 길이를 <code>±750ms</code> 신축해 <code>45,000ms</code> 정렬</td></tr>
         </tbody>
       </table>
     </div>
   </section>
 
   <section id="sec-7">
-    <h2>7. 네트워크 패킷 규격, 인플레이 베팅 보안 및 신규 마스터 CSV 3종</h2>
+    <h2>7. 네트워크 패킷 규격, 인플레이 베팅 보안 및 마스터 CSV 3종</h2>
     <h3 id="sec-7-1">7.1 WebSocket 시퀀스 전용 패킷 3종 명세</h3>
     <div class="table-container">
       <table>
         <thead><tr><th>패킷 이벤트명</th><th>송신 모드 및 시점</th><th>핵심 페이로드 필드</th><th>목적</th></tr></thead>
         <tbody>
-          <tr><td><code>pit:sequence_manifest</code></td><td>사전 베팅 전용 (마감 직후 1회)</td><td><code>match_id, round, arc_id, profile, sequences[]</code></td><td>사전 베팅 라운드 선로딩 및 무지연 재생</td></tr>
-          <tr><td><code>pit:sequence_step</code></td><td>인플레이 활성 (경계마다 1~2초 선행)</td><td><code>seq_index, start_ms, duration_ms, seq_id, beats[], signature</code></td><td>JIT 슬라이딩 윈도우(현재+선행 1개만 전달)</td></tr>
-          <tr><td><code>pit:sequence_odds_sync</code></td><td>인플레이 활성 (Beat 4 종료 직전)</td><td><code>remaining_ms, red_hp, blue_hp, odds_red, odds_blue, bet_status</code></td><td>시퀀스 경계 배당 동기화 및 5초 전 <code>LOCKED</code></td></tr>
+          <tr><td><code>pit:sequence_manifest</code></td><td>사전 베팅 전용 (마감 직후 1회)</td><td><code>match_id, round(1|2), arc_id, profile, sequences[]</code></td><td>사전 베팅 라운드 선로딩</td></tr>
+          <tr><td><code>pit:sequence_step</code></td><td>인플레이 활성 (경계마다 1~2초 선행)</td><td><code>round, seq_index, start_ms, duration_ms, seq_id, beats[], signature</code></td><td>JIT 슬라이딩 윈도우(최대 2블록)</td></tr>
+          <tr><td><code>pit:sequence_odds_sync</code></td><td>인플레이 활성 (Beat 4 직전 &amp; 휴식)</td><td><code>round, remaining_ms, red_hp, blue_hp, odds_red, odds_blue, bet_status</code></td><td>배당 동기화 및 5초 전 <code>LOCKED</code></td></tr>
         </tbody>
       </table>
     </div>
-<pre>{
-  "event": "pit:sequence_step",
-  "data": {
-    "match_id": "F-20261217-01",
-    "round": 1,
-    "seq_index": 10,
-    "start_ms": 36800,
-    "duration_ms": 4800,
-    "seq_id": "SEQ_D02",
-    "presentation_profile": "STANDARD_BROADCAST",
-    "attacker": "RED",
-    "defender": "BLUE",
-    "beats": [
-      { "beat": 1, "offset_ms": 0, "dur_ms": 600, "cue_id": "-", "dmg_target": "NONE", "dmg": 0 },
-      { "beat": 2, "offset_ms": 600, "dur_ms": 500, "cue_id": "F33", "dmg_target": "BLUE", "dmg": 127 },
-      { "beat": 3, "offset_ms": 1100, "dur_ms": 2200, "cue_id": "F33", "dmg_target": "BLUE", "dmg": 190 },
-      { "beat": 4, "offset_ms": 3300, "dur_ms": 1500, "cue_id": "-", "dmg_target": "NONE", "dmg": 0 }
-    ],
-    "remaining_hps": { "red_hp": 1, "blue_hp": 0 },
-    "signature": "hmac_sha256_9f4b2c..."
-  }
-}</pre>
 
     <h3 id="sec-7-2">7.2 인플레이 라이브 베팅 보안 설계 (JIT 슬라이딩 윈도우)</h3>
     <ul>
-      <li><strong>사전 베팅 전용 매치 (<code>INPLAY_BETTING = false</code>)</strong>: 베팅 마감(<code>BETS CLOSED</code>) 후 <code>pit:sequence_manifest</code> 일괄 송신 허용</li>
-      <li><strong>인플레이 라이브 베팅 활성 매치 (<code>INPLAY_BETTING = true</code>)</strong>: 전체 Manifest 송신 금지 및 현재 시퀀스(<code>N</code>)와 선행 버퍼(<code>N+1</code>) <strong>최대 2개 블록만</strong> <code>pit:sequence_step</code>으로 순차 푸시</li>
-      <li><strong>서버 기준 베팅 락 검증</strong>: 인플레이 베팅 요청 시 HMAC 서명 및 서버 잔여 시간(<code>remaining_ms &gt; 5000</code>) 검증; <code>N+1</code> 블록 KO 포함 시 자동 <code>LOCKED</code> 처리</li>
+      <li><strong>인플레이 활성(<code>INPLAY_BETTING = true</code>)</strong> 시 전체 Manifest 송신 금지 및 현재(<code>N</code>)+선행(<code>N+1</code>) <strong>최대 2블록만</strong> 전송, HMAC-SHA256 서명 및 <code>remaining_ms &gt; 5000</code> 재검증</li>
     </ul>
 
-    <h3 id="sec-7-3">7.3 신규 마스터 CSV 3종 스키마 및 내보내기</h3>
+    <h3 id="sec-7-3">7.3 신규 마스터 CSV 3종 (<code>data/11~13</code>) 내보내기</h3>
     <div class="csv-toolbar">
-      <div><strong>내재화 마스터 CSV 3종</strong> (UTF-8 BOM Excel 호환 다운로드·미리보기·복사 지원)</div>
+      <div><strong>내재화 마스터 CSV 3종</strong> (<code>data/11~13</code> 실파일 동기화 · UTF-8 BOM 내보내기·미리보기·복사)</div>
       <button class="btn btn-primary" onclick="downloadAllCSVs()" type="button">📦 전체 3종 CSV 내보내기</button>
     </div>
     <div class="csv-grid">
-      <div class="csv-card">
-        <div class="csv-card-title">1. sequence_master.csv (18행)</div>
-        <div class="csv-card-desc">6대 카테고리 18종 표준 시퀀스(Tier 1/2, 길이, 진입/종료 거리, 클립, 연동 큐)</div>
-        <div class="csv-btn-row">
-          <button class="btn" onclick="downloadCSV('seq_master','sequence_master.csv')" type="button">📥 내보내기</button>
-          <button class="btn" onclick="previewCSV('seq_master','표준 시퀀스 마스터','sequence_master.csv')" type="button">👁️ 미리보기</button>
-          <button class="btn" onclick="copyCSV('seq_master','sequence_master.csv')" type="button">📋 복사</button>
-        </div>
-      </div>
-      <div class="csv-card">
-        <div class="csv-card-title">2. sequence_beats.csv (20행 샘플)</div>
-        <div class="csv-card-desc">핵심 시퀀스 5종(B02, C03, D02, E01, F01)의 4-Beat 세부 타임라인·연출 큐·피해 비중</div>
-        <div class="csv-btn-row">
-          <button class="btn" onclick="downloadCSV('seq_beats','sequence_beats.csv')" type="button">📥 내보내기</button>
-          <button class="btn" onclick="previewCSV('seq_beats','시퀀스 Beat 상세','sequence_beats.csv')" type="button">👁️ 미리보기</button>
-          <button class="btn" onclick="copyCSV('seq_beats','sequence_beats.csv')" type="button">📋 복사</button>
-        </div>
-      </div>
-      <div class="csv-card">
-        <div class="csv-card-title">3. narrative_arcs.csv (6행)</div>
-        <div class="csv-card-desc">6대 경기 서사 아크별 전력 격차 조건, Act 1~4 목표 체력 배분 비율 및 반전 최소 횟수</div>
-        <div class="csv-btn-row">
-          <button class="btn" onclick="downloadCSV('narrative_arcs','narrative_arcs.csv')" type="button">📥 내보내기</button>
-          <button class="btn" onclick="previewCSV('narrative_arcs','경기 서사 아크 마스터','narrative_arcs.csv')" type="button">👁️ 미리보기</button>
-          <button class="btn" onclick="copyCSV('narrative_arcs','narrative_arcs.csv')" type="button">📋 복사</button>
-        </div>
-      </div>
+      <div class="csv-card"><div class="csv-card-title">1. 11_pit_sequence_master.csv (18행)</div><div class="csv-card-desc">6대 카테고리 18종 표준 시퀀스(<code>SEQ_A03</code> 2R 휴식, <code>SEQ_F02</code> 판정승 단일화)</div><div class="csv-btn-row"><button class="btn" onclick="downloadCSV('seq_master','11_pit_sequence_master.csv')" type="button">📥 내보내기</button><button class="btn" onclick="previewCSV('seq_master','표준 시퀀스 마스터','11_pit_sequence_master.csv')" type="button">👁️ 미리보기</button><button class="btn" onclick="copyCSV('seq_master','11_pit_sequence_master.csv')" type="button">📋 복사</button></div></div>
+      <div class="csv-card"><div class="csv-card-title">2. 12_pit_sequence_beats.csv (22행)</div><div class="csv-card-desc">핵심 시퀀스 6종(<code>B02, C03, D02, E01, F01, F02</code>) 4-Beat 타임라인 및 연출 큐</div><div class="csv-btn-row"><button class="btn" onclick="downloadCSV('seq_beats','12_pit_sequence_beats.csv')" type="button">📥 내보내기</button><button class="btn" onclick="previewCSV('seq_beats','시퀀스 Beat 상세','12_pit_sequence_beats.csv')" type="button">👁️ 미리보기</button><button class="btn" onclick="copyCSV('seq_beats','12_pit_sequence_beats.csv')" type="button">📋 복사</button></div></div>
+      <div class="csv-card"><div class="csv-card-title">3. 13_pit_narrative_arcs.csv (6행)</div><div class="csv-card-desc">6대 서사 아크별 전력 격차, 1R KO 허용 여부, 1R/2R HP 손실 배분 비율</div><div class="csv-btn-row"><button class="btn" onclick="downloadCSV('narrative_arcs','13_pit_narrative_arcs.csv')" type="button">📥 내보내기</button><button class="btn" onclick="previewCSV('narrative_arcs','경기 서사 아크 마스터','13_pit_narrative_arcs.csv')" type="button">👁️ 미리보기</button><button class="btn" onclick="copyCSV('narrative_arcs','13_pit_narrative_arcs.csv')" type="button">📋 복사</button></div></div>
     </div>
   </section>
 
   <section id="sec-8">
-    <h2>8. 실전 1라운드(45.0초) 시퀀스 타임라인 풀 워크스루</h2>
-    <h3 id="sec-8-1">8.1 매치 프로필 및 아크 선정 (<code>ARC_COMEBACK</code>)</h3>
-    <ul>
-      <li><strong>Red Corner</strong>: <code>11. 레드 불릿 (Red Bullet)</code> — 전설 / 인파이터 / 초기 <code>HP 778</code>, <code>POW 64</code>, <code>DEF 58</code>, <code>TEC 52</code>, <code>GRT 45</code></li>
-      <li><strong>Blue Corner</strong>: <code>1. 블레이징 윙 (Blazing Wing)</code> — 전설 / 아웃파이터 / 초기 <code>HP 726</code>, <code>POW 53</code>, <code>DEF 63</code>, <code>TEC 58</code>, <code>GRT 44</code></li>
-      <li><strong>선정 아크</strong>: <code>ARC_COMEBACK</code> (초반 아웃파이터 압도 ➔ Red 1 HP 라스트 스탠드 생존 ➔ Act 4 특공 <code>F33</code> 역전 KO)</li>
-    </ul>
-
-    <h3 id="sec-8-2">8.2 0.0초 ~ 45.0초 11개 시퀀스 블록 풀 타임라인</h3>
+    <h2>8. 실전 10대 경기 시나리오 및 2라운드 풀 워크스루</h2>
+    <h3 id="sec-8-1">8.1 30두 전체 대전조합 기반 10대 실전 경기 시나리오 (S01~S10)</h3>
     <div class="table-container">
       <table>
-        <thead><tr><th>순번</th><th>구간(초)</th><th>길이</th><th>Act</th><th>시퀀스 ID</th><th>모션 / 연출 큐</th><th>Red 피해</th><th>Blue 피해</th><th>Red HP</th><th>Blue HP</th><th>라이브 배당</th></tr></thead>
+        <thead><tr><th>ID</th><th>대전 조합 (Red vs Blue)</th><th>스타일 상성</th><th><code>P(1R KO)</code></th><th>결말 (종료 시각)</th><th>1R 종료 HP</th><th>휴식 (<code>REC/400</code>)</th><th>2R 최종 HP</th><th>서사 아크 및 검증 포인트</th></tr></thead>
         <tbody>
-          <tr><td class="text-center">1</td><td><code>0.0~3.0</code></td><td><code>3.0s</code></td><td>Act 1</td><td><code>SEQ_A01</code></td><td>입장·대치 / <code>F01, F_INTRO_A/B➔F_VS</code></td><td class="text-center">0</td><td class="text-center">0</td><td class="text-center"><strong>778</strong></td><td class="text-center"><strong>726</strong></td><td class="text-center">1.85 : 2.05</td></tr>
-          <tr><td class="text-center">2</td><td><code>3.0~5.5</code></td><td><code>2.5s</code></td><td>Act 1</td><td><code>SEQ_A02</code></td><td>원형 탐색·거리 확보 / <code>F_TWO_SHOT</code></td><td class="text-center">0</td><td class="text-center">0</td><td class="text-center"><strong>778</strong></td><td class="text-center"><strong>726</strong></td><td class="text-center">1.85 : 2.05</td></tr>
-          <tr><td class="text-center">3</td><td><code>5.5~9.3</code></td><td><code>3.8s</code></td><td>Act 2</td><td><code>SEQ_B01</code></td><td>Blue 부리 속사(<code>08_Jump_F_atk</code>) / <code>F03</code></td><td class="text-center"><span class="badge badge-red">-42</span></td><td class="text-center">0</td><td class="text-center"><strong>736</strong></td><td class="text-center"><strong>726</strong></td><td class="text-center">1.92 : 1.97</td></tr>
-          <tr><td class="text-center">4</td><td><code>9.3~13.8</code></td><td><code>4.5s</code></td><td>Act 2</td><td><code>SEQ_B03</code></td><td>Blue 도약 급습(<code>12_crit</code>) / <code>F05, F_PUNCH_IN</code></td><td class="text-center"><span class="badge badge-red">-128</span></td><td class="text-center">0</td><td class="text-center"><strong>608</strong></td><td class="text-center"><strong>726</strong></td><td class="text-center">2.28 : 1.68</td></tr>
-          <tr><td class="text-center">5</td><td><code>13.8~18.0</code></td><td><code>4.2s</code></td><td>Act 2</td><td><code>SEQ_C01</code></td><td>Red 사이드 홉 반격(<code>09_Mirror+08_atk</code>)</td><td class="text-center">0</td><td class="text-center"><span class="badge badge-blue">-68</span></td><td class="text-center"><strong>608</strong></td><td class="text-center"><strong>658</strong></td><td class="text-center">2.05 : 1.85</td></tr>
-          <tr><td class="text-center">6</td><td><code>18.0~23.0</code></td><td><code>5.0s</code></td><td>Act 2</td><td><code>SEQ_B04</code></td><td>Blue 광폭 난타·벽 몰림(<code>FX_Wall_01</code>)</td><td class="text-center"><span class="badge badge-red">-215</span></td><td class="text-center">0</td><td class="text-center"><strong>393</strong></td><td class="text-center"><strong>658</strong></td><td class="text-center">2.85 : 1.42</td></tr>
-          <tr><td class="text-center">7</td><td><code>23.0~27.4</code></td><td><code>4.4s</code></td><td>Act 2</td><td><code>SEQ_C03</code></td><td>동시 격돌 크로스 카운터(<code>F_CLASH</code>)</td><td class="text-center"><span class="badge badge-red">-114</span></td><td class="text-center"><span class="badge badge-blue">-96</span></td><td class="text-center"><strong>279</strong></td><td class="text-center"><strong>562</strong></td><td class="text-center">3.10 : 1.36</td></tr>
-          <tr><td class="text-center">8</td><td><code>27.4~31.4</code></td><td><code>4.0s</code></td><td>Act 3</td><td><code>SEQ_B02</code></td><td>Blue 2연타(<code>11_x2</code>: -111, -167) ➔ 1 HP</td><td class="text-center"><span class="badge badge-red">-278</span></td><td class="text-center">0</td><td class="text-center"><strong>1</strong></td><td class="text-center"><strong>562</strong></td><td class="text-center">6.80 : 1.12</td></tr>
-          <tr><td class="text-center">9</td><td><code>31.4~36.8</code></td><td><code>5.4s</code></td><td>Act 3</td><td><code>SEQ_E01</code></td><td>Red 라스트 스탠드 생존➔투혼 반격(<code>F_LOW_PUSH</code>)</td><td class="text-center">0</td><td class="text-center"><span class="badge badge-blue">-245</span></td><td class="text-center"><strong>1</strong></td><td class="text-center"><strong>317</strong></td><td class="text-center">2.45 : 1.58</td></tr>
-          <tr><td class="text-center">10</td><td><code>36.8~41.6</code></td><td><code>4.8s</code></td><td>Act 4</td><td><code>SEQ_D02</code></td><td>베팅 락(40s) 직전 Red 특공 <code>F33</code> 찍기(-127, -190)</td><td class="text-center">0</td><td class="text-center"><span class="badge badge-blue">-317</span></td><td class="text-center"><strong>1</strong></td><td class="text-center"><strong>0</strong></td><td class="text-center"><span class="badge badge-amber">LOCKED</span></td></tr>
-          <tr><td class="text-center">11</td><td><code>41.6~45.0</code></td><td><code>3.4s</code></td><td>Act 4</td><td><code>SEQ_F01</code></td><td>Blue <code>13_Down_Land_60f</code> ➔ <code>KO_BELL</code> + 6초 하이라이트</td><td class="text-center">0</td><td class="text-center">0</td><td class="text-center"><strong>1</strong></td><td class="text-center"><strong>0</strong></td><td class="text-center"><span class="badge badge-green">Red KO</span></td></tr>
+          <tr><td><strong>S01</strong></td><td><code>#6 Night Hawk</code> vs <code>#28 Russian Roulette</code></td><td>브롤러 vs 테크니션</td><td class="text-center"><code>15.6%</code></td><td><span class="badge badge-red">1R KO · Red (36.2s)</span></td><td class="text-center">790 / 0</td><td class="text-center">-</td><td class="text-center">-</td><td><code>ARC_DOMINANCE</code> (압살, 2R 미진행)</td></tr>
+          <tr><td><strong>S02</strong></td><td><code>#5 Feather Dash</code> vs <code>#11 Red Bullet</code></td><td>아웃 vs 인파이터</td><td class="text-center"><code>11.4%</code></td><td><span class="badge badge-red">1R KO · Red (41.0s)</span></td><td class="text-center">412 / 0</td><td class="text-center">-</td><td class="text-center">-</td><td><code>ARC_COUNTER_MASTER</code> (1R 1.8배 패링)</td></tr>
+          <tr><td><strong>S03</strong></td><td><code>#11 Red Bullet</code> vs <code>#1 Blazing Wing</code></td><td>인파이터 vs 아웃</td><td class="text-center"><code>9.7%</code></td><td><span class="badge badge-blue">2R KO · Red (2R 42.0s)</span></td><td class="text-center">246 / 542</td><td class="text-center">+132 / +123</td><td class="text-center">1 / 0</td><td><code>ARC_COMEBACK</code> (1HP 투혼 역전)</td></tr>
+          <tr><td><strong>S04</strong></td><td><code>#10 Last Spurter</code> vs <code>#9 Iron Heel</code></td><td>브롤러 vs 브롤러</td><td class="text-center"><code>10.7%</code></td><td><span class="badge badge-blue">2R KO · Red (2R 38.4s)</span></td><td class="text-center">484 / 464</td><td class="text-center">+189 / +201</td><td class="text-center">218 / 0</td><td><code>ARC_BRUTAL_SLAM</code> (대규모 회복 난타)</td></tr>
+          <tr><td><strong>S05</strong></td><td><code>#30 Dust Spur</code> vs <code>#8 Silent Killer</code></td><td>테크니션 vs 브롤러</td><td class="text-center"><code>12.8%</code></td><td><span class="badge badge-blue">2R KO · Red (2R 43.2s)</span></td><td class="text-center">212 / 687</td><td class="text-center">+138 / +169</td><td class="text-center">1 / 0</td><td><code>ARC_LAST_STAND</code> (언더독 GRT 64 기적)</td></tr>
+          <tr><td><strong>S06</strong></td><td><code>#15 Sprint Master</code> vs <code>#13 Aero Dash</code></td><td>인파이터 vs 인파이터</td><td class="text-center"><code>12.5%</code></td><td><span class="badge badge-blue">2R KO · Red (2R 33.8s)</span></td><td class="text-center">440 / 314</td><td class="text-center">+147 / +129</td><td class="text-center">186 / 0</td><td><code>ARC_DOMINANCE</code> (초근접 속사 KO)</td></tr>
+          <tr><td><strong>S07</strong></td><td><code>#29 Chaos</code> vs <code>#7 Shadow Feather</code></td><td>테크니션 vs 브롤러</td><td class="text-center"><code>9.6%</code></td><td><span class="badge badge-blue">2R KO · Red (2R 42.5s)</span></td><td class="text-center">418 / 523</td><td class="text-center">+157 / +178</td><td class="text-center">204 / 0</td><td><code>ARC_COUNTER_MASTER</code> (F34➔패링 KO)</td></tr>
+          <tr><td><strong>S08</strong></td><td><code>#21 Sunny Cluck</code> vs <code>#25 Perfect Balance</code></td><td>밸런서 vs 밸런서</td><td class="text-center"><code>8.7%</code></td><td><span class="badge badge-green">2R 판정 · Blue (45.0s)</span></td><td class="text-center">530 / 512</td><td class="text-center">+157 / +149</td><td class="text-center">167(17%) / 195(21%)</td><td><code>ARC_SEESAW</code> (4.0%p 차 판정승)</td></tr>
+          <tr><td><strong>S09</strong></td><td><code>#3 Rapid Road</code> vs <code>#19 Stone Wall</code></td><td>아웃 vs 밸런서</td><td class="text-center"><code>8.1%</code></td><td><span class="badge badge-green">2R 판정 · Red (45.0s)</span></td><td class="text-center">529 / 589</td><td class="text-center">+143 / +181</td><td class="text-center">247(28%) / 231(22%)</td><td><code>ARC_SEESAW</code> (저화력 POW 50 정규화)</td></tr>
+          <tr><td><strong>S10</strong></td><td><code>#4 Wind Runner</code> vs <code>#14 Golden Crest</code></td><td>아웃 vs 인파이터</td><td class="text-center"><code>8.9%</code></td><td><span class="badge badge-amber">2R KO · Blue (43.8s)</span></td><td class="text-center">432 / 444</td><td class="text-center">+129 / +130</td><td class="text-center">0 / 1</td><td><strong>무승부 배제</strong>: <code>Winner Clamp 1 HP</code></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 id="sec-8-2">8.2 대표 시나리오 S03 2라운드 풀 타임라인 워크스루 (1R 45s + 휴식 15s + 2R 42s)</h3>
+    <h4>1) 1라운드 (0.0초 ~ 45.0초, 11개 시퀀스 — 생존 가드레일 통과)</h4>
+    <div class="table-container">
+      <table>
+        <thead><tr><th>순번</th><th>구간(초)</th><th>길이</th><th>시퀀스 ID</th><th>주요 공방 및 연출 큐</th><th>Red 피해</th><th>Blue 피해</th><th>Red HP</th><th>Blue HP</th></tr></thead>
+        <tbody>
+          <tr><td class="text-center">1</td><td><code>0.0~3.0</code></td><td><code>3.0s</code></td><td><code>SEQ_A01</code></td><td>입장·대치 / <code>F01, F_INTRO_A/B➔F_VS</code></td><td class="text-center">0</td><td class="text-center">0</td><td class="text-center"><strong>880</strong></td><td class="text-center"><strong>822</strong></td></tr>
+          <tr><td class="text-center">2</td><td><code>3.0~5.5</code></td><td><code>2.5s</code></td><td><code>SEQ_A02</code></td><td>원형 탐색·간격 확보 / <code>F_TWO_SHOT</code></td><td class="text-center">0</td><td class="text-center">0</td><td class="text-center"><strong>880</strong></td><td class="text-center"><strong>822</strong></td></tr>
+          <tr><td class="text-center">3</td><td><code>5.5~9.3</code></td><td><code>3.8s</code></td><td><code>SEQ_B01</code></td><td>Blue 전진 속사 견제 (<code>08_Jump_F_atk</code>)</td><td class="text-center"><span class="badge badge-red">-64</span></td><td class="text-center">0</td><td class="text-center"><strong>816</strong></td><td class="text-center"><strong>822</strong></td></tr>
+          <tr><td class="text-center">4</td><td><code>9.3~13.8</code></td><td><code>4.5s</code></td><td><code>SEQ_B03</code></td><td>Blue 비상 도약 급습 (<code>12_crit</code>)</td><td class="text-center"><span class="badge badge-red">-140</span></td><td class="text-center">0</td><td class="text-center"><strong>676</strong></td><td class="text-center"><strong>822</strong></td></tr>
+          <tr><td class="text-center">5</td><td><code>13.8~18.0</code></td><td><code>4.2s</code></td><td><code>SEQ_C01</code></td><td>Red 사이드 홉 회피 반격 (<code>09_Mirror+08_atk</code>)</td><td class="text-center">0</td><td class="text-center"><span class="badge badge-blue">-78</span></td><td class="text-center"><strong>676</strong></td><td class="text-center"><strong>744</strong></td></tr>
+          <tr><td class="text-center">6</td><td><code>18.0~23.0</code></td><td><code>5.0s</code></td><td><code>SEQ_B04</code></td><td>Blue 광폭 난타·벽 몰림 (<code>FX_Wall_01</code>)</td><td class="text-center"><span class="badge badge-red">-182</span></td><td class="text-center">0</td><td class="text-center"><strong>494</strong></td><td class="text-center"><strong>744</strong></td></tr>
+          <tr><td class="text-center">7</td><td><code>23.0~27.4</code></td><td><code>4.4s</code></td><td><code>SEQ_C03</code></td><td>동시 격돌 크로스 카운터 (<code>F_CLASH</code>)</td><td class="text-center"><span class="badge badge-red">-86</span></td><td class="text-center"><span class="badge badge-blue">-98</span></td><td class="text-center"><strong>408</strong></td><td class="text-center"><strong>646</strong></td></tr>
+          <tr><td class="text-center">8</td><td><code>27.4~31.4</code></td><td><code>4.0s</code></td><td><code>SEQ_B02</code></td><td>Blue 2연타 콤보 돌파 (<code>11_Attack_x2</code>)</td><td class="text-center"><span class="badge badge-red">-112</span></td><td class="text-center">0</td><td class="text-center"><strong>296</strong></td><td class="text-center"><strong>646</strong></td></tr>
+          <tr><td class="text-center">9</td><td><code>31.4~35.6</code></td><td><code>4.2s</code></td><td><code>SEQ_C01</code></td><td>Red 회피 반격 흐름 저지 (<code>F_COUNTER</code>)</td><td class="text-center">0</td><td class="text-center"><span class="badge badge-blue">-64</span></td><td class="text-center"><strong>296</strong></td><td class="text-center"><strong>582</strong></td></tr>
+          <tr><td class="text-center">10</td><td><code>35.6~40.0</code></td><td><code>4.4s</code></td><td><code>SEQ_C02</code></td><td>Red 가드 돌파 반격 (<code>40.0s</code> 1R 베팅 락)</td><td class="text-center">0</td><td class="text-center"><span class="badge badge-blue">-40</span></td><td class="text-center"><strong>296</strong></td><td class="text-center"><strong>542</strong></td></tr>
+          <tr><td class="text-center">11</td><td><code>40.0~45.0</code></td><td><code>5.0s</code></td><td><code>SEQ_E02</code></td><td>막판 난타전 (<code>LT_EdgeDim</code>) ➔ 1R 종료</td><td class="text-center"><span class="badge badge-red">-50</span></td><td class="text-center">0</td><td class="text-center"><strong>246 (28.0%)</strong></td><td class="text-center"><strong>542 (65.9%)</strong></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="callout-card"><div class="callout-title">라운드 간 15초 휴식 (SEQ_A03 · REC/400 회복)</div><ul><li>Red Bullet: <code>246 + round(880 × 60 / 400) = 246 + 132 = 378 HP</code> / Blue Blazing Wing: <code>542 + round(822 × 60 / 400) = 542 + 123 = 665 HP</code></li></ul></div>
+    <h4>2) 2라운드 (0.0초 ~ 42.0초, 10개 시퀀스 — 1 HP 투혼 역전 KO)</h4>
+    <div class="table-container">
+      <table>
+        <thead><tr><th>순번</th><th>구간(초)</th><th>길이</th><th>시퀀스 ID</th><th>주요 공방 및 연출 큐</th><th>Red 피해</th><th>Blue 피해</th><th>Red HP</th><th>Blue HP</th></tr></thead>
+        <tbody>
+          <tr><td class="text-center">1</td><td><code>0.0~2.5</code></td><td><code>2.5s</code></td><td><code>SEQ_A02</code></td><td>2R 중앙 재대치·탐색 (<code>F_TWO_SHOT</code>)</td><td class="text-center">0</td><td class="text-center">0</td><td class="text-center"><strong>378</strong></td><td class="text-center"><strong>665</strong></td></tr>
+          <tr><td class="text-center">2</td><td><code>2.5~6.3</code></td><td><code>3.8s</code></td><td><code>SEQ_B01</code></td><td>Blue 전진 속사 재개 (<code>F03</code>)</td><td class="text-center"><span class="badge badge-red">-52</span></td><td class="text-center">0</td><td class="text-center"><strong>326</strong></td><td class="text-center"><strong>665</strong></td></tr>
+          <tr><td class="text-center">3</td><td><code>6.3~10.8</code></td><td><code>4.5s</code></td><td><code>SEQ_B03</code></td><td>Blue 도약 강습 (<code>12_crit</code>)</td><td class="text-center"><span class="badge badge-red">-118</span></td><td class="text-center">0</td><td class="text-center"><strong>208</strong></td><td class="text-center"><strong>665</strong></td></tr>
+          <tr><td class="text-center">4</td><td><code>10.8~15.8</code></td><td><code>5.0s</code></td><td><code>SEQ_B04</code></td><td>Blue 광폭 난타 벽 압박 (<code>FX_Wall_01</code>)</td><td class="text-center"><span class="badge badge-red">-124</span></td><td class="text-center">0</td><td class="text-center"><strong>84</strong></td><td class="text-center"><strong>665</strong></td></tr>
+          <tr><td class="text-center">5</td><td><code>15.8~20.2</code></td><td><code>4.4s</code></td><td><code>SEQ_C03</code></td><td>동시 격돌 크로스 카운터 (<code>F_CLASH</code>)</td><td class="text-center"><span class="badge badge-red">-53</span></td><td class="text-center"><span class="badge badge-blue">-98</span></td><td class="text-center"><strong>31</strong></td><td class="text-center"><strong>567</strong></td></tr>
+          <tr><td class="text-center">6</td><td><code>20.2~24.2</code></td><td><code>4.0s</code></td><td><code>SEQ_B02</code></td><td>Blue 2연타 ➔ Red <strong>1 HP 라스트 스탠드 클램핑</strong></td><td class="text-center"><span class="badge badge-red">-30</span></td><td class="text-center">0</td><td class="text-center"><strong>1</strong></td><td class="text-center"><strong>567</strong></td></tr>
+          <tr><td class="text-center">7</td><td><code>24.2~28.4</code></td><td><code>4.2s</code></td><td><code>SEQ_C01</code></td><td>Red 기적 회피 역습 (<code>F_COUNTER</code>)</td><td class="text-center">0</td><td class="text-center"><span class="badge badge-blue">-110</span></td><td class="text-center"><strong>1</strong></td><td class="text-center"><strong>457</strong></td></tr>
+          <tr><td class="text-center">8</td><td><code>28.4~33.8</code></td><td><code>5.4s</code></td><td><code>SEQ_E01</code></td><td>Red <strong>투혼 각성 반격</strong> (<code>F_LOW_PUSH, FX_Rally_01</code>)</td><td class="text-center">0</td><td class="text-center"><span class="badge badge-blue">-212</span></td><td class="text-center"><strong>1</strong></td><td class="text-center"><strong>245</strong></td></tr>
+          <tr><td class="text-center">9</td><td><code>33.8~38.6</code></td><td><code>4.8s</code></td><td><code>SEQ_D02</code></td><td>Red <strong>특공 <code>F33</code> 바닥 찍기</strong> (<code>F_SLAM_CLOSE</code>)</td><td class="text-center">0</td><td class="text-center"><span class="badge badge-blue">-245</span></td><td class="text-center"><strong>1</strong></td><td class="text-center"><strong>0</strong></td></tr>
+          <tr><td class="text-center">10</td><td><code>38.6~42.0</code></td><td><code>3.4s</code></td><td><code>SEQ_F01</code></td><td>Blue <code>13_Down_Land_60f</code> ➔ <code>KO_BELL</code> + 6초 하이라이트</td><td class="text-center">0</td><td class="text-center">0</td><td class="text-center"><strong>1</strong></td><td class="text-center"><span class="badge badge-green">0 (Red KO)</span></td></tr>
         </tbody>
       </table>
     </div>
 
     <h3 id="sec-8-3">8.3 시간 및 체력(HP) 누적 차감 무결성 검증</h3>
-    <div class="formula-box">$$3.0 + 2.5 + 3.8 + 4.5 + 4.2 + 5.0 + 4.4 + 4.0 + 5.4 + 4.8 + 3.4 = 45.0\text{초}$$</div>
+    <div class="formula-box">$$1\text{R}: 3.0+2.5+3.8+4.5+4.2+5.0+4.4+4.0+4.2+4.4+5.0 = 45.0\text{s} \quad | \quad 2\text{R}: 2.5+3.8+4.5+5.0+4.4+4.0+4.2+5.4+4.8+3.4 = 42.0\text{s}$$</div>
     <ul>
-      <li><strong>Red Bullet</strong>: 초기 <code>778</code> − 누적 피격 <code>(42 + 128 + 215 + 114 + 278 = 777)</code> = 최종 잔여 <strong><code>1 HP</code></strong></li>
-      <li><strong>Blue Blazing Wing</strong>: 초기 <code>726</code> − 누적 피격 <code>(68 + 96 + 245 + 317 = 726)</code> = 최종 잔여 <strong><code>0 HP</code></strong></li>
+      <li><strong>1R 누적 대조</strong>: Red <code>880 - 634 = 246 HP</code>(28.0%), Blue <code>822 - 280 = 542 HP</code>(65.9%)</li>
+      <li><strong>2R 누적 대조</strong>: Red <code>(246+132) - 377 = 1 HP</code>, Blue <code>(542+123) - 665 = 0 HP</code> (산술 오차 0)</li>
     </ul>
   </section>
 
@@ -804,27 +540,26 @@ pre {
     <h3 id="sec-9-1">9.1 기존 6종 기획·데이터 자산 영향도 대조표</h3>
     <div class="table-container">
       <table>
-        <thead><tr><th>기존 대상 문서 / 자산</th><th>현행 유지 항목</th><th>시퀀스 방식 개편에 따른 변경 항목</th></tr></thead>
+        <thead><tr><th>기존 대상 문서 / 자산</th><th>현행 유지 항목</th><th>v2.2.0 전면 개편 반영 사항</th></tr></thead>
         <tbody>
-          <tr><td><code>Rumble Pit MVP 구성안.md</code></td><td>24시간 48회, 매칭, 9대 기술, 스탯/배당, 5초 베팅 락</td><td>3.4·3.7절을 4-Act 시퀀스 모델로 갱신; 6.3절 <code>pit:sequence_*</code> 추가</td></tr>
-          <tr><td><code>Rumble_Pit_전투_시뮬레이션_규칙_정의서.md</code></td><td>원형 8m 경기장, 3단계 거리, 5대 스타일, 상성 판정</td><td>8.2절 히트스톱 전면 배제 조항을 <code>Presentation_Profile</code>로 개정</td></tr>
-          <tr><td><code>Rumble Pit 전투 장면 인게임 구성안.md</code></td><td>HUD 레이아웃, 플로팅 데미지 7종, 아레나 뷰포트</td><td>5.1절 틱 수신 구조를 4-Beat Sequence Runner로 전환</td></tr>
-          <tr><td><code>Rumble Pit 선수 공격 방어 동작 구성안.md</code></td><td>비의인화 닭 골격 모션, 6대 이동·공4·방3·F33/F34</td><td>개별 동작을 Pair Anchor Sync 및 4-Beat 오프셋 단위로 재편</td></tr>
-          <tr><td><code>Rumble Pit 인게임 사운드 구성안.md</code></td><td><code>BGM_PIT_FIGHT</code>, 26종 실사 SFX, 보이스 3종, 덕킹</td><td>100% 재사용 (<code>sequence_beats.csv</code> <code>sfx_id</code> 매핑)</td></tr>
-          <tr><td><code>Proto_Editor</code> 4대 CSV</td><td><code>cue_table_v6</code>, <code>camera_frames_v3</code>, <code>shake_presets_v3</code>, <code>fx_names_v5</code></td><td>기존 스키마 유지; 신규 3종 CSV만 추가</td></tr>
+          <tr><td><code>Rumble Pit MVP 구성안.md</code></td><td>24시간 48회, 매칭, 9대 기술, 스탯/배당, 5초 베팅 락</td><td><code>45초×2R 체력 이월제</code>, <code>REC/400</code>, <code>1R ~10% KO</code>, 무승부 0%, <code>pit:sequence_*</code></td></tr>
+          <tr><td><code>Rumble_Pit_전투_시뮬레이션_규칙_정의서.md</code></td><td>원형 8m 경기장, 3단계 거리, 5대 스타일, 상성 판정</td><td><code>MaxHP%</code> 정규화, <code>P_R1_KO</code> 공식, 무승부 0% 3대 배제, <code>Presentation_Profile</code></td></tr>
+          <tr><td><code>Rumble Pit 전투 장면 인게임 구성안.md</code></td><td>HUD 레이아웃, 플로팅 데미지 7종, 아레나 뷰포트</td><td>2R HUD, 4-Beat Sequence Runner, <code>REC/400</code>, S03 2R 풀 워크스루</td></tr>
+          <tr><td><code>Rumble Pit 선수 공격 방어 동작 구성안.md</code></td><td>비의인화 닭 골격 모션, 6대 이동·공4·방3·F33/F34</td><td><code>Pair Anchor Sync</code>·4-Beat 오프셋, 3R 보이스 미사용 표기</td></tr>
+          <tr><td><code>Rumble Pit 인게임 사운드 구성안.md</code></td><td><code>BGM_PIT_FIGHT</code>, 26종 실사 SFX, 덕킹</td><td>1R·2R 보이스 기준 운영(3R 보이스·무승부 큐 <code>[미사용 보존]</code>)</td></tr>
+          <tr><td><code>Proto_Editor</code> 4대 CSV + <code>data/10~13</code></td><td><code>cue_table_v6</code>, <code>camera_frames_v3</code>, <code>fx_names_v5</code></td><td>무승부 행 <code>[DEPRECATED]</code> 표기 + 신규 <code>data/11~13</code> 추가</td></tr>
         </tbody>
       </table>
     </div>
-
     <h3 id="sec-9-2">9.2 보유 25종 애니메이션 클립의 Tier 1 / Tier 2 시퀀스 매핑</h3>
     <div class="table-container">
       <table>
-        <thead><tr><th>구분</th><th>클립명 (보유 자산 / 신규)</th><th>현재 상태</th><th>시퀀스 카탈로그 투입 매핑</th></tr></thead>
+        <thead><tr><th>구분</th><th>클립명</th><th>현재 상태</th><th>시퀀스 카탈로그 투입 매핑</th></tr></thead>
         <tbody>
-          <tr><td><strong>보유 원본</strong></td><td><code>01_Idle_60f</code>, <code>05_Walk_34f</code>, <code>06_B_Walk_34f</code>, <code>07_Run_22f</code></td><td>보유 완료</td><td><code>SEQ_A01, A02, A03, C02(Tier 1 대체), F02</code></td></tr>
-          <tr><td><strong>보유 원본</strong></td><td><code>11_Attack_40f</code>, <code>13_Down_Land_60f</code>, <code>15_Down_Land_30f</code>, <code>20_Win_B_60f</code>, <code>21_Hit_25f</code></td><td>보유 완료</td><td><code>SEQ_B01, B04, D02(프로토), E01, F01, F02</code></td></tr>
-          <tr><td><strong>실무 가공 (5종)</strong></td><td><code>08_Jump_F_atk</code>, <code>09_Jump_L_Mirror_48f</code>, <code>11_Attack_x2</code>, <code>12_Jump_Attack_crit</code>, <code>16_Up_Land_crit</code></td><td>보유 완료</td><td><code>SEQ_B01, B02, B03, B04, C01, C03, D02, E01, E02</code></td></tr>
-          <tr><td><strong>신규 수령 대기</strong></td><td><code>방1 깃털 가드</code>, <code>방3 맞발톱 패링</code>, <code>스탠딩 그로기</code>, <code>F33/F34 페어 4종</code></td><td>작업 대기</td><td><code>SEQ_C02(정식), C04, D01, D02(페어), D03</code> Tier 2 Drop-in 교체</td></tr>
+          <tr><td><strong>보유 원본</strong></td><td><code>01_Idle_60f, 05_Walk_34f, 06_B_Walk_34f, 07_Run_22f</code></td><td>보유 완료</td><td><code>SEQ_A01, A02, A03, C02(Tier1), F02</code></td></tr>
+          <tr><td><strong>보유 원본</strong></td><td><code>11_Attack_40f, 13_Down_Land_60f, 15_Down_Land_30f, 20_Win_B_60f, 21_Hit_25f</code></td><td>보유 완료</td><td><code>SEQ_B01, B04, D02(프로토), E01, F01, F02</code></td></tr>
+          <tr><td><strong>실무 가공 (5종)</strong></td><td><code>08_Jump_F_atk, 09_Jump_L_Mirror_48f, 11_Attack_x2, 12_Jump_Attack_crit, 16_Up_Land_crit</code></td><td>보유 완료</td><td><code>SEQ_B01~B04, C01, C03, D02, E01, E02</code></td></tr>
+          <tr><td><strong>신규 수령 대기</strong></td><td><code>방1 가드, 방3 패링, 스탠딩 그로기, F33/F34 페어 4종</code></td><td>작업 대기</td><td><code>SEQ_C02(정식), C04, D01, D02(페어), D03</code> Tier 2 교체</td></tr>
         </tbody>
       </table>
     </div>
@@ -837,23 +572,20 @@ pre {
       <table>
         <thead><tr><th>단계</th><th>핵심 목표</th><th>세부 실행 과업</th></tr></thead>
         <tbody>
-          <tr><td><strong>Phase 1</strong><br>(즉시 프로토타입)</td><td>보유 25종 기반 Tier 1 가동</td><td>닭 리깅 날개 찢김 보수·IK 세팅, Tier 1 12종 + Sequence Runner 구현, <code>Proto_Editor</code> 4대 CSV·26종 SFX 연결</td></tr>
-          <tr><td><strong>Phase 2</strong><br>(모션 확장·보안)</td><td>Tier 2 교체 및 JIT 보안 완비</td><td>가드·패링·그로기·F33/F34 페어 4종 수령 후 Tier 2 Drop-in 교체, 인플레이 JIT 슬라이딩 윈도우·HMAC 서명 적용</td></tr>
-          <tr><td><strong>Phase 3</strong><br>(밸런스·확장)</td><td>라운지·글로벌 운영 고도화</td><td>표준 3R(45s) &amp; 라운지 단판(45/60s) 동시 검증, 6대 아크 출현율·배당 밸런스 조정, 시즌 시퀀스 데이터 확장</td></tr>
+          <tr><td><strong>Phase 1</strong></td><td>보유 25종 기반 Tier 1 가동</td><td>리깅 날개 찢김 보수·IK 세팅, Tier 1 12종 + 2R 체력 이월 Runner, <code>data/11~13</code>·4대 CSV·26종 SFX 연결</td></tr>
+          <tr><td><strong>Phase 2</strong></td><td>Tier 2 교체 및 JIT 보안 완비</td><td>가드·패링·그로기·F33/F34 페어 수령 후 Tier 2 교체, 인플레이 JIT 슬라이딩 윈도우·HMAC 서명 적용</td></tr>
+          <tr><td><strong>Phase 3</strong></td><td>전 조합 밸런스·라운지 검증</td><td>435조합 <code>P_R1_KO</code>(~10%)·무승부 0% 배치 검증, 2R 회전율(최대 105s) 최적화</td></tr>
         </tbody>
       </table>
     </div>
-
     <h3 id="sec-10-2">10.2 개발·아트·QA 인수 검증 게이트</h3>
     <div class="table-container">
       <table>
         <thead><tr><th>검증 영역</th><th>필수 통과 기준</th><th>검증 방법</th></tr></thead>
         <tbody>
-          <tr><td><strong>시간 총량 정합성</strong></td><td>11개 시퀀스 누적 시간과 라운드 <code>45.0초</code> 오차 <code>0ms</code></td><td>클라이언트 로거로 두 프로파일 종료 시각 비교</td></tr>
-          <tr><td><strong>HP·배당 정합성</strong></td><td>Beat별 차감 HP 총합 오차 <code>0</code> 및 <code>5.0초 전</code> <code>LOCKED</code></td><td>1,000회 배치 시뮬레이션 합계·락 타임스탬프 검증</td></tr>
-          <tr><td><strong>좌표·벽 클램핑</strong></td><td>메쉬 관통 및 반경 <code>3.40m</code> 이탈 0건</td><td>Unity 테스트 씬 18종 시퀀스 연속 재생 로그 확인</td></tr>
-          <tr><td><strong>인플레이 보안</strong></td><td>미래 전체 Manifest 노출 0건 및 락 이후 베팅 거절</td><td>패킷 캡처(최대 2블록) 및 경계 API 침투 테스트</td></tr>
-          <tr><td><strong>연출 피로·프레임</strong></td><td>연출 쿨다운 준수 및 프레임 드랍 <code>5%</code> 미만</td><td>프로파일러 부하 측정 및 <code>Proto_Editor</code> 연속 검증</td></tr>
+          <tr><td><strong>1R 10% · 무승부 0%</strong></td><td>435조합 평균 1R KO <code>9.5%~10.5%</code>, 무승부 <code>0건</code></td><td>10,000경기 배치 시뮬레이션으로 1R 종료율·최소 격차(<code>1.5%p</code>)·<code>Clamp(1HP)</code> 검증</td></tr>
+          <tr><td><strong>시간·HP 정합성</strong></td><td>라운드 <code>45.0s</code> 오차 <code>0ms</code>, <code>REC/400</code> 및 Beat 합계 오차 <code>0</code></td><td>클라이언트 로거 및 1R➔15s➔2R 패킷 전수 검증</td></tr>
+          <tr><td><strong>좌표·인플레이 보안</strong></td><td>반경 <code>3.40m</code> 이탈 0건, 미래 Manifest 노출 0건</td><td>Unity 테스트 씬 18종 재생 및 패킷 캡처(최대 2블록) 테스트</td></tr>
         </tbody>
       </table>
     </div>
@@ -872,123 +604,30 @@ pre {
       </div>
     </div>
     <div class="modal-body">
-      <div class="modal-search-bar">
-        <input type="text" id="modal-search" placeholder="행 내 텍스트 실시간 검색..." oninput="filterModalTable()" />
-      </div>
+      <div class="modal-search-bar"><input type="text" id="modal-search" placeholder="행 내 텍스트 실시간 검색..." oninput="filterModalTable()" /></div>
       <div id="modal-table-container" class="table-container"></div>
     </div>
   </div>
 </div>
-
 <div class="toast" id="toast"><span>ℹ️</span><span id="toast-msg">알림</span></div>
 <script>
-const MASTER_CSV_DATA = {"seq_master": "seq_id,category,title,tier,duration_ms,entry_dist,exit_dist,attacker_clip,defender_clip,primary_cue,tension_min,tension_max,allow_styles,note\nSEQ_A01,A_INTRO,아레나 입장·초기 대치,Tier 1,3000,LONG,MID,05_Walk_34f+01_Idle_60f,05_Walk_34f+01_Idle_60f,F01,0,30,ALL,등장 컷신(F_INTRO_A/B) 및 카운트다운(F_VS) 전환\nSEQ_A02,A_INTRO,원형 탐색·간격 재조정,Tier 1,2500,ANY,TARGET,05_Walk_34f/07_Run_22f,06_B_Walk_34f,-,10,65,ALL,시간 예산 ±750ms 신축 보정 및 거리 재배치용\nSEQ_A03,A_INTRO,라운드 휴식·체력 회복,Tier 1,15000,CENTER,CENTER,01_Idle_60f,01_Idle_60f,-,0,20,ALL,3라운드제 라운드 간 15초 휴식 및 REC 기반 HP 회복\nSEQ_B01,B_OFFENSE,전진 부리 속사 연타(공1),Tier 1,3800,MID,CLOSE,08_Jump_F_atk+11_Attack_40f,21_Hit_25f,F03,20,75,Infighter;Balanced;Technician,근접 교전 진입용 기본 속사 연타\nSEQ_B02,B_OFFENSE,2연타 콤보 돌파(공+공),Tier 1,4000,CLOSE,CLOSE,11_Attack_x2,21_Hit_25f+16_Up_Land_crit,F04;F05,35,90,Infighter;Brawler;Balanced,Beat2(40%)·Beat3(60%) 분할 타격 및 가드 압박\nSEQ_B03,B_OFFENSE,비상 발톱 도약 급습(공3),Tier 1,4500,LONG,MID,12_Jump_Attack_crit,16_Up_Land_crit,F05,30,85,Outfighter;Balanced;Brawler,중·원거리 기습 도약 강타 및 치명타 보정\nSEQ_B04,B_OFFENSE,광폭 난타·벽면 몰림(공4),Tier 1,5000,CLOSE,WALL,11_Attack_x2+12_Jump_Attack_crit,15_Down_Land_30f,F05;Wall,45,95,Brawler;Infighter,수비자 외곽 벽면(WALL) 넉백 및 FX_Wall_01 트리거\nSEQ_C01,C_DEFENSE,사이드 홉 회피·즉시 반격(방2+공),Tier 1,4200,CLOSE,MID,09_Jump_L_Mirror_48f+08_Jump_F_atk,11_Attack_40f,F05,30,85,Outfighter;Technician;Balanced,회피 후 1.5배 카운터 및 벽면 몰림 탈출\nSEQ_C02,C_DEFENSE,깃털 버티기 가드·돌파 반격(방1+공),Tier 2,4400,CLOSE,CENTER,Guard_Brace+08_Jump_F_atk,11_Attack_x2,F03,30,80,Brawler;Balanced,신규 모션 수령 전 06_B_Walk_34f+08_Jump_F_atk Tier 1 대체\nSEQ_C03,C_DEFENSE,동시 격돌 크로스 카운터(Clash),Tier 1,4400,CLOSE,MID,12_Jump_Attack_crit+21_Hit_25f,12_Jump_Attack_crit+21_Hit_25f,Clash,40,95,ALL,양측 동시 피해 및 1.5m 상호 후방 넉백\nSEQ_C04,C_DEFENSE,맞발톱 쳐내기 패링(방3 1.8배 역습),Tier 2,4500,CLOSE,MID,Spur_Parry+12_Jump_Attack_crit,Standing_Groggy,F05,45,95,Technician;Outfighter,상대 연속기 강제 캔슬 및 1.8배 확정 카운터\nSEQ_D01,D_SPECIAL,가드 브레이크·스탠딩 그로기,Tier 2,4600,CLOSE,CLOSE,12_Jump_Attack_crit+11_Attack_x2,Guard_Break+Standing_Groggy,GuardBreak,55,95,Brawler;Infighter,가드 내구도 0 도달 시 방어 붕괴 및 1.5배 관통\nSEQ_D02,D_SPECIAL,특공 F33 머리 잡아 바닥 찍기(3대 분기),Tier 1_PROTO,4800,CLOSE,CENTER,12_Jump_Attack_crit+20_Win_B_60f,13_Down_Land_60f/15_Down_Land_30f,F33,65,100,Infighter;Brawler;Balanced,Tier1 좌표동기화 프로토타입 이후 Tier2 2인 페어 교체\nSEQ_D03,D_SPECIAL,특방 F34 잡힌 머리 풀고 반격,Tier 2,4500,CLOSE,MID,Pair_Break_Counter,Pair_Grab_Fail,F34,55,95,Technician;Outfighter,F33 피격 유예 구간 탈출 및 역공 우선권 탈취\nSEQ_E01,E_CLIMAX,라스트 스탠드 1 HP 생존·투혼 반격,Tier 1,5400,WALL,MID,21_Hit_25f+20_Win_B_60f+11_Attack_x2,21_Hit_25f+16_Up_Land_crit,F10;LastStand,70,100,ALL,HP 1 클램핑 생존 직후 F_LOW_PUSH 투혼 반격\nSEQ_E02,E_CLIMAX,막판 10초 클라이맥스 난타전,Tier 1,5000,CLOSE,CLOSE,11_Attack_x2+08_Jump_F_atk,11_Attack_40f+21_Hit_25f,F08;F11,80,100,ALL,잔여 10초 LT_EdgeDim + Climax_Rumble 동시 가동\nSEQ_F01,F_FINISH,브루탈 KO 피니셔·승자 포효·하이라이트,Tier 1,3400,ANY,KO,20_Win_B_60f,13_Down_Land_60f,KO,85,100,ALL,F_PULL_BACK -> F_WINNER -> 6초 F_HIGHLIGHT 연계\nSEQ_F02,F_FINISH,판정 종료·판정승 / 무승부 타블라,Tier 1,3000,ANY,CENTER,20_Win_B_60f/01_Idle_60f,06_B_Walk_34f/01_Idle_60f,Decision,75,100,ALL,시간 종료 시 F_WINNER 또는 F_BOTH_WIDE 무승부 연출", "seq_beats": "seq_id,beat_no,beat_role,offset_ms,dur_ms,cue_id,cam_override,shake_override,fx_override,sfx_id,hitstop_ms,dmg_ratio\nSEQ_B02,1,예고·앵커정렬,0,600,-,F_TWO_SHOT,-,FX_Start_01,-,0,0.00\nSEQ_B02,2,1타 타격 임팩트,600,1100,F04,F_TWO_SHOT,Hit_Double,FX_Hit_01+FX_Attack_01,SFX_PIT_HIT_SPUR,60,0.40\nSEQ_B02,3,2타 강타 리액션,1700,1500,F05,F_PUNCH_IN,Crit_L,FX_Hit_01+FX_Crit_01,SFX_PIT_HIT_CRIT,80,0.60\nSEQ_B02,4,회수·거리보간,3200,800,-,F_TWO_SHOT,-,-,-,0,0.00\nSEQ_C03,1,동시 도약 예고,0,700,-,F_CLASH,-,FX_Attack_01,-,0,0.00\nSEQ_C03,2,동시 충돌 임팩트,700,900,Clash,F_CLASH,Crit_L,FX_Clash_01,SFX_PIT_HIT_CRIT,80,1.00\nSEQ_C03,3,상호 1.5m 넉백,1600,1800,-,F_TWO_SHOT,Hit_Double,FX_Hit_01,SFX_PIT_CROWD_ROAR,0,0.00\nSEQ_C03,4,자세 재정비,3400,1000,-,F_TWO_SHOT,-,-,-,0,0.00\nSEQ_D02,1,근접 포획 도약,0,600,-,F_TWO_SHOT,-,FX_Attack_01,-,0,0.00\nSEQ_D02,2,머리 제압 충돌,600,500,F33,F_SLAM_CLOSE,Hit_S,FX_Hit_01,SFX_PIT_HIT_GEN,60,0.40\nSEQ_D02,3,지면 찍기·3대 분기,1100,2200,F33,F_SLAM_CLOSE,KO_Slam,FX_Slam_01,SFX_Slam+CROWD_ROAR,120,0.60\nSEQ_D02,4,재대치·피니시 전환,3300,1500,-,F_TWO_SHOT,-,-,-,0,0.00\nSEQ_E01,1,위기 피격·1HP 고정,0,1000,LastStand,F_LOW_PUSH,Hit_S,FX_Hit_01,SFX_PIT_LAST_STAND,0,0.00\nSEQ_E01,2,투혼 각성 포효,1000,1200,F10,F_LOW_PUSH,Rally_Rumble,FX_Rally_01,SFX_Rally,0,0.00\nSEQ_E01,3,폭발 역전 연타,2200,2200,F05,F_PUNCH_IN,Crit_L,FX_Crit_01,SFX_PIT_HIT_CRIT,80,1.00\nSEQ_E01,4,중앙 주도권 확보,4400,1000,-,F_TWO_SHOT,-,-,-,0,0.00\nSEQ_F01,1,최종 쓰러짐·충격,0,1100,KO,F_PULL_BACK,KO_Slam,FX_Ko_01,SFX_PIT_KNOCKDOWN,0,0.00\nSEQ_F01,2,KO 공식 벨 3연타,1100,1200,KO,F_PULL_BACK,-,FX_Ko_01,SFX_PIT_KO_BELL,0,0.00\nSEQ_F01,3,승자 포효·배너,2300,1100,-,F_WINNER,-,FX_Upset_01,SFX_PIT_CROWD_ROAR,0,0.00", "narrative_arcs": "arc_id,arc_name,power_diff_min,power_diff_max,act1_hp_share,act2_hp_share,act3_hp_share,act4_hp_share,min_swing_cnt,preferred_finish_seq,note\nARC_DOMINANCE,일방 압도전,0.25,1.00,0.10,0.45,0.30,0.15,0,SEQ_F01,승자가 초반부터 일방 우위 유지 후 조기 KO 또는 대차 승\nARC_SEESAW,시소 접전,0.00,0.10,0.08,0.40,0.32,0.20,3,SEQ_E02,리드 2~3회 교차 및 막판 10초 클라이맥스 난타전\nARC_COMEBACK,대역전극(추입형),0.00,0.35,0.05,0.45,0.25,0.25,2,SEQ_D02,승자 Act 2까지 30%p 이상 열세 후 Act 3~4 역전 KO\nARC_LAST_STAND,1 HP 투지 기적,0.05,0.40,0.05,0.50,0.25,0.20,2,SEQ_E01,GRT 상위 선수 HP 1 클램핑 생존 직후 역전승\nARC_BRUTAL_SLAM,특공 잡기 피니시,0.05,0.30,0.08,0.38,0.30,0.24,1,SEQ_D02,인파이터/브롤러 근접전 및 F33 머리 잡아 찍기 피니시\nARC_COUNTER_MASTER,회피·패링 카운터승,0.00,0.25,0.05,0.42,0.33,0.20,2,SEQ_C04,아웃파이터/테크니션 회피(SEQ_C01)·패링(SEQ_C04) 역습 중심"};
-
-function toggleTheme() {
-  const html = document.documentElement;
-  const isDark = html.getAttribute('data-theme') === 'dark';
-  const newTheme = isDark ? 'light' : 'dark';
-  html.setAttribute('data-theme', newTheme);
-  document.getElementById('theme-icon').innerText = isDark ? '🌙' : '☀️';
-  document.getElementById('theme-text').innerText = isDark ? '다크' : '화이트';
-  localStorage.setItem('rr_theme', newTheme);
-  showToast(isDark ? '화이트 테마 전환' : '다크 테마 전환');
-}
-const savedTheme = localStorage.getItem('rr_theme');
-if (savedTheme === 'light') {
-  document.documentElement.setAttribute('data-theme', 'light');
-  document.getElementById('theme-icon').innerText = '🌙';
-  document.getElementById('theme-text').innerText = '다크';
-}
-function toggleGroupManual(groupId) {
-  const grp = document.getElementById(groupId);
-  if (grp) grp.classList.toggle('open');
-}
-function expandAllTOC() { document.querySelectorAll('.toc-group').forEach(g => g.classList.add('open')); }
-function collapseAllTOC() { document.querySelectorAll('.toc-group').forEach(g => g.classList.remove('open')); }
-function filterTOC() {
-  const val = document.getElementById('toc-filter').value.toLowerCase();
-  document.querySelectorAll('.toc-group').forEach(group => {
-    const text = group.innerText.toLowerCase();
-    if (text.includes(val)) {
-      group.style.display = '';
-      if (val) group.classList.add('open');
-    } else {
-      group.style.display = 'none';
-    }
-  });
-}
-window.addEventListener('scroll', () => {
-  const headers = document.querySelectorAll('section[id], h3[id]');
-  let currentId = '';
-  headers.forEach(h => { if (h.getBoundingClientRect().top <= 130) currentId = h.getAttribute('id'); });
-  if (currentId) {
-    document.querySelectorAll('.toc-nav a').forEach(a => {
-      a.classList.toggle('active', a.getAttribute('href') === `#${currentId}`);
-    });
-  }
-});
-function parseCSV(raw) {
-  return raw.trim().split(/\r?\n/).map(line => line.split(','));
-}
-function downloadCSV(key, filename) {
-  const text = MASTER_CSV_DATA[key];
-  if (!text) return;
-  const blob = new Blob(['\uFEFF' + text], { type: 'text/csv;charset=utf-8;' });
-  const link = document.createElement('a');
-  link.href = URL.createObjectURL(blob);
-  link.download = filename;
-  link.click();
-  showToast(filename + ' 내보내기 완료');
-}
-function downloadAllCSVs() {
-  const files = [
-    ['seq_master', 'sequence_master.csv'],
-    ['seq_beats', 'sequence_beats.csv'],
-    ['narrative_arcs', 'narrative_arcs.csv']
-  ];
-  files.forEach(([k, fn], idx) => setTimeout(() => downloadCSV(k, fn), idx * 250));
-}
-function copyCSV(key, filename) {
-  const text = MASTER_CSV_DATA[key];
-  if (!text) return;
-  navigator.clipboard.writeText(text).then(() => showToast(filename + ' 클립보드 복사 완료'));
-}
-function previewCSV(key, title, filename) {
-  const raw = MASTER_CSV_DATA[key];
-  if (!raw) return;
-  const data = parseCSV(raw);
-  if (data.length === 0) return;
-  document.getElementById('modal-title').innerText = '📊 ' + title + ' (' + filename + ')';
-  document.getElementById('modal-row-count').innerText = '총 ' + (data.length - 1) + '개 데이터 행';
-  document.getElementById('modal-search').value = '';
-  let html = '<table><thead><tr>';
-  data[0].forEach(h => { html += '<th>' + h + '</th>'; });
-  html += '</tr></thead><tbody>';
-  for (let i = 1; i < data.length; i++) {
-    html += '<tr>';
-    data[i].forEach(cell => { html += '<td>' + cell + '</td>'; });
-    html += '</tr>';
-  }
-  html += '</tbody></table>';
-  document.getElementById('modal-table-container').innerHTML = html;
-  document.getElementById('modal-download-btn').onclick = () => downloadCSV(key, filename);
-  document.getElementById('modal-copy-btn').onclick = () => copyCSV(key, filename);
-  document.getElementById('csv-modal').classList.add('active');
-}
-function filterModalTable() {
-  const q = document.getElementById('modal-search').value.toLowerCase();
-  document.querySelectorAll('#modal-table-container tbody tr').forEach(tr => {
-    tr.style.display = tr.innerText.toLowerCase().includes(q) ? '' : 'none';
-  });
-}
-function closeModal() { document.getElementById('csv-modal').classList.remove('active'); }
-function showToast(msg) {
-  const toast = document.getElementById('toast');
-  document.getElementById('toast-msg').innerText = msg;
-  toast.classList.add('show');
-  setTimeout(() => toast.classList.remove('show'), 2200);
-}
+const MASTER_CSV_DATA = {"seq_master": "seq_id,category,title,tier,duration_ms,entry_dist,exit_dist,attacker_clip,defender_clip,primary_cue,tension_min,tension_max,allow_styles,note\nSEQ_A01,A_INTRO,아레나 입장·초기 대치,Tier 1,3000,LONG,MID,05_Walk_34f+01_Idle_60f,05_Walk_34f+01_Idle_60f,F01,0,30,ALL,등장 컷신(F_INTRO_A/B) 및 카운트다운(F_VS) 전환\nSEQ_A02,A_INTRO,원형 탐색·간격 재조정,Tier 1,2500,ANY,TARGET,05_Walk_34f/07_Run_22f,06_B_Walk_34f,-,10,65,ALL,시간 예산 ±750ms 신축 보정 및 거리 재배치용\nSEQ_A03,A_INTRO,라운드 휴식·체력 이월 회복,Tier 1,15000,CENTER,CENTER,01_Idle_60f,01_Idle_60f,-,0,20,ALL,2라운드 체력 이월제 15초 휴식(REC/400 회복 및 2R 배당 리밸런싱)\nSEQ_B01,B_OFFENSE,전진 부리 속사 연타(공1),Tier 1,3800,MID,CLOSE,08_Jump_F_atk+11_Attack_40f,21_Hit_25f,F03,20,75,Infighter;Balanced;Technician,근접 교전 진입용 기본 속사 연타\nSEQ_B02,B_OFFENSE,2연타 콤보 돌파(공+공),Tier 1,4000,CLOSE,CLOSE,11_Attack_x2,21_Hit_25f+16_Up_Land_crit,F04;F05,35,90,Infighter;Brawler;Balanced,Beat2(40%)·Beat3(60%) 분할 타격 및 가드 압박\nSEQ_B03,B_OFFENSE,비상 발톱 도약 급습(공3),Tier 1,4500,LONG,MID,12_Jump_Attack_crit,16_Up_Land_crit,F05,30,85,Outfighter;Balanced;Brawler,중·원거리 기습 도약 강타 및 치명타 보정\nSEQ_B04,B_OFFENSE,광폭 난타·벽면 몰림(공4),Tier 1,5000,CLOSE,WALL,11_Attack_x2+12_Jump_Attack_crit,15_Down_Land_30f,F05;Wall,45,95,Brawler;Infighter,수비자 외곽 벽면(WALL) 넉백 및 FX_Wall_01 트리거\nSEQ_C01,C_DEFENSE,사이드 홉 회피·즉시 반격(방2+공),Tier 1,4200,CLOSE,MID,09_Jump_L_Mirror_48f+08_Jump_F_atk,11_Attack_40f,F05,30,85,Outfighter;Technician;Balanced,회피 후 1.5배 카운터 및 벽면 몰림 탈출\nSEQ_C02,C_DEFENSE,깃털 버티기 가드·돌파 반격(방1+공),Tier 2,4400,CLOSE,CENTER,Guard_Brace+08_Jump_F_atk,11_Attack_x2,F03,30,80,Brawler;Balanced,신규 모션 수령 전 06_B_Walk_34f+08_Jump_F_atk Tier 1 대체\nSEQ_C03,C_DEFENSE,동시 격돌 크로스 카운터(Clash),Tier 1,4400,CLOSE,MID,12_Jump_Attack_crit+21_Hit_25f,12_Jump_Attack_crit+21_Hit_25f,Clash,40,95,ALL,상호 피격 및 1.5m 넉백(KO 구간 시 Winner Survival Clamp 1 HP 적용)\nSEQ_C04,C_DEFENSE,맞발톱 쳐내기 패링(방3 1.8배 역습),Tier 2,4500,CLOSE,MID,Spur_Parry+12_Jump_Attack_crit,Standing_Groggy,F05,45,95,Technician;Outfighter,상대 연속기 강제 캔슬 및 1.8배 확정 카운터\nSEQ_D01,D_SPECIAL,가드 브레이크·스탠딩 그로기,Tier 2,4600,CLOSE,CLOSE,12_Jump_Attack_crit+11_Attack_x2,Guard_Break+Standing_Groggy,GuardBreak,55,95,Brawler;Infighter,가드 내구도 0 도달 시 방어 붕괴 및 1.5배 관통\nSEQ_D02,D_SPECIAL,특공 F33 머리 잡아 바닥 찍기(3대 분기),Tier 1_PROTO,4800,CLOSE,CENTER,12_Jump_Attack_crit+20_Win_B_60f,13_Down_Land_60f/15_Down_Land_30f,F33,65,100,Infighter;Brawler;Balanced,Tier1 좌표동기화 프로토타입 이후 Tier2 2인 페어 교체\nSEQ_D03,D_SPECIAL,특방 F34 잡힌 머리 풀고 반격,Tier 2,4500,CLOSE,MID,Pair_Break_Counter,Pair_Grab_Fail,F34,55,95,Technician;Outfighter,F33 피격 유예 구간 탈출 및 역공 우선권 탈취\nSEQ_E01,E_CLIMAX,라스트 스탠드 1 HP 생존·투혼 반격,Tier 1,5400,WALL,MID,21_Hit_25f+20_Win_B_60f+11_Attack_x2,21_Hit_25f+16_Up_Land_crit,F10;LastStand,70,100,ALL,HP 1 클램핑 생존 직후 F_LOW_PUSH 투혼 반격\nSEQ_E02,E_CLIMAX,막판 10초 클라이맥스 난타전,Tier 1,5000,CLOSE,CLOSE,11_Attack_x2+08_Jump_F_atk,11_Attack_40f+21_Hit_25f,F08;F11,80,100,ALL,잔여 10초 LT_EdgeDim + Climax_Rumble 동시 가동\nSEQ_F01,F_FINISH,브루탈 KO 피니셔·승자 포효·하이라이트,Tier 1,3400,ANY,KO,20_Win_B_60f,13_Down_Land_60f,KO,85,100,ALL,1R/2R KO 확정 시 F_PULL_BACK -> F_WINNER -> 6초 F_HIGHLIGHT 연계\nSEQ_F02,F_FINISH,2R 판정 종료·판정승(무승부 배제),Tier 1,3000,ANY,CENTER,20_Win_B_60f,06_B_Walk_34f,Decision,75,100,ALL,2R 45초 완주 시 최소 격차 1.5%p 확보 후 F_WINNER 판정승 단일 실행\n", "seq_beats": "seq_id,beat_no,beat_role,offset_ms,dur_ms,cue_id,cam_override,shake_override,fx_override,sfx_id,hitstop_ms,dmg_ratio\nSEQ_B02,1,예고·앵커정렬,0,600,-,F_TWO_SHOT,-,FX_Start_01,-,0,0.00\nSEQ_B02,2,1타 타격 임팩트,600,1100,F04,F_TWO_SHOT,Hit_Double,FX_Hit_01+FX_Attack_01,SFX_PIT_HIT_SPUR,60,0.40\nSEQ_B02,3,2타 강타 리액션,1700,1500,F05,F_PUNCH_IN,Crit_L,FX_Hit_01+FX_Crit_01,SFX_PIT_HIT_CRIT,80,0.60\nSEQ_B02,4,회수·거리보간,3200,800,-,F_TWO_SHOT,-,-,-,0,0.00\nSEQ_C03,1,동시 도약 예고,0,700,-,F_CLASH,-,FX_Attack_01,-,0,0.00\nSEQ_C03,2,동시 충돌 임팩트(Clamp),700,900,Clash,F_CLASH,Crit_L,FX_Clash_01,SFX_PIT_HIT_CRIT,80,1.00\nSEQ_C03,3,상호 1.5m 넉백,1600,1800,-,F_TWO_SHOT,Hit_Double,FX_Hit_01,SFX_PIT_CROWD_ROAR,0,0.00\nSEQ_C03,4,자세 재정비,3400,1000,-,F_TWO_SHOT,-,-,-,0,0.00\nSEQ_D02,1,근접 포획 도약,0,600,-,F_TWO_SHOT,-,FX_Attack_01,-,0,0.00\nSEQ_D02,2,머리 제압 충돌,600,500,F33,F_SLAM_CLOSE,Hit_S,FX_Hit_01,SFX_PIT_HIT_GEN,60,0.40\nSEQ_D02,3,지면 찍기·3대 분기,1100,2200,F33,F_SLAM_CLOSE,KO_Slam,FX_Slam_01,SFX_Slam+CROWD_ROAR,120,0.60\nSEQ_D02,4,재대치·피니시 전환,3300,1500,-,F_TWO_SHOT,-,-,-,0,0.00\nSEQ_E01,1,위기 피격·1HP 고정,0,1000,LastStand,F_LOW_PUSH,Hit_S,FX_Hit_01,SFX_PIT_LAST_STAND,0,0.00\nSEQ_E01,2,투혼 각성 포효,1000,1200,F10,F_LOW_PUSH,Rally_Rumble,FX_Rally_01,SFX_Rally,0,0.00\nSEQ_E01,3,폭발 역전 연타,2200,2200,F05,F_PUNCH_IN,Crit_L,FX_Crit_01,SFX_PIT_HIT_CRIT,80,1.00\nSEQ_E01,4,중앙 주도권 확보,4400,1000,-,F_TWO_SHOT,-,-,-,0,0.00\nSEQ_F01,1,최종 쓰러짐·충격,0,1100,KO,F_PULL_BACK,KO_Slam,FX_Ko_01,SFX_PIT_KNOCKDOWN,0,0.00\nSEQ_F01,2,KO 공식 벨 3연타,1100,1200,KO,F_PULL_BACK,-,FX_Ko_01,SFX_PIT_KO_BELL,0,0.00\nSEQ_F01,3,승자 포효·배너,2300,1100,-,F_WINNER,-,FX_Upset_01,SFX_PIT_CROWD_ROAR,0,0.00\nSEQ_F02,1,2R 종료 공식 타종,0,900,Decision,F_TWO_SHOT,Highlight_Pulse,-,-,0,0.00\nSEQ_F02,2,판정 결과 승자 포커스,900,1200,Decision,F_WINNER,-,FX_Upset_01,SFX_PIT_BELL_SINGLE,0,0.00\nSEQ_F02,3,승자 환호·세레머니,2100,900,-,F_WINNER,-,-,SFX_PIT_CROWD_ROAR,0,0.00\n", "narrative_arcs": "arc_id,arc_name,power_diff_min,power_diff_max,r1_ko_eligible,r1_hp_loss_share,r2_hp_loss_share,min_swing_cnt,preferred_finish_seq,note\nARC_DOMINANCE,일방 압도전,0.18,1.00,true,0.58,0.42,0,SEQ_F01,승자가 초반부터 우위 유지 후 1R 조기 KO(10%) 또는 2R KO\nARC_SEESAW,시소 접전,0.00,0.12,false,0.44,0.56,3,SEQ_F02,리드 2~3회 교차 후 2R 막판 10초 난타·최소 1.5%p 격차 판정승\nARC_COMEBACK,대역전극(추입형),0.00,0.35,false,0.46,0.54,2,SEQ_D02,1R 생존 가드레일(20~78%) 통과 후 2R 휴식·투혼 역전 KO\nARC_LAST_STAND,1 HP 투지 기적,0.05,0.40,false,0.48,0.52,2,SEQ_E01,GRT 상위 선수 HP 1 클램핑 생존 직후 2R 역전 KO\nARC_BRUTAL_SLAM,특공 잡기 피니시,0.05,0.30,true,0.52,0.48,1,SEQ_D02,브롤러/인파이터 근접전 및 F33 머리 잡아 바닥 찍기 피니시\nARC_COUNTER_MASTER,회피·패링 카운터승,0.00,0.25,true,0.50,0.50,2,SEQ_C04,아웃파이터/테크니션 회피·패링 역습 중심 1R 이변 KO 또는 2R KO\n"};
+function toggleTheme(){const h=document.documentElement;const d=h.getAttribute('data-theme')==='dark';const n=d?'light':'dark';h.setAttribute('data-theme',n);document.getElementById('theme-icon').innerText=d?'🌙':'☀️';document.getElementById('theme-text').innerText=d?'다크':'화이트';localStorage.setItem('rr_theme',n);showToast(d?'화이트 테마 전환':'다크 테마 전환');}
+const savedTheme=localStorage.getItem('rr_theme');
+if(savedTheme==='light'){document.documentElement.setAttribute('data-theme','light');document.getElementById('theme-icon').innerText='🌙';document.getElementById('theme-text').innerText='다크';}
+function toggleGroupManual(id){const g=document.getElementById(id);if(g)g.classList.toggle('open');}
+function expandAllTOC(){document.querySelectorAll('.toc-group').forEach(g=>g.classList.add('open'));}
+function collapseAllTOC(){document.querySelectorAll('.toc-group').forEach(g=>g.classList.remove('open'));}
+function filterTOC(){const v=document.getElementById('toc-filter').value.toLowerCase();document.querySelectorAll('.toc-group').forEach(g=>{if(g.innerText.toLowerCase().includes(v)){g.style.display='';if(v)g.classList.add('open');}else{g.style.display='none';}});}
+window.addEventListener('scroll',()=>{const hs=document.querySelectorAll('section[id],h3[id]');let cid='';hs.forEach(h=>{if(h.getBoundingClientRect().top<=130)cid=h.getAttribute('id');});if(cid){document.querySelectorAll('.toc-nav a').forEach(a=>a.classList.toggle('active',a.getAttribute('href')===`#${cid}`));}});
+function parseCSV(raw){return raw.trim().split(/\r?\n/).map(l=>l.split(','));}
+function downloadCSV(k,fn){const t=MASTER_CSV_DATA[k];if(!t)return;const b=new Blob(['\uFEFF'+t],{type:'text/csv;charset=utf-8;'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=fn;a.click();showToast(fn+' 내보내기 완료');}
+function downloadAllCSVs(){[['seq_master','11_pit_sequence_master.csv'],['seq_beats','12_pit_sequence_beats.csv'],['narrative_arcs','13_pit_narrative_arcs.csv']].forEach(([k,fn],i)=>setTimeout(()=>downloadCSV(k,fn),i*250));}
+function copyCSV(k,fn){const t=MASTER_CSV_DATA[k];if(!t)return;navigator.clipboard.writeText(t).then(()=>showToast(fn+' 클립보드 복사 완료'));}
+function previewCSV(k,title,fn){const r=MASTER_CSV_DATA[k];if(!r)return;const d=parseCSV(r);if(!d.length)return;document.getElementById('modal-title').innerText='📊 '+title+' ('+fn+')';document.getElementById('modal-row-count').innerText='총 '+(d.length-1)+'개 데이터 행';document.getElementById('modal-search').value='';let h='<table><thead><tr>';d[0].forEach(c=>h+='<th>'+c+'</th>');h+='</tr></thead><tbody>';for(let i=1;i<d.length;i++){h+='<tr>';d[i].forEach(c=>h+='<td>'+c+'</td>');h+='</tr>';}h+='</tbody></table>';document.getElementById('modal-table-container').innerHTML=h;document.getElementById('modal-download-btn').onclick=()=>downloadCSV(k,fn);document.getElementById('modal-copy-btn').onclick=()=>copyCSV(k,fn);document.getElementById('csv-modal').classList.add('active');}
+function filterModalTable(){const q=document.getElementById('modal-search').value.toLowerCase();document.querySelectorAll('#modal-table-container tbody tr').forEach(tr=>{tr.style.display=tr.innerText.toLowerCase().includes(q)?'':'none';});}
+function closeModal(){document.getElementById('csv-modal').classList.remove('active');}
+function showToast(m){const t=document.getElementById('toast');document.getElementById('toast-msg').innerText=m;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2200);}
 </script>
 </body>
 </html>

@@ -1,0 +1,7 @@
+arc_id,arc_name,power_diff_min,power_diff_max,r1_ko_eligible,r1_hp_loss_share,r2_hp_loss_share,min_swing_cnt,preferred_finish_seq,note
+ARC_DOMINANCE,일방 압도전,0.18,1.00,true,0.58,0.42,0,SEQ_F01,승자가 초반부터 우위 유지 후 1R 조기 KO(10%) 또는 2R KO
+ARC_SEESAW,시소 접전,0.00,0.12,false,0.44,0.56,3,SEQ_F02,리드 2~3회 교차 후 2R 막판 10초 난타·최소 1.5%p 격차 판정승
+ARC_COMEBACK,대역전극(추입형),0.00,0.35,false,0.46,0.54,2,SEQ_D02,1R 생존 가드레일(20~78%) 통과 후 2R 휴식·투혼 역전 KO
+ARC_LAST_STAND,1 HP 투지 기적,0.05,0.40,false,0.48,0.52,2,SEQ_E01,GRT 상위 선수 HP 1 클램핑 생존 직후 2R 역전 KO
+ARC_BRUTAL_SLAM,특공 잡기 피니시,0.05,0.30,true,0.52,0.48,1,SEQ_D02,브롤러/인파이터 근접전 및 F33 머리 잡아 바닥 찍기 피니시
+ARC_COUNTER_MASTER,회피·패링 카운터승,0.00,0.25,true,0.50,0.50,2,SEQ_C04,아웃파이터/테크니션 회피·패링 역습 중심 1R 이변 KO 또는 2R KO

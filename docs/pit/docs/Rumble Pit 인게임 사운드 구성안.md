@@ -1,7 +1,7 @@
 # 🥊 ROOSTER RUMBLE: Rumble Pit - 인게임 사운드 구성안 (In-Game Sound Specification)
 
 * **문서 상태**: 인게임 사운드 기술 및 기획 명세서 (v4.0 상용 무손실 스튜디오 실사 Foley 전면 교체 · 흥분 승자 PA 보이스 고도화 마스터판)
-* **문서 버전**: `v4.0.4`
+* **문서 버전**: `v2.2.0` *(오디오 엔진 사양 v4.0.4 통합)*
 * **마지막 개정일**: 2026-11-20
 * **대상 범위**: Rumble Pit 로비/대기실, 1v1 원형 벽면 아레나 전투(3R 2선승제, 45초 격투 + 15초 휴식), 스페셜 공방(`F33` 머리 잡아 바닥 찍기 / `F34` 머리 풀고 반격), 즉시 KO/판정 승자 PA 세리머니 사운드 전반 (BGM 1종, SFX 26종 28개 MP3 파일, 권투/UFC PA 보이스 5트랙, 1R 실전 시뮬레이션 데모 트랙, 8대 콤보·스페셜 레이어링, `cue_table_v6.csv` 1:1 매핑)
 * **기반 문서**: [Rumble Pit MVP 구성안.md](file:///d:/OneDrive/%EC%97%85%EB%AC%B4_%EC%A7%84%ED%96%89/C/ROOSTER%20RUMBLE/Rumble%20Pit%20MVP%20%EA%B5%AC%EC%84%B1%EC%95%88.md), [Rumble_Pit_전투_시뮬레이션_규칙_정의서.md](file:///d:/OneDrive/%EC%97%85%EB%AC%B4_%EC%A7%84%ED%96%89/C/ROOSTER%20RUMBLE/Rumble_Pit_%EC%A0%84%ED%88%AC_%EC%8B%9C%EB%AE%AC%EB%A0%88%EC%9D%B4%EC%85%98_%EA%B7%9C%EC%B9%99_%EC%A0%95%EC%9D%98%EC%84%9C.md), [Rumble Pit 선수 공격 방어 동작 구성안.md](file:///d:/OneDrive/%EC%97%85%EB%AC%B4_%EC%A7%84%ED%96%89/C/ROOSTER%20RUMBLE/Rumble%20Pit%20%EC%84%A0%EC%88%98%20%EA%B3%B5%EA%B2%A9%20%EB%B0%A9%EC%96%B4%20%EB%8F%99%EC%9E%91%20%EA%B5%AC%EC%84%B1%EC%95%88.md), [Rumble Pit 전투 장면 인게임 구성안.md](file:///d:/OneDrive/%EC%97%85%EB%AC%B4_%EC%A7%84%ED%96%89/C/ROOSTER%20RUMBLE/Rumble%20Pit%20%EC%A0%84%ED%88%AC%20%EC%9E%A5%EB%A9%B4%20%EC%9D%B8%EA%B2%8C%EC%9E%84%20%EA%B5%AC%EC%84%B1%EC%95%88.md), [통합 MVP 구성안.md](file:///d:/OneDrive/%EC%97%85%EB%AC%B4_%EC%A7%84%ED%96%89/C/ROOSTER%20RUMBLE/%ED%86%B5%ED%95%A9%20MVP%20%EA%B5%AC%EC%84%B1%EC%95%88.md)
@@ -15,14 +15,15 @@
 | **v1.0.0** | 2026-09-29 | **[격투 사운드 구성안 단독 문서 독립 신설]** 기존 베이스 문서 내용 100% 보존 상태에서 격투 BGM·SFX 14종·라운드 순수 보이스·오디오 아키텍처·믹싱/덕킹 규격 전면 집대성 | [[#1. 개요 및 사운드 아키텍처\|1장 사운드 아키텍처]] |
 | **v1.1.0** | 2026-09-29 | **[미제작 BGM 정리, 사운드보드 연동 항목 제거 및 1R 시뮬레이션 데모 신설]** 제작 음원 부재 미제작 인트로 BGM 삭제, 사운드보드 연동 항목 정리, 1라운드 실전 사운드 시뮬레이션 데모(`demo_pit_round1_simulation.mp3`) 신규 구축 및 세부 타임라인 명세 수립 | [[#8. 1라운드 실전 사운드 시뮬레이션 샘플 사양 및 시나리오\|8장 1R 사운드 시뮬레이션]] |
 | **v1.2.0** | 2026-10-08 | **[비의인화 닭 골격 기반 공/방/이동 기술 명칭 및 즉시 KO 사운드 매핑 동기화]** `Rumble Pit MVP 구성안(v1.2.0)` 및 `Rumble_Pit_전투_시뮬레이션_규칙_정의서(v1.2.0)` 기준 공격 4종(`전진 부리 속사`, `낮은 발톱 할퀴기`, `비상 발톱 급습`, `광폭 발버둥 난타`), 방어 3종(`깃털 부풀려 버티기`, `납작 엎드리기`, `맞발톱 쳐내기`), 이동 6종 및 바닥 다운 즉시 KO 사운드 트리거 명세 일괄 동기화 | [[#3. SFX (효과음) 26종 상세 명세\|3장 SFX 상세 명세]] |
-| **v2.0.0** | 2026-11-19 | **[리얼·강조 3-Layer 전면 리디자인 및 스페셜 공방(`F33/F34`) 시퀀스 신설]**<br>1. 무료 인디 팩(Kenney) 의존 전면 폐기 ➔ **OpenGameArt CC0 실사 전투·폴리 + 서브 펀치 + 실제 수탉 기합·포효** 기반 3-Layer(어택·바디·테일) 사운드 전면 재제작 (`25종 27개 MP3`)<br>2. **공격 vs 방어·패링 대역 분리 강화**: 타격(2.5~6kHz 크랙+펀치), 깃털 가드(2kHz↓ 댐핑 흡수), 맞발톱 패링(황금 메탈 링)의 즉각적 청각 변별력 확보<br>3. **스페셜 공방 6종 신설**: `[특공 F33]` 머리 잡아 바닥 찍기(`GRAB_PIN`, `SLAM`, `GRAB_MISS`) 및 `[특방 F34]` 머리 풀고 반격(`GRAB_ESCAPE`, `BREAK`, `GROGGY`) 단계별 음원 제작<br>4. **특수상태·시스템 보강**: `MISS`, `WALL_IMPACT`, `KO_SLOW`, `CROWD_GASP`, `ROOSTER_CROW` 신설 및 권투/UFC PA 아나운서 라운드 보이스(`1R~3R`) 전면 쇄신<br>5. **BGM EQ 카빙(`1.5~4.2kHz -3.2dB`) · 고속 사이드체인(`8ms`) · `cue_table_v6.csv` 1:1 매핑표** 및 `38.03초` 실전 데모 트랙 재합성 완료 | • [[#1.3 3-Layer 리얼·강조 사운드 디자인 규격\|1.3절 3-Layer 디자인 규격]]<br>• [[#3.3 스페셜 공격·방어 (F33/F34) 시퀀스 효과음 (6종)\|3.3절 스페셜 공방 6종]]<br>• [[#6. 8대 콤보·스페셜 공방 사운드 레이어링 명세\|6장 8대 레이어링 명세]]<br>• [[#7. 연출 큐 테이블 (cue_table_v6.csv) ↔ 실음원 1:1 매핑표\|7장 큐 시트 1:1 매핑]] |
+| **v2.0.0** | 2026-11-19 | **[리얼·강조 3-Layer 전면 리디자인 및 스페셜 공방(`F33/F34`) 시퀀스 신설]**<br>1. 무료 인디 팩(Kenney) 의존 전면 폐기 ➔ **OpenGameArt CC0 실사 전투·폴리 + 서브 펀치 + 실제 수탉 기합·포효** 기반 3-Layer(어택·바디·테일) 사운드 전면 재제작 (`25종 27개 MP3`)<br>2. **공격 vs 방어·패링 대역 분리 강화**: 타격(2.5~6kHz 크랙+펀치), 깃털 가드(2kHz↓ 댐핑 흡수), 맞발톱 패링(황금 메탈 링)의 즉각적 청각 변별력 확보<br>3. **스페셜 공방 6종 신설**: `[특공 F33]` 머리 잡아 바닥 찍기(`GRAB_PIN`, `SLAM`, `GRAB_MISS`) 및 `[특방 F34]` 머리 풀고 반격(`GRAB_ESCAPE`, `BREAK`, `GROGGY`) 단계별 음원 제작<br>4. **특수상태·시스템 보강**: `MISS`, `WALL_IMPACT`, `KO_SLOW`, `CROWD_GASP`, `ROOSTER_CROW` 신설 및 권투/UFC PA 아나운서 라운드 보이스(`1R~2R(3R 미사용 보존)`) 전면 쇄신<br>5. **BGM EQ 카빙(`1.5~4.2kHz -3.2dB`) · 고속 사이드체인(`8ms`) · `cue_table_v6.csv` 1:1 매핑표** 및 `38.03초` 실전 데모 트랙 재합성 완료 | • [[#1.3 3-Layer 리얼·강조 사운드 디자인 규격\|1.3절 3-Layer 디자인 규격]]<br>• [[#3.3 스페셜 공격·방어 (F33/F34) 시퀀스 효과음 (6종)\|3.3절 스페셜 공방 6종]]<br>• [[#6. 8대 콤보·스페셜 공방 사운드 레이어링 명세\|6장 8대 레이어링 명세]]<br>• [[#7. 연출 큐 테이블 (cue_table_v6.csv) ↔ 실음원 1:1 매핑표\|7장 큐 시트 1:1 매핑]] |
 | **v2.1.0** | 2026-11-19 | **[효과음 평가 반영 — 관중 탄성 리얼 교체 및 공/방 변별력 전면 차별화]**<br>1. **관중 탄성(`SFX_PIT_CROWD_GASP`) 전면 교체**: 공포 영화풍(`oooooooooo.ogg` 변조) 소스 완전 폐기 ➔ 실사 경기장 2채널 급등 서지 + 다중 관객 짧은 `"Whoa/Oh/Hey"` 리액션(`1.38초`)으로 자연스러운 스포츠 환호 질감 구현<br>2. **'1기술 · 1재질 · 1리듬 · 소스 배타 할당' 원칙 수립**: `HIT_POKE`(저역 0% 3연타 딱-딱-딱), `HIT_SPUR`(230ms 발톱 긁힘), `HIT_WING`(3연속 날갯짓 돌풍➔급강하), `HIT_GEN`(2.8~3.2kHz 단단한 스냅 정타), `GUARD`(9ms 부드러운 480Hz↓ 쿠션+깃털 부스럭), `GUARD_GEN`(900Hz↑ 순수 황금 메탈 패링), `BREAK`(차임➔쌍발 가슴 킥 2연타), `WALL_IMPACT`(빈 목재 판자+철망 떨림) 재제작으로 전투 쌍 평균 스펙트럼 유사도 `0.450` (`HIT_GEN ↔ GUARD` 유사도 `0.572`) 달성<br>3. **`SFX_PIT_SLAM` · `SFX_PIT_KNOCKDOWN` 저역 밸런스 교정**: 과도한 초저역 마스킹 제거로 자갈·모래 산란(`SLAM` Sub `31.5%`) 및 전신 낙하 흙 쓸림 명료도 개선<br>4. **사운드보드 v2.1 UI 개편**: 상단 `공/방 변별력 즉시 비교 바` 신설 및 25종 재측정 메타데이터·`1R` 데모 트랙 동기화 | • [[#1.3 3-Layer 리얼·강조 사운드 디자인 규격\|1.3절 3-Layer 디자인 규격]]<br>• [[#3. SFX (효과음) 26종 상세 명세\|3장 SFX 상세 명세]]<br>• [[#8. 1라운드 실전 사운드 시뮬레이션 샘플 사양 및 시나리오\|8장 1R 사운드 시뮬레이션]] |
-| **v3.0.0** | 2026-11-19 | **[AI 실사 Foley 전면 쇄신(7대 피드백 해소) 및 승자 아나운서 보이스 2종 분리]**<br>1. **추상 CC0·합성음 전면 폐기 ➔ 무료 AI Text-to-SFX (`declare-lab/TangoFlux` 44.1kHz Stereo) 전환**: 장난감 클릭(`공1`), 플라스틱 긁힘(`공2`), 중세 칼/금속 차임(`방3`, `F34`), 순수 사인파 비프(`그로기`), 닭 울음(`rooster_crow`) 100% 제거<br>2. **7대 지적 항목 실사 격투 폴리 교체**: `HIT_POKE`(묵직한 3연속 쪼기 타격), `HIT_SPUR`(거친 찢김+바디 슬랩), `GUARD_GEN`(단단한 뼈·각질 패리 충돌), `GRAB_PIN`(격렬한 깃털 클린치 제압), `BREAK`(깃털 탈출➔폭발적 가슴 킥), `GROGGY`(먹먹한 심장 고동+거친 호흡 비틀거림), `CROWD_GASP`(UFC/복싱 KO 순간 단발 경악 함성) 포함 전투 18종 AI 실사 재생성 (`Mean Sim 0.575`, `HIT_GEN↔GUARD 0.550`)<br>3. **승자 PA 보이스 2종 분리 (`SFX_PIT_WIN_KO` · `SFX_PIT_WIN_DECISION`)**: `sfx_pit_rooster_crow.mp3` 삭제 ➔ 1R~3R과 동일 PA 성우의 **KO 승 / 판정 승** 콜 분리 신설 (총 **26종 28개 MP3**)<br>4. **라이선스 투명 고지 및 보드·데모 동기화**: `TangoFlux/AudioGen` 프로토타입·MVP(Non-Commercial) 사용 명시 및 상용 프롬프트 보존, 1R 데모(`38.03초`, `WIN_KO` 마감) 및 사운드보드 `v3.0` 갱신 | • [[#1.3 3-Layer 리얼·강조 사운드 디자인 규격\|1.3절 AI 실사 Foley 규격]]<br>• [[#3. SFX (효과음) 26종 상세 명세\|3장 SFX 26종 명세]]<br>• [[#4.3 승리 확정 아나운서 PA 보이스 2종 (KO 승 / 판정 승)\|4.3절 승자 PA 2종]]<br>• [[#8. 1라운드 실전 사운드 시뮬레이션 샘플 사양 및 시나리오\|8장 1R 사운드 시뮬레이션]] |
+| **v2.2.0** | 2026-12-18 | **[2라운드 체제 및 시퀀스 타임라인 연동 동기화]** 기본 경기 1R~2R 보이스 운영 전환(`sfx_pit_round3_start.mp3` 및 [DEPRECATED: 무승부 폐지 — 미사용 보존] 큐는 `[미사용 보존]`), `12_pit_sequence_beats.csv` `sfx_id` 연동 명세 반영 | [[#4.1 아레나 PA 하이텐션 아나운서 보이스 (1R~2R 기본 / 3R 미사용 보존)\|4.1절 라운드 보이스]] |
+| **v3.0.0** | 2026-11-19 | **[AI 실사 Foley 전면 쇄신(7대 피드백 해소) 및 승자 아나운서 보이스 2종 분리]**<br>1. **추상 CC0·합성음 전면 폐기 ➔ 무료 AI Text-to-SFX (`declare-lab/TangoFlux` 44.1kHz Stereo) 전환**: 장난감 클릭(`공1`), 플라스틱 긁힘(`공2`), 중세 칼/금속 차임(`방3`, `F34`), 순수 사인파 비프(`그로기`), 닭 울음(`rooster_crow`) 100% 제거<br>2. **7대 지적 항목 실사 격투 폴리 교체**: `HIT_POKE`(묵직한 3연속 쪼기 타격), `HIT_SPUR`(거친 찢김+바디 슬랩), `GUARD_GEN`(단단한 뼈·각질 패리 충돌), `GRAB_PIN`(격렬한 깃털 클린치 제압), `BREAK`(깃털 탈출➔폭발적 가슴 킥), `GROGGY`(먹먹한 심장 고동+거친 호흡 비틀거림), `CROWD_GASP`(UFC/복싱 KO 순간 단발 경악 함성) 포함 전투 18종 AI 실사 재생성 (`Mean Sim 0.575`, `HIT_GEN↔GUARD 0.550`)<br>3. **승자 PA 보이스 2종 분리 (`SFX_PIT_WIN_KO` · `SFX_PIT_WIN_DECISION`)**: `sfx_pit_rooster_crow.mp3` 삭제 ➔ 1R~2R(3R 미사용 보존)과 동일 PA 성우의 **KO 승 / 판정 승** 콜 분리 신설 (총 **26종 28개 MP3**)<br>4. **라이선스 투명 고지 및 보드·데모 동기화**: `TangoFlux/AudioGen` 프로토타입·MVP(Non-Commercial) 사용 명시 및 상용 프롬프트 보존, 1R 데모(`38.03초`, `WIN_KO` 마감) 및 사운드보드 `v3.0` 갱신 | • [[#1.3 3-Layer 리얼·강조 사운드 디자인 규격\|1.3절 AI 실사 Foley 규격]]<br>• [[#3. SFX (효과음) 26종 상세 명세\|3장 SFX 26종 명세]]<br>• [[#4.3 승리 확정 아나운서 PA 보이스 2종 (KO 승 / 판정 승)\|4.3절 승자 PA 2종]]<br>• [[#8. 1라운드 실전 사운드 시뮬레이션 샘플 사양 및 시나리오\|8장 1R 사운드 시뮬레이션]] |
 | **v4.0.0** | 2026-11-19 | **[상용 무손실 스튜디오 실사 Foley 전면 교체 · 흥분 승자 PA 보이스 고도화]**<br>1. **AI 확산 SFX (`TangoFlux/AudioGen`) 전면 폐기 ➔ 100% 상용 가능 무손실 스튜디오 원음 전환**: 저품질 AI 아티팩트·잡음("데데데덱", "디그디그딕", 깨진 헛스윙) 100% 제거 ➔ **Mixkit Commercial-Free Studio WAV(32종) + Archive.org USC Hollywood Red Library CC0 1.0 FLAC(21종)** 정밀 슬라이스 멀티-레이어로 21종 실사 Foley 전면 재제작 (상용 런칭 100% 무제약 라이선스 업그레이드)<br>2. **호평 보존 자산 6트랙 원형 유지**: 유저 검수 합격한 `sfx_pit_bell_single.mp3`, `sfx_pit_ko_bell.mp3`, `sfx_pit_round1_start.mp3`~`round3_start.mp3`, `bgm_pit_fight.mp3` 무수정 보존<br>3. **전수 직접 청음 검수 & 무결성·변별력 교정**: `knockdown` 슬레이트 누설 제거(무음성 바디 폴+자갈 낙하), `groggy` 비인간화(어지럼 심장 고동+좌우 스윕+흙 비틀거림), `crowd_gasp` 쇄신(박수 없는 순수 경기장 집단 경악 `"OOOOOHHH!!"`), `hit_poke`(190Hz HPF 3연타) vs `hit_gen`(미트 정타) vs `guard_gen`(360Hz HPF+건조 각질 스냅 패리) 대역 분리 (`Mean Sim 0.584`, `POKE↔GEN 0.379`, `HIT_GEN↔GUARD_GEN 0.556`, 전 파일 Peak `-0.66 ~ -2.54 dBFS`)<br>4. **흥분 승자 PA 보이스 2종 고도화 (`WIN_KO` · `WIN_DECISION`)**: 평이한 내레이션 탈피 ➔ `KNOCKOUT!! UNBELIEVABLE!!`(`2.82초`) 및 `BY UNANIMOUS DECISION!! TAKES THE VICTORY IN ROOSTER RUMBLE!!`(`4.41초`) 링 PA 리드 + 프로젝트 하이텐션 ElevenLabs 샤우팅 + 스타디움 대환호 서지 융합 제작 | • [[#1.3 3-Layer 리얼·강조 사운드 디자인 규격\|1.3절 스튜디오 실사 Foley 규격]]<br>• [[#3. SFX (효과음) 26종 상세 명세\|3장 SFX 26종 명세]]<br>• [[#4.3 승리 확정 아나운서 PA 보이스 2종 (KO 승 / 판정 승)\|4.3절 승자 PA 2종]]<br>• [[#8. 1라운드 실전 사운드 시뮬레이션 샘플 사양 및 시나리오\|8장 1R 사운드 시뮬레이션]] |
 | **v4.0.1** | 2026-11-20 | **[관중 탄성·경악 서지(`SFX_PIT_CROWD_GASP`) 단독 현대 HD 스테레오 교체]**<br>1. **구형 1960년대 모노 테이프(`Red Library R25-06/R28-29`) 완전 폐기**: 저질 잡음·괴기한 목울림("우웍") 유발 요인 100% 제거<br>2. **현대 HD 스테레오 CC0 1.0 소스 3중 레이어 교체 (`1.80초`, `42.2 KB`, Peak `-1.71 dBFS`)**: 2024 AKG C214 96kHz 집단 놀람 탄성(`763884_gsc24_excite_akg214`, `150Hz HPF`) + 맑은 남녀 탄성(`324896_crowd_aah`, `130Hz HPF`) + 현대 스타디움 탄성 파동(`829456_millerntor_stadium_waves`, `140Hz HPF`) 조합<br>3. **타 음원 27개 · BGM · 1R 데모 100% 무변경 보존**: 사용자 지시에 따라 `sfx_pit_crowd_gasp.mp3` 외 전 음원 무수정 유지 | • [[#3.5 시스템 · 벨 · 관중 · 승리 PA 보이스 효과음 (6종 + 라운드 보이스 1종 3트랙)\|3.5절 시스템·관중 명세]]<br>• [[#9. 리소스 관리 및 디렉터리 구조\|9장 리소스 디렉터리]] |
 | **v4.0.2** | 2026-11-20 | **[특수 공격 `SFX_PIT_SLAM` 화려한 고도화 · `SFX_PIT_CROWD_GASP` 손 휘파람+자연 환호 교체 · 전체 중복 감사]**<br>1. **`SFX_PIT_SLAM` 전면 분리 및 특수기 화려함 고도화 (`1.28초`, `30.0 KB`, Peak `-1.39 dBFS`)**: `SFX_PIT_KNOCKDOWN` 공유 소스(`R28-56`/`R09-79`) 및 `1491` 100% 제거(`SLAM ↔ KNOCKDOWN` 유사도 `0.987` ➔ `0.294`) ➔ 고속 강하 스우시(`1492`) + 에픽 트레일러 임팩트(`2908`/`788`) + 진흙 타격(`753`) + 돌파편 비산(`403`) 5중 스페셜 레이어 구축<br>2. **`SFX_PIT_CROWD_GASP` 작위적 탄성 폐기 ➔ 리얼 손 휘파람+관중 환호 교체 (`2.09초`, `49.0 KB`, Peak `-1.35 dBFS`)**: 박수 없는 2024 경기장 환호·휘파람(`764055`) + 3만 관중 함성(`729994`) + 실제 손 휘파람(`534607`) 자연 블렌딩<br>3. **타 음원 26종 · BGM · 1R 데모 100% 무변경 보존 및 전수 원천 중복 감사표 작성**: 나머지 28개 MP3 크기·타임스탬프 무수정 확인 | • [[#3.3 스페셜 공격·방어 (F33/F34) 시퀀스 효과음 (6종)\|3.3절 스페셜 공방 6종]]<br>• [[#3.5 시스템 · 벨 · 관중 · 승리 PA 보이스 효과음 (6종 + 라운드 보이스 1종 3트랙)\|3.5절 시스템·관중 명세]]<br>• [[#9. 리소스 관리 및 디렉터리 구조\|9장 리소스 디렉터리]] |
 | **v4.0.3** | 2026-11-20 | **[승자 아나운서 콜 2종(`SFX_PIT_WIN_KO` · `SFX_PIT_WIN_DECISION`) 배경 함성 제거 — 순수 보이스 전용화]**<br>1. **배경 환호·함성 서지 레이어(`mixkit/462`, `R28-29`) 100% 제거**: 인게임 독립 `CROWD_ROAR` 레이어와 겹치지 않도록 순수 흥분 보이스 트랙으로 분리 제작<br>2. **클린 PA 리버브 마스터링 실측 반영**: `SFX_PIT_WIN_KO` (`2.46초`, `57.6 KB`, Peak `-1.54 dBFS`) 및 `SFX_PIT_WIN_DECISION` (`4.02초`, `94.3 KB`, Peak `-1.55 dBFS`) 전수 직접 청음 확인<br>3. **나머지 28개 오디오 100% 무변경 보존**: 타 SFX 26종·BGM·1R 데모 크기·타임스탬프 무수정 확인 | • [[#3.5 시스템 · 벨 · 관중 · 승리 PA 보이스 효과음 (6종 + 라운드 보이스 1종 3트랙)\|3.5절 승자 보이스 명세]]<br>• [[#4.3 승리 확정 아나운서 PA 보이스 2종 (KO 승 / 판정 승)\|4.3절 승자 PA 2종]]<br>• [[#9. 리소스 관리 및 디렉터리 구조\|9장 리소스 디렉터리]] |
-| **v4.0.4** | 2026-11-20 | **[단독 1회 공식 링 벨(`SFX_PIT_BELL_SINGLE`) v1.2 풀렝스 기반 경쾌·강력 브라이트 리마스터링]**<br>1. **짧고 약했던 0.97s 원형 보강**: `sfx_v1_backup/sfx_pit_bell_single.mp3` 풀 타종 추출(1.42s 실울림) ➔ `780Hz` 타격 바디 + `1.28·2.25·4.5kHz` 배음 부스트 + 빠른 어택(`0.6ms`) 무왜곡 컴프레션 적용<br>2. **실측 지표 대폭 강화 (`2.01초`, `47.1 KB`)**: Peak `-0.68 dBFS` · RMS `-14.05 dBFS` (`v1.2` 대비 `+7.47 dB`↑, 초기 0.5초 `-9.85 dBFS`) · M/S 와이드닝 + `0.65s` 아레나 잔향 보존 및 직접 청음 검수 완료<br>3. **나머지 29개 오디오 100% 무변경 보존**: 타 SFX 27종(`KO_BELL` · `1R~3R` 포함)·BGM·1R 데모 크기·타임스탬프 무수정 확인 | • [[#3.5 시스템 · 벨 · 관중 · 승리 PA 보이스 효과음 (6종 + 라운드 보이스 1종 3트랙)\|3.5절 공식 링 벨 명세]]<br>• [[#4.2 단독 1회 공식 벨소리 독립 타종 연동\|4.2절 공식 벨 연동]]<br>• [[#9. 리소스 관리 및 디렉터리 구조\|9장 리소스 디렉터리]] |
+| **v4.0.4** | 2026-11-20 | **[단독 1회 공식 링 벨(`SFX_PIT_BELL_SINGLE`) v1.2 풀렝스 기반 경쾌·강력 브라이트 리마스터링]**<br>1. **짧고 약했던 0.97s 원형 보강**: `sfx_v1_backup/sfx_pit_bell_single.mp3` 풀 타종 추출(1.42s 실울림) ➔ `780Hz` 타격 바디 + `1.28·2.25·4.5kHz` 배음 부스트 + 빠른 어택(`0.6ms`) 무왜곡 컴프레션 적용<br>2. **실측 지표 대폭 강화 (`2.01초`, `47.1 KB`)**: Peak `-0.68 dBFS` · RMS `-14.05 dBFS` (`v1.2` 대비 `+7.47 dB`↑, 초기 0.5초 `-9.85 dBFS`) · M/S 와이드닝 + `0.65s` 아레나 잔향 보존 및 직접 청음 검수 완료<br>3. **나머지 29개 오디오 100% 무변경 보존**: 타 SFX 27종(`KO_BELL` · `1R~2R(3R 미사용 보존)` 포함)·BGM·1R 데모 크기·타임스탬프 무수정 확인 | • [[#3.5 시스템 · 벨 · 관중 · 승리 PA 보이스 효과음 (6종 + 라운드 보이스 1종 3트랙)\|3.5절 공식 링 벨 명세]]<br>• [[#4.2 단독 1회 공식 벨소리 독립 타종 연동\|4.2절 공식 벨 연동]]<br>• [[#9. 리소스 관리 및 디렉터리 구조\|9장 리소스 디렉터리]] |
 
 ---
 
@@ -40,7 +41,7 @@
    - [[#3.4 특수 상태 · 다운 · 벽 충돌 · 슬로우 효과음 (4종)]]
    - [[#3.5 시스템 · 벨 · 관중 · 승리 PA 보이스 효과음 (6종 + 라운드 보이스 1종 3트랙)]]
 4. [[#4. 권투·UFC 스타일 라운드 시작 보이스 및 타종 연출 명세]]
-   - [[#4.1 아레나 PA 하이텐션 아나운서 보이스 (1R~3R)]]
+   - [[#4.1 아레나 PA 하이텐션 아나운서 보이스 (1R~2R 기본 / 3R 미사용 보존)]]
    - [[#4.2 단독 1회 공식 벨소리 독립 타종 연동]]
    - [[#4.3 승리 확정 아나운서 PA 보이스 2종 (KO 승 / 판정 승)]]
 5. [[#5. 인게임 오디오 믹싱, 고속 덕킹 및 반복 피로도 제어]]
@@ -67,7 +68,7 @@
 ```mermaid
 flowchart TD
     L4["Layer 4: 시스템 & 공식 벨 (KO 벨 보존 · 1회 벨 v4.0.4)"] --> Mixer["Master Pit Audio Mixer"]
-    L3["Layer 3: 권투·UFC PA 아나운서 보이스 (1R~3R 보존 · KO/판정 승자 콜 고도화)"] --> Mixer
+    L3["Layer 3: 권투·UFC PA 아나운서 보이스 (1R~2R(3R 미사용 보존) 보존 · KO/판정 승자 콜 고도화)"] --> Mixer
     L2["Layer 2: 상용 스튜디오 실사 Foley SFX (공격 5, 방어·패리·회피 4, 스페셜 F33·F34 6, 상태·벽 4)"] --> Mixer
     L1["Layer 1: EQ 카빙 전투 BGM (bgm_pit_fight.mp3, 1.5~4.2kHz -3.2dB)"] --> Mixer
     L0["Layer 0: 투계장 스튜디오 관중 앰비언스 (ROAR / GASP 분리)"] --> Mixer
@@ -77,7 +78,7 @@ flowchart TD
 | 레이어 | 대상 사운드 | 기준 출력 볼륨 | 덕킹 및 동적 제어 정책 |
 | :--- | :--- | :---: | :--- |
 | **Layer 4 (System/Bell)** | KO 확정 3연타 벨, 단독 1회 공식 벨 | `0 dB` (최상위) | 덕킹 미적용 (상시 최우선 클린 출력, `KO_BELL` 원형 보존 · `BELL_SINGLE` v4.0.4 리마스터) |
-| **Layer 3 (Voice)** | 아레나 PA 아나운서 보이스 (1R~3R / KO 승 / 판정 승) | `-0.5 ~ 0 dB` | 하위 Layer 1(BGM) `-7.5 ~ -18.0 dB` 감쇄 트리거 |
+| **Layer 3 (Voice)** | 아레나 PA 아나운서 보이스 (1R~2R(3R 미사용 보존) / KO 승 / 판정 승) | `-0.5 ~ 0 dB` | 하위 Layer 1(BGM) `-7.5 ~ -18.0 dB` 감쇄 트리거 |
 | **Layer 2 (Combat SFX)** | 일반 공/방 9종 + 스페셜(`F33/F34`) 6종 + 상태/벽 4종 | `-0.7 ~ -2.5 dB` | 타격/스페셜 적중 시 BGM `8ms` 고속 사이드체인 덕킹 유발 |
 | **Layer 1 (BGM)** | EQ 카빙 배틀 오케스트라 (`bgm_pit_fight.mp3`) | `-5.2 dB` | `1.5~4.2kHz` 대역 선제 컷 + 타격 순간 자동 감쇄, KO 시 페이드아웃 |
 | **Layer 0 (Crowd)** | 투계장 환호(`ROAR`) 및 경악 충격(`GASP`) | `-4.0 ~ -8.0 dB` | 평시 저역 정리 앰비언스 ➔ 치명타/슬램 시 `GASP`, KO 시 `ROAR` 폭발 |
@@ -118,7 +119,7 @@ flowchart TD
 ## 3. SFX (효과음) 26종 상세 명세
 
 * **음원 저장 디렉터리**: [assets/audio/pit/sfx/](file:///d:/OneDrive/%EC%97%85%EB%AC%B4_%EC%A7%84%ED%96%89/C/ROOSTER%20RUMBLE/assets/audio/pit/sfx/) *(구버전 백업: `assets/audio/pit/sfx_v1_backup/`)*
-* **원천 음원 구성**: 전투·스페셜·상태·관중 21종은 `Mixkit Studio WAV` + `Red Library CC0 FLAC` 정밀 멀티-레이어, `KO_BELL`·라운드 보이스(`1R~3R`) 4트랙은 검증 통과 원형 유지, `BELL_SINGLE`은 `v1.2` 풀 타종 기반 `v4.0.4` 브라이트 리마스터, 승자 PA 콜 2종(`WIN_KO`, `WIN_DECISION`)은 링 PA 리드 + 프로젝트 ElevenLabs 하이텐션 샤우팅 순수 보이스 융합 리마스터링.
+* **원천 음원 구성**: 전투·스페셜·상태·관중 21종은 `Mixkit Studio WAV` + `Red Library CC0 FLAC` 정밀 멀티-레이어, `KO_BELL`·라운드 보이스(`1R~2R(3R 미사용 보존)`) 4트랙은 검증 통과 원형 유지, `BELL_SINGLE`은 `v1.2` 풀 타종 기반 `v4.0.4` 브라이트 리마스터, 승자 PA 콜 2종(`WIN_KO`, `WIN_DECISION`)은 링 PA 리드 + 프로젝트 ElevenLabs 하이텐션 샤우팅 순수 보이스 융합 리마스터링.
 
 ### 3.1 공격 기술 효과음 (5종)
 
@@ -163,7 +164,7 @@ flowchart TD
 
 | 연번 | SFX 리소스 ID | 오디오 파일명 (Clickable) | 재생시간 | 파일용량 | v4.0 스튜디오 음향 구성 및 특성 | 연동 동작 및 매핑 사양 |
 | :---: | :--- | :--- | :---: | :---: | :--- | :--- |
-| 20 | `SFX_PIT_ROUND_START` | [sfx_pit_round1_start.mp3](file:///d:/OneDrive/%EC%97%85%EB%AC%B4_%EC%A7%84%ED%96%89/C/ROOSTER%20RUMBLE/assets/audio/pit/sfx/sfx_pit_round1_start.mp3) | 1.38초 | 32.4 KB | 권투/UFC 링 아나운서 톤 + 아레나 PA 슬랩백 리버브 (1R~3R 완비, **v4.0 원형 보존**) | 라운드 시작 순수 보이스 (벨과 완전 분리) |
+| 20 | `SFX_PIT_ROUND_START` | [sfx_pit_round1_start.mp3](file:///d:/OneDrive/%EC%97%85%EB%AC%B4_%EC%A7%84%ED%96%89/C/ROOSTER%20RUMBLE/assets/audio/pit/sfx/sfx_pit_round1_start.mp3) | 1.38초 | 32.4 KB | 권투/UFC 링 아나운서 톤 + 아레나 PA 슬랩백 리버브 (1R~2R(3R 미사용 보존) 완비, **v4.0 원형 보존**) | 라운드 시작 순수 보이스 (벨과 완전 분리) |
 | 21 | `SFX_PIT_BELL_SINGLE` | [sfx_pit_bell_single.mp3](file:///d:/OneDrive/%EC%97%85%EB%AC%B4_%EC%A7%84%ED%96%89/C/ROOSTER%20RUMBLE/assets/audio/pit/sfx/sfx_pit_bell_single.mp3) | 2.01초 | 47.1 KB | `v1.2` 풀 타종 기반 경쾌·강력 브라이트 리마스터 — `780Hz` 바디 + `1.28·2.25·4.5kHz` 배음 부스트, 무왜곡 컴프레션(Peak `-0.68 dBFS` · RMS `-14.05 dBFS`) + `0.65s` 아레나 잔향 (**v4.0.4**) | 라운드 시작(`FIGHT!` 직후) 및 45초 타임오버 |
 | 22 | `SFX_PIT_KO_BELL` | [sfx_pit_ko_bell.mp3](file:///d:/OneDrive/%EC%97%85%EB%AC%B4_%EC%A7%84%ED%96%89/C/ROOSTER%20RUMBLE/assets/audio/pit/sfx/sfx_pit_ko_bell.mp3) | 1.80초 | 42.2 KB | 공식 경기 종료 3연속 벨(`Ding! Ding! Ding!`) + 아레나 공간 잔향 (**v4.0 원형 보존**) | 체력 0 바닥 다운 즉시 KO 경기 종료 확정 |
 | 23 | `SFX_PIT_CROWD_ROAR` | [sfx_pit_crowd_roar.mp3](file:///d:/OneDrive/%EC%97%85%EB%AC%B4_%EC%A7%84%ED%96%89/C/ROOSTER%20RUMBLE/assets/audio/pit/sfx/sfx_pit_crowd_roar.mp3) | 3.84초 | 90.0 KB | Mixkit 무손실 경기장 승리 대환호(`462` `0.50..4.30s`), 자연 어택(180ms)/테일(600ms) 마감 | KO·판정승 직후 투계장 폭발적 대환호 (`CROWD_ROAR`) |
@@ -175,12 +176,12 @@ flowchart TD
 
 ## 4. 권투·UFC 스타일 라운드 시작 보이스 및 타종 연출 명세
 
-### 4.1 아레나 PA 하이텐션 아나운서 보이스 (1R~3R)
+### 4.1 아레나 PA 하이텐션 아나운서 보이스 (1R~2R 기본 / 3R 미사용 보존)
 * **보이스 콘셉트**: 미국 권투/UFC 링 아나운서 듀얼 조합(`en-US-ChristopherNeural` 바리톤 라운드 호명 + `en-US-GuyNeural` 하이텐션 `"FIGHT!"` 폭발 샤우팅)에 경기장 PA 방송 체인(`140Hz HPF`, `2.8~3.2kHz` 프레즌스 부스트, 펀치 새츄레이션, 아레나 슬랩백 리버브) 적용. (**v4.0 원형 보존**)
 * **라운드별 순수 음원 목록**:
   * **1라운드**: [sfx_pit_round1_start.mp3](file:///d:/OneDrive/%EC%97%85%EB%AC%B4_%EC%A7%84%ED%96%89/C/ROOSTER%20RUMBLE/assets/audio/pit/sfx/sfx_pit_round1_start.mp3) (`1.38초`, `32.4 KB`) - *"First Round! ... FIGHT!"*
   * **2라운드**: [sfx_pit_round2_start.mp3](file:///d:/OneDrive/%EC%97%85%EB%AC%B4_%EC%A7%84%ED%96%89/C/ROOSTER%20RUMBLE/assets/audio/pit/sfx/sfx_pit_round2_start.mp3) (`1.52초`, `35.5 KB`) - *"Second Round! ... FIGHT!"*
-  * **3라운드**: [sfx_pit_round3_start.mp3](file:///d:/OneDrive/%EC%97%85%EB%AC%B4_%EC%A7%84%ED%96%89/C/ROOSTER%20RUMBLE/assets/audio/pit/sfx/sfx_pit_round3_start.mp3) (`1.91초`, `44.7 KB`) - *"Third and Final Round! ... FIGHT!"*
+  * **2라운드**: [sfx_pit_round3_start.mp3](file:///d:/OneDrive/%EC%97%85%EB%AC%B4_%EC%A7%84%ED%96%89/C/ROOSTER%20RUMBLE/assets/audio/pit/sfx/sfx_pit_round3_start.mp3) (`1.91초`, `44.7 KB`) - *"Third and Final Round! ... FIGHT!"*
 
 ### 4.2 단독 1회 공식 벨소리 독립 타종 연동
 * **음원 파일**: [sfx_pit_bell_single.mp3](file:///d:/OneDrive/%EC%97%85%EB%AC%B4_%EC%A7%84%ED%96%89/C/ROOSTER%20RUMBLE/assets/audio/pit/sfx/sfx_pit_bell_single.mp3) (`2.01초`, `47.1 KB`, **v4.0.4 브라이트·펀치 리마스터링**)
@@ -279,7 +280,7 @@ graph TD
 | `SFX_Wall` | `F31` | `sfx_pit_wall_impact.mp3` | 원형 아레나 목재+철망 외벽 격돌 (`Wall Impact`) |
 | `SFX_Groggy` | `F30`, `F33` 플로우 B | `sfx_pit_groggy.mp3` | 스탠딩 그로기 1.62초 저역 심장 고동 + 좌우 스윕 + 비틀거림 |
 | `SFX_Ko` | `F13`, `F14` | `sfx_pit_knockdown.mp3` + `sfx_pit_ko_bell.mp3` | 바닥 다운 충격 + 즉시 KO 3연타 벨 (`F33` 플로우 A 시 `sfx_pit_ko_slow.mp3` 선행) |
-| `SFX_Bell` | `F16`, `F17` | `sfx_pit_bell_single.mp3` | 라운드 개시·종료·판정·무승부 단독 1회 벨 |
+| `SFX_Bell` | `F16`, `F17` | `sfx_pit_bell_single.mp3` | 라운드 개시·종료·판정·[DEPRECATED: 무승부 폐지 — 미사용 보존] 단독 1회 벨 |
 | `SFX_Fight` | `G07` | `sfx_pit_round1_start.mp3` ~ `round3_start.mp3` | 라운드별 권투 PA 보이스 + 단독 1회 벨 |
 | `SFX_Win` | `F13`, `F14`, `F15`, `F16`, `H02` | `sfx_pit_win_ko.mp3` (KO `F13~F15`) / `sfx_pit_win_decision.mp3` (판정 `F16`) | 기존 `SFX_Win` 키 호환 분기 — KO·전의 상실 시 `win_ko`, 판정 시 `win_decision` 재생 (`H02` 결과 화면 승자 콜) |
 | `CROWD_ROAR` | `F05`, `F08`, `F13~F16`, `F34`, `H02` | `sfx_pit_crowd_roar.mp3` | 폭발적 투계장 대환호 |
@@ -365,7 +366,7 @@ assets/audio/pit/
 │   ├── sfx_pit_win_decision.mp3        # [v4.0.3 순수 보이스] 배경 함성 0% · PA + ElevenLabs 콜 SFX_PIT_WIN_DECISION (4.02s, 94.3 KB)
 │   ├── sfx_pit_round1_start.mp3        # 권투 PA 1라운드 시작 보이스 [보존] (1.38s, 32.4 KB)
 │   ├── sfx_pit_round2_start.mp3        # 권투 PA 2라운드 시작 보이스 [보존] (1.52s, 35.5 KB)
-│   └── sfx_pit_round3_start.mp3        # 권투 PA 3라운드 시작 보이스 [보존] (1.91s, 44.7 KB)
+│   └── sfx_pit_round3_start.mp3        # 권투 PA 2라운드 시작 보이스 [보존] (1.91s, 44.7 KB)
 └── sfx_v1_backup/                      # [A/B 비교 검증용 v1.2 구버전 원본 백업]
     ├── bgm_pit_fight_v1.mp3
     ├── demo_pit_round1_simulation.mp3

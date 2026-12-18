@@ -15,7 +15,7 @@ F13,fight,cue,fight.ko,3,always,F_PULL_BACK,KO_Slam,FX_Ko_01,0,0,RESULT_CALL,SFX
 F14,fight,cue,fight.ko_crit,3,always,F_PULL_BACK,KO_Slam,FX_Ko_01,0,0,RESULT_CALL,SFX_Ko+CROWD_ROAR+SFX_Win,0,-,1,결정타로 쓰러짐 · 1초 앞의 F05와 한 쌍
 F15,fight,cue,fight.flee,3,always,F_WINNER,-,-,0,0,RESULT_CALL,CROWD_ROAR+SFX_Win,0,-,1,전의 상실 · 흔들지 않고 이긴 닭을 잡는다
 F16,fight,cue,fight.decision,3,always,F_WINNER,-,-,0,0,RESULT_CALL,SFX_Bell+CROWD_ROAR+SFX_Win,0,-,1,시간 종료 판정
-F17,fight,cue,fight.draw,3,always,F_BOTH_WIDE,-,FX_Draw_01,0,0,RESULT_CALL,SFX_Bell,0,-,1,타블라 · 중립 흰빛
+F17,fight,cue,fight.draw,3,always,F_BOTH_WIDE,-,FX_Draw_01,0,0,RESULT_CALL,SFX_Bell,0,-,1,[DEPRECATED: v2.2.0 무승부 폐지] 타블라 · 중립 흰빛
 F18,fight,cue,fight.upset,3,always,-,Upset_Jolt,FX_Upset_01,0,0,UPSET_TAG,CROWD_GASP,0,-,2,이변 · 시작 배당이 붙는 2단계부터 · 화면 글자 UPSET / 2b-2: 기울임 충격 + 금빛 번쩍(UPSET_TAG · CROWD_GASP와 한 순간에)
 F19,fight,cue,fight.miss,*,always,-,-,-,0,0,-,-,0,-,1,대사만(빈 시간의 말) · 흙먼지는 F12(기록)가 낸다
 F20,fight,cue,fight.status,*,always,-,-,-,0,0,-,-,0,-,1,대사만(빈 시간 — 지금 앞선 쪽) · 체력 띠가 이미 보인다
@@ -86,7 +86,7 @@ E07,race,env,wind.head,*,always,-,Wind_Sway,FX_WindDust_01,0,0,-,SFX_Wind,0,-,2,
 E08,race,env,wind.tail,*,always,-,Wind_Sway,FX_WindDust_01,0,0,-,SFX_Wind,0,-,2,뒷바람 — 흙먼지가 달리는 방향으로(R39 대사와 짝)
 H01,any,phase,highlight,-,always,F_HIGHLIGHT+R_HIGHLIGHT,Highlight_Pulse,LT_Highlight,0,0,HIGHLIGHT,SFX_Whoosh,0,-,2,"결과 15초의 느린 화면(48~54초 — 세션의 OnHighlightStart · OnHighlightEnd) — 위아래 검은 띠 + 가장자리(W2) · HIGHLIGHT 표시(W3) · 바람 소리 한 번과 관중 낮춤(W4). 카메라는 F_HIGHLIGHT · R_HIGHLIGHT / 2b-2 당일 손질(W2의 바라는 것): 느린 화면 틀을 자료로 — 격투 F_HIGHLIGHT · 레이스 R_HIGHLIGHT('+'로 여럿, 그 모드의 것)"
 H02,any,phase,result.screen,-,always,-,-,-,0,0,-,SFX_Win+CROWD_ROAR,0,-,2,[2026-10-28] 느린 화면이 끝나고 결과 화면(S6 RESULT)이 열릴 때 — 승리 효과음(SFX_Cock_Win) + 함성 한 번(Commentator.OnHighlightEnd · 결과 화면 소리 보강). 카메라 · 연출은 손대지 않는다
-H03,any,phase,result.screen.draw,-,always,-,-,-,0,0,-,CROWD_OH,0,-,2,무승부의 결과 화면 — 탄식 한 번(승리 효과음 없음)
+H03,any,phase,result.screen.draw,-,always,-,-,-,0,0,-,CROWD_OH,0,-,2,[DEPRECATED: v2.2.0 무승부 폐지] 무승부의 결과 화면 — 탄식 한 번(승리 효과음 없음)
 G01,fight,phase,intro.a,-,always,F_INTRO_A,-,FX_Intro_01,0,0,INTRO_A,SFX_Intro,0,-,2,등장 씬 앞 5초(S2 ENTRANCE StageTime 0 ~ intro/2 — 서버 틈 · 꾸러미 밖): 메론 등장 — 카메라 F_INTRO_A · 발밑 먼지 · 등장 소리 · 이름판(UI) · 아나운서 등장 대사는 서버 pre_lines(intro.meron)
 G02,fight,phase,intro.b,-,always,F_INTRO_B,-,FX_Intro_01,0,0,INTRO_B,SFX_Intro,0,-,2,[D-7] 등장 씬 뒤 5초(intro/2 ~ intro): 왈라 등장 — 대사는 pre_lines(intro.wala)
 G03,fight,phase,intro.vs,-,always,F_VS,-,-,0,0,INTRO_VS2,-,0,-,2,[D-7] 카운트다운의 바탕(S3 COUNTDOWN 0~3): 두 닭이 마주 선 링 전체 · UI의 VS 판(두 이름 · 숫자)

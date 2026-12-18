@@ -1,0 +1,23 @@
+seq_id,beat_no,beat_role,offset_ms,dur_ms,cue_id,cam_override,shake_override,fx_override,sfx_id,hitstop_ms,dmg_ratio
+SEQ_B02,1,예고·앵커정렬,0,600,-,F_TWO_SHOT,-,FX_Start_01,-,0,0.00
+SEQ_B02,2,1타 타격 임팩트,600,1100,F04,F_TWO_SHOT,Hit_Double,FX_Hit_01+FX_Attack_01,SFX_PIT_HIT_SPUR,60,0.40
+SEQ_B02,3,2타 강타 리액션,1700,1500,F05,F_PUNCH_IN,Crit_L,FX_Hit_01+FX_Crit_01,SFX_PIT_HIT_CRIT,80,0.60
+SEQ_B02,4,회수·거리보간,3200,800,-,F_TWO_SHOT,-,-,-,0,0.00
+SEQ_C03,1,동시 도약 예고,0,700,-,F_CLASH,-,FX_Attack_01,-,0,0.00
+SEQ_C03,2,동시 충돌 임팩트(Clamp),700,900,Clash,F_CLASH,Crit_L,FX_Clash_01,SFX_PIT_HIT_CRIT,80,1.00
+SEQ_C03,3,상호 1.5m 넉백,1600,1800,-,F_TWO_SHOT,Hit_Double,FX_Hit_01,SFX_PIT_CROWD_ROAR,0,0.00
+SEQ_C03,4,자세 재정비,3400,1000,-,F_TWO_SHOT,-,-,-,0,0.00
+SEQ_D02,1,근접 포획 도약,0,600,-,F_TWO_SHOT,-,FX_Attack_01,-,0,0.00
+SEQ_D02,2,머리 제압 충돌,600,500,F33,F_SLAM_CLOSE,Hit_S,FX_Hit_01,SFX_PIT_HIT_GEN,60,0.40
+SEQ_D02,3,지면 찍기·3대 분기,1100,2200,F33,F_SLAM_CLOSE,KO_Slam,FX_Slam_01,SFX_Slam+CROWD_ROAR,120,0.60
+SEQ_D02,4,재대치·피니시 전환,3300,1500,-,F_TWO_SHOT,-,-,-,0,0.00
+SEQ_E01,1,위기 피격·1HP 고정,0,1000,LastStand,F_LOW_PUSH,Hit_S,FX_Hit_01,SFX_PIT_LAST_STAND,0,0.00
+SEQ_E01,2,투혼 각성 포효,1000,1200,F10,F_LOW_PUSH,Rally_Rumble,FX_Rally_01,SFX_Rally,0,0.00
+SEQ_E01,3,폭발 역전 연타,2200,2200,F05,F_PUNCH_IN,Crit_L,FX_Crit_01,SFX_PIT_HIT_CRIT,80,1.00
+SEQ_E01,4,중앙 주도권 확보,4400,1000,-,F_TWO_SHOT,-,-,-,0,0.00
+SEQ_F01,1,최종 쓰러짐·충격,0,1100,KO,F_PULL_BACK,KO_Slam,FX_Ko_01,SFX_PIT_KNOCKDOWN,0,0.00
+SEQ_F01,2,KO 공식 벨 3연타,1100,1200,KO,F_PULL_BACK,-,FX_Ko_01,SFX_PIT_KO_BELL,0,0.00
+SEQ_F01,3,승자 포효·배너,2300,1100,-,F_WINNER,-,FX_Upset_01,SFX_PIT_CROWD_ROAR,0,0.00
+SEQ_F02,1,2R 종료 공식 타종,0,900,Decision,F_TWO_SHOT,Highlight_Pulse,-,-,0,0.00
+SEQ_F02,2,판정 결과 승자 포커스,900,1200,Decision,F_WINNER,-,FX_Upset_01,SFX_PIT_BELL_SINGLE,0,0.00
+SEQ_F02,3,승자 환호·세레머니,2100,900,-,F_WINNER,-,-,SFX_PIT_CROWD_ROAR,0,0.00

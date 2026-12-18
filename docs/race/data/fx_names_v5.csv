@@ -6,7 +6,7 @@ FX_Crit_01,fx,fight.crit,결정타 — 친 닭의 몸 앞(상대 쪽)에 큰 공
 FX_Miss_01,fx,fight.miss,빗나감 — 흙먼지만,,,,
 FX_Rally_01,fx,fight.rally,투혼 — 몸 둘레의 따뜻한 기운,,,,
 FX_Ko_01,fx,fight.ko,쓰러짐 — 내려앉는 먼지,,,,
-FX_Draw_01,fx,fight.draw,타블라 — 중립 흰빛,,,,
+FX_Draw_01,fx,fight.draw,[DEPRECATED: v2.2.0 무승부 폐지] 타블라 — 중립 흰빛,,,,
 FX_RaceStart_01,fx,race.start,레이스 출발선의 흙먼지,,,,
 FX_Sprint_01,fx,race.sprint,스퍼트 — 뒤로 날리는 깃털과 흙 줄(v1.0.0의 FX_Spurt_01을 바꾼 이름),,,,
 FX_Stumble_01,fx,race.stumble,헛디딤 — 흙 튐,,,,

@@ -1,4 +1,4 @@
-# ROOSTER RUMBLE 예외 상황 다국어 메시지 마스터 (v2.1.0)
+# ROOSTER RUMBLE 예외 상황 다국어 메시지 마스터 (v2.2.0)
 
 > **문서 용도**: 공통(계정·네트워크·포인트) 및 3개 게임 모드(Derby Race · Rumble Pit · Rumble Farm) 클라이언트/서버 예외 상황 표준 출력 문구 단일 기준서 (`en` 기본 / `ko` 대응)
 > **마스터 CSV 연동**: [10_exception_messages_master.csv](data/10_exception_messages_master.csv) (UTF-8, 총 35건)
@@ -74,7 +74,7 @@
 | `ERR_PIT_BET_TIMEOUT_REFUND` | 통신/환불 | `WarningModal` | 인플레이 베팅 트랜잭션 5초 타임아웃 또는 마감 후 도착 시 | **Bet Canceled & Refunded**<br>Connection timed out. Your bet was canceled and refunded. | **베팅 취소 및 환불**<br>통신 지연으로 베팅이 취소되었으며 금액이 자동 환불되었습니다. | 포인트 자동 환불 반영 및 잔액 HUD 갱신 (Rumble Pit MVP §6.1 / §7.3) |
 | `ERR_PIT_ROOSTER_INJURED` | 출전제약 | `WarningModal` | 부상 상태(is_injured==true) 닭 아레나 출전 시도 시 | **Rooster Injured**<br>Injured roosters cannot enter. Heal at the Spa first. | **부상 선수 출전 불가**<br>부상 중인 선수는 출전할 수 없습니다. 스파 치료를 먼저 진행해 주세요. | 럼블팜 스파 케어 화면 이동 유도 버튼 제공 (Rumble Pit MVP §7.3) |
 | `ERR_PIT_ENTRY_COOLDOWN` | 출전제약 | `Toast` | 직전 경기 참전 후 30분(1경기) 연속 참전 쿨다운 중 시도 시 | **Cooldown Active**<br>This rooster is resting. Available again in {time}. | **출전 대기 중**<br>연속 참전 제한으로 휴식 중입니다. ({time} 후 출전 가능) | 남은 대기 시간({time}) 카운트다운 표시 (Rumble Pit MVP §2.2) |
-| `INFO_PIT_MATCH_DRAW` | 결과 | `ResultBanner` | 시간 종료 후 무승부 예외 판정 규칙 충족 시 | **MATCH DRAW**<br>Time expired. Result decided by draw rules. | **무승부**<br>경기 시간이 종료되어 무승부 규칙에 따라 판정되었습니다. | 무승부 정산 결과 및 배당 반환 내역 표시 (Rumble Pit MVP §3.3) |
+| `INFO_PIT_MATCH_DRAW` *(DEPRECATED: v2.2.0 무승부 폐지)* | 결과 | `ResultBanner` | 시간 종료 후 무승부 예외 판정 규칙 충족 시 | **MATCH DRAW**<br>Time expired. Result decided by draw rules. | **무승부**<br>경기 시간이 종료되어 무승부 규칙에 따라 판정되었습니다. | 무승부 정산 결과 및 배당 반환 내역 표시 (Rumble Pit MVP §3.3) |
 
 ---
 

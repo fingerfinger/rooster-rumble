@@ -1,7 +1,7 @@
 # 🥊 ROOSTER RUMBLE: Rumble Pit 선수 공격/방어 동작 구성안 (Fighter Action & Motion Specification)
 
-* **현재 문서 버전**: `v2.1.0`
-* **마지막 개정일**: 2026-12-17
+* **현재 문서 버전**: `v2.2.0`
+* **마지막 개정일**: 2026-12-18
 * **문서 정체성**: 럼블 핏(Rumble Pit) MVP 구성안 중 **비의인화 닭(투계) 골격 기반 선수 캐릭터의 이동(6종)/공격(4종)/방어·회피·반격(3종)/특수 액션(F33·F34)/피격/특수 상태 동작(애니메이션 모션, 프레임 규격, 판정 부위, 콤보 트랜지션, VFX/SFX 연동)**에 특화된 단독 동작 명세서
 * **기반 문서**: [Rumble Pit MVP 구성안.md](file:///d:/OneDrive/%EC%97%85%EB%AC%B4_%EC%A7%84%ED%96%89/C/ROOSTER%20RUMBLE/Rumble%20Pit%20MVP%20%EA%B5%AC%EC%84%B1%EC%95%88.md), [Rumble_Pit_전투_시뮬레이션_규칙_정의서.md](file:///d:/OneDrive/%EC%97%85%EB%AC%B4_%EC%A7%84%ED%96%89/C/ROOSTER%20RUMBLE/Rumble_Pit_%EC%A0%84%ED%88%AC_%EC%8B%9C%EB%AE%AC%EB%A0%88%EC%9D%B4%EC%85%98_%EA%B7%9C%EC%B9%99_%EC%A0%95%EC%9D%98%EC%84%9C.md), [Rumble Pit 전투 장면 인게임 구성안.md](file:///d:/OneDrive/%EC%97%85%EB%AC%B4_%EC%A7%84%ED%96%89/C/ROOSTER%20RUMBLE/Rumble%20Pit%20%EC%A0%84%ED%88%AC%20%EC%9E%A5%EB%A9%B4%20%EC%9D%B8%EA%B2%8C%EC%9E%84%20%EA%B5%AC%EC%84%B1%EC%95%88.md)
 
@@ -28,6 +28,7 @@
 | **v1.3.0** | 2026-12-01 | **[9대 기술(특수 공격 F33·특수 방어 F34) 및 일반 넉다운/즉시 KO 모션 분리 동기화]**<br>1. 특수 공격 **`F33 머리 잡아 바닥 찍기`(`12_Jump_Attack_crit`+`13_Down_Land_60f` 슬램 동기화)** 및 특수 방어 **`F34 잡힌 머리 풀고 반격`** 모션 명세 추가<br>2. 미사용 클립 **`15_Down_Land_30f`(일반 넉다운 2.0초 후 재대치)**와 **`13_Down_Land_60f`(체력 0 즉시 KO)** 모션 분리 반영 | • [[#5.4 기력 호흡 정돈(Stamina Breathing) 쿨다운 모션\|5.5절 F33·F34 특수 모션]]<br>• [[#6.2 짧은 스탠딩 그로기(Standing Groggy) 및 즉시 KO 다운 모션\|6.2절 일반 넉다운 vs 즉시 KO]] |
 | **v2.0.0** | 2026-12-04 | **[v2.0.0 전 문서 단일 기준선 통합]** 9대 전투 기술·`F33`/`F34` 및 `15_Down_Land_30f`/`13_Down_Land_60f` 동작 규격을 통합 기준선 `v2.0.0`으로 통일 | • [[#5.4 기력 호흡 정돈(Stamina Breathing) 쿨다운 모션\|5.5절 F33·F34 특수 모션]]<br>• [[#6.2 짧은 스탠딩 그로기(Standing Groggy) 및 즉시 KO 다운 모션\|6.2절 일반 넉다운 vs 즉시 KO]] |
 | **v2.1.0** | 2026-12-17 | **[v2.1.0 전 문서 단일 기준선 통합]** 더비 레이스 단승/복승 순수 파리뮤추얼 배당 공식·`[한글 개념식]`·`[연산식 설명]` 및 스킬 표준 반영에 따른 전 공개 문서 기준선 `v2.1.0` 일괄 동기화 | • [[#5.4 기력 호흡 정돈(Stamina Breathing) 쿨다운 모션\|5.5절 F33·F34 특수 모션]]<br>• [[#6.2 짧은 스탠딩 그로기(Standing Groggy) 및 즉시 KO 다운 모션\|6.2절 일반 넉다운 vs 즉시 KO]] |
+| **v2.2.0** | 2026-12-18 | **[시퀀스 방식(Pair Anchor Sync · 4-Beat) 및 2라운드 체계 동기화]**<br>1. 개별 공방 동작을 `Pair Anchor Sync` 및 4-Beat 타임라인 오프셋 단위(Tier 1 보유 25종 / Tier 2 신규 확장)로 재편<br>2. 기본 2라운드 체제 전환에 따라 `3R 보이스(sfx_pit_round3_start.mp3)`는 `[미사용 보존]` 표기 및 무승부 모션 배제 반영 | [[#8. 동작별 시각 이펙트(VFX) 및 사운드(SFX) 매핑 매트릭스\|8장 동작 VFX/SFX 매핑]] |
 
 ---
 
@@ -466,7 +467,7 @@ graph TD
 
 | 동작 카테고리 | 트리거 동작 | 시각 효과 (VFX Animation) | 연동 효과음 ID | 음색 및 연출 가이드 |
 | :--- | :--- | :--- | :--- | :--- |
-| **시작** | `라운드 시작 (1R~3R)` | 중앙 대형 자막 `ROUND 1/2/3 - FIGHT!` 점멸 | `SFX_PIT_ROUND_START` | 다크 헤비 아나운서 순수 샤우팅("First/Second/Third Round... FIGHT!") [벨소리와 완전 분리, DING 벨 개별 트리거] |
+| **시작** | `라운드 시작 (1R~2R 기본 / 3R 미사용 보존)` | 중앙 대형 자막 `ROUND 1/2/3 - FIGHT!` 점멸 | `SFX_PIT_ROUND_START` | 다크 헤비 아나운서 순수 샤우팅("First/Second/Third Round... FIGHT!") [벨소리와 완전 분리, DING 벨 개별 트리거] |
 | **공격** | `[공1] 전진 부리 속사` | 부리 끝 백색 스파크 파티클 | `SFX_PIT_HIT_POKE` | 날카로운 부리로 연속 쪼아 박는 초고속 타격음 (실사 펀치 트랜지언트) |
 | **공격** | `[공2] 낮은 발톱 할퀴기` | 낮은 발톱 할퀴기 적색 슬래시 잔광 | `SFX_PIT_HIT_SPUR` | 공기를 가르는 예리한 발톱 슬래시와 묵직한 하체 타격음 |
 | **공격** | `[공3] 비상 발톱 급습` | 공중 체공 바람 잔상 + 급강하 쇼크웨이브 | `SFX_PIT_HIT_WING` | 거센 날개 펄럭임 도약음과 대각선 발톱 급강하 타격음 |
@@ -512,5 +513,5 @@ graph TD
 * **라운드 1~3 공식 다크 헤비 순수 보이스 음원 목록 (벨소리 완전 분리)**:
   - **1라운드 순수 보이스**: [sfx_pit_round1_start.mp3](file:///d:/OneDrive/%EC%97%85%EB%AC%B4_%EC%A7%84%ED%96%89/C/ROOSTER%20RUMBLE/assets/audio/pit/sfx/sfx_pit_round1_start.mp3) (2.02초, 50 KB) - "First Round... FIGHT!" (보이스 단독)
   - **2라운드 순수 보이스**: [sfx_pit_round2_start.mp3](file:///d:/OneDrive/%EC%97%85%EB%AC%B4_%EC%A7%84%ED%96%89/C/ROOSTER%20RUMBLE/assets/audio/pit/sfx/sfx_pit_round2_start.mp3) (2.19초, 53 KB) - "Second Round... FIGHT!" (보이스 단독)
-  - **3라운드 순수 보이스**: [sfx_pit_round3_start.mp3](file:///d:/OneDrive/%EC%97%85%EB%AC%B4_%EC%A7%84%ED%96%89/C/ROOSTER%20RUMBLE/assets/audio/pit/sfx/sfx_pit_round3_start.mp3) (2.02초, 50 KB) - "Third Round... FIGHT!" (보이스 단독)
+  - **[미사용 보존] 3라운드 순수 보이스** *(v2.2.0 총 2라운드 체제 전환에 따라 실음원 파일 보존, 런타임 미호출)*: [sfx_pit_round3_start.mp3](file:///d:/OneDrive/%EC%97%85%EB%AC%B4_%EC%A7%84%ED%96%89/C/ROOSTER%20RUMBLE/assets/audio/pit/sfx/sfx_pit_round3_start.mp3) (2.02초, 50 KB) - "Third Round... FIGHT!" (보이스 단독)
   - **단독 1회 공식 벨소리**: [sfx_pit_bell_single.mp3](file:///d:/OneDrive/%EC%97%85%EB%AC%B4_%EC%A7%84%ED%96%89/C/ROOSTER%20RUMBLE/assets/audio/pit/sfx/sfx_pit_bell_single.mp3) (2.40초, 58 KB) - KO 3연타 벨 참조 1회 공식 타종 벨소리 (독립 트리거 대응)
