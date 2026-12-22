@@ -1,6 +1,6 @@
 # 🥊 ROOSTER RUMBLE: Rumble Pit 01 - UI/UX 구성안
 
-* **현재 문서 버전**: `v2.3.0`
+* **현재 문서 버전**: `v2.3.0 (편집)`
 * **최종 개정일**: 2026-12-22
 * **문서 정체성**:
   - 적용 대상: Rumble Pit(격투 모드) 웹 로비 · 단독 인게임 중계 화면 · 베팅 슬립 · 리플레이 UI/UX 명세서
@@ -14,6 +14,7 @@
 | 버전 (Version) | 개정일 (Date) | 주요 개정 내역 및 상세 변경 사항 | 관련 절 바로가기 |
 | :---: | :---: | :--- | :--- |
 | **v2.3.0** | 2026-12-22 | **[MVP 8대 모듈 분리 개편 · 단일 기준선 v2.3.0 통합]**<br>1. `Rumble Pit MVP 구성안` 7.1~7.2절 + `웹 로비 기본 구성 요소 정의` 1~7·9장 + `전투 장면 인게임 구성안` 1.2절 통합 신설<br>2. 구 3R 2선승·승점등 표기 제거 ➔ `45초 × 총 2R 체력 이월제` 및 `무승부 0%` HUD로 일괄 정비<br>3. VIP 라운지 단일 센트 포인트(`Points`/`Cashable`) 및 `Cashable ➔ Points` 단방향 내부 환전 UI 규격 반영 | • [[#0. 1분 핵심 요약 · 용어 풀이 · 1매치 UI 흐름 예시\|0장 1분 요약]]<br>• [[#2. 웹 로비 5대 화면 영역 상세 명세\|2장 웹 로비]]<br>• [[#4. 단독 인게임 중계 화면 및 전투 HUD 상세\|4장 인게임 HUD]]<br>• [[#5. 베팅 슬립 인터랙션 · 리플레이 뷰어\|5장 슬립·리플레이]] |
+| **v2.3.0 (편집)** | 2026-12-22 | **[레거시 UI 세부 동선·베팅 표기·SFX 링크 보완]**<br>1. `§2.1` 파산 감지(`100 Credit` 미만) 시 **무료 충전소(농장 일일 미션) 복귀 동선** 명시<br>2. `§5.1` `BET_WINNER`(**단승**) 표기 및 실시간 배당률 롤링·예상 당첨금 계산기 세부 동작 보완<br>3. `§6.3` 로비·중계 UI BGM/SFX 6종 상대경로(`assets/audio/...`) 마크다운 링크 정비(`sfx_pit_hit_crit.mp3` 포함) | • [[#2.1 상단 헤더 HUD (Top_HUD_Bar)\|2.1절 무료 충전소]]<br>• [[#5.1 지원 베팅 유형 · 칩 프리셋 · 예상 당첨금 계산기\|5.1절 단승·계산기]]<br>• [[#6.3 로비·중계 UI 사운드 이벤트 트리거\|6.3절 오디오 링크]] |
 
 ---
 
@@ -128,7 +129,7 @@ flowchart TD
     - 모바일·웹: `Gold`, `Gem`, 베팅 `Credit` 잔액 표출.
     - **VIP 라운지 (`1P = $0.01`)**: `Points`(충전·베팅·구매 전용) / `Cashable`(적중 수익·출금 전용) 분리 표출.
     - **내부 환전 버튼 (`[🔄 환전: Cashable ➔ Points]`, 전 모드 공통)**: `Cashable`을 1:1 센트 비율로 `Points`로 즉시 전환하는 모달 호출 (`Points ➔ Cashable` 역방향 전환 불가).
-  - `Bankruptcy_Badge`: 보유 잔액이 최소 베팅액(`100 Credit`) 미만 시 적색 점멸 배지 노출.
+  - `Bankruptcy_Badge`: 보유 잔액이 최소 베팅액(`100 Credit`) 미만 시 적색 점멸 배지 노출, 베팅 버튼 비활성화. 배지 클릭 시 **무료 충전소(농장 일일 미션) 이동·복귀 안내 모달**(VIP 환경: 라운지 충전 안내) 호출.
   - `Quick_Action_Group`: BGM 온/오프 토글(`🎵`), 환경설정(`⚙️`), 도움말(`❓`).
 
 ### 2.2 로비 4대 메인 탭 컨트롤러 (Game_Tab_Controller)
@@ -240,11 +241,11 @@ flowchart TD
 ### 5.1 지원 베팅 유형 · 칩 프리셋 · 예상 당첨금 계산기
 
 * **지원 베팅 유형 (3종)**:
-  - `BET_WINNER`: 총 `2R` 체력 이월제(`무승부 0%`) 최종 매치 승자.
+  - `BET_WINNER`: 총 `2R` 체력 이월제(`무승부 0%`) 최종 매치 승자 (**단승**).
   - `BET_ROUND_WINNER`: 각 라운드(`1R`/`2R`) 승자 (인플레이 전용).
   - `BET_KO_FINISH`: `2R` 이내 바닥 다운 즉시 KO 발생 여부 (`Yes`/`No`).
 * **칩 프리셋**: `+100`, `+500`, `+1,000`, `+5,000`, `MAX BET`, `CLEAR`.
-* **예상 당첨금 표시**: `min(베팅금 × 배당률, 한도 상한)` 실시간 표출 (한도 상세는 [03 베팅/배당/정산](Rumble_Pit_03_베팅_배당_정산_정의서.md) 4장 기준).
+* **실시간 배당률 롤링 · 예상 당첨금 계산기**: 배당 변동 시 녹색(상승)/코랄·적색(하락) 숫자 롤링 애니메이션. 예상 수령액 `min(베팅금 × 배당률, 한도 상한)` 실시간 표출, 상한 도달 시 `[MAX PAYOUT REACHED]` 골드 뱃지 노출 (한도 상세는 [03 베팅/배당/정산](Rumble_Pit_03_베팅_배당_정산_정의서.md) 4장 기준).
 
 ### 5.2 Confirm Bet 상태 머신 및 Claim Payout 3단계
 
@@ -288,6 +289,10 @@ flowchart TD
 
 ### 6.3 로비·중계 UI 사운드 이벤트 트리거
 
-* **로비 BGM**: `BGM_LOBBY` (`assets/audio/race/bgm/bgm_lobby_theme.mp3`, 루프)
-* **중계 BGM**: `BGM_PIT_FIGHT` (`assets/audio/pit/bgm/bgm_pit_fight.mp3`, 상세: [06 연출/사운드](Rumble_Pit_06_연출_사운드_구성안.md))
-* **UI SFX**: 코너 선택(`sfx_pit_guard.mp3`) · 베팅 확정(`sfx_pit_bell_single.mp3` / `SFX_UI_BET_LOCK`) · 배당금 수령(`sfx_pit_crowd_roar.mp3` / `SFX_UI_GOLD_GAIN`)
+* **로비 BGM**: `BGM_LOBBY` ([bgm_lobby_theme.mp3](assets/audio/race/bgm/bgm_lobby_theme.mp3), 루프 재생)
+* **중계 BGM**: `BGM_PIT_FIGHT` ([bgm_pit_fight.mp3](assets/audio/pit/bgm/bgm_pit_fight.mp3), 상세: [06 연출/사운드](Rumble_Pit_06_연출_사운드_구성안.md))
+* **UI · 전투 연동 SFX**:
+  - 코너 선수 선택: [sfx_pit_guard.mp3](assets/audio/pit/sfx/sfx_pit_guard.mp3)
+  - 베팅 확정 성공: [sfx_pit_bell_single.mp3](assets/audio/pit/sfx/sfx_pit_bell_single.mp3) (`SFX_UI_BET_LOCK`)
+  - 배당금 수령(`Claim Payout`): [sfx_pit_crowd_roar.mp3](assets/audio/pit/sfx/sfx_pit_crowd_roar.mp3) (`SFX_UI_GOLD_GAIN`)
+  - 타격/치명타 피격 트리거: [sfx_pit_hit_crit.mp3](assets/audio/pit/sfx/sfx_pit_hit_crit.mp3)
