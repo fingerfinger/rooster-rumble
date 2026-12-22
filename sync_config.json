@@ -1223,7 +1223,7 @@
     },
     {
       "id": "sb_pit_sfx_html",
-      "title": "Rumble Pit SFX 사운드보드 (v4.0 스튜디오 실사 폴리)",
+      "title": "Rumble Pit SFX 사운드보드 (v2.3.0 전투 연출 개편 · 전체 ZIP 다운로드)",
       "category": "audio",
       "subcat": "audio",
       "game_mode": "pit",
@@ -1231,21 +1231,22 @@
       "dest": "docs/pit/audio/Rumble_Pit_SFX_사운드보드.html",
       "is_final": true,
       "is_demo": true,
-      "badge": "v4.0 SFX보드",
+      "badge": "v2.3.0 SFX보드",
       "badge_type": "warning",
-      "desc": "v4.0 (26종 상용 무료 Mixkit WAV + USC Red Library CC0 FLAC 실사 폴리, 무잡음/무슬레이트, 흥분 승자 PA 콜 2종, 핵심 12종 즉시 비교 바, v1.2 A/B 비교)",
+      "desc": "v2.3.0 최신 전투 연출 개편안(45s×2R·18종 시퀀스) 반영 — 전용 SFX 26종(28개 MP3) + 공통 배정 7종 + 10대 시퀀스 시뮬레이터 + 전체 37곡 ZIP 묶음 다운로드",
       "tags": [
         "격투",
         "사운드보드",
         "SFX",
-        "스튜디오실사폴리",
-        "스페셜공방",
-        "승자PA콜",
-        "v4.0"
+        "공통배정",
+        "전체다운로드",
+        "ZIP",
+        "v2.3.0"
       ],
       "related_doc_ids": [
+        "doc_pit_06_presentation_html",
+        "doc_pit_05_combat_flow_html",
         "doc_pit_mvp_html",
-        "doc_pit_actions_md",
         "demo_pit_web_lobby"
       ]
     },

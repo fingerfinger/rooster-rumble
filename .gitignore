@@ -19,6 +19,8 @@ __pycache__/
 
 # Temporary backups and archives
 *.zip
+!assets/audio/pit/Rumble_Pit_Audio_All_v2.3.0.zip
+!docs/assets/audio/pit/Rumble_Pit_Audio_All_v2.3.0.zip
 *.tmp
 *.bak
 

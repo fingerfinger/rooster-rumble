@@ -1,7 +1,7 @@
 {
   "project_title": "ROOSTER RUMBLE 아카이브 & 웹보드",
   "project_subtitle": "프로젝트 최종 확정 산출물 포털",
-  "last_sync": "2026-12-22 17:42:18",
+  "last_sync": "2026-12-22 17:45:15",
   "total_items": 111,
   "menu_sections": [
     {
@@ -1735,7 +1735,7 @@
     },
     {
       "id": "sb_pit_sfx_html",
-      "title": "Rumble Pit SFX 사운드보드 (v4.0 스튜디오 실사 폴리)",
+      "title": "Rumble Pit SFX 사운드보드 (v2.3.0 전투 연출 개편 · 전체 ZIP 다운로드)",
       "category": "audio",
       "subcat": "audio",
       "game_mode": "pit",
@@ -1743,30 +1743,47 @@
       "dest": "docs/pit/audio/Rumble_Pit_SFX_사운드보드.html",
       "is_final": true,
       "is_demo": true,
-      "badge": "v4.0 SFX보드",
+      "badge": "v2.3.0 SFX보드",
       "badge_type": "warning",
-      "desc": "v4.0 (26종 상용 무료 Mixkit WAV + USC Red Library CC0 FLAC 실사 폴리, 무잡음/무슬레이트, 흥분 승자 PA 콜 2종, 핵심 12종 즉시 비교 바, v1.2 A/B 비교)",
+      "desc": "v2.3.0 최신 전투 연출 개편안(45s×2R·18종 시퀀스) 반영 — 전용 SFX 26종(28개 MP3) + 공통 배정 7종 + 10대 시퀀스 시뮬레이터 + 전체 37곡 ZIP 묶음 다운로드",
       "tags": [
         "격투",
         "사운드보드",
         "SFX",
-        "스튜디오실사폴리",
-        "스페셜공방",
-        "승자PA콜",
-        "v4.0"
+        "공통배정",
+        "전체다운로드",
+        "ZIP",
+        "v2.3.0"
       ],
       "related_doc_ids": [
+        "doc_pit_06_presentation_html",
+        "doc_pit_05_combat_flow_html",
         "doc_pit_mvp_html",
-        "doc_pit_actions_md",
         "demo_pit_web_lobby"
       ],
       "exists": true,
-      "file_size": "66.5 KB",
-      "bytes": 68146,
-      "updated_at": "2026-12-18 16:55",
+      "file_size": "90.5 KB",
+      "bytes": 92648,
+      "updated_at": "2026-12-22 17:45",
       "ext": "html",
       "url": "pit/audio/Rumble_Pit_SFX_사운드보드.html",
       "related_docs": [
+        {
+          "id": "doc_pit_06_presentation_html",
+          "title": "Rumble Pit 06 - 연출·사운드 구성안 (HTML)",
+          "url": "pit/docs/Rumble_Pit_06_연출_사운드_구성안.html",
+          "ext": "html",
+          "badge": "06·연출/사운드",
+          "game_mode": "pit"
+        },
+        {
+          "id": "doc_pit_05_combat_flow_html",
+          "title": "Rumble Pit 05 - 전투 진행 구성안 (HTML)",
+          "url": "pit/docs/Rumble_Pit_05_전투_진행_구성안.html",
+          "ext": "html",
+          "badge": "05·전투진행",
+          "game_mode": "pit"
+        },
         {
           "id": "doc_pit_mvp_html",
           "title": "Rumble Pit MVP 기획 구성안 (통합 허브 · HTML)",
@@ -2017,10 +2034,10 @@
         },
         {
           "id": "sb_pit_sfx_html",
-          "title": "Rumble Pit SFX 사운드보드 (v4.0 스튜디오 실사 폴리)",
+          "title": "Rumble Pit SFX 사운드보드 (v2.3.0 전투 연출 개편 · 전체 ZIP 다운로드)",
           "url": "pit/audio/Rumble_Pit_SFX_사운드보드.html",
           "ext": "html",
-          "badge": "v4.0 SFX보드",
+          "badge": "v2.3.0 SFX보드",
           "game_mode": "pit"
         }
       ],

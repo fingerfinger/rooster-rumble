@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>🥊 ROOSTER RUMBLE — Rumble Pit SFX-Pit v4.0 (26종 상용 스튜디오 실사 폴리 · UFC/권투 아레나 사운드보드)</title>
+  <title>🥊 ROOSTER RUMBLE — Rumble Pit 사운드보드 v2.3.0 (전투 연출 개편 · 26종 전용 SFX + 7종 공통 배정)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
@@ -11,68 +11,105 @@
   <style>
     :root {
       --bg-dark: #0b0e14;
+      --bg-surface: #111622;
       --bg-card: #141a28;
       --bg-card-hover: #1c2538;
+      --bg-recess: #090d14;
       --border-color: #2c3852;
-      --border-highlight: #ff5722;
-      --primary-red: #ff334b;
-      --primary-orange: #ff6b35;
-      --accent-gold: #ffb703;
+      --border-strong: #465a82;
+      --accent-blue: #60a5fa;
+      --accent-blue-deep: #1d4ed8;
+      --accent-shared: #60a5fa;
       --accent-cyan: #38bdf8;
+      --accent-orange: #ff6b35;
+      --accent-red: #dc2626;
+      --accent-gold: #fbbf24;
       --accent-green: #10b981;
-      --accent-purple: #2dd4bf;
-      --text-main: #ffffff;
+      --accent-teal: #2dd4bf;
+      --text-main: #f8fafc;
       --text-muted: #cbd5e1;
       --text-dim: #94a3b8;
+      --link-color: #7dd3fc;
+      --link-visited: #93c5fd;
+      --link-hover: #bae6fd;
     }
+
     * { box-sizing: border-box; margin: 0; padding: 0; }
+
     body {
       font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
       background-color: var(--bg-dark);
+      background-image: radial-gradient(rgba(148, 163, 184, 0.12) 1px, transparent 1px);
+      background-size: 24px 24px;
       color: var(--text-main);
-      padding: 28px 20px 64px 20px;
-      line-height: 1.6;
+      padding: 28px 20px 68px 20px;
+      line-height: 1.72;
     }
-    .container { max-width: 1320px; margin: 0 auto; }
 
+    a {
+      color: var(--link-color);
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+    a:visited { color: var(--link-visited); }
+    a:hover { color: var(--link-hover); }
+    a:focus-visible,
+    button:focus-visible,
+    input:focus-visible {
+      outline: 2px solid var(--accent-blue);
+      outline-offset: 2px;
+    }
+
+    .container { max-width: 1340px; margin: 0 auto; }
+
+    /* Header */
     header.header {
-      background: linear-gradient(135deg, rgba(255, 51, 75, 0.18), rgba(255, 107, 53, 0.09) 60%, rgba(0, 242, 254, 0.06));
+      background: var(--bg-surface);
       border: 1px solid var(--border-color);
+      border-top: 3px solid var(--accent-blue);
       border-radius: 14px;
       padding: 22px 26px;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
       gap: 16px;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
     }
     .header-title h1 {
-      font-size: 1.55rem;
+      font-size: 1.48rem;
       font-weight: 800;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       gap: 10px;
-      color: #fff;
+      color: #ffffff;
+      line-height: 1.35;
     }
     .header-title h1 .badge {
-      font-size: 0.75rem;
-      padding: 3px 9px;
-      background: linear-gradient(90deg, var(--primary-red), var(--primary-orange));
-      color: #fff;
+      font-size: 0.74rem;
+      padding: 3px 10px;
+      background: rgba(96, 165, 250, 0.16);
+      border: 1px solid rgba(96, 165, 250, 0.48);
+      color: #bfdbfe;
       border-radius: 6px;
-      font-weight: 800;
-      letter-spacing: 0.4px;
+      font-weight: 700;
+      letter-spacing: 0.3px;
     }
-    .header-title p { font-size: 0.86rem; color: var(--text-muted); margin-top: 5px; }
+    .header-title p {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-top: 6px;
+      line-height: 1.6;
+    }
 
     .header-controls {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 10px;
-      background: rgba(10, 14, 23, 0.78);
+      gap: 9px;
+      background: var(--bg-recess);
       padding: 10px 14px;
       border-radius: 10px;
       border: 1px solid var(--border-color);
@@ -83,12 +120,14 @@
       gap: 8px;
       font-size: 0.8rem;
       color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
     }
     .volume-slider-box input[type="range"] {
-      width: 90px;
-      accent-color: var(--primary-orange);
+      width: 86px;
+      accent-color: var(--accent-blue);
       cursor: pointer;
     }
+
     .btn-global {
       background: var(--bg-card);
       border: 1px solid var(--border-color);
@@ -101,11 +140,127 @@
       display: inline-flex;
       align-items: center;
       gap: 5px;
-      transition: all 0.2s ease;
+      text-decoration: none;
+      transition: background 0.18s ease, border-color 0.18s ease, transform 0.12s ease;
     }
-    .btn-global:hover { border-color: var(--primary-orange); color: var(--primary-orange); background: rgba(255, 107, 53, 0.1); }
-    .btn-global.active { background: var(--primary-orange); color: #fff; border-color: var(--primary-orange); }
-    .btn-global.duck-on { border-color: var(--accent-cyan); color: var(--accent-cyan); background: rgba(0, 242, 254, 0.08); }
+    .btn-global:visited { color: var(--text-main); }
+    .btn-global:hover {
+      border-color: var(--accent-blue);
+      color: #dbeafe;
+      background: rgba(96, 165, 250, 0.12);
+    }
+    .btn-global:active { transform: translateY(1px); }
+    .btn-global.active {
+      background: var(--accent-blue-deep);
+      color: #ffffff;
+      border-color: var(--accent-blue);
+    }
+    .btn-global.duck-on {
+      border-color: var(--accent-cyan);
+      color: var(--accent-cyan);
+      background: rgba(56, 189, 248, 0.1);
+    }
+    .btn-global.btn-bundle-dl {
+      background: var(--accent-blue-deep);
+      border-color: var(--accent-blue);
+      color: #ffffff;
+    }
+    .btn-global.btn-bundle-dl:visited { color: #ffffff; }
+    .btn-global.btn-bundle-dl:hover {
+      background: #2563eb;
+      border-color: #93c5fd;
+      color: #ffffff;
+    }
+
+    /* Bundle Download & v2.3.0 Format Summary Bar */
+    .bundle-bar {
+      background: linear-gradient(135deg, rgba(29, 78, 216, 0.18), #111622 52%, rgba(45, 212, 191, 0.08));
+      border: 1px solid rgba(96, 165, 250, 0.45);
+      border-radius: 12px;
+      padding: 16px 20px;
+      margin-bottom: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+    }
+    .bundle-left {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex: 1;
+      min-width: 280px;
+    }
+    .bundle-heading {
+      font-size: 0.96rem;
+      font-weight: 800;
+      color: #ffffff;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .format-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .format-tag {
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: #e2e8f0;
+      background: var(--bg-recess);
+      border: 1px solid var(--border-color);
+      border-radius: 6px;
+      padding: 2px 8px;
+      font-variant-numeric: tabular-nums;
+    }
+    .format-tag.accent {
+      color: #bfdbfe;
+      border-color: rgba(96, 165, 250, 0.45);
+      background: rgba(96, 165, 250, 0.1);
+    }
+    .bundle-meta {
+      font-size: 0.81rem;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+    }
+    .bundle-meta code {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.77rem;
+      color: #e2e8f0;
+      background: var(--bg-recess);
+      border: 1px solid var(--border-color);
+      border-radius: 4px;
+      padding: 1px 5px;
+    }
+    .btn-bundle-primary {
+      background: linear-gradient(90deg, #1d4ed8, #2563eb);
+      border: 1px solid #60a5fa;
+      color: #ffffff;
+      padding: 12px 20px;
+      border-radius: 10px;
+      font-size: 0.89rem;
+      font-weight: 800;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+      box-shadow: 0 4px 16px rgba(37, 99, 235, 0.38);
+      transition: transform 0.12s ease, background 0.18s ease, border-color 0.18s ease;
+    }
+    .btn-bundle-primary:visited { color: #ffffff; }
+    .btn-bundle-primary:hover {
+      background: linear-gradient(90deg, #2563eb, #3b82f6);
+      border-color: #bfdbfe;
+      color: #ffffff;
+      transform: translateY(-1px);
+    }
+    .btn-bundle-primary:active { transform: translateY(1px); }
 
     /* Global A/B Switch */
     .ab-switch-bar {
@@ -114,17 +269,17 @@
       justify-content: space-between;
       align-items: center;
       gap: 12px;
-      background: rgba(19, 27, 46, 0.88);
+      background: var(--bg-surface);
       border: 1px solid var(--border-color);
       border-radius: 12px;
       padding: 12px 18px;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
     }
     .ab-info { font-size: 0.83rem; color: var(--text-muted); }
-    .ab-info strong { color: #fff; }
+    .ab-info strong { color: #ffffff; }
     .ab-toggle-group {
       display: inline-flex;
-      background: #0a0e17;
+      background: #080b12;
       border: 1px solid var(--border-color);
       border-radius: 8px;
       padding: 3px;
@@ -136,12 +291,16 @@
       color: var(--text-muted);
       padding: 6px 14px;
       border-radius: 6px;
-      font-size: 0.8rem;
+      font-size: 0.79rem;
       font-weight: 700;
       cursor: pointer;
-      transition: all 0.2s;
+      transition: background 0.18s, color 0.18s;
     }
-    .btn-ab-mode.active-v2 { background: linear-gradient(90deg, var(--primary-red), var(--primary-orange)); color: #fff; box-shadow: 0 2px 10px rgba(255, 51, 75, 0.35); }
+    .btn-ab-mode.active-v2 {
+      background: var(--accent-blue-deep);
+      color: #ffffff;
+      box-shadow: 0 2px 10px rgba(29, 78, 216, 0.4);
+    }
     .btn-ab-mode.active-v1 { background: #334155; color: #f8fafc; }
 
     /* Top Panels (BGM & Demo) */
@@ -149,12 +308,14 @@
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 16px;
-      margin-bottom: 22px;
+      margin-bottom: 18px;
     }
     @media (max-width: 960px) { .top-panels { grid-template-columns: 1fr; } }
+
     .hero-panel {
-      background: linear-gradient(135deg, rgba(255, 107, 53, 0.16), rgba(19, 27, 46, 0.90));
-      border: 1px solid var(--primary-orange);
+      background: #121826;
+      border: 1px solid var(--border-color);
+      border-top: 3px solid var(--accent-orange);
       border-radius: 12px;
       padding: 16px 20px;
       display: flex;
@@ -163,31 +324,50 @@
       gap: 12px;
     }
     .hero-panel.demo {
-      background: linear-gradient(135deg, rgba(255, 51, 75, 0.20), rgba(19, 27, 46, 0.92));
-      border-color: var(--primary-red);
+      background: #141724;
+      border-top-color: var(--accent-blue);
     }
     .hero-top { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
-    .hero-top h3 { font-size: 1.02rem; font-weight: 800; color: #fff; }
-    .hero-tag { font-size: 0.7rem; font-weight: 700; padding: 2px 7px; border-radius: 4px; background: var(--primary-orange); color: #fff; }
-    .hero-panel.demo .hero-tag { background: var(--primary-red); }
-    .hero-desc { font-size: 0.81rem; color: var(--text-muted); }
+    .hero-top h3 { font-size: 1.02rem; font-weight: 800; color: #ffffff; }
+    .hero-tag {
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 4px;
+      background: rgba(255, 107, 53, 0.18);
+      border: 1px solid rgba(255, 107, 53, 0.48);
+      color: #fed7aa;
+      font-variant-numeric: tabular-nums;
+    }
+    .hero-panel.demo .hero-tag {
+      background: rgba(96, 165, 250, 0.16);
+      border-color: rgba(96, 165, 250, 0.45);
+      color: #bfdbfe;
+    }
+    .hero-desc {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      line-height: 1.62;
+      font-variant-numeric: tabular-nums;
+    }
     .hero-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
     .btn-hero-play {
-      background: var(--primary-orange);
+      background: var(--accent-orange);
       border: none;
-      color: #fff;
+      color: #ffffff;
       font-weight: 700;
       padding: 8px 16px;
       border-radius: 7px;
       cursor: pointer;
-      font-size: 0.83rem;
+      font-size: 0.82rem;
       display: inline-flex;
       align-items: center;
       gap: 6px;
     }
-    .hero-panel.demo .btn-hero-play { background: var(--primary-red); }
+    .hero-panel.demo .btn-hero-play { background: var(--accent-blue-deep); }
+    .btn-hero-play:hover { filter: brightness(1.08); }
     .btn-mini-ab {
-      background: rgba(255, 255, 255, 0.06);
+      background: rgba(255, 255, 255, 0.05);
       border: 1px solid var(--border-color);
       color: var(--text-muted);
       padding: 6px 10px;
@@ -198,22 +378,46 @@
       transition: all 0.15s;
     }
     .btn-mini-ab:hover { border-color: var(--accent-gold); color: var(--accent-gold); }
-    .btn-mini-ab.is-v1 { background: rgba(255, 183, 3, 0.18); border-color: var(--accent-gold); color: var(--accent-gold); }
+    .btn-mini-ab.is-v1 {
+      background: rgba(251, 191, 36, 0.16);
+      border-color: var(--accent-gold);
+      color: var(--accent-gold);
+    }
+    .hero-dl-link {
+      color: var(--link-color);
+      text-decoration: none;
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 4px 8px;
+      border: 1px solid var(--border-color);
+      border-radius: 6px;
+      background: var(--bg-recess);
+    }
+    .hero-dl-link:visited { color: var(--link-visited); }
+    .hero-dl-link:hover { border-color: var(--accent-blue); color: var(--link-hover); }
 
     /* Quick Contrast Bar */
     .contrast-bar {
-      background: linear-gradient(135deg, rgba(28, 39, 66, 0.92), rgba(16, 24, 43, 0.95));
-      border: 1px solid rgba(56, 189, 248, 0.4);
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-top: 3px solid var(--accent-cyan);
       border-radius: 12px;
       padding: 14px 18px;
       margin-bottom: 18px;
     }
-    .contrast-head { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
-    .contrast-head strong { color: #fff; font-size: 0.94rem; }
-    .contrast-head span { color: var(--text-muted); font-size: 0.76rem; }
+    .contrast-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .contrast-head strong { color: #ffffff; font-size: 0.93rem; }
+    .contrast-head span { color: var(--text-muted); font-size: 0.77rem; }
     .contrast-grid { display: flex; flex-wrap: wrap; gap: 7px; }
     .contrast-btn {
-      background: rgba(10, 14, 23, 0.75);
+      background: var(--bg-recess);
       border: 1px solid var(--border-color);
       color: var(--text-main);
       padding: 6px 11px;
@@ -221,17 +425,20 @@
       font-size: 0.77rem;
       font-weight: 700;
       cursor: pointer;
+      font-variant-numeric: tabular-nums;
       transition: all 0.14s ease;
     }
-    .contrast-btn:hover { transform: translateY(-1px); border-color: #38bdf8; color: #fff; }
-    .contrast-btn.atk { border-color: rgba(255, 51, 75, 0.45); color: #fda4af; }
-    .contrast-btn.atk:hover, .contrast-btn.atk.active { background: rgba(255, 51, 75, 0.25); border-color: #ff334b; color: #fff; }
-    .contrast-btn.def { border-color: rgba(0, 242, 254, 0.4); color: #7dd3fc; }
-    .contrast-btn.def:hover, .contrast-btn.def.active { background: rgba(0, 242, 254, 0.2); border-color: #38bdf8; color: #fff; }
-    .contrast-btn.spc { border-color: rgba(168, 85, 247, 0.48); color: #d8b4fe; }
-    .contrast-btn.spc:hover, .contrast-btn.spc.active { background: rgba(168, 85, 247, 0.24); border-color: #a855f7; color: #fff; }
-    .contrast-btn.sys { border-color: rgba(16, 185, 129, 0.45); color: #6ee7b7; }
-    .contrast-btn.sys:hover, .contrast-btn.sys.active { background: rgba(16, 185, 129, 0.22); border-color: #10b981; color: #fff; }
+    .contrast-btn:hover { transform: translateY(-1px); border-color: var(--accent-cyan); color: #ffffff; }
+    .contrast-btn.atk { border-color: rgba(251, 146, 60, 0.5); color: #fed7aa; }
+    .contrast-btn.atk:hover, .contrast-btn.atk.active { background: rgba(251, 146, 60, 0.24); border-color: #fb923c; color: #ffffff; }
+    .contrast-btn.def { border-color: rgba(56, 189, 248, 0.45); color: #bae6fd; }
+    .contrast-btn.def:hover, .contrast-btn.def.active { background: rgba(56, 189, 248, 0.2); border-color: #38bdf8; color: #ffffff; }
+    .contrast-btn.spc { border-color: rgba(45, 212, 191, 0.48); color: #99f6e4; }
+    .contrast-btn.spc:hover, .contrast-btn.spc.active { background: rgba(45, 212, 191, 0.22); border-color: #2dd4bf; color: #ffffff; }
+    .contrast-btn.sys { border-color: rgba(16, 185, 129, 0.45); color: #a7f3d0; }
+    .contrast-btn.sys:hover, .contrast-btn.sys.active { background: rgba(16, 185, 129, 0.22); border-color: #10b981; color: #ffffff; }
+    .contrast-btn.shr { border-color: rgba(96, 165, 250, 0.52); color: #bfdbfe; }
+    .contrast-btn.shr:hover, .contrast-btn.shr.active { background: rgba(96, 165, 250, 0.24); border-color: #60a5fa; color: #ffffff; }
 
     /* Filter Tabs */
     .filter-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 20px; }
@@ -239,110 +446,284 @@
       background: var(--bg-card);
       border: 1px solid var(--border-color);
       color: var(--text-muted);
-      padding: 8px 14px;
+      padding: 8px 13px;
       border-radius: 8px;
-      font-size: 0.82rem;
+      font-size: 0.81rem;
       font-weight: 700;
       cursor: pointer;
-      transition: all 0.2s;
+      font-variant-numeric: tabular-nums;
+      transition: all 0.18s;
     }
-    .filter-btn:hover { color: var(--text-main); border-color: var(--border-highlight); }
-    .filter-btn.active { background: var(--primary-red); color: #fff; border-color: var(--primary-red); box-shadow: 0 4px 12px rgba(255, 51, 75, 0.35); }
+    .filter-btn:hover { background: #1e283d; color: #ffffff; border-color: var(--border-strong); }
+    .filter-btn.active {
+      background: var(--accent-blue-deep);
+      border-color: var(--accent-blue);
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(29, 78, 216, 0.35);
+    }
 
     /* Grid & Cards */
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
-      gap: 16px;
-      margin-bottom: 30px;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 18px;
+      margin-bottom: 28px;
     }
     .card {
       background: var(--bg-card);
       border: 1px solid var(--border-color);
+      border-top: 2px solid #38496b;
       border-radius: 12px;
-      padding: 16px;
+      padding: 17px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       gap: 10px;
-      transition: transform 0.15s, border-color 0.2s, box-shadow 0.2s;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+      transition: transform 0.15s, border-color 0.18s, box-shadow 0.18s;
       position: relative;
     }
-    .card:hover { background: var(--bg-card-hover); border-color: #364b7a; transform: translateY(-2px); }
-    .card.playing { border-color: var(--primary-orange); box-shadow: 0 0 18px rgba(255, 107, 53, 0.28); }
-    .card.is-new { border-color: rgba(168, 85, 247, 0.45); }
-    .card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
-    .card-id { font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; font-weight: 700; color: var(--accent-cyan); letter-spacing: 0.3px; }
-    .card-title { font-size: 0.98rem; font-weight: 800; color: #fff; margin-top: 2px; }
-    .card-meta { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; font-size: 0.73rem; color: var(--text-muted); }
-    .card-meta span { background: rgba(10, 14, 23, 0.65); padding: 1px 6px; border-radius: 4px; border: 1px solid rgba(255,255,255,0.06); }
-    .badges-col { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; flex-shrink: 0; }
-    .category-badge { font-size: 0.69rem; font-weight: 800; padding: 2px 7px; border-radius: 5px; white-space: nowrap; }
-    .cat-attack { background: rgba(255, 51, 75, 0.2); color: #ff6b81; border: 1px solid rgba(255, 51, 75, 0.4); }
-    .cat-defense { background: rgba(0, 242, 254, 0.15); color: #38bdf8; border: 1px solid rgba(0, 242, 254, 0.35); }
-    .cat-special_combat { background: rgba(168, 85, 247, 0.22); color: #d8b4fe; border: 1px solid rgba(168, 85, 247, 0.5); }
-    .cat-status { background: rgba(255, 183, 3, 0.18); color: #fcd34d; border: 1px solid rgba(255, 183, 3, 0.4); }
-    .cat-system { background: rgba(16, 185, 129, 0.18); color: #6ee7b7; border: 1px solid rgba(16, 185, 129, 0.4); }
-    .new-badge { font-size: 0.65rem; font-weight: 800; padding: 1px 6px; border-radius: 4px; background: var(--accent-purple); color: #fff; }
-    .v1-tag { font-size: 0.65rem; font-weight: 800; padding: 1px 6px; border-radius: 4px; background: #475569; color: #f8fafc; }
+    .card:hover {
+      background: var(--bg-card-hover);
+      border-color: #4f648f;
+      border-top-color: var(--accent-orange);
+      transform: translateY(-2px);
+    }
+    .card.is-new { border-top-color: var(--accent-teal); }
+    .card.is-shared {
+      border-color: rgba(96, 165, 250, 0.42);
+      border-top: 2px solid var(--accent-shared);
+      background: linear-gradient(180deg, rgba(29, 78, 216, 0.08), var(--bg-card) 38%);
+    }
+    .card.is-shared:hover {
+      border-color: var(--accent-shared);
+      background: linear-gradient(180deg, rgba(29, 78, 216, 0.13), var(--bg-card-hover) 45%);
+    }
+    .card.playing {
+      background: #1b2234;
+      border-color: var(--accent-orange);
+      border-top: 3px solid var(--accent-orange);
+      box-shadow: 0 0 22px rgba(255, 107, 53, 0.25);
+    }
 
-    .card-desc { font-size: 0.8rem; color: var(--text-muted); line-height: 1.45; }
+    .card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+    .card-id {
+      display: inline-block;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.71rem;
+      font-weight: 700;
+      color: var(--accent-cyan);
+      background: #080c14;
+      border: 1px solid var(--border-color);
+      padding: 2px 7px;
+      border-radius: 5px;
+      margin-bottom: 4px;
+      letter-spacing: 0.2px;
+    }
+    .card-title { font-size: 1rem; font-weight: 800; color: #ffffff; line-height: 1.4; }
+    .card-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-top: 6px;
+      font-size: 0.72rem;
+      color: var(--text-dim);
+      font-family: 'JetBrains Mono', monospace;
+      font-variant-numeric: tabular-nums;
+    }
+    .card-meta span {
+      background: var(--bg-recess);
+      padding: 1px 6px;
+      border-radius: 4px;
+      border: 1px solid var(--border-color);
+      color: var(--text-muted);
+    }
+    .card-links-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.69rem;
+      font-variant-numeric: tabular-nums;
+    }
+    .seq-pill {
+      padding: 1px 6px;
+      border-radius: 4px;
+      background: rgba(96, 165, 250, 0.12);
+      border: 1px solid rgba(96, 165, 250, 0.35);
+      color: #bfdbfe;
+    }
+    .cue-pill {
+      padding: 1px 6px;
+      border-radius: 4px;
+      background: rgba(148, 163, 184, 0.12);
+      border: 1px solid rgba(148, 163, 184, 0.32);
+      color: #cbd5e1;
+    }
+
+    .badges-col { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; flex-shrink: 0; }
+    .category-badge { font-size: 0.68rem; font-weight: 800; padding: 2px 7px; border-radius: 5px; white-space: nowrap; }
+    .cat-attack { background: rgba(251, 146, 60, 0.18); color: #fed7aa; border: 1px solid rgba(251, 146, 60, 0.45); }
+    .cat-defense { background: rgba(56, 189, 248, 0.15); color: #bae6fd; border: 1px solid rgba(56, 189, 248, 0.4); }
+    .cat-special_combat { background: rgba(45, 212, 191, 0.16); color: #99f6e4; border: 1px solid rgba(45, 212, 191, 0.42); }
+    .cat-status { background: rgba(251, 191, 36, 0.16); color: #fde68a; border: 1px solid rgba(251, 191, 36, 0.42); }
+    .cat-system { background: rgba(16, 185, 129, 0.16); color: #a7f3d0; border: 1px solid rgba(16, 185, 129, 0.42); }
+    .cat-shared { background: rgba(96, 165, 250, 0.18); color: #bfdbfe; border: 1px solid rgba(96, 165, 250, 0.52); }
+
+    .new-badge {
+      font-size: 0.64rem;
+      font-weight: 800;
+      padding: 1px 6px;
+      border-radius: 4px;
+      background: rgba(45, 212, 191, 0.22);
+      border: 1px solid rgba(45, 212, 191, 0.5);
+      color: #ccfbf1;
+    }
+    .shared-badge {
+      font-size: 0.64rem;
+      font-weight: 800;
+      padding: 1px 6px;
+      border-radius: 4px;
+      background: rgba(96, 165, 250, 0.22);
+      border: 1px solid rgba(96, 165, 250, 0.55);
+      color: #dbeafe;
+    }
+    .unused-badge {
+      font-size: 0.64rem;
+      font-weight: 800;
+      padding: 1px 6px;
+      border-radius: 4px;
+      background: #334155;
+      border: 1px solid #64748b;
+      color: #e2e8f0;
+    }
+    .v1-tag {
+      font-size: 0.64rem;
+      font-weight: 800;
+      padding: 1px 6px;
+      border-radius: 4px;
+      background: #475569;
+      color: #f8fafc;
+    }
+
+    .card-desc { font-size: 0.82rem; color: var(--text-muted); line-height: 1.58; }
 
     .round-selector { display: flex; gap: 6px; }
     .btn-sub-round {
-      flex: 1; padding: 4px 4px; font-size: 0.74rem; border-radius: 5px; cursor: pointer;
-      background: rgba(255,255,255,0.06); border: 1px solid var(--border-color); color: var(--text-muted); font-weight: 600;
+      flex: 1;
+      padding: 5px 4px;
+      font-size: 0.72rem;
+      border-radius: 5px;
+      cursor: pointer;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border-color);
+      color: var(--text-muted);
+      font-weight: 600;
+      transition: all 0.15s;
     }
-    .btn-sub-round.active-round { background: var(--primary-orange); border-color: var(--primary-orange); color: #fff; font-weight: 800; }
+    .btn-sub-round.active-round {
+      background: var(--accent-blue-deep);
+      border-color: var(--accent-blue);
+      color: #ffffff;
+      font-weight: 800;
+    }
+    .btn-sub-round.is-reserved.active-round {
+      background: #334155;
+      border-color: #94a3b8;
+      color: #f8fafc;
+    }
 
     .wave-box {
-      height: 24px;
+      height: 28px;
       display: flex;
       align-items: center;
       gap: 2px;
-      background: rgba(10, 14, 23, 0.55);
-      border-radius: 6px;
-      padding: 3px 8px;
+      background: #070a10;
+      border: 1px solid #24314a;
+      border-radius: 7px;
+      padding: 4px 8px;
       overflow: hidden;
     }
     .wave-bar { flex: 1; height: 28%; background: #334155; border-radius: 2px; transition: background 0.2s; }
+    .card.playing .wave-box {
+      border-color: rgba(255, 107, 53, 0.65);
+      box-shadow: inset 0 0 12px rgba(255, 107, 53, 0.15);
+    }
     .card.playing .wave-bar {
-      background: var(--primary-orange);
+      background: var(--accent-orange);
       animation: waveAnim 0.45s ease-in-out infinite alternate;
     }
     @keyframes waveAnim { from { height: 22%; } to { height: 92%; } }
 
-    .card-player { display: flex; align-items: center; gap: 8px; }
-    .btn-play {
-      width: 34px; height: 34px; border-radius: 50%; border: none;
-      background: var(--primary-orange); color: #fff; font-weight: 800; font-size: 0.85rem;
-      cursor: pointer; flex-shrink: 0; display: flex; align-items: center; justify-content: center;
+    .card-player {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding-top: 8px;
+      border-top: 1px solid var(--border-color);
     }
-    .card.playing .btn-play { background: var(--primary-red); }
+    .btn-play {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: none;
+      background: var(--accent-orange);
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 0.85rem;
+      cursor: pointer;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .card.is-shared .btn-play { background: var(--accent-blue-deep); }
+    .card.playing .btn-play { background: #dc2626; }
     .timeline-box { flex: 1; display: flex; flex-direction: column; gap: 2px; }
-    .seek-bar { width: 100%; accent-color: var(--primary-orange); cursor: pointer; height: 4px; }
-    .time-display { display: flex; justify-content: space-between; font-size: 0.69rem; color: var(--text-dim); font-variant-numeric: tabular-nums; }
+    .seek-bar { width: 100%; accent-color: var(--accent-blue); cursor: pointer; height: 4px; }
+    .time-display {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.69rem;
+      color: var(--text-dim);
+      font-variant-numeric: tabular-nums;
+    }
     .btn-ab-card {
-      background: rgba(255,255,255,0.05); border: 1px solid var(--border-color); color: var(--text-muted);
-      padding: 4px 7px; border-radius: 6px; font-size: 0.7rem; font-weight: 700; cursor: pointer; white-space: nowrap;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border-color);
+      color: var(--text-muted);
+      padding: 4px 7px;
+      border-radius: 6px;
+      font-size: 0.69rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
     }
     .btn-ab-card:hover { border-color: var(--accent-gold); color: var(--accent-gold); }
-    .btn-action-icon { text-decoration: none; font-size: 0.98rem; color: var(--text-muted); padding: 2px 4px; }
-    .btn-action-icon:hover { color: #fff; }
+    .btn-action-icon {
+      text-decoration: none;
+      font-size: 0.96rem;
+      color: var(--link-color);
+      padding: 2px 5px;
+      border-radius: 5px;
+    }
+    .btn-action-icon:visited { color: var(--link-visited); }
+    .btn-action-icon:hover { color: #ffffff; background: rgba(96, 165, 250, 0.16); }
 
     /* Simulator Panel */
     .simulator-panel {
-      background: linear-gradient(145deg, #131b2e, #0e1424);
+      background: var(--bg-surface);
       border: 1px solid var(--border-color);
+      border-top: 3px solid var(--accent-blue);
       border-radius: 14px;
       padding: 20px 24px;
-      margin-bottom: 24px;
+      margin-bottom: 22px;
     }
-    .simulator-title { font-size: 1.12rem; font-weight: 800; color: #fff; margin-bottom: 4px; }
-    .simulator-sub { font-size: 0.83rem; color: var(--text-muted); margin-bottom: 16px; }
-    .combo-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 12px; }
+    .simulator-title { font-size: 1.1rem; font-weight: 800; color: #ffffff; margin-bottom: 4px; }
+    .simulator-sub { font-size: 0.82rem; color: var(--text-muted); margin-bottom: 16px; line-height: 1.6; }
+    .combo-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 12px; }
     .combo-card {
-      background: rgba(10, 14, 23, 0.72);
+      background: #0b0f17;
       border: 1px solid var(--border-color);
       border-radius: 10px;
       padding: 13px 15px;
@@ -351,214 +732,128 @@
       align-items: center;
       gap: 10px;
     }
-    .combo-card.special { border-color: rgba(168, 85, 247, 0.55); background: rgba(168, 85, 247, 0.08); }
-    .combo-info h4 { font-size: 0.88rem; font-weight: 700; color: #fff; margin-bottom: 3px; }
-    .combo-info p { font-size: 0.73rem; color: var(--text-muted); }
-    .btn-combo-trigger {
-      background: var(--bg-card); border: 1px solid var(--border-highlight); color: #fff;
-      padding: 7px 11px; border-radius: 7px; font-size: 0.76rem; font-weight: 700;
-      cursor: pointer; white-space: nowrap; transition: all 0.15s;
+    .combo-card.special {
+      border-color: rgba(45, 212, 191, 0.48);
+      background: rgba(45, 212, 191, 0.06);
     }
-    .btn-combo-trigger:hover { background: var(--primary-orange); box-shadow: 0 0 12px rgba(255, 107, 53, 0.4); }
-
-    /* Specs & Cue Table */
-    .specs-panel {
+    .combo-card.shared-seq {
+      border-color: rgba(96, 165, 250, 0.48);
+      background: rgba(96, 165, 250, 0.07);
+    }
+    .combo-info h4 { font-size: 0.86rem; font-weight: 700; color: #ffffff; margin-bottom: 3px; line-height: 1.4; }
+    .combo-info p { font-size: 0.72rem; color: var(--text-muted); line-height: 1.45; font-variant-numeric: tabular-nums; }
+    .btn-combo-trigger {
       background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      color: #ffffff;
+      padding: 7px 11px;
+      border-radius: 7px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.15s;
+    }
+    .btn-combo-trigger:hover {
+      background: var(--accent-blue-deep);
+      border-color: var(--accent-blue);
+      box-shadow: 0 0 12px rgba(96, 165, 250, 0.35);
+    }
+
+    /* Specs & Mapping Tables */
+    .specs-panel {
+      background: var(--bg-surface);
       border: 1px solid var(--border-color);
       border-radius: 12px;
       padding: 20px 24px;
       margin-bottom: 20px;
       overflow-x: auto;
     }
-    .specs-panel h3 { font-size: 1.02rem; color: #fff; margin-bottom: 12px; font-weight: 800; }
-    .specs-table { width: 100%; border-collapse: collapse; font-size: 0.81rem; }
-    .specs-table th, .specs-table td { padding: 8px 10px; border-bottom: 1px solid var(--border-color); text-align: left; }
-    .specs-table th { color: var(--primary-orange); font-weight: 700; background: rgba(10, 14, 23, 0.55); }
-    .mono { font-family: 'JetBrains Mono', monospace; color: var(--accent-cyan); font-size: 0.77rem; }
+    .specs-panel h3 {
+      font-size: 1.02rem;
+      color: #ffffff;
+      margin-bottom: 12px;
+      font-weight: 800;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border-color);
+    }
+    .specs-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.8rem;
+      font-variant-numeric: tabular-nums;
+      min-width: 720px;
+    }
+    .specs-table th, .specs-table td {
+      padding: 9px 11px;
+      border-bottom: 1px solid var(--border-color);
+      text-align: left;
+      vertical-align: top;
+      line-height: 1.55;
+    }
+    .specs-table th {
+      background: var(--bg-recess);
+      color: #e2e8f0;
+      font-weight: 700;
+    }
+    .specs-table td { color: #e2e8f0; }
+    .specs-table tbody tr:hover td { background: rgba(255, 255, 255, 0.03); }
+    .mono {
+      font-family: 'JetBrains Mono', monospace;
+      color: #e2e8f0;
+      font-size: 0.75rem;
+      background: var(--bg-recess);
+      border: 1px solid #24314a;
+      border-radius: 4px;
+      padding: 1px 5px;
+      white-space: nowrap;
+    }
+    .type-pill {
+      display: inline-block;
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 4px;
+      white-space: nowrap;
+    }
+    .type-pit { background: rgba(255, 107, 53, 0.16); color: #fed7aa; border: 1px solid rgba(255, 107, 53, 0.4); }
+    .type-shared { background: rgba(96, 165, 250, 0.16); color: #bfdbfe; border: 1px solid rgba(96, 165, 250, 0.45); }
+    .type-mix { background: rgba(45, 212, 191, 0.15); color: #99f6e4; border: 1px solid rgba(45, 212, 191, 0.42); }
+    .type-reserved { background: #334155; color: #e2e8f0; border: 1px solid #64748b; }
 
     /* Toast */
     .toast {
-      position: fixed; bottom: 24px; right: 24px;
-      background: #1c2742; border: 1px solid var(--primary-orange); color: #fff;
-      padding: 10px 18px; border-radius: 8px; box-shadow: 0 10px 25px rgba(0,0,0,0.55);
-      font-size: 0.84rem; font-weight: 700; opacity: 0; transform: translateY(18px);
-      transition: all 0.25s ease; pointer-events: none; z-index: 1000;
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: #1c2742;
+      border: 1px solid var(--accent-blue);
+      color: #ffffff;
+      padding: 10px 18px;
+      border-radius: 8px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.55);
+      font-size: 0.83rem;
+      font-weight: 700;
+      opacity: 0;
+      transform: translateY(18px);
+      transition: all 0.22s ease;
+      pointer-events: none;
+      z-index: 1000;
     }
     .toast.show { opacity: 1; transform: translateY(0); }
 
-    /* === Arena Foley Mastering Console Redesign (Phase 3) === */
-    body {
-      background-color: var(--bg-dark);
-      background-image: radial-gradient(rgba(148, 163, 184, 0.14) 1px, transparent 1px);
-      background-size: 24px 24px;
+    @media (max-width: 767px) {
+      body { padding: 16px 12px 56px 12px; }
+      header.header { padding: 16px; }
+      .header-title h1 { font-size: 1.2rem; }
+      .bundle-bar { padding: 14px; }
+      .btn-bundle-primary { width: 100%; justify-content: center; }
+      .grid { grid-template-columns: 1fr; }
+      .combo-grid { grid-template-columns: 1fr; }
+      .combo-card { flex-direction: column; align-items: flex-start; }
+      .btn-combo-trigger { width: 100%; }
     }
 
-    header.header {
-      background: #111622;
-      border: 1px solid var(--border-color);
-      border-top: 3px solid var(--primary-red);
-      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
-    }
-    .header-controls {
-      background: #090d14;
-      border: 1px solid var(--border-color);
-    }
-    .ab-switch-bar {
-      background: #111622;
-      border: 1px solid var(--border-color);
-    }
-    .ab-toggle-group {
-      background: #080b12;
-      border-color: var(--border-color);
-    }
-
-    /* Clean Solid Rack Hero & Contrast Panels */
-    .hero-panel {
-      background: #121826;
-      border: 1px solid var(--border-color);
-      border-top: 3px solid var(--primary-orange);
-    }
-    .hero-panel.demo {
-      background: #151724;
-      border: 1px solid var(--border-color);
-      border-top: 3px solid var(--primary-red);
-    }
-    .contrast-bar {
-      background: #111824;
-      border: 1px solid var(--border-color);
-      border-top: 3px solid var(--accent-cyan);
-    }
-    .contrast-btn {
-      background: #090d14;
-      border-color: var(--border-color);
-      font-variant-numeric: tabular-nums;
-    }
-
-    /* Filter Tabs */
-    .filter-btn {
-      background: #141a28;
-      border-color: var(--border-color);
-      color: var(--text-muted);
-    }
-    .filter-btn:hover {
-      background: #1e283d;
-      color: #ffffff;
-    }
-    .filter-btn.active {
-      background: #dc2626;
-      border-color: #ef4444;
-      color: #ffffff;
-      box-shadow: 0 4px 14px rgba(220, 38, 38, 0.35);
-    }
-
-    /* Arena Foley Channel Cards */
-    .grid {
-      gap: 18px;
-    }
-    .card {
-      background: var(--bg-card);
-      border: 1px solid var(--border-color);
-      border-top: 2px solid #38496b;
-      padding: 18px;
-      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
-    }
-    .card:hover {
-      background: var(--bg-card-hover);
-      border-color: #4f648f;
-      border-top-color: var(--primary-orange);
-    }
-    .card.is-new {
-      border-top-color: var(--accent-purple);
-    }
-    .card.playing {
-      background: #1e1820;
-      border-color: var(--primary-orange);
-      border-top: 3px solid var(--primary-red);
-      box-shadow: 0 0 24px rgba(255, 107, 53, 0.28);
-    }
-    .card-id {
-      display: inline-block;
-      background: #080c14;
-      border: 1px solid var(--border-color);
-      padding: 2px 7px;
-      border-radius: 5px;
-      margin-bottom: 4px;
-    }
-    .card-title {
-      font-size: 1.04rem;
-      color: #ffffff;
-    }
-    .card-meta {
-      font-family: 'JetBrains Mono', monospace;
-      font-variant-numeric: tabular-nums;
-      color: var(--text-dim);
-    }
-    .card-meta span {
-      background: #090d14;
-      border-color: var(--border-color);
-    }
-    .card-desc {
-      color: var(--text-muted);
-      font-size: 0.85rem;
-      line-height: 1.55;
-    }
-
-    /* Recessed OLED Meter Tray & Transport */
-    .wave-box {
-      height: 30px;
-      background: #070a10;
-      border: 1px solid #24314a;
-      border-radius: 7px;
-      padding: 4px 8px;
-    }
-    .card.playing .wave-box {
-      border-color: rgba(255, 107, 53, 0.65);
-      box-shadow: inset 0 0 12px rgba(255, 107, 53, 0.16);
-    }
-    .card-player {
-      padding-top: 8px;
-      border-top: 1px solid var(--border-color);
-    }
-    .time-display {
-      color: var(--text-dim);
-    }
-
-    /* Simulator & Specs Table */
-    .simulator-panel {
-      background: #111622;
-      border: 1px solid var(--border-color);
-      border-top: 3px solid var(--primary-orange);
-    }
-    .combo-card {
-      background: #0b0f17;
-      border: 1px solid var(--border-color);
-    }
-    .specs-panel {
-      background: #111622;
-      border: 1px solid var(--border-color);
-    }
-    .specs-table {
-      font-variant-numeric: tabular-nums;
-    }
-    .specs-table th {
-      background: #090d14;
-      color: #fdba74;
-      border-bottom: 1px solid var(--border-color);
-    }
-    .specs-table td {
-      color: #e2e8f0;
-      border-bottom: 1px solid var(--border-color);
-    }
-    .specs-table tbody tr:hover td {
-      background: rgba(255, 255, 255, 0.03);
-    }
-
-    button:focus-visible,
-    a:focus-visible,
-    input:focus-visible {
-      outline: 2px solid var(--primary-orange);
-      outline-offset: 2px;
-    }
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after {
         animation-duration: 0.01ms !important;
@@ -574,8 +869,8 @@
   <!-- HEADER -->
   <header class="header">
     <div class="header-title">
-      <h1>🥊 ROOSTER RUMBLE <span class="badge">SFX-Pit v4.0 (26종 상용 스튜디오 실사 폴리 · 무결점 마스터)</span></h1>
-      <p>Mixkit 상용 WAV + USC Red Library CC0 1.0 FLAC · 전수 청음 검수(무잡음/무금속/무비프) · 흥분 승자 PA 콜 · BGM EQ 카빙 및 A/B 비교 보드</p>
+      <h1>🥊 ROOSTER RUMBLE — Rumble Pit 사운드보드 <span class="badge">v2.3.0 전투 연출 개편 · 26종 전용 SFX + 7종 공통 배정</span></h1>
+      <p>최신 2R 체력 이월제·18종 시퀀스(<code class="mono">SEQ_A01~F02</code>) 매핑 · Mixkit/USC Red Library 실사 Foley(원본 무수정) · 공통 음원 7종 배정 · 전체 37곡 ZIP 묶음 다운로드 지원</p>
     </div>
     <div class="header-controls">
       <div class="volume-slider-box">
@@ -584,18 +879,39 @@
       </div>
       <button class="btn-global duck-on" id="duckToggleBtn" onclick="toggleBgmDucking()">⚡ BGM 자동 덕킹 ON</button>
       <button class="btn-global" onclick="stopAllAudio()">⏹ 전체 정지</button>
-      <button class="btn-global" id="showcaseBtn" onclick="toggleShowcase()">▶ 26종 순차 청음</button>
+      <button class="btn-global" id="showcaseBtn" onclick="toggleShowcase()">▶ 33종 순차 청음</button>
+      <a class="btn-global btn-bundle-dl" id="btnBundleZipTop" href="../../assets/audio/pit/Rumble_Pit_Audio_All_v2.3.0.zip" download="Rumble_Pit_Audio_All_v2.3.0.zip">📦 전체 음원 ZIP (37곡)</a>
     </div>
   </header>
+
+  <!-- BUNDLE DOWNLOAD & FORMAT SUMMARY BAR -->
+  <section class="bundle-bar">
+    <div class="bundle-left">
+      <div class="bundle-heading">
+        <span>📦 전체 음원 묶음 다운로드 &amp; v2.3.0 전투 연출 기준 요약</span>
+      </div>
+      <div class="format-tags">
+        <span class="format-tag accent">45초 × 총 2R 체력 이월제</span>
+        <span class="format-tag accent">15초 휴식 (SEQ_A03, REC/400)</span>
+        <span class="format-tag">18종 시퀀스 (SEQ_A01~F02)</span>
+        <span class="format-tag">무승부 0% 배제</span>
+        <span class="format-tag">Hitstop 배제</span>
+      </div>
+      <div class="bundle-meta">
+        번들 구성: 전용 BGM 1 + 전용 SFX 28(<code class="mono">3R</code> 미사용 보존 포함) + 공통 배정 7 + 1R 데모 1 + 매핑 CSV (<code class="mono">AUDIO_MANIFEST_v2.3.0.csv</code>) · 총 38개 파일 / <strong>6.63 MB</strong> (ZIP 무손실 패키징, 원본 MP3 무수정)
+      </div>
+    </div>
+    <a class="btn-bundle-primary" id="btnBundleZipHero" href="../../assets/audio/pit/Rumble_Pit_Audio_All_v2.3.0.zip" download="Rumble_Pit_Audio_All_v2.3.0.zip">📦 전체 음원 묶음 ZIP 다운로드 (6.63 MB)</a>
+  </section>
 
   <!-- GLOBAL A/B COMPARISON BAR -->
   <section class="ab-switch-bar">
     <div class="ab-info">
-      <strong>🎧 A/B 비교 청음 모드:</strong> 기존 v1.2 음원과 v4.0 상용 무손실 스튜디오 실사 Foley 전면 교체본을 즉시 전환 비교할 수 있음 *(100% 상용 무료 라이선스)*
+      <strong>🎧 A/B 비교 청음 모드:</strong> 전용 SFX·BGM·1R 데모 대상 v1.2 기존본과 현행 스튜디오 실사 Foley 본 즉시 전환 비교 (공통 배정 7종은 v1.2 비교 대상 제외)
     </div>
     <div class="ab-toggle-group">
-      <button class="btn-ab-mode active-v2" id="btnModeV2" onclick="setGlobalVersion('v2')">🔥 v4.0 스튜디오 실사 본</button>
-      <button class="btn-ab-mode" id="btnModeV1" onclick="setGlobalVersion('v1')">📦 v1.2 기존본 (Before)</button>
+      <button class="btn-ab-mode active-v2" id="btnModeV2" onclick="setGlobalVersion('v2')">현행 스튜디오 실사 본 (v2.3.0)</button>
+      <button class="btn-ab-mode" id="btnModeV1" onclick="setGlobalVersion('v1')">v1.2 기존본 (Before)</button>
     </div>
   </section>
 
@@ -606,21 +922,21 @@
       <div>
         <div class="hero-top">
           <span style="font-size:1.2rem;">🎻</span>
-          <h3>[인게임 전투 BGM] 혈투의 링</h3>
-          <span class="hero-tag" id="bgmVerTag">v4.0 EQ 카빙 보존 (1.5~4.2kHz -3.2dB)</span>
+          <h3>[전용 전투 BGM] BGM_PIT_FIGHT</h3>
+          <span class="hero-tag" id="bgmVerTag">EQ 카빙 보존 (1.5~4.2kHz -3.2dB)</span>
         </div>
         <p class="hero-desc" id="bgmDesc">
-          150 BPM 배틀 오케스트라 (172.64초, 4,046.3 KB, Peak -1.22 dBFS). BGM 재생 중 SFX/콤보 클릭 시 자동 덕킹 실시간 작동.
+          150 BPM 배틀 오케스트라 (172.64초, 4,046.3 KB, Peak -1.22 dBFS). BGM 재생 중 SFX·시퀀스 클릭 시 실시간 8ms 덕킹 모사 작동. (로비·휴식 BGM/결과 팡파레는 하단 공통 배정 탭에서 재생)
         </p>
       </div>
       <div class="hero-controls">
         <div class="volume-slider-box">
           <span>볼륨</span>
-          <input type="range" id="bgmVolume" min="0" max="1" step="0.05" value="0.60" oninput="changeBgmVolume(this.value)" style="width:76px;">
+          <input type="range" id="bgmVolume" min="0" max="1" step="0.05" value="0.60" oninput="changeBgmVolume(this.value)" style="width:74px;">
         </div>
         <button id="btnBgmPlay" class="btn-hero-play" onclick="toggleBgmPlay()">▶ BGM 재생</button>
         <button id="btnBgmAb" class="btn-mini-ab" onclick="toggleBgmAb()">⇄ v1.2 원본 전환</button>
-        <a id="dlBgm" href="../../assets/audio/pit/bgm/bgm_pit_fight.mp3" download style="color:var(--text-muted); text-decoration:none; font-size:1.05rem;" title="BGM 다운로드">💾</a>
+        <a id="dlBgm" class="hero-dl-link" href="../../assets/audio/pit/bgm/bgm_pit_fight.mp3" download title="전투 BGM 다운로드">💾 MP3</a>
         <audio id="audio-bgm_pit_fight" src="../../assets/audio/pit/bgm/bgm_pit_fight.mp3" loop preload="auto"></audio>
       </div>
     </div>
@@ -631,20 +947,20 @@
         <div class="hero-top">
           <span style="font-size:1.2rem;">🥊</span>
           <h3>[1라운드 실전 시뮬레이션 데모]</h3>
-          <span class="hero-tag" id="demoVerTag">v4.0 (38.03초 · 스튜디오 폴리 + 흥분 WIN_KO)</span>
+          <span class="hero-tag" id="demoVerTag">38.03초 · 스튜디오 Foley + WIN_KO</span>
         </div>
         <p class="hero-desc" id="demoDesc">
-          EQ 카빙 BGM + PA 1R 보이스(보존) + 스튜디오 공/방·각질 패리 + F34 반격 + 그로기 + F33 슬램·KO 3연타 벨 + 흥분 WIN_KO 콜 풀 믹스.
+          EQ 카빙 BGM + 1R PA 보이스 + 공/방·각질 패리 + F34 반격 + 그로기 + F33 슬램·KO 3연타 벨 + WIN_KO 콜 풀 믹스 (891.4 KB, Peak -1.48 dBFS).
         </p>
       </div>
       <div class="hero-controls">
         <div class="volume-slider-box">
           <span>볼륨</span>
-          <input type="range" id="demoVolume" min="0" max="1" step="0.05" value="0.85" oninput="changeDemoVolume(this.value)" style="width:76px; accent-color:var(--primary-red);">
+          <input type="range" id="demoVolume" min="0" max="1" step="0.05" value="0.85" oninput="changeDemoVolume(this.value)" style="width:74px;">
         </div>
         <button id="btnDemoPlay" class="btn-hero-play" onclick="toggleDemoPlay()">▶ 1R 데모 재생</button>
         <button id="btnDemoAb" class="btn-mini-ab" onclick="toggleDemoAb()">⇄ v1.2 기존 데모</button>
-        <a id="dlDemo" href="../../assets/audio/pit/demo/demo_pit_round1_simulation.mp3" download style="color:var(--text-muted); text-decoration:none; font-size:1.05rem;" title="데모 다운로드">💾</a>
+        <a id="dlDemo" class="hero-dl-link" href="../../assets/audio/pit/demo/demo_pit_round1_simulation.mp3" download title="1R 데모 다운로드">💾 MP3</a>
         <audio id="audio-demo_pit_round1_simulation" src="../../assets/audio/pit/demo/demo_pit_round1_simulation.mp3" preload="auto"></audio>
       </div>
     </div>
@@ -653,140 +969,323 @@
   <!-- QUICK CONTRAST BAR -->
   <section class="contrast-bar">
     <div class="contrast-head">
-      <strong>🎯 v4.0 쇄신 핵심 12종 &amp; 공/방 변별력 즉시 비교 바 (1-Click Quick Contrast)</strong>
-      <span>클릭 시 직전 효과음을 자동 정지하여 AI 잡음·슬레이트 완전 제거본과 흥분 승자 콜 2종을 겹침 없이 즉각 비교</span>
+      <strong>🎯 v2.3.0 핵심 연출 12종 즉시 비교 바 (1-Click Quick Contrast)</strong>
+      <span>클릭 시 직전 SFX 자동 정지 (BGM 유지) · 전용 10종 + 공통 배정 핵심 2종 겹침 없는 즉시 비교</span>
     </div>
     <div class="contrast-grid">
       <button class="contrast-btn atk" onclick="playContrast('sfx_pit_hit_poke', this)">⚔️ 공1 부리속사</button>
       <button class="contrast-btn atk" onclick="playContrast('sfx_pit_hit_gen', this)">🥊 범용 정타</button>
-      <button class="contrast-btn def" onclick="playContrast('sfx_pit_miss', this)">💨 공격 빗나감</button>
       <button class="contrast-btn def" onclick="playContrast('sfx_pit_guard_gen', this)">🦴 방3 각질패리</button>
       <button class="contrast-btn spc" onclick="playContrast('sfx_pit_slam', this)">🔥 F33 바닥찍기</button>
       <button class="contrast-btn spc" onclick="playContrast('sfx_pit_break', this)">💥 F34 쌍발반격</button>
-      <button class="contrast-btn spc" onclick="playContrast('sfx_pit_groggy', this)">💫 스탠딩 그로기</button>
-      <button class="contrast-btn sys" onclick="playContrast('sfx_pit_knockdown', this)">⬇️ 바닥 넉다운</button>
-      <button class="contrast-btn sys" onclick="playContrast('sfx_pit_wall_impact', this)">🧱 외벽 철망</button>
-      <button class="contrast-btn sys" onclick="playContrast('sfx_pit_crowd_gasp', this)">😱 관중 경악</button>
+      <button class="contrast-btn spc" onclick="playContrast('sfx_pit_groggy', this)">💫 그로기 F30</button>
+      <button class="contrast-btn sys" onclick="playContrast('sfx_pit_knockdown', this)">⬇️ 넉다운/KO다운</button>
+      <button class="contrast-btn sys" onclick="playContrast('sfx_pit_wall_impact', this)">🧱 외벽 격돌</button>
       <button class="contrast-btn sys" onclick="playContrast('sfx_pit_win_ko', this)">🚨 KO 승 콜</button>
-      <button class="contrast-btn sys" onclick="playContrast('sfx_pit_win_decision', this)">🏆 판정 승 콜</button>
+      <button class="contrast-btn sys" onclick="playContrast('sfx_pit_win_decision', this)">🏆 2R 판정승 콜</button>
+      <button class="contrast-btn shr" onclick="playContrast('sfx_countdown_beep_shared', this)">⏱ [공통] 3-2-1 비프</button>
+      <button class="contrast-btn shr" onclick="playContrast('sfx_crowd_swell_shared', this)">🌐 [공통] 함성 고조</button>
     </div>
   </section>
 
   <!-- FILTER TABS -->
   <div class="filter-tabs">
-    <button class="filter-btn active" onclick="filterCategory('all', this)">전체 보기 (26종)</button>
+    <button class="filter-btn active" onclick="filterCategory('all', this)">전체 보기 (33종)</button>
     <button class="filter-btn" onclick="filterCategory('attack', this)">⚔️ 일반·강타 공격 (5종)</button>
     <button class="filter-btn" onclick="filterCategory('defense', this)">🛡️ 방어·회피·패링·미스 (4종)</button>
-    <button class="filter-btn" onclick="filterCategory('special_combat', this)">🔥 스페셜 공방 F33/F34 (6종)</button>
+    <button class="filter-btn" onclick="filterCategory('special_combat', this)">🔥 스페셜 공방 F33/F34 · 그로기 (6종)</button>
     <button class="filter-btn" onclick="filterCategory('status', this)">💥 상태·다운·벽충돌·슬로우 (4종)</button>
     <button class="filter-btn" onclick="filterCategory('system', this)">🔔 보이스·벨·관중·승리 콜 (7종)</button>
+    <button class="filter-btn" onclick="filterCategory('shared', this)">🌐 공통 배정 · 로비/입장/휴식/클라이맥스/정산 (7종)</button>
   </div>
 
   <!-- SOUNDBOARD GRID -->
   <div class="grid" id="soundGrid"></div>
 
-  <!-- 8-COMBO & SPECIAL ACTION SIMULATOR -->
+  <!-- 10-SEQUENCE SIMULATOR -->
   <section class="simulator-panel">
-    <div class="simulator-title">🔥 8대 인게임 콤보 &amp; 스페셜 공방 시퀀스 시뮬레이터</div>
+    <div class="simulator-title">🔥 10대 최신 전투 시퀀스 (SEQ_A01~F02) 오디오 시뮬레이터</div>
     <div class="simulator-sub">
-      사운드 구성안 v4.0.0 제6장 매트릭스 기반 — BGM 재생 중 버튼을 누르면 실시간 BGM 덕킹과 시차 레이어링이 함께 작동함
+      v2.3.0 전투 연출 개편안 18종 시퀀스 체계 기준 — BGM 재생 중 버튼 클릭 시 실시간 덕킹·시차 레이어링 작동 (전용 + 공통 배정 통합 테스트)
     </div>
     <div class="combo-grid">
-      <div class="combo-card">
+      <div class="combo-card shared-seq">
         <div class="combo-info">
-          <h4>1. [공4] 광폭 발버둥 난타 + 치명타</h4>
-          <p>HIT_WING + HIT_CRIT (0ms 동시 폭발)</p>
+          <h4>1. [SEQ_A01] 아레나 입장 · 3-2-1 · 1R 개시</h4>
+          <p>READY(공통) ➔ BEEP×3(공통) ➔ BELL_SINGLE ➔ 1R PA (0/450/1150/1850/2550/2950ms)</p>
         </div>
-        <button class="btn-combo-trigger" onclick="playCombo(['sfx_pit_hit_wing', 'sfx_pit_hit_crit'], [0, 0])">⚡ 동시 타격</button>
+        <button class="btn-combo-trigger" onclick="playCombo(['sfx_intro_ready_shared','sfx_countdown_beep_shared','sfx_countdown_beep_shared','sfx_countdown_beep_shared','sfx_pit_bell_single','sfx_pit_round1_fixed'], [0,450,1150,1850,2550,2950])">▶ 입장·개시</button>
       </div>
       <div class="combo-card">
         <div class="combo-info">
-          <h4>2. [방3] 맞발톱 쳐내기 패리 &amp; 역습</h4>
-          <p>GUARD_GEN(뼈·각질 패리) ➔ +80ms HIT_SPUR</p>
+          <h4>2. [SEQ_B02] [공1]+[공2] 2연타 콤보 돌파</h4>
+          <p>HIT_POKE ➔ +280ms HIT_SPUR ➔ +620ms HIT_CRIT</p>
         </div>
-        <button class="btn-combo-trigger" onclick="playCombo(['sfx_pit_guard_gen', 'sfx_pit_hit_spur'], [0, 80])">🛡️ 패리 역습</button>
+        <button class="btn-combo-trigger" onclick="playCombo(['sfx_pit_hit_poke','sfx_pit_hit_spur','sfx_pit_hit_crit'], [0,280,620])">▶ 2연타 돌파</button>
       </div>
       <div class="combo-card">
         <div class="combo-info">
-          <h4>3. 가드 브레이크 파열 강타</h4>
-          <p>GUARD(쿠션 흡수) ➔ +50ms HIT_CRIT</p>
+          <h4>3. [SEQ_B04] [공4] 광폭 난타 + 외곽 벽 격돌</h4>
+          <p>HIT_WING + HIT_CRIT(0ms 동시) ➔ +380ms WALL_IMPACT</p>
         </div>
-        <button class="btn-combo-trigger" onclick="playCombo(['sfx_pit_guard', 'sfx_pit_hit_crit'], [0, 50])">💥 가드 파쇄</button>
+        <button class="btn-combo-trigger" onclick="playCombo(['sfx_pit_hit_wing','sfx_pit_hit_crit','sfx_pit_wall_impact'], [0,0,380])">▶ 광폭·벽격돌</button>
       </div>
       <div class="combo-card">
         <div class="combo-info">
-          <h4>4. Last Stand 1 HP 투지 ➔ 발톱 역습</h4>
-          <p>LAST_STAND ➔ +500ms HIT_SPUR</p>
+          <h4>4. [SEQ_C03] 동시 격돌 크로스 카운터 (Clash)</h4>
+          <p>HIT_GEN ➔ +60ms HIT_CRIT ➔ +240ms CROWD_GASP</p>
         </div>
-        <button class="btn-combo-trigger" onclick="playCombo(['sfx_pit_last_stand', 'sfx_pit_hit_spur'], [0, 500])">💓 투지 반격</button>
+        <button class="btn-combo-trigger" onclick="playCombo(['sfx_pit_hit_gen','sfx_pit_hit_crit','sfx_pit_crowd_gasp'], [0,60,240])">▶ 동시 격돌</button>
       </div>
       <div class="combo-card">
         <div class="combo-info">
-          <h4>5. 즉시 KO 피니시 풀 시퀀스</h4>
-          <p>KNOCKDOWN ➔ KO_BELL ➔ ROAR ➔ WIN_KO</p>
+          <h4>5. [SEQ_C04] [방3] 맞발톱 패링 1.8x 역습</h4>
+          <p>GUARD_GEN(각질 패리) ➔ +80ms HIT_SPUR ➔ +300ms CROWD_GASP</p>
         </div>
-        <button class="btn-combo-trigger" onclick="playCombo(['sfx_pit_knockdown', 'sfx_pit_ko_bell', 'sfx_pit_crowd_roar', 'sfx_pit_win_ko'], [0, 400, 800, 1200])">🏆 KO 피니시</button>
-      </div>
-      <div class="combo-card">
-        <div class="combo-info">
-          <h4>6. [공1]+[공2] 부리 3연타 ➔ 발톱 피니시</h4>
-          <p>HIT_POKE(3연타) ➔ +280ms HIT_SPUR(찢김)</p>
-        </div>
-        <button class="btn-combo-trigger" onclick="playCombo(['sfx_pit_hit_poke', 'sfx_pit_hit_spur'], [0, 280])">🥊 연계 타격</button>
+        <button class="btn-combo-trigger" onclick="playCombo(['sfx_pit_guard_gen','sfx_pit_hit_spur','sfx_pit_crowd_gasp'], [0,80,300])">▶ 패리 역습</button>
       </div>
       <div class="combo-card special">
         <div class="combo-info">
-          <h4>7. 🔥 [특공 F33] 머리 잡아 바닥 찍기 ➔ 브루탈 KO</h4>
-          <p>GRAB_PIN ➔ SLAM+GASP ➔ KO_SLOW ➔ DOWN ➔ BELL ➔ WIN_KO</p>
+          <h4>6. [SEQ_D01] 가드 브레이크 ➔ 스탠딩 그로기</h4>
+          <p>GUARD ➔ +50ms HIT_CRIT ➔ +420ms GROGGY (F30)</p>
         </div>
-        <button class="btn-combo-trigger" onclick="playCombo(['sfx_pit_grab_pin', 'sfx_pit_slam', 'sfx_pit_crowd_gasp', 'sfx_pit_ko_slow', 'sfx_pit_knockdown', 'sfx_pit_ko_bell', 'sfx_pit_win_ko'], [0, 480, 720, 1280, 2150, 2700, 3500])">🔥 F33 KO</button>
+        <button class="btn-combo-trigger" onclick="playCombo(['sfx_pit_guard','sfx_pit_hit_crit','sfx_pit_groggy'], [0,50,420])">▶ 가드 파쇄</button>
       </div>
       <div class="combo-card special">
         <div class="combo-info">
-          <h4>8. 🔥 [특방 F34] 머리 풀고 회피 ➔ 1.8x 역습 반격</h4>
-          <p>GRAB_PIN ➔ GRAB_ESCAPE ➔ BREAK(가슴킥) ➔ WALL+GASP</p>
+          <h4>7. [SEQ_D02] 특공 F33 바닥 찍기 ➔ 브루탈 KO</h4>
+          <p>GRAB_PIN ➔ SLAM+GASP ➔ KO_SLOW ➔ KNOCKDOWN ➔ KO_BELL ➔ WIN_KO</p>
         </div>
-        <button class="btn-combo-trigger" onclick="playCombo(['sfx_pit_grab_pin', 'sfx_pit_grab_escape', 'sfx_pit_break', 'sfx_pit_wall_impact', 'sfx_pit_crowd_gasp'], [0, 240, 620, 1020, 1120])">⚡ F34 반격</button>
+        <button class="btn-combo-trigger" onclick="playCombo(['sfx_pit_grab_pin','sfx_pit_slam','sfx_pit_crowd_gasp','sfx_pit_ko_slow','sfx_pit_knockdown','sfx_pit_ko_bell','sfx_pit_win_ko'], [0,480,720,1280,2150,2700,3500])">▶ F33 KO</button>
+      </div>
+      <div class="combo-card special">
+        <div class="combo-info">
+          <h4>8. [SEQ_D03] 특방 F34 머리 풀고 1.8x 역습 반격</h4>
+          <p>GRAB_PIN ➔ GRAB_ESCAPE ➔ BREAK ➔ WALL_IMPACT+GASP</p>
+        </div>
+        <button class="btn-combo-trigger" onclick="playCombo(['sfx_pit_grab_pin','sfx_pit_grab_escape','sfx_pit_break','sfx_pit_wall_impact','sfx_pit_crowd_gasp'], [0,240,620,1020,1120])">▶ F34 반격</button>
+      </div>
+      <div class="combo-card shared-seq">
+        <div class="combo-info">
+          <h4>9. [SEQ_E01/E02] 막판 10초 ➔ 1 HP 라스트 스탠드</h4>
+          <p>HEARTBEAT(공통) ➔ LAST_STAND ➔ HIT_SPUR ➔ CROWD_SWELL(공통)</p>
+        </div>
+        <button class="btn-combo-trigger" onclick="playCombo(['sfx_climax_heartbeat_shared','sfx_pit_last_stand','sfx_pit_hit_spur','sfx_crowd_swell_shared'], [0,650,1300,1550])">▶ 투혼 역습</button>
+      </div>
+      <div class="combo-card shared-seq">
+        <div class="combo-info">
+          <h4>10. [SEQ_F02] 2R 판정 종료 · 판정승 정산</h4>
+          <p>BELL_SINGLE ➔ CROWD_ROAR ➔ WIN_DECISION ➔ BGM_RESULT(공통)</p>
+        </div>
+        <button class="btn-combo-trigger" onclick="playCombo(['sfx_pit_bell_single','sfx_pit_crowd_roar','sfx_pit_win_decision','bgm_result_shared'], [0,450,1100,3400])">▶ 판정 정산</button>
       </div>
     </div>
   </section>
 
-  <!-- SPECS & CUE TABLE MAPPING -->
+  <!-- TABLE 1: 18 SEQUENCES <-> SOUND MAPPING -->
   <section class="specs-panel">
-    <h3>📊 Rumble Pit v4.0 음향 규격 및 연출 큐 (cue_table_v6.csv) 1:1 매핑 요약</h3>
+    <h3>📊 표 1. 18종 표준 시퀀스 (SEQ_A01~SEQ_F02) ↔ 실음원 1:1 매핑표 (v2.3.0)</h3>
     <table class="specs-table">
       <thead>
         <tr>
-          <th>구분</th>
-          <th>규격 / 매핑 키</th>
-          <th>연결 음원 / 세부 내용</th>
+          <th style="width:110px;">시퀀스 ID</th>
+          <th style="width:210px;">시퀀스 명칭</th>
+          <th style="width:120px;">주요 cue_id</th>
+          <th>연결 실음원 (파일명 / 역할)</th>
+          <th style="width:120px;">구분</th>
         </tr>
       </thead>
       <tbody>
         <tr>
-          <td><strong>오디오 포맷 &amp; 상용 스튜디오 소스</strong></td>
-          <td>MP3 (Stereo 44.1kHz 192kbps)</td>
-          <td>Mixkit Commercial-Free WAV(32종) + Archive.org USC Hollywood Red Library CC0 1.0 FLAC(21종) 멀티-레이어 21종 + 보존 5트랙 + 흥분 승자 콜 2종, 전 파일 Peak -0.66 ~ -2.54 dBFS *(100% 상용 무료)*</td>
+          <td><span class="mono">SEQ_A01</span></td>
+          <td>아레나 입장 · 초기 대치</td>
+          <td><span class="mono">F01; G01~G07</span></td>
+          <td><span class="mono">sfx_race_ready</span> · <span class="mono">sfx_race_countdown_beep</span>(×3) · <span class="mono">sfx_pit_bell_single</span> · <span class="mono">sfx_pit_round1_start</span> · <span class="mono">sfx_crowd_cheer</span></td>
+          <td><span class="type-pill type-mix">전용+공통</span></td>
         </tr>
         <tr>
-          <td><strong>전수 청음 &amp; 무결점 쇄신</strong></td>
-          <td>무잡음 · 무슬레이트 · 무금속 · 무비프</td>
-          <td>AI 확산 노이즈(<span class="mono">공1, 정타, 빗나감, F34</span>) · 슬레이트(<span class="mono">knockdown</span>) · 인간 호흡(<span class="mono">groggy</span>) · 중복/작위음(<span class="mono">slam ➔ 에픽 임팩트+돌파편 분리 / crowd_gasp ➔ 손 휘파람+환호 교체</span>) 100% 해소</td>
+          <td><span class="mono">SEQ_A02</span></td>
+          <td>원형 탐색 · 간격 재조정</td>
+          <td><span class="mono">-</span></td>
+          <td><span class="mono">bgm_pit_fight</span> 지속 재생 (무충돌 탐색 구간)</td>
+          <td><span class="type-pill type-pit">전용</span></td>
         </tr>
         <tr>
-          <td><strong>스페셜 공방 (F33/F34)</strong></td>
-          <td class="mono">SFX_GrabPin / SFX_Slam / SFX_GrabEscape / SFX_Break</td>
-          <td><span class="mono">sfx_pit_grab_pin</span>(천·날개 클린치) ➔ <span class="mono">sfx_pit_slam</span>(강하 스우시+에픽 임팩트+진흙·돌파편 파열) / <span class="mono">sfx_pit_grab_escape</span> ➔ <span class="mono">sfx_pit_break</span>(쌍발 무술 킥)</td>
+          <td><span class="mono">SEQ_A03</span></td>
+          <td>15초 휴식 · 체력 이월 회복 (REC/400)</td>
+          <td><span class="mono">A03; A04; G07</span></td>
+          <td><span class="mono">bgm_lobby_theme</span> · <span class="mono">sfx_race_go_beep</span>(5초 락) · <span class="mono">sfx_pit_bell_single</span> · <span class="mono">sfx_pit_round2_start</span></td>
+          <td><span class="type-pill type-mix">전용+공통</span></td>
         </tr>
         <tr>
-          <td><strong>일반 공·방·패리·미스</strong></td>
-          <td class="mono">SFX_Hit_S / Double / Attack / Crit / Whoosh / Miss</td>
-          <td><span class="mono">hit_poke</span>(190Hz HPF 3연타), <span class="mono">hit_spur</span>(칼날+킥), <span class="mono">hit_wing</span>(새 날갯짓+강타), <span class="mono">hit_crit</span>, <span class="mono">hit_gen</span>(미트 정타), <span class="mono">guard</span>(패드+깃털), <span class="mono">guard_gen</span>(360Hz HPF+각질 패리), <span class="mono">dodge</span>, <span class="mono">miss</span></td>
+          <td><span class="mono">SEQ_B01</span></td>
+          <td>전진 부리 속사 연타 ([공1])</td>
+          <td><span class="mono">F03; F12</span></td>
+          <td><span class="mono">sfx_pit_hit_poke</span> · <span class="mono">sfx_pit_miss</span>(빗나감 시)</td>
+          <td><span class="type-pill type-pit">전용</span></td>
         </tr>
         <tr>
-          <td><strong>상태·벽·관중·흥분 승자 콜</strong></td>
-          <td class="mono">SFX_Wall / Rally / Ko / Bell / Fight / Win / CROWD_*</td>
-          <td><span class="mono">wall_impact</span>(목재+철망), <span class="mono">groggy</span>(심장+스윕+자갈), <span class="mono">ko_slow</span>, <span class="mono">knockdown</span>, <span class="mono">last_stand</span>, <span class="mono">bell_single</span>, <span class="mono">ko_bell</span>, <span class="mono">crowd_roar</span>, <span class="mono">crowd_gasp</span>, <span class="mono">win_ko</span>, <span class="mono">win_decision</span></td>
+          <td><span class="mono">SEQ_B02</span></td>
+          <td>2연타 콤보 돌파 (공+공)</td>
+          <td><span class="mono">F04; F05</span></td>
+          <td><span class="mono">sfx_pit_hit_poke</span> / <span class="mono">sfx_pit_hit_spur</span> ➔ <span class="mono">sfx_pit_hit_crit</span></td>
+          <td><span class="type-pill type-pit">전용</span></td>
+        </tr>
+        <tr>
+          <td><span class="mono">SEQ_B03</span></td>
+          <td>비상 발톱 도약 급습 ([공3])</td>
+          <td><span class="mono">F05</span></td>
+          <td><span class="mono">sfx_pit_hit_wing</span> + <span class="mono">sfx_pit_hit_crit</span></td>
+          <td><span class="type-pill type-pit">전용</span></td>
+        </tr>
+        <tr>
+          <td><span class="mono">SEQ_B04</span></td>
+          <td>광폭 난타 · 외곽 벽 몰림 ([공4])</td>
+          <td><span class="mono">F05; F31</span></td>
+          <td><span class="mono">sfx_pit_hit_wing</span> + <span class="mono">sfx_pit_hit_crit</span> ➔ <span class="mono">sfx_pit_wall_impact</span> · <span class="mono">sfx_pit_knockdown</span></td>
+          <td><span class="type-pill type-pit">전용</span></td>
+        </tr>
+        <tr>
+          <td><span class="mono">SEQ_C01</span></td>
+          <td>사이드 홉 회피 · 즉시 반격 ([방2]+공)</td>
+          <td><span class="mono">F05; F12</span></td>
+          <td><span class="mono">sfx_pit_dodge</span> · <span class="mono">sfx_pit_miss</span> ➔ <span class="mono">sfx_pit_hit_crit</span></td>
+          <td><span class="type-pill type-pit">전용</span></td>
+        </tr>
+        <tr>
+          <td><span class="mono">SEQ_C02</span></td>
+          <td>깃털 버티기 가드 · 돌파 반격 ([방1]+공)</td>
+          <td><span class="mono">F03</span></td>
+          <td><span class="mono">sfx_pit_guard</span> ➔ <span class="mono">sfx_pit_hit_gen</span></td>
+          <td><span class="type-pill type-pit">전용</span></td>
+        </tr>
+        <tr>
+          <td><span class="mono">SEQ_C03</span></td>
+          <td>동시 격돌 크로스 카운터 (Clash)</td>
+          <td><span class="mono">F28</span></td>
+          <td><span class="mono">sfx_pit_hit_gen</span> + <span class="mono">sfx_pit_hit_crit</span> ➔ <span class="mono">sfx_pit_crowd_gasp</span> / <span class="mono">sfx_pit_crowd_roar</span></td>
+          <td><span class="type-pill type-pit">전용</span></td>
+        </tr>
+        <tr>
+          <td><span class="mono">SEQ_C04</span></td>
+          <td>맞발톱 쳐내기 패링 ([방3] 1.8x 역습)</td>
+          <td><span class="mono">F05; F32</span></td>
+          <td><span class="mono">sfx_pit_guard_gen</span> ➔ <span class="mono">sfx_pit_hit_spur</span> · <span class="mono">sfx_pit_groggy</span></td>
+          <td><span class="type-pill type-pit">전용</span></td>
+        </tr>
+        <tr>
+          <td><span class="mono">SEQ_D01</span></td>
+          <td>가드 브레이크 · 스탠딩 그로기</td>
+          <td><span class="mono">F29; F30</span></td>
+          <td><span class="mono">sfx_pit_guard</span> ➔ <span class="mono">sfx_pit_hit_crit</span> ➔ <span class="mono">sfx_pit_groggy</span></td>
+          <td><span class="type-pill type-pit">전용</span></td>
+        </tr>
+        <tr>
+          <td><span class="mono">SEQ_D02</span></td>
+          <td>특공 F33 머리 잡아 바닥 찍기 (3대 분기)</td>
+          <td><span class="mono">F33</span></td>
+          <td><span class="mono">sfx_pit_grab_pin</span> ➔ <span class="mono">sfx_pit_slam</span> + <span class="mono">sfx_pit_crowd_gasp</span> (실패 시 <span class="mono">sfx_pit_grab_miss</span> / A분기 <span class="mono">sfx_pit_ko_slow</span>)</td>
+          <td><span class="type-pill type-pit">전용</span></td>
+        </tr>
+        <tr>
+          <td><span class="mono">SEQ_D03</span></td>
+          <td>특방 F34 잡힌 머리 풀고 반격</td>
+          <td><span class="mono">F34</span></td>
+          <td><span class="mono">sfx_pit_grab_pin</span> ➔ <span class="mono">sfx_pit_grab_escape</span> ➔ <span class="mono">sfx_pit_break</span> ➔ <span class="mono">sfx_pit_wall_impact</span></td>
+          <td><span class="type-pill type-pit">전용</span></td>
+        </tr>
+        <tr>
+          <td><span class="mono">SEQ_E01</span></td>
+          <td>라스트 스탠드 1 HP 생존 · 투혼 반격</td>
+          <td><span class="mono">F09; F10</span></td>
+          <td><span class="mono">sfx_race_heartbeat</span> · <span class="mono">sfx_pit_last_stand</span> ➔ <span class="mono">sfx_pit_hit_spur</span> · <span class="mono">sfx_pit_hit_crit</span></td>
+          <td><span class="type-pill type-mix">전용+공통</span></td>
+        </tr>
+        <tr>
+          <td><span class="mono">SEQ_E02</span></td>
+          <td>막판 10초 클라이맥스 난타전</td>
+          <td><span class="mono">F08; F11</span></td>
+          <td><span class="mono">sfx_race_heartbeat</span> · <span class="mono">sfx_crowd_cheer</span> · <span class="mono">sfx_pit_hit_wing</span> · <span class="mono">sfx_race_go_beep</span>(5초 락)</td>
+          <td><span class="type-pill type-mix">전용+공통</span></td>
+        </tr>
+        <tr>
+          <td><span class="mono">SEQ_F01</span></td>
+          <td>브루탈 KO 피니셔 · 승자 포효 · 하이라이트</td>
+          <td><span class="mono">F13; F14; H01; H02</span></td>
+          <td><span class="mono">sfx_pit_knockdown</span> ➔ <span class="mono">sfx_pit_ko_bell</span> ➔ <span class="mono">sfx_pit_crowd_roar</span> ➔ <span class="mono">sfx_pit_win_ko</span> ➔ <span class="mono">bgm_result_theme</span></td>
+          <td><span class="type-pill type-mix">전용+공통</span></td>
+        </tr>
+        <tr>
+          <td><span class="mono">SEQ_F02</span></td>
+          <td>2R 판정 종료 · 판정승 단일화 (무승부 배제)</td>
+          <td><span class="mono">F16; H02</span></td>
+          <td><span class="mono">sfx_pit_bell_single</span> ➔ <span class="mono">sfx_pit_crowd_roar</span> ➔ <span class="mono">sfx_pit_win_decision</span> ➔ <span class="mono">bgm_result_theme</span></td>
+          <td><span class="type-pill type-mix">전용+공통</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- TABLE 2: AUDIO SPECS, UI EVENTS, RESERVED / DEPRECATED POLICY -->
+  <section class="specs-panel">
+    <h3>📊 표 2. v2.3.0 오디오 규격 · UI 이벤트(01 UI/UX §6.3) · 보존/폐기 정책 요약</h3>
+    <table class="specs-table">
+      <thead>
+        <tr>
+          <th style="width:190px;">구분</th>
+          <th style="width:240px;">규격 / 이벤트 키</th>
+          <th>적용 음원 및 세부 정책</th>
+          <th style="width:130px;">상태</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>오디오 포맷</strong></td>
+          <td>MP3 Stereo 44.1kHz 192kbps</td>
+          <td>전용 BGM 1종 + 전용 SFX 26종(28개 MP3) + 공통 배정 7종 + 1R 데모 1종 = <strong>총 37개 MP3</strong> (ZIP 번들 수록)</td>
+          <td><span class="type-pill type-pit">현행 정본</span></td>
+        </tr>
+        <tr>
+          <td><strong>믹싱 · 덕킹 기준</strong></td>
+          <td>Attack 8ms · EQ 카빙</td>
+          <td><span class="mono">BGM_PIT_FIGHT</span> 1.5~4.2kHz -3.2dB 선제 컷 · F33 슬램 -9.5~-12dB / 일반 타격 -3.5~-4.5dB 덕킹 · 피치 ±5% 랜덤 변조</td>
+          <td><span class="type-pill type-pit">적용 기준</span></td>
+        </tr>
+        <tr>
+          <td><strong>UI · 로비 이벤트 (§6.3)</strong></td>
+          <td>코너 선택 / 베팅 확정 / 수령</td>
+          <td>코너 선택(<span class="mono">sfx_pit_guard</span>) · 베팅 확정(<span class="mono">sfx_pit_bell_single</span>) · 배당금 수령(<span class="mono">sfx_pit_crowd_roar</span>)</td>
+          <td><span class="type-pill type-mix">전용 재활용</span></td>
+        </tr>
+        <tr>
+          <td><strong>베팅 마감 · 5초 락</strong></td>
+          <td><span class="mono">SFX_UI_BET_LOCK</span></td>
+          <td>사전 베팅 마감(10초 전) 및 인플레이 라운드 종료 5.0초 전 락(<span class="mono">sfx_race_go_beep</span>)</td>
+          <td><span class="type-pill type-shared">공통 배정</span></td>
+        </tr>
+        <tr>
+          <td><strong>일반 넉다운 vs 즉시 KO</strong></td>
+          <td><span class="mono">15_Down</span> vs <span class="mono">13_Down</span></td>
+          <td><span class="mono">HP ≥ 20%</span> 일반 넉다운(2.0초 후 재대치, <span class="mono">15_Down_Land_30f</span>) / <span class="mono">HP = 0</span> 즉시 KO(카운트 없이 종료, <span class="mono">13_Down_Land_60f</span>) 동일 <span class="mono">sfx_pit_knockdown</span> 배정</td>
+          <td><span class="type-pill type-pit">분기 명시</span></td>
+        </tr>
+        <tr>
+          <td><strong>3R 시작 보이스</strong></td>
+          <td><span class="mono">sfx_pit_round3_start.mp3</span></td>
+          <td>45초 × 총 2R 체력 이월제 전환으로 인게임 미호출 · 추후 3R 모드 확장 대비 원본 보존 및 ZIP 번들 포함</td>
+          <td><span class="type-pill type-reserved">[미사용 보존]</span></td>
+        </tr>
+        <tr>
+          <td><strong>무승부 연출 큐</strong></td>
+          <td><span class="mono">F17</span> / <span class="mono">H03</span> (<span class="mono">fight.draw</span>)</td>
+          <td>무승부 0% 배제(3대 강제 규칙)에 따라 호출 중단 · 판정 종료는 <span class="mono">SEQ_F02</span>(<span class="mono">F16</span>) 단일 경로 사용</td>
+          <td><span class="type-pill type-reserved">[DEPRECATED]</span></td>
+        </tr>
+        <tr>
+          <td><strong>전체 음원 묶음 ZIP</strong></td>
+          <td><span class="mono">Rumble_Pit_Audio_All_v2.3.0.zip</span></td>
+          <td>정적 ZIP(<span class="mono">ZIP_STORED</span> 무손실, 38개 파일 / 6.63 MB) · <span class="mono">file://</span> 및 GitHub Pages 정적 링크 호환</td>
+          <td><span class="type-pill type-shared">배포 포함</span></td>
         </tr>
       </tbody>
     </table>
@@ -794,44 +1293,52 @@
 
 </div>
 
+<!-- Hidden helper audio element for SEQ_A01 fixed 1R voice -->
+<audio id="audio-sfx_pit_round1_fixed" src="../../assets/audio/pit/sfx/sfx_pit_round1_start.mp3" preload="auto"></audio>
+
 <div class="toast" id="toast"></div>
 
 <script>
-  // 모든 경로는 루트 기준 '../../assets/audio/pit/...' 리터럴로 유지 (sync_webboard.py 자동 보정 호환)
+  // 모든 경로는 루트 기준 '../../assets/audio/...' 완전 리터럴로 유지 (sync_webboard.py 깊이별 자동 보정 호환)
   const SOUND_CARDS = [
     // [공격 5종]
     {
       id: 'sfx_pit_hit_poke', sfxId: 'SFX_PIT_HIT_POKE', cat: 'attack', catLabel: '공격 기술',
-      title: '[공1] 전진 부리 속사 (스튜디오 3연타)', dur: '0.44초', size: '10.4 KB', tag: '190Hz↑ 실사 3연속 쪼기',
-      desc: 'AI 잡음("데데데덱") 100% 폐기 ➔ Mixkit 단발 펀치 3종(2151/2149/2165) 190Hz HPF 후 0/105/210ms 초고속 좌우 3연타.',
+      seqTag: 'SEQ_B01·B02', cueTag: 'F03·F04',
+      title: '[공1] 전진 부리 속사 (3연타)', dur: '0.44초', size: '10.4 KB', tag: '190Hz↑ 실사 3연속 쪼기',
+      desc: 'Mixkit 단발 펀치 3종(2151/2149/2165) 190Hz HPF 후 0/105/210ms 고속 좌우 3연타. [공1] 기본 견제 및 2연타 연계 시동기.',
       v2: '../../assets/audio/pit/sfx/sfx_pit_hit_poke.mp3',
       v1: '../../assets/audio/pit/sfx_v1_backup/sfx_pit_hit_poke.mp3'
     },
     {
       id: 'sfx_pit_hit_spur', sfxId: 'SFX_PIT_HIT_SPUR', cat: 'attack', catLabel: '공격 기술',
-      title: '[공2] 낮은 발톱 할퀴기 (슬라이스+킥)', dur: '0.47초', size: '11.0 KB', tag: '칼날 컷 + 무술 킥 슬랩',
-      desc: '고속 칼날 스침(6.2kHz LPF 금속광 제거) 직후 +45ms 무술 발차기(2050) 결합으로 날카로운 발톱 할퀴기 구현.',
+      seqTag: 'SEQ_B02·C04·E01', cueTag: 'F03·F04·F27',
+      title: '[공2] 낮은 발톱 할퀴기', dur: '0.47초', size: '11.0 KB', tag: '슬라이스 + 무술 킥 슬랩',
+      desc: '고속 칼날 스침(6.2kHz LPF 금속광 제거) 직후 +45ms 무술 발차기(2050) 결합. DEF 20% 관통 하단 반원 공격.',
       v2: '../../assets/audio/pit/sfx/sfx_pit_hit_spur.mp3',
       v1: '../../assets/audio/pit/sfx_v1_backup/sfx_pit_hit_spur.mp3'
     },
     {
       id: 'sfx_pit_hit_wing', sfxId: 'SFX_PIT_HIT_WING', cat: 'attack', catLabel: '공격 기술',
-      title: '[공3/공4] 비상 발톱 급습 · 광폭 난타', dur: '0.91초', size: '21.4 KB', tag: '실제 조류 날갯짓 + 강펀치',
-      desc: 'USC Red Library 실제 새 3연속 날갯짓(R21-40b) 직후 +320ms 강펀치 바디 슬램(2155) 급강하.',
+      seqTag: 'SEQ_B03·B04', cueTag: 'F03·F05',
+      title: '[공3/공4] 비상 발톱 급습 · 광폭 난타', dur: '0.91초', size: '21.4 KB', tag: '조류 날갯짓 + 강펀치',
+      desc: 'USC Red Library 조류 3연속 날갯짓(R21-40b) 직후 +320ms 바디 슬램(2155). 도약 급습 및 광폭 난타 벽면 몰림 공방.',
       v2: '../../assets/audio/pit/sfx/sfx_pit_hit_wing.mp3',
       v1: '../../assets/audio/pit/sfx_v1_backup/sfx_pit_hit_wing.mp3'
     },
     {
       id: 'sfx_pit_hit_crit', sfxId: 'SFX_PIT_HIT_CRIT', cat: 'attack', catLabel: '치명타/파열',
+      seqTag: 'SEQ_B02~E01', cueTag: 'F05·F28·F29',
       title: '치명타 강타 · 가드 브레이크 파열', dur: '0.63초', size: '14.7 KB', tag: '빅 펀치 + 뼈 파열 에코',
-      desc: '강펀치(2155) + 빅 파이트 펀치(R19-27) + 뼈 파열 에코(1551) 중첩으로 압도적 결정타 표현. (F05)',
+      desc: '강펀치(2155) + 빅 파이트 펀치(R19-27) + 뼈 파열 에코(1551) 중첩. 크리티컬 단발 화면 혈흔·가드 브레이크 연동.',
       v2: '../../assets/audio/pit/sfx/sfx_pit_hit_crit.mp3',
       v1: '../../assets/audio/pit/sfx_v1_backup/sfx_pit_hit_crit.mp3'
     },
     {
       id: 'sfx_pit_hit_gen', sfxId: 'SFX_PIT_HIT_GEN', cat: 'attack', catLabel: '범용 타격',
+      seqTag: 'SEQ_C03·D02', cueTag: 'F03·F27·F28',
       title: '[범용] 기본 정타 · 동시 격돌 (Clash)', dur: '0.50초', size: '11.6 KB', tag: '복싱 미트 실사 정타',
-      desc: 'Mixkit 복싱 미트 펀치(2051) + 글러브 스냅(2053) 실녹음 정타. 공1(0.379)·방3(0.556)과 뚜렷한 음색 분리.',
+      desc: 'Mixkit 복싱 미트 펀치(2051) + 글러브 스냅(2053) 실녹음 정타. 상호 격돌(Clash)·일반 타격 공용.',
       v2: '../../assets/audio/pit/sfx/sfx_pit_hit_gen.mp3',
       v1: '../../assets/audio/pit/sfx_v1_backup/sfx_pit_hit_gen.mp3'
     },
@@ -839,73 +1346,83 @@
     // [방어·회피·패링·미스 4종]
     {
       id: 'sfx_pit_guard', sfxId: 'SFX_PIT_GUARD', cat: 'defense', catLabel: '방어 흡수',
+      seqTag: 'SEQ_C02·D01', cueTag: 'F03·F29·UI',
       title: '[방1] 깃털 부풀려 버티기 (가드)', dur: '0.50초', size: '11.6 KB', tag: '패딩 쿠션 + 깃털 스침',
-      desc: '무슬레이트 패딩 쿠션 블록(R15-20 1.6kHz LPF) + 실제 날개 깃털 부스럭(R21-40b) 조합.',
+      desc: '무슬레이트 패딩 쿠션 블록(R15-20 1.6kHz LPF) + 날개 깃털 부스럭(R21-40b). 피해 -60% 방어 및 UI 코너 선택 겸용(§6.3).',
       v2: '../../assets/audio/pit/sfx/sfx_pit_guard.mp3',
       v1: '../../assets/audio/pit/sfx_v1_backup/sfx_pit_guard.mp3'
     },
     {
       id: 'sfx_pit_guard_gen', sfxId: 'SFX_PIT_GUARD_GEN', cat: 'defense', catLabel: '패리/블록',
-      title: '[방3] 맞발톱 쳐내기 (무금속 각질 패리)', dur: '0.42초', size: '9.8 KB', tag: '무금속 360Hz↑ + 각질 스냅',
-      desc: '금속성 종·칼소리 0% ➔ 360Hz HPF 빠른 블록(2047) + 부러지는 각질 스냅(2937) + 튕김 스우시(1491).',
+      seqTag: 'SEQ_C04', cueTag: 'F32',
+      title: '[방3] 맞발톱 쳐내기 (무금속 패리)', dur: '0.42초', size: '9.8 KB', tag: '360Hz↑ + 각질 스냅',
+      desc: '360Hz HPF 빠른 블록(2047) + 각질 스냅(2937) + 튕김 스우시(1491). 상대 연속기 캔슬 및 1.8배 확정 반격 시동.',
       v2: '../../assets/audio/pit/sfx/sfx_pit_guard_gen.mp3',
       v1: '../../assets/audio/pit/sfx_v1_backup/sfx_pit_guard_gen.mp3'
     },
     {
       id: 'sfx_pit_dodge', sfxId: 'SFX_PIT_DODGE', cat: 'defense', catLabel: '회피/스텝',
+      seqTag: 'SEQ_C01', cueTag: 'F12·H01',
       title: '[방2] 납작 엎드리기 · [이5] 사이드 홉', dur: '0.52초', size: '12.2 KB', tag: '공기 스윕 + 모래 발디딤',
-      desc: '클린 스튜디오 공기 스윕(1489) + 빠른 모래 흙 발디딤(R19-06). (Peak -2.54 dBFS)',
+      desc: '스튜디오 공기 스윕(1489) + 모래 흙 발디딤(R19-06). 직선기(공1/공3) 회피 및 6초 하이라이트 전환 바람음 공용.',
       v2: '../../assets/audio/pit/sfx/sfx_pit_dodge.mp3',
       v1: '../../assets/audio/pit/sfx_v1_backup/sfx_pit_dodge.mp3'
     },
     {
       id: 'sfx_pit_miss', sfxId: 'SFX_PIT_MISS', cat: 'defense', catLabel: '빗나감(F12)',
-      title: '공격 빗나감 (Whiff & 허공 헛스윙)', dur: '0.31초', size: '7.3 KB', tag: '무잡음 단발 헛스윙',
-      desc: '깨진 AI 잡음 완전 제거 ➔ 깨끗한 스튜디오 단발 허공 펀치 헛스윙(2141). (cue_table F12 무진동 큐)',
+      seqTag: 'SEQ_B01·C01', cueTag: 'F12',
+      title: '공격 빗나감 (허공 헛스윙)', dur: '0.31초', size: '7.3 KB', tag: '단발 허공 헛스윙',
+      desc: '스튜디오 단발 헛스윙(2141). 화면 쉐이크 없이 재생하는 F12 무진동 큐 전용.',
       v2: '../../assets/audio/pit/sfx/sfx_pit_miss.mp3',
       v1: null, isNew: true
     },
 
-    // [스페셜 공방 F33/F34 6종]
+    // [스페셜 공방 F33/F34 · 그로기 6종]
     {
       id: 'sfx_pit_grab_pin', sfxId: 'SFX_PIT_GRAB_PIN', cat: 'special_combat', catLabel: '특공 F33-①',
+      seqTag: 'SEQ_D02·D03', cueTag: 'F33·F34',
       title: '[특공 F33] 머리 잡아 고정 체결', dur: '0.73초', size: '17.1 KB', tag: '그래플링 + 날개 제압',
-      desc: 'Red Library 천·몸싸움 그래플링(R09-56) + 실제 조류 날개 깃 제압(R21-40b). 클릭음·변형음 0%.',
+      desc: 'Red Library 몸싸움 그래플링(R09-56) + 조류 날개 깃 제압(R21-40b). F33 포획 체결 및 F34 시작 공통.',
       v2: '../../assets/audio/pit/sfx/sfx_pit_grab_pin.mp3',
       v1: null, isNew: true
     },
     {
-      id: 'sfx_pit_slam', sfxId: 'SFX_PIT_SLAM', cat: 'special_combat', catLabel: '특공 F33-② [고도화]',
-      title: '[특공 F33] 머리 잡아 바닥 쳐박기 본타격', dur: '1.28초', size: '30.0 KB', tag: '에픽 임팩트 + 진흙·돌파편 파열',
-      desc: 'KNOCKDOWN과 100% 원천 분리! 고속 강하 스우시(1492) ➔ 에픽 트레일러 임팩트(2908+788) + 진흙 낙하(753) + 돌파편 비산(403) 화려한 스페셜 5중 레이어.',
+      id: 'sfx_pit_slam', sfxId: 'SFX_PIT_SLAM', cat: 'special_combat', catLabel: '특공 F33-②',
+      seqTag: 'SEQ_D02', cueTag: 'F33',
+      title: '[특공 F33] 머리 잡아 바닥 찍기 본타격', dur: '1.28초', size: '30.0 KB', tag: '에픽 임팩트 + 파편 파열',
+      desc: 'KNOCKDOWN과 음색 분리. 고속 강하 스우시(1492) + 에픽 임팩트(2908+788) + 진흙 낙하(753) + 돌파편 비산(403) 5중 레이어.',
       v2: '../../assets/audio/pit/sfx/sfx_pit_slam.mp3',
       v1: null, isNew: true
     },
     {
       id: 'sfx_pit_grab_miss', sfxId: 'SFX_PIT_GRAB_MISS', cat: 'special_combat', catLabel: '특공 F33-③',
+      seqTag: 'SEQ_D02', cueTag: 'F33',
       title: '[특공 F33] 잡기 실패 · 헛잡기 캔슬', dur: '0.44초', size: '10.4 KB', tag: '천 스침 + 허공 스우시',
-      desc: '짧은 천 헛스침(R09-56) + 허공 강타 스우시(2148). (클릭음 완전 제거)',
+      desc: '짧은 천 헛스침(R09-56) + 허공 강타 스우시(2148). F33 포획 실패·캔슬 분기용.',
       v2: '../../assets/audio/pit/sfx/sfx_pit_grab_miss.mp3',
       v1: null, isNew: true
     },
     {
       id: 'sfx_pit_grab_escape', sfxId: 'SFX_PIT_GRAB_ESCAPE', cat: 'special_combat', catLabel: '특방 F34-①',
+      seqTag: 'SEQ_D03', cueTag: 'F34',
       title: '[특방 F34] 잡힌 머리 풀기 회전 탈출', dur: '0.57초', size: '13.5 KB', tag: '날개 퍼덕 + 회전 스우시',
-      desc: '날개 퍼덕 탈출(R21-40b) 직후 날카로운 회전 돌파 스우시(1491).',
+      desc: '날개 퍼덕 탈출(R21-40b) 직후 회전 돌파 스우시(1491). F33 유예 구간 내 해방 시동음.',
       v2: '../../assets/audio/pit/sfx/sfx_pit_grab_escape.mp3',
       v1: null, isNew: true
     },
     {
       id: 'sfx_pit_break', sfxId: 'SFX_PIT_BREAK', cat: 'special_combat', catLabel: '특방 F34-②',
+      seqTag: 'SEQ_D03', cueTag: 'F34',
       title: '[특방 F34] 머리 풀고 역습 반격 (1.8x)', dur: '0.57초', size: '13.5 KB', tag: '무금속 쌍발 가슴 반격 킥',
-      desc: '디그딕 AI 잡음·금속 차임 100% 폐기 ➔ 무술 킥 1타(2050) + 육중한 바디 킥 2타(2198) + 흙 비산(R15-18)!',
+      desc: '무술 킥 1타(2050) + 바디 킥 2타(2198) + 흙 비산(R15-18). 상대 쿨다운 +1.5초 지연 및 우선권 탈취.',
       v2: '../../assets/audio/pit/sfx/sfx_pit_break.mp3',
       v1: null, isNew: true
     },
     {
       id: 'sfx_pit_groggy', sfxId: 'SFX_PIT_GROGGY', cat: 'special_combat', catLabel: '그로기 F30',
-      title: '스탠딩 그로기 (어지럼 & 비틀거림)', dur: '1.62초', size: '38.0 KB', tag: '심장 고동 + 좌우 스윕 + 자갈',
-      desc: '비프음·인간 호흡 0% ➔ 320Hz LPF 먹먹한 심장 고동(559) + 좌우 어지럼 스윕(1489) + 모래·자갈 비틀거림.',
+      seqTag: 'SEQ_C04·D01·D02', cueTag: 'F30',
+      title: '스탠딩 그로기 (어지럼 · 비틀거림)', dur: '1.62초', size: '38.0 KB', tag: '심장 고동 + 스윕 + 자갈',
+      desc: '320Hz LPF 저역 심장 고동(559) + 좌우 어지럼 스윕(1489) + 모래·자갈 비틀거림. F33-B 분기 및 가드 브레이크 후속.',
       v2: '../../assets/audio/pit/sfx/sfx_pit_groggy.mp3',
       v1: null, isNew: true
     },
@@ -913,95 +1430,194 @@
     // [특수 상태 · 다운 · 벽충돌 · 슬로우 4종]
     {
       id: 'sfx_pit_knockdown', sfxId: 'SFX_PIT_KNOCKDOWN', cat: 'status', catLabel: '다운 판정',
-      title: '바닥 넉다운 · 즉시 KO 바닥 충격', dur: '0.94초', size: '22.0 KB', tag: '무음성 전신 낙하 + 자갈',
-      desc: '모든 음성 슬레이트 0% ➔ 먹먹한 바디 폴(R15-19 t2) + 모래주머니 바닥 낙하(R28-56) + 자갈 미끄러짐(R09-79).',
+      seqTag: 'SEQ_B04·D02·F01', cueTag: 'F13·F14',
+      title: '일반 넉다운 / 즉시 KO 바닥 충격', dur: '0.94초', size: '22.0 KB', tag: '전신 낙하 + 자갈 미끄러짐',
+      desc: 'HP ≥ 20% 일반 넉다운(15_Down_Land_30f, 2.0초 후 재대치) 및 HP = 0 즉시 KO(13_Down_Land_60f, 카운트 없이 종료) 분기 공용. 바디 폴(R15-19)+자갈(R09-79).',
       v2: '../../assets/audio/pit/sfx/sfx_pit_knockdown.mp3',
       v1: '../../assets/audio/pit/sfx_v1_backup/sfx_pit_knockdown.mp3'
     },
     {
       id: 'sfx_pit_last_stand', sfxId: 'SFX_PIT_LAST_STAND', cat: 'status', catLabel: '투지 생존',
-      title: '투지 버티기 1 HP (스튜디오 가속 심장박동)', dur: '2.53초', size: '59.4 KB', tag: '무손실 가속 심장박동',
-      desc: '인공 사인파 삐- 소리 없이 500Hz LPF 스튜디오 가속 심장박동(495)만으로 긴박한 위기감 조성.',
+      seqTag: 'SEQ_E01', cueTag: 'F10',
+      title: '투지 버티기 1 HP (가속 심장박동)', dur: '2.53초', size: '59.4 KB', tag: '500Hz LPF 가속 심박',
+      desc: 'OUTCOME_R2_KO_LAST_STAND(~1.0% 희소 명장면, SEQ_E01) 전용 연동. 가속 심장박동(495)으로 1 HP 역전 위기감 연출.',
       v2: '../../assets/audio/pit/sfx/sfx_pit_last_stand.mp3',
       v1: '../../assets/audio/pit/sfx_v1_backup/sfx_pit_last_stand.mp3'
     },
     {
-      id: 'sfx_pit_wall_impact', sfxId: 'SFX_PIT_WALL_IMPACT', cat: 'status', catLabel: '외벽 격돌(F31)',
-      title: '원형 외벽 격돌 (Wall Impact)', dur: '0.55초', size: '12.9 KB', tag: '목재 판자 + 철망 그릴 떨림',
-      desc: '빈 목재 벽체 충돌(R28-55) + 바디 덤프(R15-19 t2) + 아레나 철망 그릴 떨림(389).',
+      id: 'sfx_pit_wall_impact', sfxId: 'SFX_PIT_WALL_IMPACT', cat: 'status', catLabel: '외벽 격돌',
+      seqTag: 'SEQ_B04·D03', cueTag: 'F31',
+      title: '원형 외벽 격돌 (Wall Impact)', dur: '0.55초', size: '12.9 KB', tag: '목재 판자 + 철망 떨림',
+      desc: '직경 8m 원형 외벽 격돌 전용. 목재 벽체 충돌(R28-55) + 바디 덤프(R15-19) + 철망 그릴 떨림(389).',
       v2: '../../assets/audio/pit/sfx/sfx_pit_wall_impact.mp3',
       v1: null, isNew: true
     },
     {
       id: 'sfx_pit_ko_slow', sfxId: 'SFX_PIT_KO_SLOW', cat: 'status', catLabel: '슬로우 KO',
-      title: '브루탈 KO 0.4x 타임-슬로우 전환 (F33-A)', dur: '1.41초', size: '33.1 KB', tag: '시네마틱 딥 타임드롭',
-      desc: 'Mixkit 시네마틱 딥 임팩트 + 타임드롭 저역 스우시(1143, Sub 98.4%).',
+      seqTag: 'SEQ_D02·F01', cueTag: 'F33-A',
+      title: '브루탈 KO 0.4x 타임-슬로우 전환', dur: '1.41초', size: '33.1 KB', tag: '시네마틱 딥 타임드롭',
+      desc: 'Mixkit 시네마틱 딥 임팩트 + 타임드롭 저역 스우시(1143). F33 플로우 A(HP=0 KO 확정) 선행 전환음.',
       v2: '../../assets/audio/pit/sfx/sfx_pit_ko_slow.mp3',
       v1: null, isNew: true
     },
 
     // [시스템 · 벨 · 관중 · 보이스 · 승리 콜 7종]
     {
-      id: 'sfx_pit_round_start', sfxId: 'SFX_PIT_ROUND_START', cat: 'system', catLabel: '라운드 보이스 [보존]',
-      title: '1R 시작 보이스 (First Round... FIGHT!)', dur: '1.38초', size: '32.4 KB', tag: '권투 PA 아나운서 [보존]',
-      desc: '검수 합격 원형 보존 — 미국 권투/UFC PA 방송 스타일 듀얼 보이스 + 슬랩백 리버브 (1R/2R/3R 선택).',
+      id: 'sfx_pit_round_start', sfxId: 'SFX_PIT_ROUND_START', cat: 'system', catLabel: '라운드 보이스',
+      seqTag: 'SEQ_A01·A03', cueTag: 'G07',
+      title: '1R 시작 보이스 (First Round... FIGHT!)', dur: '1.38초', size: '32.4 KB', tag: 'PA 아나운서 · 2R 정식 체제',
+      desc: '1R·2R 정식 운영. 3R 보이스는 45s×2R 체력 이월제 전환으로 [미사용 보존] 상태 전환(파일 유지·ZIP 수록).',
       v2: '../../assets/audio/pit/sfx/sfx_pit_round1_start.mp3',
       v1: '../../assets/audio/pit/sfx_v1_backup/sfx_pit_round1_start.mp3',
       isRoundSelector: true
     },
     {
-      id: 'sfx_pit_bell_single', sfxId: 'SFX_PIT_BELL_SINGLE', cat: 'system', catLabel: '공식 벨 [v4.0.4]',
-      title: '단독 1회 공식 링 벨 (Single Bell DING!)', dur: '2.01초', size: '47.1 KB', tag: '브라이트 링 벨 [v4.0.4]',
-      desc: 'v1.2 풀렝스 링 벨 기반 경쾌·강력 브라이트 리마스터링 — 1.28·2.25·4.5kHz 배음 부스트, 무왜곡 컴프레션 서스테인 강화(RMS -14.05 dBFS) 및 0.65s 아레나 잔향.',
+      id: 'sfx_pit_bell_single', sfxId: 'SFX_PIT_BELL_SINGLE', cat: 'system', catLabel: '공식 벨',
+      seqTag: 'SEQ_A01·A03·F02', cueTag: 'F16·G07·UI',
+      title: '단독 1회 공식 링 벨 (Single Bell)', dur: '2.01초', size: '47.1 KB', tag: '브라이트 리마스터 링 벨',
+      desc: '라운드 시작·2R 판정 종료 타종 및 UI 베팅 확정 겸용(§6.3). F17 무승부 큐는 v2.2.0부터 [DEPRECATED].',
       v2: '../../assets/audio/pit/sfx/sfx_pit_bell_single.mp3',
       v1: '../../assets/audio/pit/sfx_v1_backup/sfx_pit_bell_single.mp3'
     },
     {
-      id: 'sfx_pit_ko_bell', sfxId: 'SFX_PIT_KO_BELL', cat: 'system', catLabel: 'KO 확정 벨 [보존]',
-      title: '즉시 KO 확정 3연타 벨 (3-Strike Bell)', dur: '1.80초', size: '42.2 KB', tag: '댕! 댕! 댕! [보존]',
-      desc: '검수 합격 원형 보존 — 체력 0 바닥 다운 즉시 심판 카운트 없이 울리는 공식 3연속 경기 종료 벨소리.',
+      id: 'sfx_pit_ko_bell', sfxId: 'SFX_PIT_KO_BELL', cat: 'system', catLabel: 'KO 확정 벨',
+      seqTag: 'SEQ_F01', cueTag: 'F13·F14',
+      title: '즉시 KO 확정 3연타 벨 (3-Strike Bell)', dur: '1.80초', size: '42.2 KB', tag: '공식 3연타 종료 벨',
+      desc: '체력 0 바닥 다운 즉시 심판 카운트 없이 울리는 공식 3연속 경기 종료 벨소리.',
       v2: '../../assets/audio/pit/sfx/sfx_pit_ko_bell.mp3',
       v1: '../../assets/audio/pit/sfx_v1_backup/sfx_pit_ko_bell.mp3'
     },
     {
       id: 'sfx_pit_crowd_roar', sfxId: 'SFX_PIT_CROWD_ROAR', cat: 'system', catLabel: '관중 대환호',
-      title: '투계장 열광 대환호 (CROWD_ROAR)', dur: '3.84초', size: '90.0 KB', tag: 'Mixkit 경기장 대환호',
-      desc: 'Mixkit 무손실 스튜디오 경기장 승리 대환호(462), 자연스러운 어택(180ms)과 테일(600ms) 페이드 마감.',
+      seqTag: 'SEQ_C03·F01·F02', cueTag: 'F05·F08·F13~16',
+      title: '투계장 열광 대환호 (CROWD_ROAR)', dur: '3.84초', size: '90.0 KB', tag: '경기장 대환호',
+      desc: 'Mixkit 경기장 대환호(462). KO·판정승 직후 폭발적 함성 및 UI 배당금 수령 겸용(§6.3).',
       v2: '../../assets/audio/pit/sfx/sfx_pit_crowd_roar.mp3',
       v1: '../../assets/audio/pit/sfx_v1_backup/sfx_pit_crowd_roar.mp3'
     },
     {
-      id: 'sfx_pit_crowd_gasp', sfxId: 'SFX_PIT_CROWD_GASP', cat: 'system', catLabel: '관중 환호·휘파람 [v4.0.2]',
-      title: '관중 환호 · 손 휘파람 서지 (CROWD_GASP / OH)', dur: '2.09초', size: '49.0 KB', tag: '리얼 손 휘파람 + 스타디움 환호',
-      desc: '작위적 탄성 폐기 ➔ 박수 없는 2024 경기장 환호·휘파람(764055) + 3만 관중 함성(729994) + 실제 손 휘파람(534607) 자연 융합.',
+      id: 'sfx_pit_crowd_gasp', sfxId: 'SFX_PIT_CROWD_GASP', cat: 'system', catLabel: '관중 탄성/휘파람',
+      seqTag: 'SEQ_C03~D03', cueTag: 'F02·F18·F28·F31',
+      title: '관중 환호 · 손 휘파람 서지 (CROWD_GASP)', dur: '2.09초', size: '49.0 KB', tag: '손 휘파람 + 스타디움 환호',
+      desc: '경기장 환호·휘파람(764055) + 3만 관중 함성(729994) + 손 휘파람(534607) 합성. 슬램·패리·외벽 격돌 리액션.',
       v2: '../../assets/audio/pit/sfx/sfx_pit_crowd_gasp.mp3',
       v1: null, isNew: true
     },
     {
-      id: 'sfx_pit_win_ko', sfxId: 'SFX_PIT_WIN_KO', cat: 'system', catLabel: 'KO 승 콜 [순수 보이스]',
-      title: 'KO 승리 아나운서 콜 (KNOCKOUT!! UNBELIEVABLE!!)', dur: '2.46초', size: '57.6 KB', tag: '순수 흥분 PA + ElevenLabs',
-      desc: '배경 함성 완전 제거(순수 보이스 전용) ➔ 링 PA "KNOCKOUT!!" + 실제 ElevenLabs 샤우팅 "UNBELIEVABLE!!" + 아레나 리버브! [F13~F15]',
+      id: 'sfx_pit_win_ko', sfxId: 'SFX_PIT_WIN_KO', cat: 'system', catLabel: 'KO 승 콜',
+      seqTag: 'SEQ_F01', cueTag: 'F13~F15·H02',
+      title: 'KO 승리 아나운서 콜 (KNOCKOUT!!)', dur: '2.46초', size: '57.6 KB', tag: '순수 보이스 전용 PA',
+      desc: '배경 함성 분리 순수 보이스 — "KNOCKOUT!! UNBELIEVABLE!!". CROWD_ROAR와 중첩 잡음 없이 분리 출력.',
       v2: '../../assets/audio/pit/sfx/sfx_pit_win_ko.mp3',
       v1: null, isNew: true
     },
     {
-      id: 'sfx_pit_win_decision', sfxId: 'SFX_PIT_WIN_DECISION', cat: 'system', catLabel: '판정 승 콜 [순수 보이스]',
-      title: '판정 승리 아나운서 콜 (BY UNANIMOUS DECISION!!)', dur: '4.02초', size: '94.3 KB', tag: '순수 흥분 PA + ElevenLabs',
-      desc: '배경 함성 완전 제거(순수 보이스 전용) ➔ 링 PA "BY UNANIMOUS DECISION!!" + ElevenLabs "TAKES THE VICTORY IN ROOSTER RUMBLE!!" + 아레나 리버브! [F16]',
+      id: 'sfx_pit_win_decision', sfxId: 'SFX_PIT_WIN_DECISION', cat: 'system', catLabel: '판정 승 콜',
+      seqTag: 'SEQ_F02', cueTag: 'F16·H02',
+      title: '2R 판정승 아나운서 콜 (UNANIMOUS)', dur: '4.02초', size: '94.3 KB', tag: '순수 보이스 전용 PA',
+      desc: 'SEQ_F02 2R 판정승 단일화(무승부 0% 배제, 최소 1.5%p 격차). 순수 보이스 — "BY UNANIMOUS DECISION!!".',
       v2: '../../assets/audio/pit/sfx/sfx_pit_win_decision.mp3',
       v1: null, isNew: true
+    },
+
+    // [공통 배정 7종 — assets/audio/race/ 원본 무수정 공유]
+    {
+      id: 'bgm_lobby_shared', sfxId: 'BGM_LOBBY', cat: 'shared', catLabel: '공통 BGM',
+      seqTag: 'SEQ_A03', cueTag: 'A02·preview.open',
+      title: '[공통] 로비 · 사전 베팅 · 15초 휴식 BGM', dur: '30.0초', size: '587.1 KB', tag: '110 BPM 루프 · race 공용',
+      desc: 'Rumble Pit 로비/사전 베팅 및 15초 라운드 간 휴식(SEQ_A03, REC/400 회복·배당 리밸런싱) 공통 배정.',
+      v2: '../../assets/audio/race/bgm/bgm_lobby_theme.mp3',
+      v1: null, isShared: true
+    },
+    {
+      id: 'bgm_result_shared', sfxId: 'BGM_RESULT', cat: 'shared', catLabel: '공통 팡파레',
+      seqTag: 'SEQ_F01·F02', cueTag: 'H02',
+      title: '[공통] 정산 · 결과 화면 승리 팡파레', dur: '5.75초', size: '134.7 KB', tag: '원샷 팡파레 · race 공용',
+      desc: 'KO/2R 판정승 직후 6초 하이라이트 종료 및 결과·정산 화면(H02) 진입 시 공통 재생.',
+      v2: '../../assets/audio/race/bgm/bgm_result_theme.mp3',
+      v1: null, isShared: true
+    },
+    {
+      id: 'sfx_intro_ready_shared', sfxId: 'SFX_INTRO_READY', cat: 'shared', catLabel: '공통 보이스',
+      seqTag: 'SEQ_A01', cueTag: 'G01·G02',
+      title: '[공통] 아레나 입장 준비 시그널 (Ready)', dur: '0.40초', size: '10.4 KB', tag: '입장 준비 · race 공용',
+      desc: 'SEQ_A01 아레나 입장·초기 대치(G01/G02) 전환 직전 긴장 환기용 공통 시그널.',
+      v2: '../../assets/audio/race/sfx/sfx_race_ready.mp3',
+      v1: null, isShared: true
+    },
+    {
+      id: 'sfx_countdown_beep_shared', sfxId: 'SFX_COUNTDOWN_BEEP', cat: 'shared', catLabel: '공통 비프',
+      seqTag: 'SEQ_A01', cueTag: 'G04~G06',
+      title: '[공통] 3-2-1 카운트다운 비프', dur: '0.25초', size: '6.7 KB', tag: '1046Hz · race 공용',
+      desc: '경기 시작 직전 3·2·1 카운트다운(G04~G06) 1초 간격 3회 공통 재생.',
+      v2: '../../assets/audio/race/sfx/sfx_race_countdown_beep.mp3',
+      v1: null, isShared: true
+    },
+    {
+      id: 'sfx_ui_bet_lock_shared', sfxId: 'SFX_UI_BET_LOCK', cat: 'shared', catLabel: '공통 UI락',
+      seqTag: 'SEQ_A03·E02', cueTag: 'A03·A04',
+      title: '[공통] 베팅 마감 · 5.0초 전 락 신호', dur: '0.48초', size: '12.2 KB', tag: '2093Hz · race 공용',
+      desc: '사전 베팅 마감(10초 전) 및 인플레이 라운드 종료 5.0초 전 베팅 락(remaining_ms ≤ 5000) 공통 경고음.',
+      v2: '../../assets/audio/race/sfx/sfx_race_go_beep.mp3',
+      v1: null, isShared: true
+    },
+    {
+      id: 'sfx_crowd_swell_shared', sfxId: 'SFX_CROWD_SWELL', cat: 'shared', catLabel: '공통 관중',
+      seqTag: 'SEQ_A01·E02', cueTag: 'F01·F06·F07·F11',
+      title: '[공통] 관중 함성 고조 앰비언스', dur: '8.05초', size: '188.6 KB', tag: '앰비언스 · race 공용',
+      desc: '입장·연속 명중·우세 역전·막판 10초(SEQ_E02) 구간 관중 고조 배경음 공통 배정.',
+      v2: '../../assets/audio/race/sfx/sfx_crowd_cheer.mp3',
+      v1: null, isShared: true
+    },
+    {
+      id: 'sfx_climax_heartbeat_shared', sfxId: 'SFX_CLIMAX_HEARTBEAT', cat: 'shared', catLabel: '공통 연출',
+      seqTag: 'SEQ_E01·E02', cueTag: 'F09·F11',
+      title: '[공통] 위기 · 막판 10초 심장박동', dur: '2.04초', size: '47.8 KB', tag: '이중 박동 · race 공용',
+      desc: '체력 위기(F09)·막판 10초 클라이맥스(F11, SEQ_E02) 긴장 고조용 공통 심장박동.',
+      v2: '../../assets/audio/race/sfx/sfx_race_heartbeat.mp3',
+      v1: null, isShared: true
     }
   ];
 
   const roundSourcesV2 = {
-    '1': { src: '../../assets/audio/pit/sfx/sfx_pit_round1_start.mp3', title: '1R 시작 보이스 (First Round... FIGHT!)', dur: '1.38초', size: '32.4 KB' },
-    '2': { src: '../../assets/audio/pit/sfx/sfx_pit_round2_start.mp3', title: '2R 시작 보이스 (Second Round... FIGHT!)', dur: '1.52초', size: '35.5 KB' },
-    '3': { src: '../../assets/audio/pit/sfx/sfx_pit_round3_start.mp3', title: '3R 시작 보이스 (Third & Final Round... FIGHT!)', dur: '1.91초', size: '44.7 KB' }
+    '1': {
+      src: '../../assets/audio/pit/sfx/sfx_pit_round1_start.mp3',
+      title: '1R 시작 보이스 (First Round... FIGHT!)',
+      dur: '1.38초', size: '32.4 KB', reserved: false,
+      desc: '1R·2R 정식 운영. 3R 보이스는 45s×2R 체력 이월제 전환으로 [미사용 보존] 상태 전환(파일 유지·ZIP 수록).'
+    },
+    '2': {
+      src: '../../assets/audio/pit/sfx/sfx_pit_round2_start.mp3',
+      title: '2R 시작 보이스 (Second Round... FIGHT!)',
+      dur: '1.52초', size: '35.5 KB', reserved: false,
+      desc: '15초 휴식(SEQ_A03, REC/400 회복) 종료 직후 2R 개시 정식 호출 PA 보이스.'
+    },
+    '3': {
+      src: '../../assets/audio/pit/sfx/sfx_pit_round3_start.mp3',
+      title: '3R 시작 보이스 [미사용 보존]',
+      dur: '1.91초', size: '44.7 KB', reserved: true,
+      desc: '[미사용 보존] 45초 × 총 2R 체력 이월제 전환으로 인게임 미호출. 추후 3R 모드 확장 대비 원본 보존 및 ZIP 번들 포함.'
+    }
   };
   const roundSourcesV1 = {
-    '1': { src: '../../assets/audio/pit/sfx_v1_backup/sfx_pit_round1_start.mp3', title: '[v1.2] 1R 시작 보이스 (드래곤 변조)', dur: '2.02초', size: '50 KB' },
-    '2': { src: '../../assets/audio/pit/sfx_v1_backup/sfx_pit_round2_start.mp3', title: '[v1.2] 2R 시작 보이스 (드래곤 변조)', dur: '2.19초', size: '53 KB' },
-    '3': { src: '../../assets/audio/pit/sfx_v1_backup/sfx_pit_round3_start.mp3', title: '[v1.2] 3R 시작 보이스 (드래곤 변조)', dur: '2.02초', size: '50 KB' }
+    '1': {
+      src: '../../assets/audio/pit/sfx_v1_backup/sfx_pit_round1_start.mp3',
+      title: '[v1.2] 1R 시작 보이스 (드래곤 변조)',
+      dur: '2.02초', size: '48.4 KB', reserved: false,
+      desc: '[v1.2 비교용] 구 드래곤 변조 1R 시작 보이스.'
+    },
+    '2': {
+      src: '../../assets/audio/pit/sfx_v1_backup/sfx_pit_round2_start.mp3',
+      title: '[v1.2] 2R 시작 보이스 (드래곤 변조)',
+      dur: '2.19초', size: '52.0 KB', reserved: false,
+      desc: '[v1.2 비교용] 구 드래곤 변조 2R 시작 보이스.'
+    },
+    '3': {
+      src: '../../assets/audio/pit/sfx_v1_backup/sfx_pit_round3_start.mp3',
+      title: '[v1.2] 3R 시작 보이스 [미사용 보존]',
+      dur: '2.02초', size: '48.4 KB', reserved: true,
+      desc: '[v1.2 비교용 / 미사용 보존] 구 드래곤 변조 3R 시작 보이스.'
+    }
   };
 
   let masterVol = 0.95;
@@ -1014,22 +1630,29 @@
   let bgmDuckEnabled = true;
   let duckTimer = null;
   let activeAudios = [];
+  let comboTimers = [];
+  let comboAudios = [];
   let isShowcasing = false;
   let showcaseIndex = 0;
 
   function renderCards() {
     const grid = document.getElementById('soundGrid');
     grid.innerHTML = SOUND_CARDS.map(c => {
-      const cardVerClass = c.isNew ? ' is-new' : '';
-      const newTag = c.isNew ? '<span class="new-badge">v4.0</span>' : '';
+      const cardVerClass = c.isShared ? ' is-shared' : (c.isNew ? ' is-new' : '');
+      const statusBadge = c.isShared
+        ? '<span class="shared-badge">공통 배정</span>'
+        : (c.isNew ? '<span class="new-badge">Foley</span>' : '');
+      const reservedBadge = c.isRoundSelector
+        ? '<span class="unused-badge" id="rsvtag-sfx_pit_round_start" style="display:none;">[미사용 보존]</span>'
+        : '';
       const roundCtrl = c.isRoundSelector ? `
         <div class="round-selector">
-          <button class="btn-sub-round active-round" onclick="selectRound('1', this)">1R</button>
-          <button class="btn-sub-round" onclick="selectRound('2', this)">2R</button>
-          <button class="btn-sub-round" onclick="selectRound('3', this)">3R</button>
+          <button class="btn-sub-round active-round" onclick="selectRound('1', this)">1R (정식)</button>
+          <button class="btn-sub-round" onclick="selectRound('2', this)">2R (정식)</button>
+          <button class="btn-sub-round is-reserved" onclick="selectRound('3', this)">3R [미사용 보존]</button>
         </div>` : '';
       const abBtn = c.v1
-        ? `<button class="btn-ab-card" onclick="playV1Compare('${c.id}')" title="구버전 v1.2 음원과 비교 재생">⇄ v1.2 비교</button>`
+        ? `<button class="btn-ab-card" onclick="playV1Compare('${c.id}')" title="구버전 v1.2 음원과 비교 재생">⇄ v1.2</button>`
         : '';
       return `
         <div class="card${cardVerClass}" data-category="${c.cat}" id="card-${c.id}">
@@ -1045,11 +1668,16 @@
             </div>
             <div class="badges-col">
               <span class="category-badge cat-${c.cat}">${c.catLabel}</span>
-              ${newTag}
+              ${statusBadge}
+              ${reservedBadge}
               <span class="v1-tag" id="vtag-${c.id}" style="display:none;">v1.2 기존</span>
             </div>
           </div>
-          <div class="card-desc">${c.desc}</div>
+          <div class="card-links-meta">
+            <span class="seq-pill">${c.seqTag}</span>
+            <span class="cue-pill">${c.cueTag}</span>
+          </div>
+          <div class="card-desc" id="desc-${c.id}">${c.desc}</div>
           ${roundCtrl}
           <div class="wave-box" id="wave-${c.id}"></div>
           <div class="card-player">
@@ -1062,7 +1690,7 @@
               </div>
             </div>
             ${abBtn}
-            <a class="btn-action-icon" id="dl-${c.id}" href="${c.v2}" download title="MP3 다운로드">💾</a>
+            <a class="btn-action-icon" id="dl-${c.id}" href="${c.v2}" download title="MP3 개별 다운로드">💾</a>
           </div>
           <audio id="audio-${c.id}" src="${c.v2}" preload="auto"></audio>
         </div>
@@ -1119,12 +1747,14 @@
       if (isShowcasing) {
         showcaseIndex++;
         if (showcaseIndex < SOUND_CARDS.length) {
-          setTimeout(() => playSingle(SOUND_CARDS[showcaseIndex].id), 260);
+          setTimeout(() => {
+            if (isShowcasing) playSingle(SOUND_CARDS[showcaseIndex].id);
+          }, 260);
         } else {
           isShowcasing = false;
           document.getElementById('showcaseBtn').classList.remove('active');
-          document.getElementById('showcaseBtn').textContent = '▶ 26종 순차 청음';
-          showToast('26종 순차 청음 완료');
+          document.getElementById('showcaseBtn').textContent = '▶ 33종 순차 청음';
+          showToast('33종 순차 청음 완료');
         }
       }
     });
@@ -1146,7 +1776,7 @@
     const btn = document.getElementById('duckToggleBtn');
     btn.classList.toggle('duck-on', bgmDuckEnabled);
     btn.textContent = bgmDuckEnabled ? '⚡ BGM 자동 덕킹 ON' : '⚡ BGM 자동 덕킹 OFF';
-    showToast(bgmDuckEnabled ? 'BGM 자동 덕킹 활성화 (-6dB)' : 'BGM 자동 덕킹 비활성화');
+    showToast(bgmDuckEnabled ? 'BGM 자동 덕킹 활성화 (-7.5dB 모사)' : 'BGM 자동 덕킹 비활성화');
   }
 
   function setGlobalVersion(ver) {
@@ -1168,6 +1798,9 @@
         document.getElementById('title-' + c.id).textContent = info.title;
         document.getElementById('dur-meta-' + c.id).textContent = info.dur;
         document.getElementById('size-meta-' + c.id).textContent = info.size;
+        document.getElementById('desc-' + c.id).textContent = info.desc;
+        const rsvTag = document.getElementById('rsvtag-sfx_pit_round_start');
+        if (rsvTag) rsvTag.style.display = info.reserved ? 'inline-block' : 'none';
       } else {
         const targetSrc = ver === 'v1' ? c.v1 : c.v2;
         audio.src = targetSrc;
@@ -1177,10 +1810,9 @@
       if (vtag) vtag.style.display = ver === 'v1' ? 'inline-block' : 'none';
     });
 
-    // BGM & Demo도 일괄 동기화
     setBgmVersion(ver === 'v1');
     setDemoVersion(ver === 'v1');
-    showToast(ver === 'v1' ? '📦 v1.2 기존본 모드로 전환됨 (A/B 비교)' : '🔥 v4.0 스튜디오 실사 Foley 본으로 전환됨');
+    showToast(ver === 'v1' ? 'v1.2 기존본 모드 전환 완료 (공통 배정 제외)' : 'v2.3.0 현행 스튜디오 실사 Foley 본 전환 완료');
   }
 
   function playV1Compare(id) {
@@ -1189,9 +1821,11 @@
     const src = c.isRoundSelector ? roundSourcesV1[currentRoundKey].src : c.v1;
     const temp = new Audio(src);
     temp.volume = masterVol;
+    comboAudios.push(temp);
+    temp.addEventListener('ended', () => { comboAudios = comboAudios.filter(a => a !== temp); });
     triggerBgmDuck(600);
     temp.play().catch(e => console.error(e));
-    showToast('[v1.2 기존본 비교 재생] ' + c.sfxId);
+    showToast('[v1.2 기존본 비교] ' + c.sfxId);
   }
 
   function selectRound(key, btn) {
@@ -1210,6 +1844,9 @@
     document.getElementById('title-sfx_pit_round_start').textContent = info.title;
     document.getElementById('dur-meta-sfx_pit_round_start').textContent = info.dur;
     document.getElementById('size-meta-sfx_pit_round_start').textContent = info.size;
+    document.getElementById('desc-sfx_pit_round_start').textContent = info.desc;
+    const rsvTag = document.getElementById('rsvtag-sfx_pit_round_start');
+    if (rsvTag) rsvTag.style.display = info.reserved ? 'inline-block' : 'none';
     audio.load();
     showToast(info.title + ' 선택됨');
   }
@@ -1235,10 +1872,10 @@
     }
     if (dl) dl.href = src;
     btn.classList.toggle('is-v1', toV1);
-    btn.textContent = toV1 ? '⇄ v4.0 EQ카빙 복귀' : '⇄ v1.2 원본 전환';
-    tag.textContent = toV1 ? 'v1.2 원본 BGM (EQ 미적용)' : 'v4.0 EQ 카빙 보존 (1.5~4.2kHz -3.2dB)';
+    btn.textContent = toV1 ? '⇄ 현행 EQ카빙 복귀' : '⇄ v1.2 원본 전환';
+    tag.textContent = toV1 ? 'v1.2 원본 BGM (EQ 미적용)' : 'EQ 카빙 보존 (1.5~4.2kHz -3.2dB)';
   }
-  function toggleBgmAb() { setBgmVersion(!bgmIsV1); showToast(bgmIsV1 ? 'v1.2 원본 BGM 전환' : 'v4.0 EQ 카빙 BGM 전환'); }
+  function toggleBgmAb() { setBgmVersion(!bgmIsV1); showToast(bgmIsV1 ? 'v1.2 원본 BGM 전환' : 'EQ 카빙 BGM 전환'); }
 
   function setDemoVersion(toV1) {
     demoIsV1 = toV1;
@@ -1252,10 +1889,10 @@
     if (playBtn) playBtn.textContent = '▶ 1R 데모 재생';
     if (dl) dl.href = src;
     btn.classList.toggle('is-v1', toV1);
-    btn.textContent = toV1 ? '⇄ v4.0 개선 데모' : '⇄ v1.2 기존 데모';
-    tag.textContent = toV1 ? 'v1.2 기존 데모 (35.03초)' : 'v4.0 (38.03초 · 스튜디오 폴리 + 흥분 WIN_KO)';
+    btn.textContent = toV1 ? '⇄ 현행 데모 복귀' : '⇄ v1.2 기존 데모';
+    tag.textContent = toV1 ? 'v1.2 기존 데모 (35.03초)' : '38.03초 · 스튜디오 Foley + WIN_KO';
   }
-  function toggleDemoAb() { setDemoVersion(!demoIsV1); showToast(demoIsV1 ? 'v1.2 기존 1R 데모 전환' : 'v4.0 개선 1R 데모 전환'); }
+  function toggleDemoAb() { setDemoVersion(!demoIsV1); showToast(demoIsV1 ? 'v1.2 기존 1R 데모 전환' : '현행 1R 데모 전환'); }
 
   function toggleBgmPlay() {
     const bgm = document.getElementById('audio-bgm_pit_fight');
@@ -1263,9 +1900,9 @@
     if (!bgm) return;
     if (bgm.paused) {
       bgm.volume = bgmVol;
-      bgm.play().then(() => { btn.textContent = '⏸ BGM 일시정지'; btn.style.background = 'var(--primary-red)'; }).catch(console.error);
+      bgm.play().then(() => { btn.textContent = '⏸ BGM 일시정지'; btn.style.background = '#dc2626'; }).catch(console.error);
     } else {
-      bgm.pause(); btn.textContent = '▶ BGM 재생'; btn.style.background = 'var(--primary-orange)';
+      bgm.pause(); btn.textContent = '▶ BGM 재생'; btn.style.background = 'var(--accent-orange)';
     }
   }
   function changeBgmVolume(v) {
@@ -1292,7 +1929,7 @@
   }
   document.getElementById('audio-demo_pit_round1_simulation').addEventListener('ended', () => {
     document.getElementById('btnDemoPlay').textContent = '▶ 1R 데모 재생';
-    showToast('1라운드 실전 시뮬레이션 완주 완료');
+    showToast('1R 실전 시뮬레이션 완주 완료');
   });
 
   function playSingle(id) {
@@ -1300,7 +1937,6 @@
     if (audio) { audio.currentTime = 0; audio.volume = masterVol; audio.play().catch(console.error); }
   }
   function playContrast(id, btn) {
-    // 겹침 없는 즉시 비교를 위해 기존 재생 중인 SFX 카드 음원만 모두 정지 (BGM은 유지)
     SOUND_CARDS.forEach(c => {
       const a = document.getElementById('audio-' + c.id);
       if (a && !a.paused) { a.pause(); a.currentTime = 0; }
@@ -1334,20 +1970,38 @@
       if (a) a.volume = masterVol;
     });
   }
+  function clearCombos() {
+    comboTimers.forEach(tid => clearTimeout(tid));
+    comboTimers = [];
+    comboAudios.forEach(a => {
+      try { a.pause(); a.currentTime = 0; } catch (_) {}
+    });
+    comboAudios = [];
+  }
   function stopAllAudio() {
     isShowcasing = false;
+    clearCombos();
     document.getElementById('showcaseBtn').classList.remove('active');
-    document.getElementById('showcaseBtn').textContent = '▶ 26종 순차 청음';
+    document.getElementById('showcaseBtn').textContent = '▶ 33종 순차 청음';
     SOUND_CARDS.forEach(c => {
       const a = document.getElementById('audio-' + c.id);
       if (a) { a.pause(); a.currentTime = 0; }
     });
+    document.querySelectorAll('.contrast-btn').forEach(b => b.classList.remove('active'));
     const bgm = document.getElementById('audio-bgm_pit_fight');
-    if (bgm) { bgm.pause(); document.getElementById('btnBgmPlay').textContent = '▶ BGM 재생'; document.getElementById('btnBgmPlay').style.background = 'var(--primary-orange)'; }
+    if (bgm) {
+      bgm.pause();
+      document.getElementById('btnBgmPlay').textContent = '▶ BGM 재생';
+      document.getElementById('btnBgmPlay').style.background = 'var(--accent-orange)';
+    }
     const demo = document.getElementById('audio-demo_pit_round1_simulation');
-    if (demo) { demo.pause(); demo.currentTime = 0; document.getElementById('btnDemoPlay').textContent = '▶ 1R 데모 재생'; }
+    if (demo) {
+      demo.pause();
+      demo.currentTime = 0;
+      document.getElementById('btnDemoPlay').textContent = '▶ 1R 데모 재생';
+    }
     activeAudios = [];
-    showToast('전체 오디오 정지 완료');
+    showToast('전체 오디오 및 시퀀스 정지 완료');
   }
   function toggleShowcase() {
     const btn = document.getElementById('showcaseBtn');
@@ -1358,26 +2012,37 @@
       showcaseIndex = 0;
       btn.classList.add('active');
       btn.textContent = '⏹ 순차 청음 정지';
-      showToast('26종 순차 청음 시작 (' + globalVer.toUpperCase() + ')');
+      showToast('33종 순차 청음 시작 (' + (globalVer === 'v2' ? 'v2.3.0' : 'v1.2') + ')');
       playSingle(SOUND_CARDS[0].id);
     }
   }
   function playCombo(ids, delays) {
-    showToast('인게임 콤보/스페셜 시퀀스 재생 중...');
+    clearCombos();
+    showToast('시퀀스 오디오 레이어링 재생 중...');
     const maxDelay = Math.max(...delays, 0);
     triggerBgmDuck(maxDelay + 650);
     ids.forEach((id, idx) => {
       const delay = delays[idx] || 0;
-      setTimeout(() => {
+      const tid = setTimeout(() => {
         const orig = document.getElementById('audio-' + id);
         if (orig) {
           const clone = new Audio(orig.src);
-          clone.volume = masterVol;
+          clone.volume = id.endsWith('_shared') ? Math.min(masterVol * 0.85, 0.85) : masterVol;
+          comboAudios.push(clone);
+          clone.addEventListener('ended', () => {
+            comboAudios = comboAudios.filter(a => a !== clone);
+          });
           clone.play().catch(console.error);
-          const card = document.getElementById('card-' + id);
-          if (card) { card.classList.add('playing'); setTimeout(() => card.classList.remove('playing'), 550); }
+          const cardId = id === 'sfx_pit_round1_fixed' ? 'sfx_pit_round_start' : id;
+          const card = document.getElementById('card-' + cardId);
+          if (card) {
+            card.classList.add('playing');
+            const ctid = setTimeout(() => card.classList.remove('playing'), 550);
+            comboTimers.push(ctid);
+          }
         }
       }, delay);
+      comboTimers.push(tid);
     });
   }
   function filterCategory(cat, btn) {
