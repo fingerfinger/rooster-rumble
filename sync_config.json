@@ -1,7 +1,7 @@
 {
   "project_title": "ROOSTER RUMBLE 아카이브 & 웹보드",
   "project_subtitle": "프로젝트 최종 확정 산출물 포털",
-  "version": "2.2.0",
+  "version": "2.2.1",
   "docs_dir": "docs",
   "exclude_files": [
     "럼블핏_그래픽 작업 요청 사항_261105.txt",
@@ -863,7 +863,7 @@
       "is_final": true,
       "badge": "최종확정",
       "badge_type": "primary",
-      "desc": "1:1 투계 격투 모드 45초×2R 체력 이월제·시퀀스 전투·1R 10%·무승부 0%·VIP 단일 포인트 기획서 (v2.2.0)",
+      "desc": "1:1 투계 격투 모드 45초×2R 체력 이월제·2R KO 4분화·승패 판정·VIP 단일 포인트 기획서 (v2.2.1)",
       "tags": [
         "격투",
         "MVP",
@@ -940,7 +940,7 @@
       "is_final": true,
       "badge": "최종확정·HTML",
       "badge_type": "primary",
-      "desc": "격투 모드 시퀀스 전투·45초×2R 체력 이월제·1R 10%·무승부 0%·10대 시나리오 상세 구성안 (v2.2.0, data/11~13 CSV 내장)",
+      "desc": "격투 모드 시퀀스 전투·2R KO 4분화(1HP 반전 1%)·승패 판정 3대 트랙·무승부 0% 상세 구성안 (v2.2.1)",
       "tags": [
         "격투",
         "시퀀스",
@@ -967,7 +967,7 @@
       "is_final": true,
       "badge": "최종확정·MD",
       "badge_type": "info",
-      "desc": "격투 모드 시퀀스 전투·2R 체력 이월제·1R 10%·무승부 0% 전면 개편 마크다운 원본 (v2.2.0)",
+      "desc": "격투 모드 시퀀스 전투·2R KO 4분화·승패 판정 체계 마크다운 원본 (v2.2.1)",
       "tags": [
         "격투",
         "시퀀스",
@@ -1489,7 +1489,7 @@
       "is_final": true,
       "badge": "CSV마스터",
       "badge_type": "warning",
-      "desc": "6대 경기 서사 아크(1R KO 허용, 1R/2R HP 손실 비율, 최소 반전 횟수, 무승부 배제)",
+      "desc": "6대 경기 서사 아크(OUTCOME_R2_KO 4분화 비중 100%, 1R KO 허용, 무승부 배제)",
       "tags": [
         "격투",
         "아크",
