@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ROOSTER RUMBLE: 격투 모드(Rumble Pit) 전투 승패 판정 정의서 (v2.2.1)</title>
+<link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}]});"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg-primary: #0f172a; --bg-secondary: #1e293b; --bg-card: #1e293b; --bg-accent: #334155;
+  --text-main: #f8fafc; --text-heading: #ffffff; --text-body: #cbd5e1; --text-muted: #94a3b8; --text-dim: #64748b;
+  --primary: #f43f5e; --primary-hover: #e11d48; --primary-tint: rgba(244, 63, 94, 0.15);
+  --accent-blue: #38bdf8; --accent-green: #34d399; --accent-amber: #fbbf24; --accent-purple: #c084fc;
+  --border: #334155; --code-bg: #090d16; --code-text: #f43f5e; --inline-code-bg: rgba(51, 65, 85, 0.5);
+  --table-th-bg: rgba(15, 23, 42, 0.7); --table-hover: rgba(51, 65, 85, 0.4);
+  --formula-bg: rgba(30, 41, 59, 0.7); --formula-desc-bg: rgba(15, 23, 42, 0.5);
+  --sidebar-header-bg: rgba(15, 23, 42, 0.6); --sidebar-width: 320px;
+}
+[data-theme="light"] {
+  --bg-primary: #f8fafc; --bg-secondary: #ffffff; --bg-card: #ffffff; --bg-accent: #f1f5f9;
+  --text-main: #0f172a; --text-heading: #0f172a; --text-body: #334155; --text-muted: #64748b; --text-dim: #94a3b8;
+  --primary: #e11d48; --primary-hover: #be123c; --primary-tint: rgba(225, 29, 72, 0.1);
+  --accent-blue: #0284c7; --accent-green: #059669; --accent-amber: #d97706; --accent-purple: #9333ea;
+  --border: #e2e8f0; --code-bg: #f8fafc; --code-text: #be123c; --inline-code-bg: #e2e8f0;
+  --table-th-bg: #f1f5f9; --table-hover: #f8fafc;
+  --formula-bg: #ffffff; --formula-desc-bg: #f8fafc;
+  --sidebar-header-bg: #f8fafc;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: "Pretendard", -apple-system, BlinkMacSystemFont, system-ui, Roboto, sans-serif; background-color: var(--bg-primary); color: var(--text-main); line-height: 1.65; display: flex; min-height: 100vh; }
+aside.sidebar { position: fixed; top: 0; left: 0; width: var(--sidebar-width); height: 100vh; background-color: var(--bg-secondary); border-right: 1px solid var(--border); display: flex; flex-direction: column; z-index: 100; }
+.sidebar-header { padding: 16px 20px; border-bottom: 1px solid var(--border); background-color: var(--sidebar-header-bg); display: flex; align-items: center; justify-content: space-between; }
+.sidebar-title h2 { font-size: 1.0rem; font-weight: 800; color: var(--primary); border: none; padding: 0; margin: 0; display: flex; align-items: center; gap: 6px; }
+.sidebar-title p { font-size: 0.74rem; color: var(--text-muted); margin: 2px 0 0 0; }
+.theme-toggle-btn { background: var(--bg-accent); border: 1px solid var(--border); color: var(--text-main); padding: 6px 10px; border-radius: 6px; cursor: pointer; font-size: 0.8rem; font-weight: 600; display: flex; align-items: center; gap: 5px; }
+.theme-toggle-btn:hover { background: var(--primary-tint); border-color: var(--primary); color: var(--primary); }
+.sidebar-toolbar { padding: 10px 16px; border-bottom: 1px solid var(--border); display: flex; flex-direction: column; gap: 8px; }
+.sidebar-search input { width: 100%; padding: 7px 10px; background-color: var(--bg-primary); border: 1px solid var(--border); border-radius: 6px; color: var(--text-main); font-size: 0.82rem; outline: none; }
+.sidebar-search input:focus { border-color: var(--primary); }
+.sidebar-actions { display: flex; justify-content: space-between; gap: 6px; }
+.action-btn { flex: 1; padding: 4px 8px; background: var(--bg-primary); border: 1px solid var(--border); border-radius: 4px; color: var(--text-muted); font-size: 0.72rem; font-weight: 600; cursor: pointer; text-align: center; }
+.action-btn:hover { color: var(--text-main); border-color: var(--primary); background: var(--bg-accent); }
+nav.toc-nav { flex: 1; overflow-y: auto; padding: 12px 10px; }
+.toc-nav ul { list-style: none; padding-left: 0; margin: 0; }
+.toc-group { margin-bottom: 4px; border-radius: 6px; }
+.toc-group-header { display: flex; align-items: center; justify-content: space-between; border-radius: 6px; }
+.toc-group-header:hover { background-color: var(--bg-accent); }
+.toc-group-header a.nav-h1 { flex: 1; display: block; padding: 7px 10px; color: var(--text-main); text-decoration: none; font-size: 0.83rem; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.toc-toggle-icon { padding: 6px 10px; cursor: pointer; color: var(--text-dim); font-size: 0.7rem; user-select: none; transition: transform 0.2s; }
+.toc-group.open .toc-toggle-icon { transform: rotate(90deg); }
+.toc-subgroup { display: none; padding-left: 10px; margin: 2px 0 4px 12px; border-left: 2px solid var(--border); }
+.toc-group.open .toc-subgroup { display: block; }
+.toc-subgroup a { display: block; padding: 5px 8px; color: var(--text-muted); text-decoration: none; font-size: 0.79rem; border-radius: 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.toc-subgroup a:hover { color: var(--text-main); background-color: var(--bg-accent); }
+.toc-nav a.active { color: var(--primary) !important; background-color: var(--primary-tint); font-weight: 700; }
+.sidebar-footer { padding: 10px 16px; border-top: 1px solid var(--border); font-size: 0.76rem; }
+.sidebar-footer a { color: var(--accent-blue); text-decoration: none; font-weight: 600; }
+.sidebar-footer a:hover { text-decoration: underline; }
+main.content { margin-left: var(--sidebar-width); flex: 1; padding: 36px 48px; max-width: 1280px; }
+header.doc-header { margin-bottom: 32px; padding-bottom: 20px; border-bottom: 1px solid var(--border); }
+header.doc-header h1 { font-size: 1.92rem; font-weight: 800; color: var(--text-heading); margin-bottom: 8px; letter-spacing: -0.02em; }
+.doc-sub-links { font-size: 0.84rem; color: var(--text-muted); margin-top: 8px; }
+.doc-sub-links a { color: var(--accent-blue); text-decoration: none; font-weight: 600; }
+.doc-sub-links a:hover { text-decoration: underline; }
+.doc-meta-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; margin-top: 14px; }
+.doc-meta-card { background-color: var(--bg-card); border: 1px solid var(--border); border-left: 3px solid var(--primary); border-radius: 6px; padding: 10px 14px; }
+.doc-meta-label { font-size: 0.74rem; color: var(--text-muted); font-weight: 600; }
+.doc-meta-val { font-size: 0.88rem; color: var(--text-heading); font-weight: 700; margin-top: 2px; }
+section { margin-bottom: 50px; scroll-margin-top: 28px; }
+h2 { font-size: 1.38rem; font-weight: 800; color: var(--text-heading); border-bottom: 2px solid var(--primary); padding-bottom: 8px; margin-bottom: 20px; display: flex; align-items: center; gap: 10px; }
+h3 { font-size: 1.11rem; font-weight: 700; color: var(--primary); margin: 24px 0 12px 0; scroll-margin-top: 28px; }
+h4 { font-size: 0.95rem; font-weight: 700; color: var(--accent-amber); margin: 16px 0 10px 0; }
+p, ul, ol { margin-bottom: 12px; color: var(--text-body); font-size: 0.92rem; }
+ul, ol { padding-left: 22px; }
+li { margin-bottom: 6px; }
+.table-container { width: 100%; overflow-x: auto; margin: 14px 0 22px 0; background-color: var(--bg-card); border: 1px solid var(--border); border-radius: 8px; }
+table { width: 100%; border-collapse: collapse; font-size: 0.85rem; text-align: left; }
+th, td { padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top; }
+th { background-color: var(--table-th-bg); color: var(--primary); font-weight: 700; white-space: nowrap; }
+tr:last-child td { border-bottom: none; }
+tr:hover td { background-color: var(--table-hover); }
+.text-center { text-align: center; }
+.num-pos { color: var(--accent-green); font-weight: 700; }
+.num-neg { color: var(--primary); font-weight: 700; }
+.num-zero { color: var(--text-muted); }
+code { font-family: "JetBrains Mono", "Consolas", monospace; background-color: var(--inline-code-bg); padding: 2px 6px; border-radius: 4px; color: var(--code-text); font-size: 0.84em; }
+.formula-card { background-color: var(--formula-bg); border: 1px solid var(--border); border-left: 4px solid var(--accent-blue); border-radius: 8px; padding: 16px 20px; margin: 14px 0 22px 0; }
+.formula-box { background-color: var(--formula-desc-bg); border: 1px solid var(--border); border-radius: 6px; padding: 12px 16px; margin: 10px 0; overflow-x: auto; font-variant-numeric: tabular-nums; }
+.callout-card { background-color: var(--formula-bg); border: 1px solid var(--border); border-left: 4px solid var(--primary); border-radius: 8px; padding: 14px 18px; margin: 14px 0 20px 0; }
+.callout-title { font-size: 0.92rem; font-weight: 700; color: var(--accent-amber); margin-bottom: 6px; }
+.svg-diagram-box { background-color: var(--bg-card); border: 1px solid var(--border); border-radius: 10px; padding: 20px; margin: 16px 0 24px 0; text-align: center; overflow-x: auto; }
+.svg-diagram-title { font-size: 0.88rem; font-weight: 700; color: var(--text-muted); margin-bottom: 12px; }
+.badge { display: inline-block; padding: 2px 7px; border-radius: 4px; font-size: 0.74rem; font-weight: 700; }
+.badge-red { background: rgba(244, 63, 94, 0.18); color: #f43f5e; }
+.badge-blue { background: rgba(56, 189, 248, 0.18); color: #38bdf8; }
+.badge-green { background: rgba(52, 211, 153, 0.18); color: #34d399; }
+.badge-amber { background: rgba(251, 191, 36, 0.18); color: #fbbf24; }
+.badge-purple { background: rgba(192, 132, 252, 0.18); color: #c084fc; }
+.toast { position: fixed; bottom: 24px; right: 24px; background-color: var(--bg-secondary); border: 1px solid var(--primary); color: var(--text-main); padding: 10px 18px; border-radius: 8px; box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.2); font-size: 0.85rem; font-weight: 600; display: flex; align-items: center; gap: 8px; z-index: 2000; opacity: 0; transform: translateY(20px); transition: opacity 0.25s, transform 0.25s; pointer-events: none; }
+.toast.show { opacity: 1; transform: translateY(0); }
+@media (max-width: 960px) { aside.sidebar { position: static; width: 100%; height: auto; } body { flex-direction: column; } main.content { margin-left: 0; padding: 24px 18px; } }
+</style>
+</head>
+<body>
+<aside class="sidebar">
+  <div class="sidebar-header">
+    <div class="sidebar-title"><h2>⚖️ 승패 판정 정의서</h2><p>Rumble Pit (v2.2.1)</p></div>
+    <button class="theme-toggle-btn" onclick="toggleTheme()" type="button"><span id="theme-icon">☀️</span><span id="theme-text">화이트</span></button>
+  </div>
+  <div class="sidebar-toolbar">
+    <div class="sidebar-search"><input type="text" id="toc-filter" placeholder="목차 검색 (예: 상성, 컨디션, P_win)" oninput="filterTOC()" /></div>
+    <div class="sidebar-actions"><button class="action-btn" onclick="expandAllTOC()" type="button">전체 펼치기</button><button class="action-btn" onclick="collapseAllTOC()" type="button">전체 접기</button></div>
+  </div>
+  <nav class="toc-nav">
+    <ul>
+      <li class="toc-group open" id="grp-1"><div class="toc-group-header"><a class="nav-h1" href="#sec-1">1. 판정 개요 및 2단계 아키텍처</a><span class="toc-toggle-icon" onclick="toggleGroupManual('grp-1')">▶</span></div><div class="toc-subgroup"><a href="#sec-1-1">1.1 승패 판정 핵심 원칙</a><a href="#sec-1-2">1.2 사전 확정-결착 흐름도</a></div></li>
+      <li class="toc-group open" id="grp-2"><div class="toc-group-header"><a class="nav-h1" href="#sec-2">2. 경기 전 유효 전투력(E_i)</a><span class="toc-toggle-icon" onclick="toggleGroupManual('grp-2')">▶</span></div><div class="toc-subgroup"><a href="#sec-2-1">2.1 종합 전투 지수(CPI_eff)</a><a href="#sec-2-2">2.2 컨디션 5등급 · 주력 스탯</a><a href="#sec-2-3">2.3 5×5 스타일 순환 상성표</a><a href="#sec-2-4">2.4 장착 기술 슬롯 보정표</a></div></li>
+      <li class="toc-group open" id="grp-3"><div class="toc-group-header"><a class="nav-h1" href="#sec-3">3. 로지스틱 승률(P_win) · 시드 확정</a><span class="toc-toggle-icon" onclick="toggleGroupManual('grp-3')">▶</span></div><div class="toc-subgroup"><a href="#sec-3-1">3.1 로지스틱 승률 공식</a><a href="#sec-3-2">3.2 시드 난수 승자 확정 규칙</a><a href="#sec-3-3">3.3 실데이터 검증 예시 4종</a></div></li>
+      <li class="toc-group open" id="grp-4"><div class="toc-group-header"><a class="nav-h1" href="#sec-4">4. 결말 유형 및 2R KO 4분화</a><span class="toc-toggle-icon" onclick="toggleGroupManual('grp-4')">▶</span></div><div class="toc-subgroup"><a href="#sec-4-1">4.1 6대 결말 유형 확률표</a><a href="#sec-4-2">4.2 P_R1_KO 연동 개요</a></div></li>
+      <li class="toc-group open" id="grp-5"><div class="toc-group-header"><a class="nav-h1" href="#sec-5">5. 최종 승패 판정 3대 트랙</a><span class="toc-toggle-icon" onclick="toggleGroupManual('grp-5')">▶</span></div><div class="toc-subgroup"><a href="#sec-5-1">5.1 판정 3대 트랙 총괄표</a><a href="#sec-5-2">5.2 2R 종료 4단계 타이브레이커</a></div></li>
+      <li class="toc-group open" id="grp-6"><div class="toc-group-header"><a class="nav-h1" href="#sec-6">6. 무승부 0% 배제 · 경계값</a><span class="toc-toggle-icon" onclick="toggleGroupManual('grp-6')">▶</span></div><div class="toc-subgroup"><a href="#sec-6-1">6.1 3대 강제 규칙 매트릭스</a><a href="#sec-6-2">6.2 레거시 코드·SEQ_F02 단일화</a></div></li>
+      <li class="toc-group open" id="grp-7"><div class="toc-group-header"><a class="nav-h1" href="#sec-7">7. 정산 연동 · 검증 게이트</a><span class="toc-toggle-icon" onclick="toggleGroupManual('grp-7')">▶</span></div><div class="toc-subgroup"><a href="#sec-7-1">7.1 베팅 정산·예외 환불</a><a href="#sec-7-2">7.2 10,000경기 검증 기준</a></div></li>
+    </ul>
+  </nav>
+  <div class="sidebar-footer">
+    <div>🔗 본문서: <a href="Rumble_Pit_전투_시퀀스_구성_개편안.html">시퀀스 구성 개편안 (HTML)</a></div>
+  </div>
+</aside>
+
+<main class="content">
+  <header class="doc-header">
+    <h1>⚖️ ROOSTER RUMBLE: 격투 모드(Rumble Pit) 전투 승패 판정 정의서</h1>
+    <div class="doc-sub-links">연관 문서: <a href="Rumble_Pit_전투_시퀀스_구성_개편안.html">Rumble Pit 전투 시퀀스 구성 개편안</a> · <a href="Rumble_Pit_MVP_구성안.html">Rumble Pit MVP 구성안</a> · <a href="Rumble_Pit_전투_시뮬레이션_규칙_정의서.html">전투 시뮬레이션 규칙 정의서</a></div>
+    <div class="doc-meta-grid">
+      <div class="doc-meta-card"><div class="doc-meta-label">문서 버전 / 개정일</div><div class="doc-meta-val">v2.2.1 (2026-12-22)</div></div>
+      <div class="doc-meta-card"><div class="doc-meta-label">승률 모델</div><div class="doc-meta-val">로지스틱 K=55 · 클램핑 [8%, 92%]</div></div>
+      <div class="doc-meta-card"><div class="doc-meta-label">결말 비중</div><div class="doc-meta-val">KO 76% · 2R 판정 24% · 무승부 0%</div></div>
+      <div class="doc-meta-card"><div class="doc-meta-label">동기화 기준</div><div class="doc-meta-val">본문서 6.2 0)·6.3·6.4절 동일 규격</div></div>
+    </div>
+  </header>
+
+  <section id="sec-rev">
+    <div class="callout-card">
+      <div class="callout-title">■ 문서 개정 이력 (Revision History)</div>
+      <div class="table-container" style="margin:8px 0 0 0;">
+        <table>
+          <thead><tr><th class="text-center">버전</th><th class="text-center">개정일</th><th>주요 개정 내역 및 상세 변경 사항</th><th>관련 절 바로가기</th></tr></thead>
+          <tbody>
+            <tr><td class="text-center"><strong>v2.2.1</strong></td><td class="text-center">2026-12-22</td><td>1. 본문서 6.2 <code>0)</code>·6.3·6.4절 전투 승패 판정 체계 단독 분리<br>2. 컨디션 5등급표·스타일 주력 스탯·5×5 상성 매트릭스·슬롯 보정표·실데이터 예시 4종 확정 수록<br>3. <code>OUTCOME_R2_KO</code> 4분화(<code>1 HP</code> 1%)·최종 판정 3대 트랙·4단계 타이브레이커·무승부 <code>0%</code> 배제 기준 수립</td><td><a href="#sec-1">1장 아키텍처</a> · <a href="#sec-2">2장 유효 전투력</a> · <a href="#sec-3">3장 승률 공식</a> · <a href="#sec-5">5장 3대 트랙</a></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section id="sec-1">
+    <h2>1. 승패 판정 개요 및 2단계 판정 아키텍처</h2>
+    <h3 id="sec-1-1">1.1 승패 판정 핵심 원칙</h3>
+    <ul>
+      <li><strong>사전 결정론적 승자 선확정</strong>: 베팅 마감 직후 서버에서 유효 전투력($E_i$), 로지스틱 승률($P_{\text{win}}$), 고유 시드(<code>match_seed</code>)로 승자 선확정</li>
+      <li><strong>무승부 <code>0%</code> 완전 배제</strong>: 정상 경기 전원 <code>RED</code> 또는 <code>BLUE</code> 승 수렴, 시스템 장애(<code>ERR_PIT_CANCELED</code>)만 무효·환불 분리</li>
+      <li><strong>시퀀스 역산 일치 구조</strong>: 선확정 승자·결말 유형에 맞춰 <code>45초 × 2라운드</code> 체력 이월 타임라인·Beat 피해량 역산 배정으로 연출·판정 오차 <code>0</code> 유지</li>
+      <li><strong>이변 가능성 보존</strong>: 로지스틱 승률 클램핑 <code>[8%, 92%]</code>로 극단 전력 차 매치업에서도 약체 승리 확률 최소 <code>8%</code> 유지</li>
+    </ul>
+
+    <h3 id="sec-1-2">1.2 사전 확정-인게임 결착 통합 흐름도</h3>
+    <div class="svg-diagram-box">
+      <div class="svg-diagram-title">Rumble Pit 승패 판정 3단계 파이프라인 (사전 확정 ➔ 결말 분기 ➔ 최종 판정 3대 트랙)</div>
+      <svg viewBox="0 0 920 220" width="100%" style="max-width:880px;" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <marker id="arr" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+            <path d="M0,1 L8,5 L0,9 Z" fill="#f43f5e" />
+          </marker>
+        </defs>
+        <rect x="16" y="45" width="250" height="130" rx="10" fill="rgba(56,189,248,0.12)" stroke="#38bdf8" stroke-width="2" />
+        <text x="141" y="75" text-anchor="middle" fill="#38bdf8" font-size="14" font-weight="700">1단계: 사전 승자 확정</text>
+        <text x="141" y="102" text-anchor="middle" fill="currentColor" font-size="12">E_i = CPI_eff + ΔS_style + ΔS_slot</text>
+        <text x="141" y="124" text-anchor="middle" fill="currentColor" font-size="12">P_win(R) ∈ [8%, 92%] (K=55)</text>
+        <text x="141" y="148" text-anchor="middle" fill="#94a3b8" font-size="11">PRNG(match_seed + ":winner")</text>
+
+        <line x1="266" y1="110" x2="322" y2="110" stroke="#f43f5e" stroke-width="2.5" marker-end="url(#arr)" />
+
+        <rect x="326" y="45" width="250" height="130" rx="10" fill="rgba(251,191,36,0.12)" stroke="#fbbf24" stroke-width="2" />
+        <text x="451" y="75" text-anchor="middle" fill="#fbbf24" font-size="14" font-weight="700">2단계: 결말 유형 분기</text>
+        <text x="451" y="102" text-anchor="middle" fill="currentColor" font-size="12">1R KO: ~10.0% (P_R1_KO)</text>
+        <text x="451" y="124" text-anchor="middle" fill="currentColor" font-size="12">2R KO 4분화: ~66.0% (1HP 1%)</text>
+        <text x="451" y="148" text-anchor="middle" fill="currentColor" font-size="12">2R 판정승: ~24.0% / 무승부 0%</text>
+
+        <line x1="576" y1="110" x2="626" y2="55" stroke="#f43f5e" stroke-width="2" marker-end="url(#arr)" />
+        <line x1="576" y1="110" x2="626" y2="110" stroke="#f43f5e" stroke-width="2" marker-end="url(#arr)" />
+        <line x1="576" y1="110" x2="626" y2="165" stroke="#f43f5e" stroke-width="2" marker-end="url(#arr)" />
+
+        <rect x="630" y="20" width="274" height="50" rx="8" fill="rgba(244,63,94,0.14)" stroke="#f43f5e" stroke-width="1.8" />
+        <text x="767" y="42" text-anchor="middle" fill="#f43f5e" font-size="12.5" font-weight="700">Track 1: 즉시 KO 승 (76.0%)</text>
+        <text x="767" y="59" text-anchor="middle" fill="currentColor" font-size="11">SEQ_F01 · Clamp(≥1 HP) · 100% 정산</text>
+
+        <rect x="630" y="85" width="274" height="50" rx="8" fill="rgba(52,211,153,0.14)" stroke="#34d399" stroke-width="1.8" />
+        <text x="767" y="107" text-anchor="middle" fill="#34d399" font-size="12.5" font-weight="700">Track 2: 2R 판정승 (24.0%)</text>
+        <text x="767" y="124" text-anchor="middle" fill="currentColor" font-size="11">SEQ_F02 · ≥1.5%p 격차 · 4단계 타이브레이커</text>
+
+        <rect x="630" y="150" width="274" height="50" rx="8" fill="rgba(192,132,252,0.14)" stroke="#c084fc" stroke-width="1.8" />
+        <text x="767" y="172" text-anchor="middle" fill="#c084fc" font-size="12.5" font-weight="700">Track 3: 시스템 예외 (예외 전용)</text>
+        <text x="767" y="189" text-anchor="middle" fill="currentColor" font-size="11">ERR_PIT_CANCELED · 원금 100% 환불</text>
+      </svg>
+    </div>
+  </section>
+
+  <section id="sec-2">
+    <h2>2. 경기 전 유효 전투력(E_i) 산출 규격</h2>
+    <h3 id="sec-2-1">2.1 2차 격투 스탯 기반 종합 전투 지수(CPI_eff)</h3>
+    <div class="formula-card">
+      <div class="formula-box">$$\text{CPI}_{\text{eff}} = 1.3\,\text{POW}_{\text{eff}} + 1.0\,\text{DEF}_{\text{eff}} + 0.08\,\text{MaxHP} + 0.9\,\text{TEC}_{\text{eff}} + 0.6\,\text{GRT}_{\text{eff}} + 0.5\,\text{REC}_{\text{eff}}$$</div>
+      <ul>
+        <li><strong>[한글 개념식]</strong>: 유효 종합 전투 지수 = (1.3 × 유효 공격력) + (1.0 × 유효 방어력) + (0.08 × 최대 체력) + (0.9 × 유효 기술력) + (0.6 × 유효 근성) + (0.5 × 유효 회복력)</li>
+        <li><strong>[연산식 설명]</strong>: <code>05_roosters_pit_stats_2nd.csv</code>(30두) 기본 스탯에 2.2절 컨디션 5등급 보정 반영 후 계산; <code>MaxHP</code>(<code>754~1162</code>)는 스케일 균형을 위해 가중치 <code>0.08</code> 적용</li>
+        <li><strong>[계산 예시]</strong>: <code>#11 Red Bullet</code>(<code>Normal</code>, <code>POW 74, DEF 68, MaxHP 880, REC 60, TEC 67, GRT 56</code>) ➔ <code>96.2 + 68.0 + 70.4 + 60.3 + 33.6 + 30.0</code> = <strong><code>358.50</code></strong></li>
+      </ul>
+    </div>
+
+    <h3 id="sec-2-2">2.2 컨디션 5등급 세부 보정표 및 스타일별 주력 스탯 매핑</h3>
+    <h4>1) 컨디션 5등급 보정표 (경기 전 시드 부여)</h4>
+    <div class="table-container">
+      <table>
+        <thead><tr><th class="text-center">컨디션 등급</th><th class="text-center">국문</th><th>유효 스탯 보정 규칙</th><th>적용 비고</th></tr></thead>
+        <tbody>
+          <tr><td class="text-center"><strong><code>Best</code></strong></td><td class="text-center">최상</td><td>주력 1·2순위 스탯 각 <span class="num-pos">+4</span>, 시드 선정 1종 <span class="num-pos">+2</span></td><td><code>POW/DEF/TEC/GRT/REC</code> 중 <code>PRNG</code> 결정 (<code>MaxHP</code> 제외)</td></tr>
+          <tr><td class="text-center"><strong><code>Good</code></strong></td><td class="text-center">좋음</td><td>주력 1순위 스탯 <span class="num-pos">+3</span></td><td>단일 주력 스탯 소폭 상승</td></tr>
+          <tr><td class="text-center"><strong><code>Normal</code></strong></td><td class="text-center">보통</td><td><span class="num-zero">+0</span> (변동 없음)</td><td>기준선 상태</td></tr>
+          <tr><td class="text-center"><strong><code>Unstable</code></strong></td><td class="text-center">불안정</td><td>주력 1순위 스탯 <span class="num-neg">-3</span>, <code>GRT</code> <span class="num-pos">+3</span></td><td>변동성 및 근성 반등 동시 반영</td></tr>
+          <tr><td class="text-center"><strong><code>Tired</code></strong></td><td class="text-center">지침</td><td><code>REC</code> <span class="num-neg">-5</span>, <code>GRT</code> <span class="num-neg">-3</span></td><td>휴식 회복(<code>REC/400</code>) 및 근성 동시 저하</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h4>2) 5대 격투 스타일별 주력 1·2순위 스탯 매핑표</h4>
+    <div class="table-container">
+      <table>
+        <thead><tr><th class="text-center">번호</th><th>스타일명</th><th class="text-center">주력 1순위</th><th class="text-center">주력 2순위</th><th><code>Best</code> 등급 적용 예시</th></tr></thead>
+        <tbody>
+          <tr><td class="text-center"><code>1</code></td><td><strong>아웃파이터 (Outfighter)</strong></td><td class="text-center"><code>TEC</code></td><td class="text-center"><code>REC</code></td><td><code>TEC +4, REC +4, 시드 1종 +2</code></td></tr>
+          <tr><td class="text-center"><code>2</code></td><td><strong>브롤러 (Brawler)</strong></td><td class="text-center"><code>POW</code></td><td class="text-center"><code>DEF</code></td><td><code>POW +4, DEF +4, 시드 1종 +2</code></td></tr>
+          <tr><td class="text-center"><code>3</code></td><td><strong>인파이터 (Infighter)</strong></td><td class="text-center"><code>POW</code></td><td class="text-center"><code>TEC</code></td><td><code>POW +4, TEC +4, 시드 1종 +2</code></td></tr>
+          <tr><td class="text-center"><code>4</code></td><td><strong>밸런서 (Balanced)</strong></td><td class="text-center"><code>POW</code></td><td class="text-center"><code>DEF</code></td><td><code>POW +4, DEF +4, 시드 1종 +2</code></td></tr>
+          <tr><td class="text-center"><code>5</code></td><td><strong>테크니션 (Technician)</strong></td><td class="text-center"><code>TEC</code></td><td class="text-center"><code>GRT</code></td><td><code>TEC +4, GRT +4, 시드 1종 +2</code></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 id="sec-2-3">2.3 5대 격투 스타일 순환 상성 5×5 매트릭스 (ΔS_style)</h3>
+    <ul>
+      <li><strong>순환 상성 고리</strong>: <strong><code>인파이터 &gt; 아웃파이터 &gt; 브롤러 &gt; 테크니션 &gt; 인파이터</code></strong> (영합 반대칭: 유리 <span class="num-pos">+8.0</span>, 불리 <span class="num-neg">-8.0</span>, 동종·밸런서 <span class="num-zero">0.0</span>)</li>
+      <li><strong>동등 CPI 기준 영향</strong>: 유리-불리 유효 격차 <code>16.0</code> ➔ <code>K=55</code> 기준 승률 <code>57.2% : 42.8%</code></li>
+    </ul>
+    <div class="table-container">
+      <table>
+        <thead><tr><th>행(본인) ＼ 열(상대)</th><th class="text-center">아웃파이터(1)</th><th class="text-center">브롤러(2)</th><th class="text-center">인파이터(3)</th><th class="text-center">밸런서(4)</th><th class="text-center">테크니션(5)</th></tr></thead>
+        <tbody>
+          <tr><td><strong>아웃파이터 (1)</strong></td><td class="text-center num-zero">0.0</td><td class="text-center num-pos">+8.0</td><td class="text-center num-neg">-8.0</td><td class="text-center num-zero">0.0</td><td class="text-center num-zero">0.0</td></tr>
+          <tr><td><strong>브롤러 (2)</strong></td><td class="text-center num-neg">-8.0</td><td class="text-center num-zero">0.0</td><td class="text-center num-zero">0.0</td><td class="text-center num-zero">0.0</td><td class="text-center num-pos">+8.0</td></tr>
+          <tr><td><strong>인파이터 (3)</strong></td><td class="text-center num-pos">+8.0</td><td class="text-center num-zero">0.0</td><td class="text-center num-zero">0.0</td><td class="text-center num-zero">0.0</td><td class="text-center num-neg">-8.0</td></tr>
+          <tr><td><strong>밸런서 (4)</strong></td><td class="text-center num-zero">0.0</td><td class="text-center num-zero">0.0</td><td class="text-center num-zero">0.0</td><td class="text-center num-zero">0.0</td><td class="text-center num-zero">0.0</td></tr>
+          <tr><td><strong>테크니션 (5)</strong></td><td class="text-center num-zero">0.0</td><td class="text-center num-neg">-8.0</td><td class="text-center num-pos">+8.0</td><td class="text-center num-zero">0.0</td><td class="text-center num-zero">0.0</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 id="sec-2-4">2.4 등급별 장착 기술 슬롯 보정표 (ΔS_slot)</h3>
+    <div class="formula-card">
+      <div class="formula-box">$$\Delta S_{\text{slot}} = \text{slot\_count} \times 2.5$$</div>
+      <ul>
+        <li><strong>[한글 개념식]</strong>: 기술 슬롯 보정 = 보유 장착 기술 슬롯 수 × 2.5</li>
+        <li><strong>[연산식 설명]</strong>: 상위 등급 선수의 추가 기술 선택지 보정치; 동일 슬롯 수 매치업 시 상호 상쇄</li>
+        <li><strong>[계산 예시]</strong>: 영웅(4슬롯) <code>+10.0</code> vs 희귀(3슬롯) <code>+7.5</code> ➔ 슬롯 격차 <strong><code>+2.5</code></strong></li>
+      </ul>
+    </div>
+    <div class="table-container">
+      <table>
+        <thead><tr><th class="text-center">선수 등급</th><th class="text-center">슬롯 수 (<code>slot_count</code>)</th><th class="text-center">보정값 ($\Delta S_{\text{slot}}$)</th><th>비고</th></tr></thead>
+        <tbody>
+          <tr><td class="text-center"><strong>일반 (Common)</strong></td><td class="text-center"><code>2</code></td><td class="text-center"><strong><code>+5.0</code></strong></td><td>기본 2슬롯</td></tr>
+          <tr><td class="text-center"><strong>희귀 (Rare)</strong></td><td class="text-center"><code>3</code></td><td class="text-center"><strong><code>+7.5</code></strong></td><td>일반 대비 <code>+2.5</code></td></tr>
+          <tr><td class="text-center"><strong>영웅 (Epic)</strong></td><td class="text-center"><code>4</code></td><td class="text-center"><strong><code>+10.0</code></strong></td><td>일반 대비 <code>+5.0</code></td></tr>
+          <tr><td class="text-center"><strong>전설 (Legendary)</strong></td><td class="text-center"><code>5</code></td><td class="text-center"><strong><code>+12.5</code></strong></td><td>일반 대비 <code>+7.5</code></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="sec-3">
+    <h2>3. 로지스틱 승률 공식(P_win) 및 시드 난수 승자 확정</h2>
+    <h3 id="sec-3-1">3.1 로지스틱 승률 공식 및 클램핑 규격</h3>
+    <div class="formula-card">
+      <div class="formula-box">$$E_i = \text{CPI}_{\text{eff}, i} + \Delta S_{\text{style}, i} + \Delta S_{\text{slot}, i}, \qquad P_{\text{win}}(R) = \text{clamp}\!\left(\frac{1}{1 + e^{-(E_R - E_B)/55}},\;\; 0.08,\;\; 0.92\right), \quad P_{\text{win}}(B) = 1 - P_{\text{win}}(R)$$</div>
+      <ul>
+        <li><strong>[한글 개념식]</strong>: 유효 전투력 = 컨디션 반영 종합 지수 + 5대 스타일 상성 보정 + 장착 기술 슬롯 보정 / Red 승률 = 범위제한(로지스틱 함수(유효 전투력 차 ÷ 55), 최소 8%, 최대 92%) / Blue 승률 = 1 − Red 승률</li>
+        <li><strong>[연산식 설명]</strong>: 스케일 상수 <code>K = 55</code>(<code>ΔE = +27.5 ➔ 62.2%</code>, <code>+55 ➔ 73.1%</code>, <code>+82.5 ➔ 81.8%</code>, <code>+110 ➔ 88.1%</code>); 클램핑 <code>[0.08, 0.92]</code>로 극단 조합 역배 여지 보존 및 $P_{\text{win}}(R)+P_{\text{win}}(B)=1.00$ 유지</li>
+        <li><strong>[계산 예시]</strong>: <code>#11 Red Bullet</code> vs <code>#1 Blazing Wing</code>(<code>Normal</code>·동일 슬롯·인파이터 우위) ➔ <code>ΔE = +27.64</code> ➔ <strong><code>62.3% : 37.7%</code></strong></li>
+      </ul>
+    </div>
+
+    <h3 id="sec-3-2">3.2 결정론적 시드 난수(PRNG) 승자 확정 규칙</h3>
+    <div class="table-container">
+      <table>
+        <thead><tr><th>단계</th><th>실행 연산</th><th>출력 및 규칙</th></tr></thead>
+        <tbody>
+          <tr><td><strong>1. 전용 시드 파생</strong></td><td><code>seed_win = match_seed + ":winner"</code></td><td>아크·연출·피해 배분용 난수 스트림과 분리해 승률 독립성 유지</td></tr>
+          <tr><td><strong>2. 균등 난수 생성</strong></td><td><code>u_win = PRNG(seed_win) ∈ [0.0, 1.0)</code></td><td>동일 <code>match_seed</code> 재실행 시 동일 결과 재현</td></tr>
+          <tr><td><strong>3. 승자 단일 확정</strong></td><td><code>u_win &lt; P_win(R) ? RED : BLUE</code></td><td>이상 구간(<code>==</code> 포함)은 <code>BLUE</code> 배정, <strong>무승부 분기 없음</strong></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 id="sec-3-3">3.3 30두 실데이터 기반 승률 산출 예시 4종</h3>
+    <div class="table-container">
+      <table>
+        <thead><tr><th>예시 구분</th><th>Red (스타일 / 컨디션 / 슬롯)</th><th>Blue (스타일 / 컨디션 / 슬롯)</th><th class="text-center"><code>CPI_eff</code> (R/B)</th><th class="text-center">상성 (R/B)</th><th class="text-center">슬롯 (R/B)</th><th class="text-center"><code>ΔE</code></th><th class="text-center">승률 (R : B)</th></tr></thead>
+        <tbody>
+          <tr><td><strong>① 전력 격차</strong></td><td><code>#6 Night Hawk</code> (브롤러/Normal/동일)</td><td><code>#3 Rapid Road</code> (아웃/Normal/동일)</td><td class="text-center">426.66 / 327.66</td><td class="text-center">-8.0 / +8.0</td><td class="text-center">동일</td><td class="text-center"><strong>+83.00</strong></td><td class="text-center"><span class="badge badge-red">81.9% : 18.1%</span></td></tr>
+          <tr><td><strong>② 중상위 상성</strong></td><td><code>#11 Red Bullet</code> (인파이터/Normal/동일)</td><td><code>#1 Blazing Wing</code> (아웃/Normal/동일)</td><td class="text-center">358.50 / 346.86</td><td class="text-center">+8.0 / -8.0</td><td class="text-center">동일</td><td class="text-center"><strong>+27.64</strong></td><td class="text-center"><span class="badge badge-blue">62.3% : 37.7%</span></td></tr>
+          <tr><td><strong>③ 초박빙 역전</strong></td><td><code>#4 Wind Runner</code> (아웃/Normal/동일)</td><td><code>#14 Golden Crest</code> (인파이터/Normal/동일)</td><td class="text-center">364.40 / 363.52</td><td class="text-center">-8.0 / +8.0</td><td class="text-center">동일</td><td class="text-center"><strong>-15.12</strong></td><td class="text-center"><span class="badge badge-amber">43.2% : 56.8%</span></td></tr>
+          <tr><td><strong>④ 복합 조건</strong></td><td><code>#11 Red Bullet</code> (인파이터/<strong>Best</strong>/Epic 4)</td><td><code>#1 Blazing Wing</code> (아웃/<strong>Tired</strong>/Rare 3)</td><td class="text-center">369.30 / 342.56</td><td class="text-center">+8.0 / -8.0</td><td class="text-center">+10.0 / +7.5</td><td class="text-center"><strong>+45.24</strong></td><td class="text-center"><span class="badge badge-green">69.5% : 30.5%</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <ul>
+      <li><strong>④ 복합 케이스 상세 산출</strong>: Red(<code>358.50 + POW4(+5.2) + TEC4(+3.6) + 시드DEF2(+2.0) = 369.30</code>, <code>E_R = 387.30</code>) vs Blue(<code>346.86 + REC-5(-2.5) + GRT-3(-1.8) = 342.56</code>, <code>E_B = 342.06</code>) ➔ <code>ΔE = +45.24</code> ➔ <code>69.48% ≈ 69.5% : 30.5%</code></li>
+    </ul>
+  </section>
+
+  <section id="sec-4">
+    <h2>4. 결말 유형 확률 배분 및 2R KO 4단계 분화</h2>
+    <h3 id="sec-4-1">4.1 6대 결말 유형 확률·종료 시각·특성표</h3>
+    <div class="table-container">
+      <table>
+        <thead><tr><th>결말 코드</th><th class="text-center">목표 비중</th><th class="text-center">종료 시점</th><th>핵심 서사·연출 특성</th><th class="text-center">최종 판정 트랙</th></tr></thead>
+        <tbody>
+          <tr><td><code>OUTCOME_R1_KO</code></td><td class="text-center"><strong>~10.0%</strong></td><td class="text-center"><code>1R 28.0~43.5s</code></td><td>1라운드 조기 KO (<code>P_R1_KO</code> 확률 연동, 2R 미진행)</td><td class="text-center"><span class="badge badge-red">Track 1</span></td></tr>
+          <tr><td><code>OUTCOME_R2_KO_PRESSURE</code></td><td class="text-center"><strong>~28.0%</strong></td><td class="text-center"><code>2R 22.0~36.0s</code></td><td>1R 우세 선수 압박·굳히기 KO (<code>ARC_DOMINANCE</code>)</td><td class="text-center"><span class="badge badge-red">Track 1</span></td></tr>
+          <tr><td><code>OUTCOME_R2_KO_CLASH</code></td><td class="text-center"><strong>~25.0%</strong></td><td class="text-center"><code>2R 34.0~44.5s</code></td><td>접전 난타(격차 <code>15%p</code> 이내) 후 <code>F33</code>/강타 결착 (<code>ARC_BRUTAL_SLAM</code>)</td><td class="text-center"><span class="badge badge-red">Track 1</span></td></tr>
+          <tr><td><code>OUTCOME_R2_KO_REVERSAL</code></td><td class="text-center"><strong>~12.0%</strong></td><td class="text-center"><code>2R 32.0~44.0s</code></td><td>1R 열세 생존 후 일반 역전 KO (<strong><code>1 HP</code> 미발동</strong>)</td><td class="text-center"><span class="badge badge-red">Track 1</span></td></tr>
+          <tr><td><code>OUTCOME_R2_KO_LAST_STAND</code></td><td class="text-center"><strong>~1.0%</strong></td><td class="text-center"><code>2R 36.0~44.5s</code></td><td>2R KO 중 <code>1%p</code> 한정 희소 명장면 (<strong><code>1 HP</code> 반전</strong>)</td><td class="text-center"><span class="badge badge-amber">Track 1 (희소)</span></td></tr>
+          <tr><td><code>OUTCOME_R2_DECISION</code></td><td class="text-center"><strong>~24.0%</strong></td><td class="text-center"><code>2R 45.0s</code></td><td>90초 완주 후 최소 <code>1.5%p</code> 격차 판정승 (<code>ARC_SEESAW</code>)</td><td class="text-center"><span class="badge badge-green">Track 2</span></td></tr>
+          <tr><td><code>DRAW</code> (무승부)</td><td class="text-center"><strong>0.0%</strong></td><td class="text-center">-</td><td><strong>전면 폐지</strong> (정상 경기 발생 불가)</td><td class="text-center">-</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <h3 id="sec-4-2">4.2 1R 조기 종료 확률(P_R1_KO) 연동 개요</h3>
+    <ul>
+      <li><strong>상세 수식 출처</strong>: <a href="Rumble_Pit_전투_시퀀스_구성_개편안.html#sec-6-2">본문서 6.2절 1) P_R1_KO</a> 참조</li>
+      <li><strong>검증 분포</strong>: 30두 전 조합(435종) 평균 <code>10.21%</code>(중앙 <code>9.93%</code>, <code>6.76%~16.47%</code>), 일일 48경기 평균 <code>9.26%</code>, 팜 극단 조합 상한 <code>22.00%</code></li>
+    </ul>
+  </section>
+
+  <section id="sec-5">
+    <h2>5. 최종 승패 판정 3대 트랙 체계 (KO · 판정 · 예외)</h2>
+    <h3 id="sec-5-1">5.1 최종 판정 3대 트랙 총괄표</h3>
+    <div class="table-container">
+      <table>
+        <thead><tr><th>판정 트랙</th><th class="text-center">목표 비중</th><th>판정 트리거 조건</th><th>최종 승패 확정 규칙</th><th>연동 시퀀스 · 베팅 정산</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Track 1: 즉시 KO 승</strong></td><td class="text-center"><strong>76.0%</strong></td><td>1R/2R 중 상대 <code>HP=0</code> 및 <code>13_Down_Land_60f</code></td><td>카운트·재기립 없는 즉시 KO(<code>SEQ_C03</code>는 <code>Clamp 1 HP</code>)</td><td><code>SEQ_F01</code> · Red/Blue 100% 정산</td></tr>
+          <tr><td><strong>Track 2: 2R 판정승</strong></td><td class="text-center"><strong>24.0%</strong></td><td>2R <code>45.0s</code> 종료 양측 생존(<code>HP ≥ 1</code>)</td><td>① 잔여 HP%(<code>≥1.5%p</code>) ➔ ② 총 누적 피해 ➔ ③ 크리·특공·패링·가브 ➔ ④ <code>+1</code> 보정</td><td><code>SEQ_F02</code> · Red/Blue 100% 정산</td></tr>
+          <tr><td><strong>Track 3: 시스템 예외</strong></td><td class="text-center">예외 전용</td><td>매치 데이터 오류·서버 장애</td><td><code>ERR_PIT_CANCELED</code> 무효 처리 (정상 무승부 <code>0%</code> 유지)</td><td>원금 100% 자동 환불</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <h3 id="sec-5-2">5.2 Track 2: 2R 시간 종료 4단계 타이브레이커 상세</h3>
+    <div class="table-container">
+      <table>
+        <thead><tr><th class="text-center">우선순위</th><th>판정 지표</th><th>산출·비교 기준</th><th>동률 시 처리</th></tr></thead>
+        <tbody>
+          <tr><td class="text-center"><strong>1순위</strong></td><td><strong>2R 종료 잔여 HP 비율(%)</strong></td><td><code>HP_end / MaxHP × 100</code> (사전 정규화 시 최소 <strong><code>1.5%p</code> 격차</strong> 확보)</td><td>2순위 즉시 이관</td></tr>
+          <tr><td class="text-center"><strong>2순위</strong></td><td><strong>1·2R 총 유효 누적 피해량</strong></td><td>상대에게 가한 확정 피해 정수 합계(휴식 회복분 차감 전 누적치)</td><td>3순위 즉시 이관</td></tr>
+          <tr><td class="text-center"><strong>3순위</strong></td><td><strong>특수 공방 성공 횟수 합계</strong></td><td><code>치명타 + 특공(F33) + 패링(F34/방3) + 가드브레이크</code> 누적 횟수</td><td>4순위 즉시 이관</td></tr>
+          <tr><td class="text-center"><strong>4순위</strong></td><td><strong>Fail-Safe 최종 Beat +1 보정</strong></td><td>사전 확정 승자에게 최종 타격 Beat <code>+1</code> 피해 보정 적용</td><td><strong>강제 결착 완료 (동률 불가)</strong></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="sec-6">
+    <h2>6. 무승부 0% 완전 배제 3대 강제 규칙 및 경계값 처리 매트릭스</h2>
+    <h3 id="sec-6-1">6.1 3대 강제 규칙 및 경계값 처리 매트릭스</h3>
+    <div class="table-container">
+      <table>
+        <thead><tr><th>규칙 / 경계값</th><th>적용 대상</th><th>서버 컴파일러 및 클라이언트 강제 처리 규칙</th></tr></thead>
+        <tbody>
+          <tr><td><strong>① Winner Survival Clamp</strong></td><td><code>SEQ_C03</code> 동시 크로스 카운터 등</td><td>선확정 승자 잔여 HP 최소 <strong><code>1 HP</code> 하한</strong> 고정; 패자만 <code>0 HP</code> 다운</td></tr>
+          <tr><td><strong>② Minimum Decision Margin</strong></td><td><code>OUTCOME_R2_DECISION</code> 2R 판정승</td><td>승·패자 잔여 HP 비율 격차 <strong>최소 <code>1.5%p</code> 이상</strong> 강제 확보</td></tr>
+          <tr><td><strong>③ Fail-Safe 4단계 강제 결착</strong></td><td>부동소수점 예외 동률 시</td><td>① 2R 잔여 HP% ➔ ② 총 누적 피해 ➔ ③ 크리·특공·패링·가브 ➔ ④ 최종 Beat <code>+1</code> 보정</td></tr>
+          <tr><td><strong>④ 1R 생존 가드레일</strong></td><td><code>OUTCOME_R2_KO / DECISION</code> 1R</td><td>1R 종료 시 양측 잔여 HP <code>20%~78%</code> 범위 유지</td></tr>
+          <tr><td><strong>⑤ 시간 예산 과부족 보정</strong></td><td>누적 길이와 <code>45.0s</code> 차이 시</td><td>인접 <code>SEQ_A02</code> Beat 1·4 길이를 <code>±750ms</code> 신축해 <code>45,000ms</code> 정렬</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <h3 id="sec-6-2">6.2 구 무승부 코드 처리 및 SEQ_F02 단일화 정책</h3>
+    <ul>
+      <li><strong><code>SEQ_F02</code> 판정승 단일화</strong>: 판정승·무승부 겸용 연출을 2R 판정승 전용(<code>F_TWO_SHOT ➔ F_WINNER</code> + <code>SFX_PIT_BELL_SINGLE</code>)으로 단일화</li>
+      <li><strong>레거시 행 비삭제 폐기 표기</strong>: <code>10_exception_messages_master.csv</code>, <code>cue_table_v6.csv</code>, <code>camera_frames_v3.csv</code>, <code>fx_names_v5.csv</code>의 구 무승부 행 <code>[DEPRECATED: v2.2.0 무승부 폐지]</code> 표기 유지</li>
+      <li><strong>예외 무효 코드 분리</strong>: 정상 경기 동률(<code>RESULT_DRAW</code>)과 서버 장애 환불(<code>ERR_PIT_CANCELED</code>) 엄격 분리</li>
+    </ul>
+  </section>
+
+  <section id="sec-7">
+    <h2>7. 베팅 정산 연동 및 서버-클라이언트 검증 게이트</h2>
+    <h3 id="sec-7-1">7.1 베팅 정산·예외 환불 연동 규격</h3>
+    <ul>
+      <li><strong>2지선다 100% 정산</strong>: <code>Track 1 / Track 2</code> 종료 시 <code>RED</code> 또는 <code>BLUE</code> 단일 승자 확정으로 유효 베팅 전액 정산</li>
+      <li><strong>인플레이 마감 락</strong>: 라운드 종료 <code>5.0초 전</code>(<code>remaining_ms &lt;= 5000</code>) 시점 <code>LOCKED</code> 전환 및 지연 베팅 거부</li>
+      <li><strong>시스템 취소(<code>Track 3</code>)</strong>: <code>ERR_PIT_CANCELED</code> 발생 시 원금 <code>100%</code> 자동 환불 및 경보 발송</li>
+    </ul>
+    <h3 id="sec-7-2">7.2 10,000경기 배치 검증 통과 기준</h3>
+    <div class="table-container">
+      <table>
+        <thead><tr><th>검증 항목</th><th>필수 통과 기준</th><th>검증 방법</th></tr></thead>
+        <tbody>
+          <tr><td><strong><code>P_win</code> 교정 정확도</strong></td><td>실측 승률 대비 이론 <code>P_win</code> 오차 <strong><code>±1.0%p</code> 이내</strong></td><td>10,000경기 시드 배치 시뮬레이션</td></tr>
+          <tr><td><strong>1R 조기 종료율</strong></td><td>30두 전 조합(435종) 평균 <strong><code>9.5%~10.5%</code></strong></td><td><code>P_R1_KO</code> 분포 및 실측 KO 비율 대조</td></tr>
+          <tr><td><strong>2R <code>1 HP</code> 반전 희소성</strong></td><td><code>OUTCOME_R2_KO_LAST_STAND</code> 비중 <strong><code>~1.0%</code></strong> (<code>0.7%~1.3%</code>)</td><td>결말 유형 코드 빈도 전수 집계</td></tr>
+          <tr><td><strong>무승부 <code>0%</code> 강제 배제</strong></td><td>무승부 <strong><code>0건</code></strong>, 판정 격차 <code>1.5%p</code> 미만 <strong><code>0건</code></strong></td><td><code>Clamp(≥1 HP)</code>·<code>Margin(≥1.5%p)</code> Assert 검사</td></tr>
+          <tr><td><strong>결정론 재현성</strong></td><td>동일 <code>match_seed</code> 재실행 시 불일치 <strong><code>0건</code></strong></td><td>승자·결말·HP 로그 SHA-256 해시 대조</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+</main>
+
+<div class="toast" id="toast"><span>ℹ️</span><span id="toast-msg">알림</span></div>
+<script>
+function toggleTheme(){const h=document.documentElement;const d=h.getAttribute('data-theme')==='dark';const n=d?'light':'dark';h.setAttribute('data-theme',n);document.getElementById('theme-icon').innerText=d?'🌙':'☀️';document.getElementById('theme-text').innerText=d?'다크':'화이트';localStorage.setItem('rr_theme',n);showToast(d?'화이트 테마 전환':'다크 테마 전환');}
+const savedTheme=localStorage.getItem('rr_theme');
+if(savedTheme==='light'){document.documentElement.setAttribute('data-theme','light');document.getElementById('theme-icon').innerText='🌙';document.getElementById('theme-text').innerText='다크';}
+function toggleGroupManual(id){const g=document.getElementById(id);if(g)g.classList.toggle('open');}
+function expandAllTOC(){document.querySelectorAll('.toc-group').forEach(g=>g.classList.add('open'));}
+function collapseAllTOC(){document.querySelectorAll('.toc-group').forEach(g=>g.classList.remove('open'));}
+function filterTOC(){const v=document.getElementById('toc-filter').value.toLowerCase();document.querySelectorAll('.toc-group').forEach(g=>{if(g.innerText.toLowerCase().includes(v)){g.style.display='';if(v)g.classList.add('open');}else{g.style.display='none';}});}
+window.addEventListener('scroll',()=>{const hs=document.querySelectorAll('section[id],h3[id]');let cid='';hs.forEach(h=>{if(h.getBoundingClientRect().top<=130)cid=h.getAttribute('id');});if(cid){document.querySelectorAll('.toc-nav a').forEach(a=>a.classList.toggle('active',a.getAttribute('href')===`#${cid}`));}});
+function showToast(m){const t=document.getElementById('toast');document.getElementById('toast-msg').innerText=m;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2200);}
+</script>
+</body>
+</html>

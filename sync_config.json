@@ -951,6 +951,7 @@
       ],
       "related_doc_ids": [
         "doc_pit_sequence_redesign_md",
+        "doc_pit_win_judgment_html",
         "doc_pit_sim_rules_html",
         "doc_pit_actions_md",
         "doc_pit_anim_status_md"
@@ -976,9 +977,63 @@
       ],
       "related_doc_ids": [
         "doc_pit_sequence_redesign_html",
+        "doc_pit_win_judgment_md",
         "doc_pit_sim_rules_html",
         "doc_pit_actions_md",
         "doc_pit_anim_status_md"
+      ]
+    },
+    {
+      "id": "doc_pit_win_judgment_html",
+      "title": "Rumble Pit 전투 승패 판정 정의서 (HTML v2.2.1)",
+      "category": "docs",
+      "subcat": "docs",
+      "game_mode": "pit",
+      "src": "Rumble_Pit_승패_판정_정의서.html",
+      "dest": "docs/pit/docs/Rumble_Pit_승패_판정_정의서.html",
+      "is_final": true,
+      "badge": "최신개편",
+      "badge_type": "primary",
+      "desc": "Rumble Pit 사전 결정론적 승률(P_win)·5등급 컨디션·5×5 상성·슬롯 보정·최종 판정 3대 트랙·무승부 0% 전용 정의서 (v2.2.1)",
+      "tags": [
+        "격투",
+        "승패판정",
+        "P_win",
+        "상성",
+        "무승부배제",
+        "HTML"
+      ],
+      "related_doc_ids": [
+        "doc_pit_win_judgment_md",
+        "doc_pit_sequence_redesign_html",
+        "doc_pit_mvp_html",
+        "doc_pit_sim_rules_html"
+      ]
+    },
+    {
+      "id": "doc_pit_win_judgment_md",
+      "title": "Rumble Pit 전투 승패 판정 정의서 (Markdown v2.2.1)",
+      "category": "docs",
+      "subcat": "docs",
+      "game_mode": "pit",
+      "src": "Rumble_Pit_승패_판정_정의서.md",
+      "dest": "docs/pit/docs/Rumble_Pit_승패_판정_정의서.md",
+      "is_final": true,
+      "badge": "최신개편",
+      "badge_type": "info",
+      "desc": "Rumble Pit 전투 승패 판정 체계(P_win·컨디션 5등급·상성·3대 트랙·4단계 강제 결착) 마크다운 원본 (v2.2.1)",
+      "tags": [
+        "격투",
+        "승패판정",
+        "P_win",
+        "무승부배제",
+        "Markdown"
+      ],
+      "related_doc_ids": [
+        "doc_pit_win_judgment_html",
+        "doc_pit_sequence_redesign_md",
+        "doc_pit_mvp_html",
+        "doc_pit_sim_rules_html"
       ]
     },
     {

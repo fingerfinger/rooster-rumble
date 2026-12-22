@@ -134,7 +134,7 @@ code { font-family: "JetBrains Mono", "Consolas", monospace; background-color: v
       <li class="toc-group" id="grp-3"><div class="toc-group-header"><a class="nav-h1" href="#sec-3">3. 4막 서사 구조 및 6대 아크</a><span class="toc-toggle-icon" onclick="toggleGroupManual('grp-3')">▶</span></div><div class="toc-subgroup"><a href="#sec-3-1">3.1 결말별 4-Act·가드레일</a><a href="#sec-3-2">3.2 6대 서사 아크 카탈로그</a><a href="#sec-3-3">3.3 모멘텀 디렉터 규칙</a></div></li>
       <li class="toc-group" id="grp-4"><div class="toc-group-header"><a class="nav-h1" href="#sec-4">4. 표준 시퀀스 카탈로그 18종</a><span class="toc-toggle-icon" onclick="toggleGroupManual('grp-4')">▶</span></div><div class="toc-subgroup"><a href="#sec-4-1">4.1 Tier 1 vs Tier 2 이원화</a><a href="#sec-4-2">4.2 6대 카테고리 18종 스펙</a></div></li>
       <li class="toc-group" id="grp-5"><div class="toc-group-header"><a class="nav-h1" href="#sec-5">5. 4-Beat 및 좌표 페어링 규격</a><span class="toc-toggle-icon" onclick="toggleGroupManual('grp-5')">▶</span></div><div class="toc-subgroup"><a href="#sec-5-1">5.1 단일 시퀀스 4-Beat 해부</a><a href="#sec-5-2">5.2 Pair Anchor Sync·벽 클램핑</a><a href="#sec-5-3">5.3 4대 CSV 연동·쿨다운</a></div></li>
-      <li class="toc-group open" id="grp-6"><div class="toc-group-header"><a class="nav-h1" href="#sec-6">6. 1R 10% · 무승부 0% 수식</a><span class="toc-toggle-icon" onclick="toggleGroupManual('grp-6')">▶</span></div><div class="toc-subgroup"><a href="#sec-6-1">6.1 MaxHP% 예산 정규화</a><a href="#sec-6-2">6.2 핵심 수식 4종 (KaTeX)</a><a href="#sec-6-3">6.3 무승부 0% 3대 배제 규칙</a></div></li>
+      <li class="toc-group open" id="grp-6"><div class="toc-group-header"><a class="nav-h1" href="#sec-6">6. 승패 판정 · 1R 10% · 무승부 0%</a><span class="toc-toggle-icon" onclick="toggleGroupManual('grp-6')">▶</span></div><div class="toc-subgroup"><a href="#sec-6-1">6.1 MaxHP% 예산 정규화</a><a href="#sec-6-2">6.2 승패 판정 · 핵심 수식 5종</a><a href="#sec-6-3">6.3 무승부 0% 3대 배제 규칙</a><a href="#sec-6-4">6.4 최종 승패 판정 3대 트랙</a></div></li>
       <li class="toc-group" id="grp-7"><div class="toc-group-header"><a class="nav-h1" href="#sec-7">7. 패킷·JIT 보안·마스터 CSV</a><span class="toc-toggle-icon" onclick="toggleGroupManual('grp-7')">▶</span></div><div class="toc-subgroup"><a href="#sec-7-1">7.1 WebSocket 패킷 3종</a><a href="#sec-7-2">7.2 인플레이 JIT 보안 설계</a><a href="#sec-7-3">7.3 data/11~13 CSV 내보내기</a></div></li>
       <li class="toc-group open" id="grp-8"><div class="toc-group-header"><a class="nav-h1" href="#sec-8">8. 10대 시나리오 · 2R 워크스루</a><span class="toc-toggle-icon" onclick="toggleGroupManual('grp-8')">▶</span></div><div class="toc-subgroup"><a href="#sec-8-1">8.1 435조합 기반 10대 시나리오</a><a href="#sec-8-2">8.2 S03 2라운드 풀 타임라인</a><a href="#sec-8-3">8.3 시간·HP 무결성 검증</a></div></li>
       <li class="toc-group" id="grp-9"><div class="toc-group-header"><a class="nav-h1" href="#sec-9">9. 기존 자산 영향도·클립 매핑</a><span class="toc-toggle-icon" onclick="toggleGroupManual('grp-9')">▶</span></div><div class="toc-subgroup"><a href="#sec-9-1">9.1 기존 6종 자산 영향도</a><a href="#sec-9-2">9.2 보유 25종 클립 매핑</a></div></li>
@@ -152,6 +152,7 @@ code { font-family: "JetBrains Mono", "Consolas", monospace; background-color: v
       <div class="doc-meta-card"><div class="doc-meta-label">결말 분포</div><div class="doc-meta-val">1R KO 10% · 2R KO 66%(4분화) · 판정 24% · 무승부 0%</div></div>
       <div class="doc-meta-card"><div class="doc-meta-label">자산 전략</div><div class="doc-meta-val">Tier 1(보유 25종 12개) + Tier 2(6개)</div></div>
     </div>
+    <div style="font-size:0.84rem;color:var(--text-muted);margin-top:10px;">🔗 전용 독립 정의서: <a href="Rumble_Pit_승패_판정_정의서.html" style="color:var(--accent-blue);font-weight:600;text-decoration:none;">Rumble Pit 전투 승패 판정 정의서 (HTML v2.2.1)</a> · 본문서 6.2 <code>0)</code>·6.3·6.4절 동일 규격</div>
   </header>
 
   <section id="sec-1">
@@ -383,13 +384,77 @@ code { font-family: "JetBrains Mono", "Consolas", monospace; background-color: v
 
     <h3 id="sec-6-2">6.2 전투 승패 판정 · 1R 10% 정규화 · 편성 핵심 수식 5종</h3>
     <div class="formula-card">
-      <h4>0) 경기 전 결정론적 승률 및 승자 산출 공식 ($P_{\text{win}}$)</h4>
-      <div class="formula-box">$$E_i = \text{CPI}_{\text{eff}, i} + \Delta S_{\text{style}, i} + \Delta S_{\text{slot}, i}, \quad P_{\text{win}}(R) = \text{clamp}\!\left(\frac{1}{1 + e^{-(E_R - E_B)/55}},\;\; 0.08,\;\; 0.92\right)$$</div>
+      <h4>0) 경기 전 결정론적 승률 및 승자 산출 공식 ($P_{\text{win}}$) · <a href="Rumble_Pit_승패_판정_정의서.html" style="color:var(--accent-blue);text-decoration:none;">독립 정의서 동일 규격</a></h4>
+      <div class="formula-box">$$\text{CPI}_{\text{eff}} = 1.3\,\text{POW}_{\text{eff}} + 1.0\,\text{DEF}_{\text{eff}} + 0.08\,\text{MaxHP} + 0.9\,\text{TEC}_{\text{eff}} + 0.6\,\text{GRT}_{\text{eff}} + 0.5\,\text{REC}_{\text{eff}}$$</div>
+      <div class="formula-box">$$E_i = \text{CPI}_{\text{eff}, i} + \Delta S_{\text{style}, i} + \Delta S_{\text{slot}, i}, \quad P_{\text{win}}(R) = \text{clamp}\!\left(\frac{1}{1 + e^{-(E_R - E_B)/55}},\;\; 0.08,\;\; 0.92\right), \quad P_{\text{win}}(B) = 1 - P_{\text{win}}(R)$$</div>
       <ul>
-        <li><strong>[한글 개념식]</strong>: 유효 전투력 = 컨디션 반영 종합 지수 + 5대 스타일 상성 보정 + 기술 슬롯 보정 / 승률 = 범위제한(로지스틱 함수, 8%~92%)</li>
-        <li><strong>[연산식 설명]</strong>: 컨디션 5등급(<code>Best</code>/<code>Good</code>/<code>Normal</code>/<code>Unstable</code>/<code>Tired</code>), 스타일 순환 상성(유리 <code>+8.0</code> / 불리 <code>-8.0</code> / 동종·밸런서 <code>0</code>), 기술 슬롯×<code>2.5</code> 반영 후 시드 난수 <code>u_win &lt; P_win(R)</code> 시 Red 승(무승부 <code>0%</code>)</li>
-        <li><strong>[계산 예시]</strong>: <code>#11 Red Bullet</code> vs <code>#1 Blazing Wing</code>(상성 우위) ➔ $E_R - E_B = 27.6 \implies P_{\text{win}}(R) = \mathbf{62.3\%}$ : <code>37.7%</code></li>
+        <li><strong>[한글 개념식]</strong>: 유효 전투력 = 컨디션 반영 종합 지수 + 5대 스타일 상성 보정 + 장착 기술 슬롯 보정 / Red 승률 = 범위제한(로지스틱 함수(유효 전투력 차 ÷ 55), 최소 8%, 최대 92%) / Blue 승률 = 1 − Red 승률</li>
+        <li><strong>[연산식 설명]</strong>: 스케일 상수 <code>K = 55</code>(<code>ΔE=+27.5➔62.2%</code>, <code>+55➔73.1%</code>, <code>+82.5➔81.8%</code>, <code>+110➔88.1%</code>), 클램핑 <code>[8%, 92%]</code>로 이변 여지 보존, 전용 시드 <code>PRNG(match_seed + ":winner") &lt; P_win(R)</code> 시 <code>RED</code> 승·이상 <code>BLUE</code> 승(무승부 <code>0%</code>)</li>
+        <li><strong>[계산 예시]</strong>: <code>#11 Red Bullet</code>(<code>Best</code>·Epic 4·인파이터) vs <code>#1 Blazing Wing</code>(<code>Tired</code>·Rare 3·아웃파이터) ➔ <code>ΔE=+45.24</code> ➔ <strong><code>69.5% : 30.5%</code></strong></li>
       </ul>
+      <h4>① 컨디션 5등급 보정표</h4>
+      <div class="table-container" style="margin:8px 0 12px 0;">
+        <table>
+          <thead><tr><th class="text-center">등급</th><th class="text-center">국문</th><th>유효 스탯 보정 규칙</th><th>비고</th></tr></thead>
+          <tbody>
+            <tr><td class="text-center"><strong><code>Best</code></strong></td><td class="text-center">최상</td><td>주력 1·2순위 각 <strong><code>+4</code></strong>, 시드 1종 <strong><code>+2</code></strong></td><td><code>POW/DEF/TEC/GRT/REC</code> 중 <code>PRNG</code> 결정 (<code>MaxHP</code> 제외)</td></tr>
+            <tr><td class="text-center"><strong><code>Good</code></strong></td><td class="text-center">좋음</td><td>주력 1순위 <strong><code>+3</code></strong></td><td>단일 주력 스탯 상승</td></tr>
+            <tr><td class="text-center"><strong><code>Normal</code></strong></td><td class="text-center">보통</td><td><strong><code>+0</code></strong></td><td>기준선 상태</td></tr>
+            <tr><td class="text-center"><strong><code>Unstable</code></strong></td><td class="text-center">불안정</td><td>주력 1순위 <strong><code>-3</code></strong>, <code>GRT</code> <strong><code>+3</code></strong></td><td>변동성 및 근성 반등 동시 반영</td></tr>
+            <tr><td class="text-center"><strong><code>Tired</code></strong></td><td class="text-center">지침</td><td><code>REC</code> <strong><code>-5</code></strong>, <code>GRT</code> <strong><code>-3</code></strong></td><td>휴식 회복(<code>REC/400</code>) 및 근성 저하</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <h4>② 5대 격투 스타일별 주력 1·2순위 스탯 매핑</h4>
+      <div class="table-container" style="margin:8px 0 12px 0;">
+        <table>
+          <thead><tr><th class="text-center">번호</th><th>스타일명</th><th class="text-center">주력 1순위</th><th class="text-center">주력 2순위</th><th><code>Best</code> 적용 예시</th></tr></thead>
+          <tbody>
+            <tr><td class="text-center"><code>1</code></td><td>아웃파이터 (Outfighter)</td><td class="text-center"><code>TEC</code></td><td class="text-center"><code>REC</code></td><td><code>TEC +4, REC +4, 시드 1종 +2</code></td></tr>
+            <tr><td class="text-center"><code>2</code></td><td>브롤러 (Brawler)</td><td class="text-center"><code>POW</code></td><td class="text-center"><code>DEF</code></td><td><code>POW +4, DEF +4, 시드 1종 +2</code></td></tr>
+            <tr><td class="text-center"><code>3</code></td><td>인파이터 (Infighter)</td><td class="text-center"><code>POW</code></td><td class="text-center"><code>TEC</code></td><td><code>POW +4, TEC +4, 시드 1종 +2</code></td></tr>
+            <tr><td class="text-center"><code>4</code></td><td>밸런서 (Balanced)</td><td class="text-center"><code>POW</code></td><td class="text-center"><code>DEF</code></td><td><code>POW +4, DEF +4, 시드 1종 +2</code></td></tr>
+            <tr><td class="text-center"><code>5</code></td><td>테크니션 (Technician)</td><td class="text-center"><code>TEC</code></td><td class="text-center"><code>GRT</code></td><td><code>TEC +4, GRT +4, 시드 1종 +2</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <h4>③ 5대 격투 스타일 순환 상성 5×5 매트릭스 (<code>ΔS_style</code>)</h4>
+      <div class="table-container" style="margin:8px 0 12px 0;">
+        <table>
+          <thead><tr><th>행(본인) ＼ 열(상대)</th><th class="text-center">아웃파이터(1)</th><th class="text-center">브롤러(2)</th><th class="text-center">인파이터(3)</th><th class="text-center">밸런서(4)</th><th class="text-center">테크니션(5)</th></tr></thead>
+          <tbody>
+            <tr><td><strong>아웃파이터 (1)</strong></td><td class="text-center">0.0</td><td class="text-center"><strong>+8.0</strong></td><td class="text-center">-8.0</td><td class="text-center">0.0</td><td class="text-center">0.0</td></tr>
+            <tr><td><strong>브롤러 (2)</strong></td><td class="text-center">-8.0</td><td class="text-center">0.0</td><td class="text-center">0.0</td><td class="text-center">0.0</td><td class="text-center"><strong>+8.0</strong></td></tr>
+            <tr><td><strong>인파이터 (3)</strong></td><td class="text-center"><strong>+8.0</strong></td><td class="text-center">0.0</td><td class="text-center">0.0</td><td class="text-center">0.0</td><td class="text-center">-8.0</td></tr>
+            <tr><td><strong>밸런서 (4)</strong></td><td class="text-center">0.0</td><td class="text-center">0.0</td><td class="text-center">0.0</td><td class="text-center">0.0</td><td class="text-center">0.0</td></tr>
+            <tr><td><strong>테크니션 (5)</strong></td><td class="text-center">0.0</td><td class="text-center">-8.0</td><td class="text-center"><strong>+8.0</strong></td><td class="text-center">0.0</td><td class="text-center">0.0</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <h4>④ 등급별 장착 기술 슬롯 보정표 (<code>ΔS_slot = slot_count × 2.5</code>)</h4>
+      <div class="table-container" style="margin:8px 0 12px 0;">
+        <table>
+          <thead><tr><th class="text-center">선수 등급</th><th class="text-center">슬롯 수</th><th class="text-center">보정값 (<code>ΔS_slot</code>)</th><th>비고</th></tr></thead>
+          <tbody>
+            <tr><td class="text-center">일반 (Common)</td><td class="text-center"><code>2</code></td><td class="text-center"><strong><code>+5.0</code></strong></td><td>기본 2슬롯</td></tr>
+            <tr><td class="text-center">희귀 (Rare)</td><td class="text-center"><code>3</code></td><td class="text-center"><strong><code>+7.5</code></strong></td><td>일반 대비 <code>+2.5</code></td></tr>
+            <tr><td class="text-center">영웅 (Epic)</td><td class="text-center"><code>4</code></td><td class="text-center"><strong><code>+10.0</code></strong></td><td>일반 대비 <code>+5.0</code></td></tr>
+            <tr><td class="text-center">전설 (Legendary)</td><td class="text-center"><code>5</code></td><td class="text-center"><strong><code>+12.5</code></strong></td><td>일반 대비 <code>+7.5</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <h4>⑤ 30두 실데이터 기반 승률 산출 예시 4종</h4>
+      <div class="table-container" style="margin:8px 0 0 0;">
+        <table>
+          <thead><tr><th>구분</th><th>Red (스타일/컨디션/슬롯)</th><th>Blue (스타일/컨디션/슬롯)</th><th class="text-center"><code>CPI_eff</code> (R/B)</th><th class="text-center">상성 (R/B)</th><th class="text-center">슬롯 (R/B)</th><th class="text-center"><code>ΔE</code></th><th class="text-center">승률 (R : B)</th></tr></thead>
+          <tbody>
+            <tr><td><strong>① 전력 격차</strong></td><td><code>#6 Night Hawk</code> (브롤러/Normal/동일)</td><td><code>#3 Rapid Road</code> (아웃/Normal/동일)</td><td class="text-center">426.66 / 327.66</td><td class="text-center">-8.0 / +8.0</td><td class="text-center">동일</td><td class="text-center"><strong>+83.00</strong></td><td class="text-center"><strong>81.9% : 18.1%</strong></td></tr>
+            <tr><td><strong>② 중상위 상성</strong></td><td><code>#11 Red Bullet</code> (인파이터/Normal/동일)</td><td><code>#1 Blazing Wing</code> (아웃/Normal/동일)</td><td class="text-center">358.50 / 346.86</td><td class="text-center">+8.0 / -8.0</td><td class="text-center">동일</td><td class="text-center"><strong>+27.64</strong></td><td class="text-center"><strong>62.3% : 37.7%</strong></td></tr>
+            <tr><td><strong>③ 초박빙 역전</strong></td><td><code>#4 Wind Runner</code> (아웃/Normal/동일)</td><td><code>#14 Golden Crest</code> (인파이터/Normal/동일)</td><td class="text-center">364.40 / 363.52</td><td class="text-center">-8.0 / +8.0</td><td class="text-center">동일</td><td class="text-center"><strong>-15.12</strong></td><td class="text-center"><strong>43.2% : 56.8%</strong></td></tr>
+            <tr><td><strong>④ 복합 조건</strong></td><td><code>#11 Red Bullet</code> (인파이터/<strong>Best</strong>/Epic 4)</td><td><code>#1 Blazing Wing</code> (아웃/<strong>Tired</strong>/Rare 3)</td><td class="text-center">369.30 / 342.56</td><td class="text-center">+8.0 / -8.0</td><td class="text-center">+10.0 / +7.5</td><td class="text-center"><strong>+45.24</strong></td><td class="text-center"><strong>69.5% : 30.5%</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
     </div>
     <div class="formula-card">
       <h4>1) 전 조합 1라운드 조기 종료 확률 ($P_{\text{R1\_KO}}$)</h4>
@@ -450,12 +515,27 @@ code { font-family: "JetBrains Mono", "Consolas", monospace; background-color: v
       <table>
         <thead><tr><th>판정 트랙</th><th>목표 비중</th><th>트리거 조건</th><th>최종 승패 확정 규칙</th><th>연동 정산</th></tr></thead>
         <tbody>
-          <tr><td><strong>Track 1: 즉시 KO 승</strong></td><td><strong>76.0%</strong></td><td>상대 <code>HP=0</code> 및 <code>13_Down_Land_60f</code></td><td>카운트 없는 즉시 KO(<code>SEQ_C03</code>는 <code>Clamp 1 HP</code>)</td><td>Red/Blue 100% 정산</td></tr>
-          <tr><td><strong>Track 2: 2R 판정승</strong></td><td><strong>24.0%</strong></td><td>2R <code>45.0s</code> 종료 양측 생존</td><td>① 잔여 HP%(<code>≥1.5%p</code>) ➔ ② 누적 피해 ➔ ③ 크리·특공·패링 ➔ ④ <code>+1</code> 보정</td><td>Red/Blue 100% 정산</td></tr>
-          <tr><td><strong>Track 3: 시스템 예외</strong></td><td>예외 전용</td><td>데이터 오류·서버 장애</td><td><code>ERR_PIT_CANCELED</code> 무효 처리 (정상 무승부 0%)</td><td>원금 100% 환불</td></tr>
+          <tr><td><strong>Track 1: 즉시 KO 승</strong></td><td><strong>76.0%</strong></td><td>상대 <code>HP=0</code> 및 <code>13_Down_Land_60f</code></td><td>카운트 없는 즉시 KO(<code>SEQ_C03</code>는 <code>Clamp 1 HP</code>)</td><td><code>SEQ_F01</code> · Red/Blue 100% 정산</td></tr>
+          <tr><td><strong>Track 2: 2R 판정승</strong></td><td><strong>24.0%</strong></td><td>2R <code>45.0s</code> 종료 양측 생존</td><td>① 잔여 HP%(<code>≥1.5%p</code>) ➔ ② 누적 피해 ➔ ③ 크리·특공·패링·가브 ➔ ④ <code>+1</code> 보정</td><td><code>SEQ_F02</code> · Red/Blue 100% 정산</td></tr>
+          <tr><td><strong>Track 3: 시스템 예외</strong></td><td>예외 전용</td><td>데이터 오류·서버 장애</td><td><code>ERR_PIT_CANCELED</code> 무효 처리 (정상 무승부 0%)</td><td>원금 100% 자동 환불</td></tr>
         </tbody>
       </table>
     </div>
+    <h4>Track 2: 2R 시간 종료 4단계 타이브레이커 상세</h4>
+    <div class="table-container">
+      <table>
+        <thead><tr><th class="text-center">우선순위</th><th>판정 지표</th><th>산출·비교 기준</th><th>동률 시 처리</th></tr></thead>
+        <tbody>
+          <tr><td class="text-center"><strong>1순위</strong></td><td>2R 종료 잔여 HP 비율(%)</td><td><code>HP_end / MaxHP × 100</code> (최소 <strong><code>1.5%p</code> 격차</strong> 확보)</td><td>2순위 즉시 이관</td></tr>
+          <tr><td class="text-center"><strong>2순위</strong></td><td>1·2R 총 유효 누적 피해량</td><td>상대에게 가한 확정 피해 정수 합계(휴식 회복 차감 전)</td><td>3순위 즉시 이관</td></tr>
+          <tr><td class="text-center"><strong>3순위</strong></td><td>특수 공방 성공 횟수 합계</td><td><code>치명타 + 특공(F33) + 패링(F34/방3) + 가드브레이크</code> 합계</td><td>4순위 즉시 이관</td></tr>
+          <tr><td class="text-center"><strong>4순위</strong></td><td>Fail-Safe 최종 Beat +1 보정</td><td>사전 확정 승자에게 최종 타격 Beat <code>+1</code> 보정</td><td><strong>강제 결착 (동률 불가)</strong></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <ul>
+      <li><strong>정산·검증 요약</strong>: <code>Track 1/2</code> 2지선다 100% 정산, 종료 <code>5.0s 전 LOCKED</code>, 10,000경기 검증(<code>P_win</code> 오차 <code>±1.0%p</code>·무승부 <code>0건</code>·격차 <code>1.5%p</code> 미만 <code>0건</code>·동일 시드 불일치 <code>0건</code>), 상세: <a href="Rumble_Pit_승패_판정_정의서.html" style="color:var(--accent-blue);font-weight:600;text-decoration:none;">전투 승패 판정 정의서</a></li>
+    </ul>
   </section>
 
   <section id="sec-7">
