@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🥊 ROOSTER RUMBLE: Rumble Pit 01 - UI/UX 구성안 (v2.3.0)</title>
+<link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}]});"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg-primary: #0f172a; --bg-secondary: #151e2e; --bg-card: #192334; --bg-accent: #243146;
+  --text-main: #f1f5f9; --text-heading: #f8fafc; --text-body: #d8e1ec; --text-muted: #94a3b8; --text-dim: #64748b;
+  --primary: #60a5fa; --primary-hover: #93c5fd; --primary-tint: rgba(96, 165, 250, 0.14);
+  --link: #7dd3fc; --link-hover: #bae6fd;
+  --accent-blue: #7dd3fc; --accent-green: #4ade80; --accent-amber: #fbbf24; --accent-purple: #c4b5fd;
+  --border: #2c3a50; --code-bg: #0c1322; --code-text: #e2e8f0; --inline-code-bg: rgba(148, 163, 184, 0.14); --inline-code-border: rgba(148, 163, 184, 0.24);
+  --table-th-bg: #131c2b; --table-th-text: #e2e8f0; --table-hover: rgba(148, 163, 184, 0.08);
+  --formula-bg: #162032; --formula-desc-bg: #0f172a;
+  --sidebar-header-bg: rgba(15, 23, 42, 0.55); --sidebar-width: 320px;
+  --neg-text: #fda4af; --badge-red-bg: rgba(251, 113, 133, 0.14); --badge-red-text: #fda4af;
+}
+[data-theme="light"] {
+  --bg-primary: #f8fafc; --bg-secondary: #ffffff; --bg-card: #ffffff; --bg-accent: #f1f5f9;
+  --text-main: #0f172a; --text-heading: #0f172a; --text-body: #334155; --text-muted: #64748b; --text-dim: #94a3b8;
+  --primary: #1d4ed8; --primary-hover: #1e40af; --primary-tint: rgba(29, 78, 216, 0.08);
+  --link: #0369a1; --link-hover: #075985;
+  --accent-blue: #0284c7; --accent-green: #059669; --accent-amber: #b45309; --accent-purple: #7c3aed;
+  --border: #dde4ee; --code-bg: #f1f5f9; --code-text: #1e293b; --inline-code-bg: #eef2f6; --inline-code-border: #cbd5e1;
+  --table-th-bg: #f1f5f9; --table-th-text: #0f172a; --table-hover: #f8fafc;
+  --formula-bg: #ffffff; --formula-desc-bg: #f8fafc;
+  --sidebar-header-bg: #f8fafc;
+  --neg-text: #be123c; --badge-red-bg: rgba(225, 29, 72, 0.10); --badge-red-text: #be123c;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+a { color: var(--link); text-decoration: none; font-weight: 500; transition: color 0.15s; }
+a:visited { color: var(--link); }
+a:hover { color: var(--link-hover); text-decoration: underline; }
+a:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; border-radius: 3px; }
+body { font-family: "Pretendard", -apple-system, BlinkMacSystemFont, system-ui, Roboto, sans-serif; background-color: var(--bg-primary); color: var(--text-main); line-height: 1.72; display: flex; min-height: 100vh; }
+aside.sidebar { position: fixed; top: 0; left: 0; width: var(--sidebar-width); height: 100vh; background-color: var(--bg-secondary); border-right: 1px solid var(--border); display: flex; flex-direction: column; z-index: 100; }
+.sidebar-header { padding: 16px 20px; border-bottom: 1px solid var(--border); background-color: var(--sidebar-header-bg); display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.sidebar-title h2 { font-size: 0.96rem; font-weight: 800; color: var(--text-heading); border: none; padding: 0; margin: 0; }
+.sidebar-title p { font-size: 0.74rem; color: var(--text-muted); margin: 2px 0 0 0; }
+.theme-toggle-btn { background: var(--bg-accent); border: 1px solid var(--border); color: var(--text-main); padding: 6px 10px; border-radius: 6px; cursor: pointer; font-size: 0.78rem; font-weight: 600; display: flex; align-items: center; gap: 5px; white-space: nowrap; }
+.theme-toggle-btn:hover { background: var(--primary-tint); border-color: var(--primary); color: var(--primary); }
+.sidebar-toolbar { padding: 10px 16px; border-bottom: 1px solid var(--border); display: flex; flex-direction: column; gap: 8px; }
+.sidebar-search input { width: 100%; padding: 7px 10px; background-color: var(--bg-primary); border: 1px solid var(--border); border-radius: 6px; color: var(--text-main); font-size: 0.82rem; outline: none; }
+.sidebar-search input:focus { border-color: var(--primary); }
+.sidebar-actions { display: flex; justify-content: space-between; gap: 6px; }
+.action-btn { flex: 1; padding: 4px 8px; background: var(--bg-primary); border: 1px solid var(--border); border-radius: 4px; color: var(--text-muted); font-size: 0.72rem; font-weight: 600; cursor: pointer; text-align: center; }
+.action-btn:hover { color: var(--text-main); border-color: var(--primary); background: var(--bg-accent); }
+nav.toc-nav { flex: 1; overflow-y: auto; padding: 12px 10px; }
+.toc-nav ul { list-style: none; padding-left: 0; margin: 0; }
+.toc-group { margin-bottom: 4px; border-radius: 6px; }
+.toc-group-header { display: flex; align-items: center; justify-content: space-between; border-radius: 6px; }
+.toc-group-header:hover { background-color: var(--bg-accent); }
+.toc-group-header a.nav-h1 { flex: 1; display: block; padding: 6px 10px; color: var(--text-main); font-size: 0.82rem; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.toc-group-header a.nav-h1:visited { color: var(--text-main); }
+.toc-toggle-icon { padding: 6px 10px; cursor: pointer; color: var(--text-dim); font-size: 0.7rem; user-select: none; transition: transform 0.2s; }
+.toc-group.open .toc-toggle-icon { transform: rotate(90deg); }
+.toc-subgroup { display: none; padding-left: 10px; margin: 2px 0 4px 12px; border-left: 2px solid var(--border); }
+.toc-group.open .toc-subgroup { display: block; }
+.toc-subgroup a { display: block; padding: 4px 8px; color: var(--text-muted); font-size: 0.78rem; border-radius: 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.toc-subgroup a:visited { color: var(--text-muted); }
+.toc-subgroup a:hover { color: var(--text-main); background-color: var(--bg-accent); text-decoration: none; }
+.toc-nav a.active, .toc-nav a.active:visited { color: var(--primary) !important; background-color: var(--primary-tint); font-weight: 700; }
+.sidebar-footer { padding: 10px 14px; border-top: 1px solid var(--border); font-size: 0.76rem; color: var(--text-muted); display: flex; flex-direction: column; gap: 6px; }
+.sidebar-nav-pills { display: flex; flex-wrap: wrap; gap: 4px; }
+.nav-pill { padding: 2px 7px; border-radius: 4px; border: 1px solid var(--border); background: var(--bg-primary); font-size: 0.71rem; color: var(--link); }
+.nav-pill.current { background: var(--primary-tint); border-color: var(--primary); color: var(--primary); font-weight: 700; }
+main.content { margin-left: var(--sidebar-width); flex: 1; padding: 36px 48px; max-width: 1280px; }
+header.doc-header { margin-bottom: 28px; padding-bottom: 18px; border-bottom: 1px solid var(--border); }
+header.doc-header h1 { font-size: 1.88rem; font-weight: 800; color: var(--text-heading); margin-bottom: 10px; letter-spacing: -0.02em; }
+.doc-meta-list { list-style: none; padding: 0; margin: 10px 0 0 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 8px; }
+.doc-meta-list li { background: var(--bg-card); border: 1px solid var(--border); border-left: 3px solid var(--primary); border-radius: 6px; padding: 8px 12px; font-size: 0.84rem; color: var(--text-body); }
+.notice-banner { background: var(--primary-tint); border: 1px solid var(--primary); border-left: 4px solid var(--primary); border-radius: 8px; padding: 14px 18px; margin: 14px 0 22px 0; }
+.notice-banner-title { font-size: 0.94rem; font-weight: 800; color: var(--primary); margin-bottom: 6px; }
+.notice-banner ul { margin: 0; padding-left: 18px; }
+.notice-banner li { color: var(--text-main); font-size: 0.9rem; margin-bottom: 3px; }
+section { margin-bottom: 44px; scroll-margin-top: 28px; }
+h2 { font-size: 1.35rem; font-weight: 800; color: var(--text-heading); border-bottom: 1px solid var(--border); border-left: 4px solid var(--primary); padding: 2px 0 8px 12px; margin: 28px 0 16px 0; scroll-margin-top: 28px; }
+h3 { font-size: 1.09rem; font-weight: 700; color: var(--primary); margin: 22px 0 10px 0; scroll-margin-top: 28px; }
+h4 { font-size: 0.96rem; font-weight: 700; color: var(--text-heading); margin: 16px 0 8px 0; }
+p, ul, ol { margin-bottom: 11px; color: var(--text-body); font-size: 0.94rem; }
+ul, ol { padding-left: 22px; }
+li { margin-bottom: 5px; }
+.table-container { width: 100%; overflow-x: auto; margin: 12px 0 20px 0; background-color: var(--bg-card); border: 1px solid var(--border); border-radius: 8px; }
+table { width: 100%; border-collapse: collapse; font-size: 0.85rem; text-align: left; }
+th, td { padding: 11px 14px; border-bottom: 1px solid var(--border); vertical-align: top; font-variant-numeric: tabular-nums; }
+th { background-color: var(--table-th-bg); color: var(--table-th-text); font-weight: 700; white-space: nowrap; }
+tr:last-child td { border-bottom: none; }
+tr:hover td { background-color: var(--table-hover); }
+.text-center { text-align: center; }
+code { font-family: "JetBrains Mono", "Consolas", monospace; background-color: var(--inline-code-bg); border: 1px solid var(--inline-code-border); padding: 1px 6px; border-radius: 4px; color: var(--code-text); font-size: 0.84em; }
+pre { background-color: var(--code-bg); border: 1px solid var(--border); border-radius: 8px; padding: 14px 16px; overflow-x: auto; margin: 12px 0 18px 0; }
+pre code { background: none; border: none; padding: 0; font-size: 0.82rem; line-height: 1.55; color: var(--code-text); }
+.formula-card { background-color: var(--formula-bg); border: 1px solid var(--border); border-left: 4px solid var(--primary); border-radius: 8px; padding: 14px 18px; margin: 12px 0 18px 0; }
+.formula-box { background-color: var(--formula-desc-bg); border: 1px solid var(--border); border-radius: 6px; padding: 12px 16px; margin: 8px 0; overflow-x: auto; font-variant-numeric: tabular-nums; }
+.formula-guide { background-color: var(--bg-accent); border: 1px solid var(--border); border-left: 3px solid var(--accent-blue); border-radius: 6px; padding: 10px 14px; margin: 8px 0 10px 0; font-size: 0.88rem; }
+.callout-card { background-color: var(--formula-bg); border: 1px solid var(--border); border-left: 4px solid var(--primary); border-radius: 8px; padding: 14px 18px; margin: 12px 0 18px 0; }
+.module-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 12px; margin: 14px 0 22px 0; }
+.module-card { background: var(--bg-card); border: 1px solid var(--border); border-top: 3px solid var(--primary); border-radius: 8px; padding: 14px 16px; display: flex; flex-direction: column; gap: 6px; }
+.module-card-num { font-size: 0.74rem; font-weight: 800; color: var(--primary); }
+.module-card-title { font-size: 0.96rem; font-weight: 800; color: var(--text-heading); }
+.module-card p { font-size: 0.83rem; color: var(--text-muted); margin: 0; line-height: 1.5; }
+.csv-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 12px; margin: 14px 0 22px 0; }
+.csv-card { background-color: var(--bg-card); border: 1px solid var(--border); border-radius: 8px; padding: 14px; display: flex; flex-direction: column; gap: 8px; }
+.csv-card-title { font-size: 0.9rem; font-weight: 700; color: var(--text-heading); }
+.csv-card-desc { font-size: 0.8rem; color: var(--text-muted); }
+.csv-btn-row { display: flex; gap: 6px; flex-wrap: wrap; }
+.btn { padding: 5px 10px; border-radius: 6px; border: 1px solid var(--border); background: var(--bg-accent); color: var(--text-main); font-size: 0.76rem; font-weight: 600; cursor: pointer; }
+.btn:hover { border-color: var(--primary); color: var(--primary); }
+.btn-primary { background: var(--primary); border-color: var(--primary); color: #ffffff; }
+.modal-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.65); z-index: 1500; align-items: center; justify-content: center; padding: 20px; }
+.modal-overlay.active { display: flex; }
+.modal-container { background: var(--bg-secondary); border: 1px solid var(--border); border-radius: 10px; max-width: 96vw; max-height: 88vh; width: 1040px; display: flex; flex-direction: column; overflow: hidden; }
+.modal-header { padding: 14px 18px; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; }
+.modal-body { padding: 14px 18px; overflow: auto; }
+.flow-box { background: var(--bg-card); border: 1px solid var(--border); border-radius: 8px; padding: 12px 16px; margin: 12px 0 18px 0; }
+.flow-box-title { font-size: 0.78rem; font-weight: 700; color: var(--primary); margin-bottom: 6px; }
+.flow-steps { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-size: 0.84rem; color: var(--text-main); }
+.flow-node { background: var(--bg-accent); border: 1px solid var(--border); border-radius: 6px; padding: 6px 10px; }
+.flow-arrow { color: var(--primary); font-weight: 700; }
+.toast { position: fixed; bottom: 24px; right: 24px; background-color: var(--bg-secondary); border: 1px solid var(--primary); color: var(--text-main); padding: 10px 18px; border-radius: 8px; box-shadow: 0 10px 15px -3px rgba(0,0,0,0.25); font-size: 0.84rem; font-weight: 600; z-index: 2000; opacity: 0; transform: translateY(20px); transition: opacity 0.2s, transform 0.2s; pointer-events: none; }
+.toast.show { opacity: 1; transform: translateY(0); }
+hr { border: none; border-top: 1px solid var(--border); margin: 22px 0; }
+@media (max-width: 960px) { aside.sidebar { position: static; width: 100%; height: auto; } body { flex-direction: column; } main.content { margin-left: 0; padding: 20px 16px; } }
+</style>
+</head>
+<body>
+<aside class="sidebar">
+  <div class="sidebar-header">
+    <div class="sidebar-title"><h2>01 UI/UX 구성안</h2><p>Rumble Pit (v2.3.0)</p></div>
+    <button class="theme-toggle-btn" onclick="toggleTheme()" type="button"><span id="theme-icon">☀️</span><span id="theme-text">화이트</span></button>
+  </div>
+  <div class="sidebar-toolbar">
+    <div class="sidebar-search"><input type="text" id="toc-filter" placeholder="목차 검색..." oninput="filterTOC()" /></div>
+    <div class="sidebar-actions"><button class="action-btn" onclick="expandAllTOC()" type="button">전체 펼치기</button><button class="action-btn" onclick="collapseAllTOC()" type="button">전체 접기</button></div>
+  </div>
+  <nav class="toc-nav"><ul><li class="toc-group open" id="grp-0"><div class="toc-group-header"><a class="nav-h1" href="#0-1분-핵심-요약-용어-풀이-1매치-ui-흐름-예시">0. 1분 핵심 요약 · 용어 풀이 · 1매치 UI 흐름 예시</a><span class="toc-toggle-icon" onclick="toggleGroupManual('grp-0')">▶</span></div><div class="toc-subgroup"><a href="#0-1-30초-핵심-요약-결론-3줄">0.1 30초 핵심 요약 (결론 3줄)</a><a href="#0-2-처음-보는-용어-쉬운-풀이">0.2 처음 보는 용어 쉬운 풀이</a><a href="#0-3-실제-1매치-ui-이용-흐름-4단계">0.3 실제 1매치 UI 이용 흐름 (4단계)</a></div></li><li class="toc-group open" id="grp-1"><div class="toc-group-header"><a class="nav-h1" href="#1-uiux-아키텍처-및-단독-중계-화면-분리-원칙">1. UI/UX 아키텍처 및 단독 중계 화면 분리 원칙</a><span class="toc-toggle-icon" onclick="toggleGroupManual('grp-1')">▶</span></div><div class="toc-subgroup"><a href="#1-1-화면-분리-원칙-웹-로비-vs-단독-중계">1.1 화면 분리 원칙 (웹 로비 vs 단독 중계)</a><a href="#1-2-전체-화면-계층-구조">1.2 전체 화면 계층 구조</a><a href="#1-3-반응형-뷰포트-및-디스플레이-규격">1.3 반응형 뷰포트 및 디스플레이 규격</a></div></li><li class="toc-group open" id="grp-2"><div class="toc-group-header"><a class="nav-h1" href="#2-웹-로비-5대-화면-영역-상세-명세">2. 웹 로비 5대 화면 영역 상세 명세</a><span class="toc-toggle-icon" onclick="toggleGroupManual('grp-2')">▶</span></div><div class="toc-subgroup"><a href="#2-1-상단-헤더-hud-top_hud_bar">2.1 상단 헤더 HUD (Top_HUD_Bar)</a><a href="#2-2-로비-4대-메인-탭-컨트롤러-game_tab_controller">2.2 로비 4대 메인 탭 컨트롤러 (Game_Tab_Controller)</a><a href="#2-3-1v1-매치업-리스트-및-대진-카드-matchup_list_view">2.3 1v1 매치업 리스트 및 대진 카드 (Matchup_List_View)</a><a href="#2-4-퀵-베팅-슬립-패널-quick_bet_slip_panel">2.4 퀵 베팅 슬립 패널 (Quick_Bet_Slip_Panel)</a><a href="#2-5-하단-네비게이션-및-미수령-배당-플로팅-바">2.5 하단 네비게이션 및 미수령 배당 플로팅 바</a></div></li><li class="toc-group open" id="grp-3"><div class="toc-group-header"><a class="nav-h1" href="#3-1v1-대진-정보-스탯-비교-카드-표출-규격">3. 1v1 대진 정보 · 스탯 비교 카드 표출 규격</a><span class="toc-toggle-icon" onclick="toggleGroupManual('grp-3')">▶</span></div><div class="toc-subgroup"><a href="#3-1-red-vs-blue-비교-카드-및-컨디션-뱃지">3.1 Red vs Blue 비교 카드 및 컨디션 뱃지</a><a href="#3-2-6대-2차-격투-스탯-및-레이더-바-시각화">3.2 6대 2차 격투 스탯 및 레이더 바 시각화</a><a href="#3-3-장착-기술-슬롯-및-콤보-프리셋-뱃지">3.3 장착 기술 슬롯 및 콤보 프리셋 뱃지</a></div></li><li class="toc-group open" id="grp-4"><div class="toc-group-header"><a class="nav-h1" href="#4-단독-인게임-중계-화면-및-전투-hud-상세">4. 단독 인게임 중계 화면 및 전투 HUD 상세</a><span class="toc-toggle-icon" onclick="toggleGroupManual('grp-4')">▶</span></div><div class="toc-subgroup"><a href="#4-1-단독-중계-화면-진입복귀-정책">4.1 단독 중계 화면 진입·복귀 정책</a><a href="#4-2-풀-스크린-2-5d-원형-아레나-뷰포트-및-전투-hud">4.2 풀 스크린 2.5D 원형 아레나 뷰포트 및 전투 HUD</a><a href="#4-3-하단-슬림-인플레이-퀵-베팅-바-5-0초-전-락">4.3 하단 슬림 인플레이 퀵 베팅 바 (5.0초 전 락)</a></div></li><li class="toc-group open" id="grp-5"><div class="toc-group-header"><a class="nav-h1" href="#5-베팅-슬립-인터랙션-리플레이-뷰어">5. 베팅 슬립 인터랙션 · 리플레이 뷰어</a><span class="toc-toggle-icon" onclick="toggleGroupManual('grp-5')">▶</span></div><div class="toc-subgroup"><a href="#5-1-지원-베팅-유형-칩-프리셋-예상-당첨금-계산기">5.1 지원 베팅 유형 · 칩 프리셋 · 예상 당첨금 계산기</a><a href="#5-2-confirm-bet-상태-머신-및-claim-payout-3단계">5.2 Confirm Bet 상태 머신 및 Claim Payout 3단계</a><a href="#5-3-경기-히스토리-상세-아카이브-및-리플레이-제어">5.3 경기 히스토리 상세 아카이브 및 리플레이 제어</a></div></li><li class="toc-group open" id="grp-6"><div class="toc-group-header"><a class="nav-h1" href="#6-경기-상태별-ui-전이-에셋-키-사운드-트리거">6. 경기 상태별 UI 전이 · 에셋 키 · 사운드 트리거</a><span class="toc-toggle-icon" onclick="toggleGroupManual('grp-6')">▶</span></div><div class="toc-subgroup"><a href="#6-1-30분-주기-상태별-화면-전이-규칙">6.1 30분 주기 상태별 화면 전이 규칙</a><a href="#6-2-ui-아이콘뱃지-에셋-키-매핑">6.2 UI 아이콘·뱃지 에셋 키 매핑</a><a href="#6-3-로비중계-ui-사운드-이벤트-트리거">6.3 로비·중계 UI 사운드 이벤트 트리거</a></div></li></ul></nav>
+  <div class="sidebar-footer">
+    <div>📂 <strong>럼블핏 v2.3.0 분리 문서</strong></div>
+    <div class="sidebar-nav-pills"><a class="nav-pill" href="Rumble_Pit_MVP_구성안.html">허브</a><a class="nav-pill current" href="Rumble_Pit_01_UI_UX_구성안.html">01 UI/UX</a><a class="nav-pill" href="Rumble_Pit_02_대진표_생성_정의서.html">02 대진표</a><a class="nav-pill" href="Rumble_Pit_03_베팅_배당_정산_정의서.html">03 베팅/배당</a><a class="nav-pill" href="Rumble_Pit_04_승패_판정_정의서.html">04 승패판정</a><a class="nav-pill" href="Rumble_Pit_05_전투_진행_구성안.html">05 전투진행</a><a class="nav-pill" href="Rumble_Pit_06_연출_사운드_구성안.html">06 연출/사운드</a><a class="nav-pill" href="Rumble_Pit_07_선수_스탯_스타일_육성_정의서.html">07 스탯/육성</a><a class="nav-pill" href="Rumble_Pit_08_DB_API_통신_예외_명세서.html">08 DB/API</a></div>
+  </div>
+</aside>
+<main class="content">
+  <header class="doc-header">
+    <h1>🥊 ROOSTER RUMBLE: Rumble Pit 01 - UI/UX 구성안</h1>
+    <ul class="doc-meta-list"><li><strong>현재 문서 버전</strong>: <code>v2.3.0</code></li><li><strong>최종 개정일</strong>: 2026-12-22</li><li><strong>문서 정체성</strong>:</li><li>적용 대상: Rumble Pit(격투 모드) 웹 로비 · 단독 인게임 중계 화면 · 베팅 슬립 · 리플레이 UI/UX 명세서</li><li>기준 정본: UI/UX · 클라이언트 화면 · 퍼블리싱 실무 담당자 참조 정본</li><li><strong>마스터 허브 및 연관 분리 문서</strong>: <a href="Rumble_Pit_MVP_구성안.html">Rumble Pit MVP 구성안.md</a> · <a href="Rumble_Pit_02_대진표_생성_정의서.html">02 대진표 생성</a> · <a href="Rumble_Pit_03_베팅_배당_정산_정의서.html">03 베팅/배당/정산</a> · <a href="Rumble_Pit_05_전투_진행_구성안.html">05 전투 진행</a> · <a href="Rumble_Pit_06_연출_사운드_구성안.html">06 연출/사운드</a> · <a href="Rumble_Pit_08_DB_API_통신_예외_명세서.html">08 DB/API/예외</a></li></ul>
+  </header>
+  <h3 id="문서-개정-이력-revision-history">■ 문서 개정 이력 (Revision History)</h3>
+<div class="table-container"><table><thead><tr><th class="text-center">버전 (Version)</th><th class="text-center">개정일 (Date)</th><th>주요 개정 내역 및 상세 변경 사항</th><th>관련 절 바로가기</th></tr></thead><tbody><tr><td class="text-center"><strong>v2.3.0</strong></td><td class="text-center">2026-12-22</td><td><strong>[MVP 8대 모듈 분리 개편 · 단일 기준선 v2.3.0 통합]</strong><br>1. <code>Rumble Pit MVP 구성안</code> 7.1~7.2절 + <code>웹 로비 기본 구성 요소 정의</code> 1~7·9장 + <code>전투 장면 인게임 구성안</code> 1.2절 통합 신설<br>2. 구 3R 2선승·승점등 표기 제거 ➔ <code>45초 × 총 2R 체력 이월제</code> 및 <code>무승부 0%</code> HUD로 일괄 정비<br>3. VIP 라운지 단일 센트 포인트(<code>Points</code>/<code>Cashable</code>) 및 <code>Cashable ➔ Points</code> 단방향 내부 환전 UI 규격 반영</td><td>• [[#0. 1분 핵심 요약 · 용어 풀이 · 1매치 UI 흐름 예시\</td><td>0장 1분 요약]]<br>• [[#2. 웹 로비 5대 화면 영역 상세 명세\</td><td>2장 웹 로비]]<br>• [[#4. 단독 인게임 중계 화면 및 전투 HUD 상세\</td><td>4장 인게임 HUD]]<br>• [[#5. 베팅 슬립 인터랙션 · 리플레이 뷰어\</td><td>5장 슬립·리플레이]]</td></tr></tbody></table></div>
+<h2 id="0-1분-핵심-요약-용어-풀이-1매치-ui-흐름-예시">0. 1분 핵심 요약 · 용어 풀이 · 1매치 UI 흐름 예시</h2>
+<h3 id="0-1-30초-핵심-요약-결론-3줄">0.1 30초 핵심 요약 (결론 3줄)</h3>
+<ol><li><strong>로비와 단독 중계 완전 분리</strong>: <code>웹 로비</code>는 대진표·베팅·결과·리플레이 허브 기능에 집중. 실시간 경기는 별도 풀 스크린 <code>단독 중계 화면(Pit_Live_Broadcast_View)</code>으로 분리 송출.</li><li><strong><code>45s × 2R</code> 체력 이월 HUD 표준화</strong>: 상단 전투 HUD에서 구 <code>3R 2선승</code> 승점등을 제거하고 <code>ROUND 1 / ROUND 2</code>·<code>45초</code> 타이머·체력 이월·가드 바·실시간 배당·<code>5.0초 전</code> 잠금 레이어 표출.</li><li><strong>VIP 단일 포인트 · 반응형 3단 지원</strong>: <code>Top_HUD_Bar</code>에 <code>Gold/Gem/Credit</code> 또는 VIP <code>Points</code>·<code>Cashable</code>(<code>1P=$0.01</code>) 및 단방향 <code>[Cashable ➔ Points]</code> 환전 모달 배치. PC·태블릿·모바일 웹 3종 해상도 대응.</li></ol>
+<h3 id="0-2-처음-보는-용어-쉬운-풀이">0.2 처음 보는 용어 쉬운 풀이</h3>
+<div class="table-container"><table><thead><tr><th>용어</th><th>한 줄 쉬운 뜻</th><th class="text-center">상세 위치</th></tr></thead><tbody><tr><td><strong><code>Pit_Live_Broadcast_View</code></strong></td><td>메뉴·배너를 숨기고 원형 투계장 경기 관전과 하단 슬림 베팅 바만 띄우는 단독 중계 화면</td><td class="text-center">[[#4. 단독 인게임 중계 화면 및 전투 HUD 상세\</td><td>4장]]</td></tr><tr><td><strong><code>Top_HUD_Bar</code></strong></td><td>닉네임, 재화 잔액, VIP 내부 환전 버튼, 파산 경고 배지를 상단에 고정 노출하는 공통 헤더</td><td class="text-center">[[#2.1 상단 헤더 HUD (Top_HUD_Bar)\</td><td>2.1절]]</td></tr><tr><td><strong>단방향 내부 환전</strong></td><td>VIP 라운지에서 <code>Cashable</code>(수익)을 <code>Points</code>(베팅용)로 1:1 즉시 전환만 허용하는 버튼 규칙</td><td class="text-center">[[#2.1 상단 헤더 HUD (Top_HUD_Bar)\</td><td>2.1절]]</td></tr><tr><td><strong>베팅 락 (<code>LOCKED</code>)</strong></td><td>라운드 종료 <code>5.0초 전</code> 베팅 바를 반투명 딤드 처리하고 자물쇠 아이콘으로 입력을 동결하는 상태</td><td class="text-center">[[#4.3 하단 슬림 인플레이 퀵 베팅 바 (5.0초 전 락)\</td><td>4.3절]]</td></tr><tr><td><strong><code>Confirm Bet</code> 상태 머신</strong></td><td><code>Disabled ➔ Ready ➔ Submitting ➔ Locked</code> 4단계로 중복 클릭·마감 후 접수를 막는 버튼 제어</td><td class="text-center">[[#5.2 Confirm Bet 상태 머신 및 Claim Payout 3단계\</td><td>5.2절]]</td></tr><tr><td><strong><code>Claim Payout</code></strong></td><td>적중 배당금을 <code>Unclaimed ➔ Processing ➔ Claimed</code> 3단계로 안전하게 수령하는 UI 흐름</td><td class="text-center">[[#5.2 Confirm Bet 상태 머신 및 Claim Payout 3단계\</td><td>5.2절]]</td></tr><tr><td><strong>리플레이 모드</strong></td><td>종료 경기를 단독 중계 뷰어에 <code>[REPLAY RECORDED MATCH]</code> 배지와 시크바로 재송출하는 기능</td><td class="text-center">[[#5.3 경기 히스토리 상세 아카이브 및 리플레이 제어\</td><td>5.3절]]</td></tr></tbody></table></div>
+<h3 id="0-3-실제-1매치-ui-이용-흐름-4단계">0.3 실제 1매치 UI 이용 흐름 (4단계)</h3>
+<ol><li><strong>1단계 (<code>Upcoming</code> 탭 · 사전 베팅)</strong>: 예정 매치 카드 클릭 ➔ 우측 <code>Quick_Bet_Slip_Panel</code>에서 Red/Blue 선택·칩 입력 ➔ <code>Confirm Bet</code> 확정</li><li><strong>2단계 (<code>Live</code> 탭 ➔ 단독 중계 진입)</strong>: 경기 시작 시 <code>[📺 실시간 단독 중계 보기]</code> 클릭 ➔ 풀 스크린 <code>Pit_Live_Broadcast_View</code> 전환</li><li><strong>3단계 (전투 관전 · 인플레이 퀵 베팅)</strong>: <code>1R 45s ➔ 15s 휴식 ➔ 2R 45s</code> 관전 및 하단 슬림 퀵 베팅 바 조작 (<code>5.0초 전</code> 자동 딤드 락)</li><li><strong>4단계 (<code>Result</code> / <code>History</code> · 정산·리플레이)</strong>: 하단 플로팅 알림 바 <code>[즉시 수령]</code>으로 <code>Claim Payout</code> 완료 ➔ <code>History</code> 탭 <code>[🎬 리플레이 재생]</code> 언제든 재시청</li></ol>
+<h2 id="1-uiux-아키텍처-및-단독-중계-화면-분리-원칙">1. UI/UX 아키텍처 및 단독 중계 화면 분리 원칙</h2>
+<h3 id="1-1-화면-분리-원칙-웹-로비-vs-단독-중계">1.1 화면 분리 원칙 (웹 로비 vs 단독 중계)</h3>
+<ul><li><strong>웹 로비 허브 (<code>Web_Lobby_Hub</code>)</strong>: 경기 리스트 조회, 대진 스탯 비교, 사전/결과 확인, 과거 전적 아카이브, 리플레이 호출 전담.</li><li><strong>단독 인게임 중계 (<code>Pit_Live_Broadcast_View</code>)</strong>: 로비 메뉴·대진표·배너를 배제하고 2.5D 원형 벽면 투계장 관전 및 하단 슬림 인플레이 퀵 베팅 바만 노출.</li><li><strong>전환 동선</strong>: Live 카드 <code>[📺 실시간 단독 중계 보기]</code> 및 History 카드 <code>[🎬 리플레이 재생]</code>으로 즉시 진입, 상단 좌측 <code>[← 로비로 복귀]</code>로 원복.</li></ul>
+<h3 id="1-2-전체-화면-계층-구조">1.2 전체 화면 계층 구조</h3>
+<div class="flow-box"><div class="flow-box-title">흐름도 요약</div><div class="flow-steps"><span class="flow-node">1. 상단 헤더 HUD (Top_HUD_Bar)</span><span class="flow-arrow">➔</span><span class="flow-node">2. 로비 4대 메인 탭 (Live / Upcoming / Result / History)</span><span class="flow-arrow">➔</span><span class="flow-node">3. 1v1 매치업 리스트 (Matchup_List_View)</span><span class="flow-arrow">➔</span><span class="flow-node">4. 퀵 베팅 슬립 패널 (Quick_Bet_Slip_Panel)</span><span class="flow-arrow">➔</span><span class="flow-node">5. 하단 네비게이션 · 미수령 플로팅 바</span><span class="flow-arrow">➔</span><span class="flow-node">Pit_Live_Broadcast_View (2.5D 원형 아레나 + 전투 HUD + 슬림 퀵 베팅 바)</span></div></div>
+<h3 id="1-3-반응형-뷰포트-및-디스플레이-규격">1.3 반응형 뷰포트 및 디스플레이 규격</h3>
+<div class="table-container"><table><thead><tr><th>디바이스 구분</th><th class="text-center">기준 해상도</th><th>로비 화면 레이아웃 정책</th><th>단독 중계 화면 레이아웃 정책</th></tr></thead><tbody><tr><td><strong>데스크톱 웹 (PC Wide)</strong></td><td class="text-center"><code>1920 × 1080</code> 이상</td><td>좌우 2단 분할 (좌: 4대 탭 리스트 / 우: <code>440px</code> 고정 베팅 슬립)</td><td><code>16:9</code> 중앙 집중 와이드 원형 아레나 + 하단 슬림 퀵 베팅 바</td></tr><tr><td><strong>태블릿 / 랩톱 (Medium)</strong></td><td class="text-center"><code>1024 × 768</code> ~ <code>1440 × 900</code></td><td>좌우 반응형 2단 분할 (우측 베팅 슬립 <code>380px</code> 축소)</td><td><code>4:3</code> / <code>16:10</code> 반응형 원형 아레나 뷰포트</td></tr><tr><td><strong>모바일 웹 (Mobile Portrait)</strong></td><td class="text-center"><code>390 × 844</code> 기준</td><td>단일 컬럼 스크롤 (상단 고정 HUD / 중앙 리스트 / 하단 접이식 드로어)</td><td>세로형 상하 분할 (상: 원형 아레나 / 하: 전투 HUD·퀵 칩)</td></tr></tbody></table></div>
+<h2 id="2-웹-로비-5대-화면-영역-상세-명세">2. 웹 로비 5대 화면 영역 상세 명세</h2>
+<h3 id="2-1-상단-헤더-hud-top_hud_bar">2.1 상단 헤더 HUD (Top_HUD_Bar)</h3>
+<ul><li><strong>식별자</strong>: <code>Top_HUD_Bar</code></li><li><strong>구성 위젯</strong>:<ul><li><code>Profile_Widget</code>: 유저 닉네임, 레벨 뱃지(예: <code>Lv.28</code>), 대표 수탉 초상화 썸네일.</li><li><code>Wallet_Widget</code>:</li><li>모바일·웹: <code>Gold</code>, <code>Gem</code>, 베팅 <code>Credit</code> 잔액 표출.</li><li><strong>VIP 라운지 (<code>1P = $0.01</code>)</strong>: <code>Points</code>(충전·베팅·구매 전용) / <code>Cashable</code>(적중 수익·출금 전용) 분리 표출.</li><li><strong>내부 환전 버튼 (<code>[🔄 환전: Cashable ➔ Points]</code>, 전 모드 공통)</strong>: <code>Cashable</code>을 1:1 센트 비율로 <code>Points</code>로 즉시 전환하는 모달 호출 (<code>Points ➔ Cashable</code> 역방향 전환 불가).</li><li><code>Bankruptcy_Badge</code>: 보유 잔액이 최소 베팅액(<code>100 Credit</code>) 미만 시 적색 점멸 배지 노출.</li><li><code>Quick_Action_Group</code>: BGM 온/오프 토글(<code>🎵</code>), 환경설정(<code>⚙️</code>), 도움말(<code>❓</code>).</li></ul></li></ul>
+<h3 id="2-2-로비-4대-메인-탭-컨트롤러-game_tab_controller">2.2 로비 4대 메인 탭 컨트롤러 (Game_Tab_Controller)</h3>
+<div class="table-container"><table><thead><tr><th>탭 식별자</th><th>탭 명칭</th><th>주요 제공 정보 및 기능</th><th class="text-center">뱃지 표기</th></tr></thead><tbody><tr><td><strong><code>TAB_LIVE</code></strong></td><td>🔴 <strong>Live (진행 중)</strong></td><td>실시간 진행 1v1 매치 카드 + <code>[📺 실시간 단독 중계 보기]</code> 버튼 + 인플레이 베팅</td><td class="text-center">적색 펄스 (<code>1경기</code>)</td></tr><tr><td><strong><code>TAB_UPCOMING</code></strong></td><td>⏱️ <strong>Upcoming (예정 경기)</strong></td><td>당일 예정 대진표 리스트 (시작 시각, 스탯 비교, 사전 베팅 슬립 연동)</td><td class="text-center">잔여 경기 수</td></tr><tr><td><strong><code>TAB_RESULT</code></strong></td><td>🏆 <strong>Result (결과 확인)</strong></td><td>종료 경기 요약(KO 시간·판정 격차) 및 배당금 수령(<code>Claim Payout</code>)</td><td class="text-center">미수령 건수 (<code>N건</code>)</td></tr><tr><td><strong><code>TAB_HISTORY</code></strong></td><td>📜 <strong>History &amp; Replay</strong></td><td>과거 경기 전적 상세 아카이브(유효 타격 수·스코어카드) + <code>[🎬 리플레이 재생]</code></td><td class="text-center">누적 전적</td></tr></tbody></table></div>
+<h3 id="2-3-1v1-매치업-리스트-및-대진-카드-matchup_list_view">2.3 1v1 매치업 리스트 및 대진 카드 (Matchup_List_View)</h3>
+<ul><li><strong><code>Match_Header</code></strong>: 매치 번호(<code>RUMBLE PIT #042</code>), 시작 시각·카운트다운, 경기 포맷 표기(<code>총 2R 체력 이월제 · 라운드당 45초 · 1R ~10% 조기 KO · 무승부 0%</code>).</li><li><strong><code>Fighter_Profiles</code></strong>: Red vs Blue 초상화, 선수명, 스타일 태그, 통산 전적 및 KO율.</li><li><strong><code>Odds_Summary</code></strong>: 양 선수 실시간 승리 배당률 표출 (예: <code>Red 1.65x vs Blue 2.25x</code>).</li><li><strong><code>Action_Buttons</code></strong>:<ul><li>Live 상태: <code>[📺 실시간 단독 중계 보기]</code> (단독 중계 전환).</li><li>Upcoming 상태: <code>[🎟️ 사전 베팅하기]</code> (우측 베팅 슬립 로드).</li><li>Result/History 상태: <code>[🎬 경기 리플레이 보기]</code> (리플레이 모드 진입).</li></ul></li></ul>
+<h3 id="2-4-퀵-베팅-슬립-패널-quick_bet_slip_panel">2.4 퀵 베팅 슬립 패널 (Quick_Bet_Slip_Panel)</h3>
+<ul><li>선택 매치 요약(<code>RUMBLE PIT #042</code>, Red vs Blue).</li><li>베팅 마켓 전환 탭 (<code>최종 승자</code> / <code>라운드 승자</code> / <code>KO 피니시 여부</code>).</li><li>Red 코너 / Blue 코너 단일 선택 카드 (선택 시 하이라이트 테두리).</li><li>칩 조작계 (<code>+100</code>, <code>+500</code>, <code>+1,000</code>, <code>+5,000</code>, <code>MAX</code>, <code>CLEAR</code>) 및 직접 입력창.</li><li>실시간 예상 당첨금 계산기 (상한 도달 시 골드 뱃지 노출) 및 <code>Confirm Bet [금액]</code> 확정 버튼.</li></ul>
+<h3 id="2-5-하단-네비게이션-및-미수령-배당-플로팅-바">2.5 하단 네비게이션 및 미수령 배당 플로팅 바</h3>
+<ul><li><strong><code>Bottom_Navigation_Bar</code> 5대 고정 탭</strong>: <code>🌾 농장</code> | <code>🏇 경주</code> | <strong><code>🥊 격투 (활성)</code></strong> | <code>🏪 마켓</code> | <code>⚙️ 설정</code>.</li><li><strong>미수령 배당금 플로팅 바</strong>: 종료 경기 미수령 건 존재 시 하단 노출 (<code>[미수령 배당금 1,450 Gold (VIP: 1,450 Cashable / $14.50)] [즉시 수령]</code>), 원클릭 수령 시 잔액 가산·환호 SFX·<code>Result</code> 탭 뱃지 갱신.</li></ul>
+<h2 id="3-1v1-대진-정보-스탯-비교-카드-표출-규격">3. 1v1 대진 정보 · 스탯 비교 카드 표출 규격</h2>
+<h3 id="3-1-red-vs-blue-비교-카드-및-컨디션-뱃지">3.1 Red vs Blue 비교 카드 및 컨디션 뱃지</h3>
+<ul><li><strong>기본 표기</strong>: 코너 색상(<code>Red</code>/<code>Blue</code>), 초상화, 선수명, 격투 스타일 뱃지(<code>인파이터 / 아웃파이터 / 브롤러 / 테크니션 / 밸런서</code>), 통산 승률·KO율.</li><li><strong>컨디션 5등급 뱃지</strong>: <code>Best(최상)</code> / <code>Good(좋음)</code> / <code>Normal(보통)</code> / <code>Unstable(불안정)</code> / <code>Tired(지침)</code> (※ 경기 시작 <strong>전</strong> 로비·대기실 화면에만 노출, 인게임 캐릭터 주변 오라 표기는 QA 원칙에 따라 배제).</li></ul>
+<h3 id="3-2-6대-2차-격투-스탯-및-레이더-바-시각화">3.2 6대 2차 격투 스탯 및 레이더 바 시각화</h3>
+<div class="table-container"><table><thead><tr><th class="text-center">DB 키</th><th>명칭</th><th>표출 핵심 설명</th></tr></thead><tbody><tr><td class="text-center"><strong><code>POW</code></strong></td><td>공격력</td><td>기본 타격 위력 및 기술 계수 데미지</td></tr><tr><td class="text-center"><strong><code>DEF</code></strong></td><td>방어력</td><td>피격 피해 경감 및 가드 내구도</td></tr><tr><td class="text-center"><strong><code>HP</code></strong></td><td>최대 체력</td><td>2R 체력 이월 경기 총 체력 상한</td></tr><tr><td class="text-center"><strong><code>REC</code></strong></td><td>회복력</td><td>15초 휴식 회복량(<code>MaxHP × REC ÷ 400</code>)</td></tr><tr><td class="text-center"><strong><code>TEC</code></strong></td><td>기술력</td><td>치명타율(<code>TEC × 0.3%</code>) 및 호흡 정돈 쿨다운 단축</td></tr><tr><td class="text-center"><strong><code>GRT</code></strong></td><td>근성</td><td><code>Last Stand</code> 1 HP 생존 발동률(<code>GRT × 0.5%</code>)</td></tr></tbody></table></div>
+<h3 id="3-3-장착-기술-슬롯-및-콤보-프리셋-뱃지">3.3 장착 기술 슬롯 및 콤보 프리셋 뱃지</h3>
+<ul><li><strong>보유 슬롯 표출</strong>: 등급별 <code>2~5슬롯</code>(일반 2 · 희귀 3 · 영웅 4 · 전설 5) 아이콘 표시.</li><li><strong>기술 구분</strong>: 공격 4종(<code>공1~공4</code>) · 방어 3종(<code>방1~방3</code>) · 특수 2종(<code>F33</code> / <code>F34</code>) 태그 및 대표 3연속기 시너지 프리셋 뱃지 표기.</li></ul>
+<h2 id="4-단독-인게임-중계-화면-및-전투-hud-상세">4. 단독 인게임 중계 화면 및 전투 HUD 상세</h2>
+<h3 id="4-1-단독-중계-화면-진입복귀-정책">4.1 단독 중계 화면 진입·복귀 정책</h3>
+<ul><li><strong>진입 조건</strong>: 로비 Live 카드 <code>[📺 실시간 단독 중계 보기]</code> 또는 History 카드 <code>[🎬 리플레이 재생]</code> 클릭 (페이드/줌인 전환).</li><li><strong>복귀 조건</strong>: 상단 좌측 <code>[← 로비로 복귀]</code> 클릭 시 직전 탭·스크롤 위치로 원복.</li></ul>
+<h3 id="4-2-풀-스크린-2-5d-원형-아레나-뷰포트-및-전투-hud">4.2 풀 스크린 2.5D 원형 아레나 뷰포트 및 전투 HUD</h3>
+<pre><code>+-----------------------------------------------------------------------+
+| [← 로비로 복귀]              [ 🔴 LIVE 중계 ]             [ ⚙️ 중계설정 ] |
+|                                                                       |
+| [RED CORNER]                   [ ROUND 2 ]              [BLUE CORNER] |
+| 11. 레드 불릿 (인파이터)        [ 00:28 / 45s ]          1. 블레이징 윙 |
+| HP: ■■■■■■■■□□ (378/880)      체력 이월 · 배당 3.40:1.30  HP: ■■■■■■■■□□ |
+| 가드: [■■■■■■■■□□] 80%                                   가드: [■■■■■■□□□□] |
++-----------------------------------------------------------------------+
+|        ╭────────────────── (원형 나무/철망 외벽) ──────────────────╮  |
+|        │                 (스포트라이트 조명 빔)                    │  |
+|        │      🐓 (Red Bullet)                      🐓 (Blazing Wing)│  |
+|        │   [공2: 낮은 발톱 할퀴기]              [방1: 깃털 버티기]   │  |
+|        │                   [ CRITICAL -45! ]                        │  |
+|        ╰─────────────────── (원형 투계장 흙바닥) ──────────────────╯  |
+| Red 슬롯: [공1][공2][공4][방1][방2]  |  Blue 슬롯: [공1][공3][방1][방2][방3]|
+| 콤보: [1타]→[2타] · 호흡: READY       |  콤보: [대기] · 호흡: READY        |
++-----------------------------------------------------------------------+
+| [인플레이 퀵 베팅]  선택: [Red 3.40x]  칩: [100][500][1,000][MAX] [확정] |
++-----------------------------------------------------------------------+</code></pre>
+<ul><li><strong>상단 <code>Top_Battle_HUD</code></strong>:<ul><li>좌/우 코너: 선수 번호·이름, 등급·스타일 태그, 실시간 HP 게이지(피격 시 흰색 점멸 후 감쇄), 가드 내구도 바(<code>100%~0%</code>).</li><li>중앙 컨트롤러: <strong><code>ROUND 1</code> / <code>ROUND 2</code> 표기</strong>(<code>ROUND 3</code> 비활성, 구 2선승 승점등 제거), <code>45초</code> 역카운트 타이머(10초 미만 황색 점멸), 실시간 배당률 표시판.</li></ul></li><li><strong>중앙 <code>Combat_Arena_Viewport</code></strong>: 비의인화 투계 6대 이동·9대 기술·벽 격돌(<code>Wall Impact</code>)·플로팅 데미지 7종·단발 혈흔(히트스톱·딥 다이브 줌인·신체 지속 출혈·인게임 컨디션 오라 배제).</li><li><strong>하단 <code>Bottom_Combat_Status_HUD</code></strong>: 양 선수 장착 기술 슬롯(최대 5개, 시전 중 골드 테두리), 콤보 체인 노드(<code>1타➔2타➔3타</code>, 캔슬 시 적색 파열), 기력 호흡 정돈 쿨다운 원형 인디케이터.</li></ul>
+<h3 id="4-3-하단-슬림-인플레이-퀵-베팅-바-5-0초-전-락">4.3 하단 슬림 인플레이 퀵 베팅 바 (5.0초 전 락)</h3>
+<ul><li><strong>구성</strong>: 코너 토글(<code>Red</code>/<code>Blue</code>) + 원터치 칩 버튼(<code>100</code>, <code>500</code>, <code>1,000</code>, <code>MAX</code>) + <code>[⚡ 베팅 확정]</code>.</li><li><strong>배당 변동 피드백</strong>: 수치 롤링 전환, 상승 <code>▲(초록)</code> / 하락 <code>▼(코랄·빨강)</code> 인디케이터 <code>1.5초</code> 펄스.</li><li><strong>마감 잠금 (<code>remaining_ms &lt;= 5000</code>)</strong>: 라운드 종료 <code>5.0초 전</code> 전체 바 반투명 딤드 처리, 자물쇠(<code>Lock</code>) 아이콘 노출, 버튼 비활성화.</li></ul>
+<h2 id="5-베팅-슬립-인터랙션-리플레이-뷰어">5. 베팅 슬립 인터랙션 · 리플레이 뷰어</h2>
+<h3 id="5-1-지원-베팅-유형-칩-프리셋-예상-당첨금-계산기">5.1 지원 베팅 유형 · 칩 프리셋 · 예상 당첨금 계산기</h3>
+<ul><li><strong>지원 베팅 유형 (3종)</strong>:<ul><li><code>BET_WINNER</code>: 총 <code>2R</code> 체력 이월제(<code>무승부 0%</code>) 최종 매치 승자.</li><li><code>BET_ROUND_WINNER</code>: 각 라운드(<code>1R</code>/<code>2R</code>) 승자 (인플레이 전용).</li><li><code>BET_KO_FINISH</code>: <code>2R</code> 이내 바닥 다운 즉시 KO 발생 여부 (<code>Yes</code>/<code>No</code>).</li></ul></li><li><strong>칩 프리셋</strong>: <code>+100</code>, <code>+500</code>, <code>+1,000</code>, <code>+5,000</code>, <code>MAX BET</code>, <code>CLEAR</code>.</li><li><strong>예상 당첨금 표시</strong>: <code>min(베팅금 × 배당률, 한도 상한)</code> 실시간 표출 (한도 상세는 <a href="Rumble_Pit_03_베팅_배당_정산_정의서.html">03 베팅/배당/정산</a> 4장 기준).</li></ul>
+<h3 id="5-2-confirm-bet-상태-머신-및-claim-payout-3단계">5.2 Confirm Bet 상태 머신 및 Claim Payout 3단계</h3>
+<div class="table-container"><table><thead><tr><th>컴포넌트</th><th class="text-center">상태</th><th>시각·인터랙션 규칙</th></tr></thead><tbody><tr><td><strong><code>Confirm Bet</code></strong></td><td class="text-center"><code>Disabled</code></td><td>코너 미선택 또는 금액 <code>0</code> — 클릭 비활성</td></tr><tr><td><strong><code>Confirm Bet</code></strong></td><td class="text-center"><code>Ready</code></td><td>유효 금액 입력 완료 — 강조 색상 활성화</td></tr><tr><td><strong><code>Confirm Bet</code></strong></td><td class="text-center"><code>Submitting</code></td><td>클릭 즉시 패널 전체 락 + 로딩 스피너 작동(중복 전송 차단)</td></tr><tr><td><strong><code>Confirm Bet</code></strong></td><td class="text-center"><code>Locked</code></td><td>라운드 종료 <code>5.0초 전</code> 강제 잠금 + 자물쇠 표출</td></tr><tr><td><strong><code>Claim Payout</code></strong></td><td class="text-center"><code>Unclaimed</code></td><td>적중 완료·미수령 — 고대비 하이라이트 노출</td></tr><tr><td><strong><code>Claim Payout</code></strong></td><td class="text-center"><code>Processing</code></td><td>통신 중 스피너 노출 및 중복 터치 차단</td></tr><tr><td><strong><code>Claim Payout</code></strong></td><td class="text-center"><code>Claimed</code></td><td>수령 완료 — 회색조 전환 및 영구 비활성화</td></tr></tbody></table></div>
+<h3 id="5-3-경기-히스토리-상세-아카이브-및-리플레이-제어">5.3 경기 히스토리 상세 아카이브 및 리플레이 제어</h3>
+<ul><li><strong>아카이브 표출 항목</strong>: 경기 번호·일시, 양 코너 선수 및 승패, 승리 방식·시간(<code>1R 36.2s 조기 KO</code> / <code>2R 41.1s 일반 역전 KO</code> / <code>2R 판정승 28% vs 22%</code>), 최종 확정 배당률, 상세 스코어카드(유효 타격 수·그로기 유발 횟수·방어/패링 성공률).</li><li><strong>리플레이 제어</strong>: 단독 중계 화면 재사용 + 상단 <code>[REPLAY RECORDED MATCH]</code> 노란 배지 점등 + 하단 컨트롤러(<code>[일시정지/재생]</code>, <code>[2배속/4배속]</code>, <code>[시크바]</code>, <code>[하이라이트/KO 바로가기]</code>).</li></ul>
+<h2 id="6-경기-상태별-ui-전이-에셋-키-사운드-트리거">6. 경기 상태별 UI 전이 · 에셋 키 · 사운드 트리거</h2>
+<h3 id="6-1-30분-주기-상태별-화면-전이-규칙">6.1 30분 주기 상태별 화면 전이 규칙</h3>
+<div class="table-container"><table><thead><tr><th class="text-center">주기 구간 (<code>30분</code> 사이클)</th><th class="text-center">상태 코드</th><th>노출 화면 · 탭 동작</th></tr></thead><tbody><tr><td class="text-center"><code>00:00 ~ 24:00</code> (24분)</td><td class="text-center"><code>Upcoming</code></td><td>예정 대진 분석, 사전 베팅 오픈 (상세 타임테이블: <a href="Rumble_Pit_02_대진표_생성_정의서.html">02 대진표 생성</a>)</td></tr><tr><td class="text-center"><code>24:00 ~ 25:00</code> (1분)</td><td class="text-center"><code>Pre-Fight</code></td><td>경기 60초 전 <code>Live</code> 탭 자동 이동, 선수 입장, 시작 10초 전 사전 베팅 마감</td></tr><tr><td class="text-center"><code>25:00 ~ 27:30</code> (최대 105s+)</td><td class="text-center"><code>Live</code></td><td>단독 중계 송출 (<code>1R 45s</code> + <code>휴식 15s</code> + <code>2R 45s</code>), 인플레이 베팅 (<code>5.0s 전</code> 락)</td></tr><tr><td class="text-center"><code>27:30 ~ 28:30</code></td><td class="text-center"><code>Settlement</code></td><td>즉시 KO / 2R 판정 정산, 6초 하이라이트, 미수령 플로팅 바 활성화</td></tr><tr><td class="text-center"><code>28:30 ~ 30:00</code></td><td class="text-center"><code>Post-Match</code></td><td><code>Result</code> / <code>History</code> 아카이브 저장, 리플레이 개방, 차기 대진 갱신</td></tr></tbody></table></div>
+<h3 id="6-2-ui-아이콘뱃지-에셋-키-매핑">6.2 UI 아이콘·뱃지 에셋 키 매핑</h3>
+<ul><li><code>ui_icon_pit_hud_profile</code>: 상단 유저 프로필 썸네일</li><li><code>ui_icon_pit_wallet_credit</code>: 베팅 잔액 아이콘 (웹 <code>Credit</code> / VIP <code>Points</code>·<code>Cashable</code>)</li><li><code>ui_badge_live_pulsing</code>: 라이브 진행 중 적색 펄스 뱃지</li><li><code>ui_badge_replay</code>: 리플레이 녹화 경기 황색 뱃지</li><li><code>ui_btn_watch_live</code> / <code>ui_btn_play_replay</code>: 단독 중계 보기 / 리플레이 재생 버튼</li><li><code>ui_icon_lock_bet</code>: 베팅 마감 <code>5.0초 전</code> 자물쇠 아이콘</li></ul>
+<h3 id="6-3-로비중계-ui-사운드-이벤트-트리거">6.3 로비·중계 UI 사운드 이벤트 트리거</h3>
+<ul><li><strong>로비 BGM</strong>: <code>BGM_LOBBY</code> (<code>assets/audio/race/bgm/bgm_lobby_theme.mp3</code>, 루프)</li><li><strong>중계 BGM</strong>: <code>BGM_PIT_FIGHT</code> (<code>assets/audio/pit/bgm/bgm_pit_fight.mp3</code>, 상세: <a href="Rumble_Pit_06_연출_사운드_구성안.html">06 연출/사운드</a>)</li><li><strong>UI SFX</strong>: 코너 선택(<code>sfx_pit_guard.mp3</code>) · 베팅 확정(<code>sfx_pit_bell_single.mp3</code> / <code>SFX_UI_BET_LOCK</code>) · 배당금 수령(<code>sfx_pit_crowd_roar.mp3</code> / <code>SFX_UI_GOLD_GAIN</code>)</li></ul>
+  
+</main>
+
+<div class="toast" id="toast"><span>ℹ️</span><span id="toast-msg">알림</span></div>
+<script>
+function toggleTheme(){const h=document.documentElement;const d=h.getAttribute('data-theme')==='dark';const n=d?'light':'dark';h.setAttribute('data-theme',n);document.getElementById('theme-icon').innerText=d?'🌙':'☀️';document.getElementById('theme-text').innerText=d?'다크':'화이트';localStorage.setItem('rr_theme',n);showToast(d?'화이트 테마 전환':'다크 테마 전환');}
+const savedTheme=localStorage.getItem('rr_theme');
+if(savedTheme==='light'){document.documentElement.setAttribute('data-theme','light');document.getElementById('theme-icon').innerText='🌙';document.getElementById('theme-text').innerText='다크';}
+function toggleGroupManual(id){const g=document.getElementById(id);if(g)g.classList.toggle('open');}
+function expandAllTOC(){document.querySelectorAll('.toc-group').forEach(g=>g.classList.add('open'));}
+function collapseAllTOC(){document.querySelectorAll('.toc-group').forEach(g=>g.classList.remove('open'));}
+function filterTOC(){const v=document.getElementById('toc-filter').value.toLowerCase();document.querySelectorAll('.toc-group').forEach(g=>{if(g.innerText.toLowerCase().includes(v)){g.style.display='';if(v)g.classList.add('open');}else{g.style.display='none';}});}
+window.addEventListener('scroll',()=>{const hs=document.querySelectorAll('h2[id],h3[id]');let cid='';hs.forEach(h=>{if(h.getBoundingClientRect().top<=130)cid=h.getAttribute('id');});if(cid){document.querySelectorAll('.toc-nav a').forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+cid));}});
+function showToast(m){const t=document.getElementById('toast');document.getElementById('toast-msg').innerText=m;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2200);}
+</script>
+</body>
+</html>

@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🥊 ROOSTER RUMBLE: Rumble Pit 08 - DB · API · 통신 · 예외 명세서 (v2.3.0)</title>
+<link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}]});"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg-primary: #0f172a; --bg-secondary: #151e2e; --bg-card: #192334; --bg-accent: #243146;
+  --text-main: #f1f5f9; --text-heading: #f8fafc; --text-body: #d8e1ec; --text-muted: #94a3b8; --text-dim: #64748b;
+  --primary: #60a5fa; --primary-hover: #93c5fd; --primary-tint: rgba(96, 165, 250, 0.14);
+  --link: #7dd3fc; --link-hover: #bae6fd;
+  --accent-blue: #7dd3fc; --accent-green: #4ade80; --accent-amber: #fbbf24; --accent-purple: #c4b5fd;
+  --border: #2c3a50; --code-bg: #0c1322; --code-text: #e2e8f0; --inline-code-bg: rgba(148, 163, 184, 0.14); --inline-code-border: rgba(148, 163, 184, 0.24);
+  --table-th-bg: #131c2b; --table-th-text: #e2e8f0; --table-hover: rgba(148, 163, 184, 0.08);
+  --formula-bg: #162032; --formula-desc-bg: #0f172a;
+  --sidebar-header-bg: rgba(15, 23, 42, 0.55); --sidebar-width: 320px;
+  --neg-text: #fda4af; --badge-red-bg: rgba(251, 113, 133, 0.14); --badge-red-text: #fda4af;
+}
+[data-theme="light"] {
+  --bg-primary: #f8fafc; --bg-secondary: #ffffff; --bg-card: #ffffff; --bg-accent: #f1f5f9;
+  --text-main: #0f172a; --text-heading: #0f172a; --text-body: #334155; --text-muted: #64748b; --text-dim: #94a3b8;
+  --primary: #1d4ed8; --primary-hover: #1e40af; --primary-tint: rgba(29, 78, 216, 0.08);
+  --link: #0369a1; --link-hover: #075985;
+  --accent-blue: #0284c7; --accent-green: #059669; --accent-amber: #b45309; --accent-purple: #7c3aed;
+  --border: #dde4ee; --code-bg: #f1f5f9; --code-text: #1e293b; --inline-code-bg: #eef2f6; --inline-code-border: #cbd5e1;
+  --table-th-bg: #f1f5f9; --table-th-text: #0f172a; --table-hover: #f8fafc;
+  --formula-bg: #ffffff; --formula-desc-bg: #f8fafc;
+  --sidebar-header-bg: #f8fafc;
+  --neg-text: #be123c; --badge-red-bg: rgba(225, 29, 72, 0.10); --badge-red-text: #be123c;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+a { color: var(--link); text-decoration: none; font-weight: 500; transition: color 0.15s; }
+a:visited { color: var(--link); }
+a:hover { color: var(--link-hover); text-decoration: underline; }
+a:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; border-radius: 3px; }
+body { font-family: "Pretendard", -apple-system, BlinkMacSystemFont, system-ui, Roboto, sans-serif; background-color: var(--bg-primary); color: var(--text-main); line-height: 1.72; display: flex; min-height: 100vh; }
+aside.sidebar { position: fixed; top: 0; left: 0; width: var(--sidebar-width); height: 100vh; background-color: var(--bg-secondary); border-right: 1px solid var(--border); display: flex; flex-direction: column; z-index: 100; }
+.sidebar-header { padding: 16px 20px; border-bottom: 1px solid var(--border); background-color: var(--sidebar-header-bg); display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.sidebar-title h2 { font-size: 0.96rem; font-weight: 800; color: var(--text-heading); border: none; padding: 0; margin: 0; }
+.sidebar-title p { font-size: 0.74rem; color: var(--text-muted); margin: 2px 0 0 0; }
+.theme-toggle-btn { background: var(--bg-accent); border: 1px solid var(--border); color: var(--text-main); padding: 6px 10px; border-radius: 6px; cursor: pointer; font-size: 0.78rem; font-weight: 600; display: flex; align-items: center; gap: 5px; white-space: nowrap; }
+.theme-toggle-btn:hover { background: var(--primary-tint); border-color: var(--primary); color: var(--primary); }
+.sidebar-toolbar { padding: 10px 16px; border-bottom: 1px solid var(--border); display: flex; flex-direction: column; gap: 8px; }
+.sidebar-search input { width: 100%; padding: 7px 10px; background-color: var(--bg-primary); border: 1px solid var(--border); border-radius: 6px; color: var(--text-main); font-size: 0.82rem; outline: none; }
+.sidebar-search input:focus { border-color: var(--primary); }
+.sidebar-actions { display: flex; justify-content: space-between; gap: 6px; }
+.action-btn { flex: 1; padding: 4px 8px; background: var(--bg-primary); border: 1px solid var(--border); border-radius: 4px; color: var(--text-muted); font-size: 0.72rem; font-weight: 600; cursor: pointer; text-align: center; }
+.action-btn:hover { color: var(--text-main); border-color: var(--primary); background: var(--bg-accent); }
+nav.toc-nav { flex: 1; overflow-y: auto; padding: 12px 10px; }
+.toc-nav ul { list-style: none; padding-left: 0; margin: 0; }
+.toc-group { margin-bottom: 4px; border-radius: 6px; }
+.toc-group-header { display: flex; align-items: center; justify-content: space-between; border-radius: 6px; }
+.toc-group-header:hover { background-color: var(--bg-accent); }
+.toc-group-header a.nav-h1 { flex: 1; display: block; padding: 6px 10px; color: var(--text-main); font-size: 0.82rem; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.toc-group-header a.nav-h1:visited { color: var(--text-main); }
+.toc-toggle-icon { padding: 6px 10px; cursor: pointer; color: var(--text-dim); font-size: 0.7rem; user-select: none; transition: transform 0.2s; }
+.toc-group.open .toc-toggle-icon { transform: rotate(90deg); }
+.toc-subgroup { display: none; padding-left: 10px; margin: 2px 0 4px 12px; border-left: 2px solid var(--border); }
+.toc-group.open .toc-subgroup { display: block; }
+.toc-subgroup a { display: block; padding: 4px 8px; color: var(--text-muted); font-size: 0.78rem; border-radius: 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.toc-subgroup a:visited { color: var(--text-muted); }
+.toc-subgroup a:hover { color: var(--text-main); background-color: var(--bg-accent); text-decoration: none; }
+.toc-nav a.active, .toc-nav a.active:visited { color: var(--primary) !important; background-color: var(--primary-tint); font-weight: 700; }
+.sidebar-footer { padding: 10px 14px; border-top: 1px solid var(--border); font-size: 0.76rem; color: var(--text-muted); display: flex; flex-direction: column; gap: 6px; }
+.sidebar-nav-pills { display: flex; flex-wrap: wrap; gap: 4px; }
+.nav-pill { padding: 2px 7px; border-radius: 4px; border: 1px solid var(--border); background: var(--bg-primary); font-size: 0.71rem; color: var(--link); }
+.nav-pill.current { background: var(--primary-tint); border-color: var(--primary); color: var(--primary); font-weight: 700; }
+main.content { margin-left: var(--sidebar-width); flex: 1; padding: 36px 48px; max-width: 1280px; }
+header.doc-header { margin-bottom: 28px; padding-bottom: 18px; border-bottom: 1px solid var(--border); }
+header.doc-header h1 { font-size: 1.88rem; font-weight: 800; color: var(--text-heading); margin-bottom: 10px; letter-spacing: -0.02em; }
+.doc-meta-list { list-style: none; padding: 0; margin: 10px 0 0 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 8px; }
+.doc-meta-list li { background: var(--bg-card); border: 1px solid var(--border); border-left: 3px solid var(--primary); border-radius: 6px; padding: 8px 12px; font-size: 0.84rem; color: var(--text-body); }
+.notice-banner { background: var(--primary-tint); border: 1px solid var(--primary); border-left: 4px solid var(--primary); border-radius: 8px; padding: 14px 18px; margin: 14px 0 22px 0; }
+.notice-banner-title { font-size: 0.94rem; font-weight: 800; color: var(--primary); margin-bottom: 6px; }
+.notice-banner ul { margin: 0; padding-left: 18px; }
+.notice-banner li { color: var(--text-main); font-size: 0.9rem; margin-bottom: 3px; }
+section { margin-bottom: 44px; scroll-margin-top: 28px; }
+h2 { font-size: 1.35rem; font-weight: 800; color: var(--text-heading); border-bottom: 1px solid var(--border); border-left: 4px solid var(--primary); padding: 2px 0 8px 12px; margin: 28px 0 16px 0; scroll-margin-top: 28px; }
+h3 { font-size: 1.09rem; font-weight: 700; color: var(--primary); margin: 22px 0 10px 0; scroll-margin-top: 28px; }
+h4 { font-size: 0.96rem; font-weight: 700; color: var(--text-heading); margin: 16px 0 8px 0; }
+p, ul, ol { margin-bottom: 11px; color: var(--text-body); font-size: 0.94rem; }
+ul, ol { padding-left: 22px; }
+li { margin-bottom: 5px; }
+.table-container { width: 100%; overflow-x: auto; margin: 12px 0 20px 0; background-color: var(--bg-card); border: 1px solid var(--border); border-radius: 8px; }
+table { width: 100%; border-collapse: collapse; font-size: 0.85rem; text-align: left; }
+th, td { padding: 11px 14px; border-bottom: 1px solid var(--border); vertical-align: top; font-variant-numeric: tabular-nums; }
+th { background-color: var(--table-th-bg); color: var(--table-th-text); font-weight: 700; white-space: nowrap; }
+tr:last-child td { border-bottom: none; }
+tr:hover td { background-color: var(--table-hover); }
+.text-center { text-align: center; }
+code { font-family: "JetBrains Mono", "Consolas", monospace; background-color: var(--inline-code-bg); border: 1px solid var(--inline-code-border); padding: 1px 6px; border-radius: 4px; color: var(--code-text); font-size: 0.84em; }
+pre { background-color: var(--code-bg); border: 1px solid var(--border); border-radius: 8px; padding: 14px 16px; overflow-x: auto; margin: 12px 0 18px 0; }
+pre code { background: none; border: none; padding: 0; font-size: 0.82rem; line-height: 1.55; color: var(--code-text); }
+.formula-card { background-color: var(--formula-bg); border: 1px solid var(--border); border-left: 4px solid var(--primary); border-radius: 8px; padding: 14px 18px; margin: 12px 0 18px 0; }
+.formula-box { background-color: var(--formula-desc-bg); border: 1px solid var(--border); border-radius: 6px; padding: 12px 16px; margin: 8px 0; overflow-x: auto; font-variant-numeric: tabular-nums; }
+.formula-guide { background-color: var(--bg-accent); border: 1px solid var(--border); border-left: 3px solid var(--accent-blue); border-radius: 6px; padding: 10px 14px; margin: 8px 0 10px 0; font-size: 0.88rem; }
+.callout-card { background-color: var(--formula-bg); border: 1px solid var(--border); border-left: 4px solid var(--primary); border-radius: 8px; padding: 14px 18px; margin: 12px 0 18px 0; }
+.module-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 12px; margin: 14px 0 22px 0; }
+.module-card { background: var(--bg-card); border: 1px solid var(--border); border-top: 3px solid var(--primary); border-radius: 8px; padding: 14px 16px; display: flex; flex-direction: column; gap: 6px; }
+.module-card-num { font-size: 0.74rem; font-weight: 800; color: var(--primary); }
+.module-card-title { font-size: 0.96rem; font-weight: 800; color: var(--text-heading); }
+.module-card p { font-size: 0.83rem; color: var(--text-muted); margin: 0; line-height: 1.5; }
+.csv-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 12px; margin: 14px 0 22px 0; }
+.csv-card { background-color: var(--bg-card); border: 1px solid var(--border); border-radius: 8px; padding: 14px; display: flex; flex-direction: column; gap: 8px; }
+.csv-card-title { font-size: 0.9rem; font-weight: 700; color: var(--text-heading); }
+.csv-card-desc { font-size: 0.8rem; color: var(--text-muted); }
+.csv-btn-row { display: flex; gap: 6px; flex-wrap: wrap; }
+.btn { padding: 5px 10px; border-radius: 6px; border: 1px solid var(--border); background: var(--bg-accent); color: var(--text-main); font-size: 0.76rem; font-weight: 600; cursor: pointer; }
+.btn:hover { border-color: var(--primary); color: var(--primary); }
+.btn-primary { background: var(--primary); border-color: var(--primary); color: #ffffff; }
+.modal-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.65); z-index: 1500; align-items: center; justify-content: center; padding: 20px; }
+.modal-overlay.active { display: flex; }
+.modal-container { background: var(--bg-secondary); border: 1px solid var(--border); border-radius: 10px; max-width: 96vw; max-height: 88vh; width: 1040px; display: flex; flex-direction: column; overflow: hidden; }
+.modal-header { padding: 14px 18px; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; }
+.modal-body { padding: 14px 18px; overflow: auto; }
+.flow-box { background: var(--bg-card); border: 1px solid var(--border); border-radius: 8px; padding: 12px 16px; margin: 12px 0 18px 0; }
+.flow-box-title { font-size: 0.78rem; font-weight: 700; color: var(--primary); margin-bottom: 6px; }
+.flow-steps { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-size: 0.84rem; color: var(--text-main); }
+.flow-node { background: var(--bg-accent); border: 1px solid var(--border); border-radius: 6px; padding: 6px 10px; }
+.flow-arrow { color: var(--primary); font-weight: 700; }
+.toast { position: fixed; bottom: 24px; right: 24px; background-color: var(--bg-secondary); border: 1px solid var(--primary); color: var(--text-main); padding: 10px 18px; border-radius: 8px; box-shadow: 0 10px 15px -3px rgba(0,0,0,0.25); font-size: 0.84rem; font-weight: 600; z-index: 2000; opacity: 0; transform: translateY(20px); transition: opacity 0.2s, transform 0.2s; pointer-events: none; }
+.toast.show { opacity: 1; transform: translateY(0); }
+hr { border: none; border-top: 1px solid var(--border); margin: 22px 0; }
+@media (max-width: 960px) { aside.sidebar { position: static; width: 100%; height: auto; } body { flex-direction: column; } main.content { margin-left: 0; padding: 20px 16px; } }
+</style>
+</head>
+<body>
+<aside class="sidebar">
+  <div class="sidebar-header">
+    <div class="sidebar-title"><h2>08 DB·API·예외</h2><p>Rumble Pit (v2.3.0)</p></div>
+    <button class="theme-toggle-btn" onclick="toggleTheme()" type="button"><span id="theme-icon">☀️</span><span id="theme-text">화이트</span></button>
+  </div>
+  <div class="sidebar-toolbar">
+    <div class="sidebar-search"><input type="text" id="toc-filter" placeholder="목차 검색..." oninput="filterTOC()" /></div>
+    <div class="sidebar-actions"><button class="action-btn" onclick="expandAllTOC()" type="button">전체 펼치기</button><button class="action-btn" onclick="collapseAllTOC()" type="button">전체 접기</button></div>
+  </div>
+  <nav class="toc-nav"><ul><li class="toc-group open" id="grp-0"><div class="toc-group-header"><a class="nav-h1" href="#0-1분-핵심-요약-용어-풀이-패킷-흐름-예시">0. 1분 핵심 요약 · 용어 풀이 · 패킷 흐름 예시</a><span class="toc-toggle-icon" onclick="toggleGroupManual('grp-0')">▶</span></div><div class="toc-subgroup"><a href="#0-1-30초-핵심-요약-결론-3줄">0.1 30초 핵심 요약 (결론 3줄)</a><a href="#0-2-처음-보는-용어-쉬운-풀이">0.2 처음 보는 용어 쉬운 풀이</a><a href="#0-3-실제-1매치-서버-클라-패킷-흐름-4단계">0.3 실제 1매치 서버-클라 패킷 흐름 (4단계)</a></div></li><li class="toc-group open" id="grp-1"><div class="toc-group-header"><a class="nav-h1" href="#1-db-3대-환경-분리-및-핵심-엔티티-스키마">1. DB 3대 환경 분리 및 핵심 엔티티 스키마</a><span class="toc-toggle-icon" onclick="toggleGroupManual('grp-1')">▶</span></div><div class="toc-subgroup"><a href="#1-1-데이터베이스-분리-구성표-5대-엔티티">1.1 데이터베이스 분리 구성표 (5대 엔티티)</a><a href="#1-2-핵심-3대-테이블-논리-스키마-상세">1.2 핵심 3대 테이블 논리 스키마 상세</a></div></li><li class="toc-group open" id="grp-2"><div class="toc-group-header"><a class="nav-h1" href="#2-핵심-rest-api-엔드포인트-명세-6종">2. 핵심 REST API 엔드포인트 명세 (6종)</a></div></li><li class="toc-group open" id="grp-3"><div class="toc-group-header"><a class="nav-h1" href="#3-websocket-양방향-이벤트-및-인플레이-jit-보안">3. WebSocket 양방향 이벤트 및 인플레이 JIT 보안</a><span class="toc-toggle-icon" onclick="toggleGroupManual('grp-3')">▶</span></div><div class="toc-subgroup"><a href="#3-1-시퀀스-베팅-이벤트-4종-명세">3.1 시퀀스 · 베팅 이벤트 4종 명세</a><a href="#3-2-인플레이-라이브-베팅-보안-jit-슬라이딩-윈도우">3.2 인플레이 라이브 베팅 보안 (JIT 슬라이딩 윈도우)</a></div></li><li class="toc-group open" id="grp-4"><div class="toc-group-header"><a class="nav-h1" href="#4-마스터-csv-및-proto_editor-연동-규격">4. 마스터 CSV 및 Proto_Editor 연동 규격</a><span class="toc-toggle-icon" onclick="toggleGroupManual('grp-4')">▶</span></div><div class="toc-subgroup"><a href="#4-1-rumble-pit-마스터-csv-7종-스키마">4.1 Rumble Pit 마스터 CSV 7종 스키마</a><a href="#4-2-proto_editor-4대-csv-레거시-무승부-코드-처리">4.2 Proto_Editor 4대 CSV · 레거시 무승부 코드 처리</a></div></li><li class="toc-group open" id="grp-5"><div class="toc-group-header"><a class="nav-h1" href="#5-6대-오류-예외-처리-매트릭스">5. 6대 오류 · 예외 처리 매트릭스</a></div></li></ul></nav>
+  <div class="sidebar-footer">
+    <div>📂 <strong>럼블핏 v2.3.0 분리 문서</strong></div>
+    <div class="sidebar-nav-pills"><a class="nav-pill" href="Rumble_Pit_MVP_구성안.html">허브</a><a class="nav-pill" href="Rumble_Pit_01_UI_UX_구성안.html">01 UI/UX</a><a class="nav-pill" href="Rumble_Pit_02_대진표_생성_정의서.html">02 대진표</a><a class="nav-pill" href="Rumble_Pit_03_베팅_배당_정산_정의서.html">03 베팅/배당</a><a class="nav-pill" href="Rumble_Pit_04_승패_판정_정의서.html">04 승패판정</a><a class="nav-pill" href="Rumble_Pit_05_전투_진행_구성안.html">05 전투진행</a><a class="nav-pill" href="Rumble_Pit_06_연출_사운드_구성안.html">06 연출/사운드</a><a class="nav-pill" href="Rumble_Pit_07_선수_스탯_스타일_육성_정의서.html">07 스탯/육성</a><a class="nav-pill current" href="Rumble_Pit_08_DB_API_통신_예외_명세서.html">08 DB/API</a></div>
+  </div>
+</aside>
+<main class="content">
+  <header class="doc-header">
+    <h1>🥊 ROOSTER RUMBLE: Rumble Pit 08 - DB · API · 통신 · 예외 명세서</h1>
+    <ul class="doc-meta-list"><li><strong>현재 문서 버전</strong>: <code>v2.3.0</code></li><li><strong>최종 개정일</strong>: 2026-12-22</li><li><strong>문서 정체성</strong>:</li><li>적용 대상: Rumble Pit(격투 모드) DB 5대 엔티티 · REST API 6종 · WebSocket 시퀀스/베팅 4종 · JIT 보안 · CSV 스키마 · 6대 예외 처리 명세서</li><li>기준 정본: 백엔드 서버 · 네트워크 클라이언트 · 보안 · QA 실무 담당자 참조 정본</li><li><strong>마스터 허브 및 연관 분리 문서</strong>: <a href="Rumble_Pit_MVP_구성안.html">Rumble Pit MVP 구성안.md</a> · <a href="Rumble_Pit_01_UI_UX_구성안.html">01 UI/UX 구성</a> · <a href="Rumble_Pit_02_대진표_생성_정의서.html">02 대진표 생성</a> · <a href="Rumble_Pit_03_베팅_배당_정산_정의서.html">03 베팅/배당/정산</a> · <a href="Rumble_Pit_04_승패_판정_정의서.html">04 승패 판정</a> · <a href="Rumble_Pit_05_전투_진행_구성안.html">05 전투 진행</a> · <a href="Rumble_Pit_06_연출_사운드_구성안.html">06 연출/사운드</a> · <a href="Rumble_Pit_07_선수_스탯_스타일_육성_정의서.html">07 선수 스탯/육성</a></li></ul>
+  </header>
+  <h3 id="문서-개정-이력-revision-history">■ 문서 개정 이력 (Revision History)</h3>
+<div class="table-container"><table><thead><tr><th class="text-center">버전 (Version)</th><th class="text-center">개정일 (Date)</th><th>주요 개정 내역 및 상세 변경 사항</th><th>관련 절 바로가기</th></tr></thead><tbody><tr><td class="text-center"><strong>v2.3.0</strong></td><td class="text-center">2026-12-22</td><td><strong>[MVP 8대 모듈 분리 개편 · 단일 기준선 v2.3.0 통합]</strong><br>1. <code>Rumble Pit MVP 구성안</code> 6.1~6.3·7.3절 + <code>웹 로비</code> 8장 + <code>시퀀스 개편안</code> 7장 통합 신설<br>2. <code>t_pit_bet_payout.round_num</code> 범위 정비 (<code>0: 사전, 1~3</code> ➔ <strong><code>0: 사전, 1~2: 인플레이</code></strong>)<br>3. 인플레이 JIT 슬라이딩 윈도우 보안 · <code>data/02,03,05,09,11~13</code> 및 <code>Proto_Editor</code> 4대 CSV 연동 · <code>ERR_PIT_CANCELED</code> 예외 규격 단일화</td><td>• [[#0. 1분 핵심 요약 · 용어 풀이 · 패킷 흐름 예시\</td><td>0장 1분 요약]]<br>• [[#1. DB 3대 환경 분리 및 핵심 엔티티 스키마\</td><td>1장 DB 스키마]]<br>• [[#3. WebSocket 양방향 이벤트 및 인플레이 JIT 보안\</td><td>3장 WS·보안]]<br>• [[#5. 6대 오류 · 예외 처리 매트릭스\</td><td>5장 예외 처리]]</td></tr></tbody></table></div>
+<h2 id="0-1분-핵심-요약-용어-풀이-패킷-흐름-예시">0. 1분 핵심 요약 · 용어 풀이 · 패킷 흐름 예시</h2>
+<h3 id="0-1-30초-핵심-요약-결론-3줄">0.1 30초 핵심 요약 (결론 3줄)</h3>
+<ol><li><strong>DB 3중 분리 · 멱등 정산</strong>: <code>Mobile App DB</code> · <code>Online Web DB</code> · <code>VIP Lounge Local DB</code> 완전 분리. <code>t_pit_bet_payout</code> PK(<code>payout:{matchId}:{round}:{userId}</code>)로 중복 지급 방지.</li><li><strong>시퀀스 패킷 4종 · 인플레이 JIT 보안</strong>: 사전 베팅 전용(<code>INPLAY_BETTING=false</code>)은 <code>pit:sequence_manifest</code> 1회 일괄 전송. 인플레이 활성 시 <code>pit:sequence_step</code>으로 <strong>현재+선행 최대 2블록만</strong> 푸시하고 <code>remaining_ms &gt; 5000</code> 및 HMAC-SHA256 서명 재검증.</li><li><strong>6대 예외 + <code>ERR_PIT_CANCELED</code> 분리</strong>: 통신 단절(3초/5초 반환)·마감 초과(<code>423 Locked</code>)·동시 정산(<code>409 Conflict</code>)·파산 감지·부상 참전 차단·서버 장애(<code>ERR_PIT_CANCELED</code> 원금 <code>100%</code> 환불) 표준 규격화.</li></ol>
+<h3 id="0-2-처음-보는-용어-쉬운-풀이">0.2 처음 보는 용어 쉬운 풀이</h3>
+<div class="table-container"><table><thead><tr><th>용어</th><th>한 줄 쉬운 뜻</th><th class="text-center">상세 위치</th></tr></thead><tbody><tr><td><strong><code>JIT 슬라이딩 윈도우</code></strong></td><td>인플레이 베팅 중 미래 경기 결과를 엿보지 못하도록 현재 블록+다음 1블록만 쪼개 보내는 보안 방식</td><td class="text-center">[[#3.2 인플레이 라이브 베팅 보안 (JIT 슬라이딩 윈도우)\</td><td>3.2절]]</td></tr><tr><td><strong><code>HMAC-SHA256 서명</code></strong></td><td>서버가 보낸 시퀀스 패킷을 클라이언트에서 위조·변조하지 못하게 붙이는 디지털 봉인</td><td class="text-center">[[#3.2 인플레이 라이브 베팅 보안 (JIT 슬라이딩 윈도우)\</td><td>3.2절]]</td></tr><tr><td><strong>정산 멱등성 키 (<code>payout_tx_id</code>)</strong></td><td>같은 베팅 정산 요청이 2번 와도 1번만 지급되도록 DB 기본키로 잠그는 고유 번호</td><td class="text-center">[[#1.2 핵심 3대 테이블 논리 스키마 상세\</td><td>1.2절]]</td></tr><tr><td><strong><code>HTTP 423 Locked</code></strong></td><td>라운드 종료 <code>5.0초 전</code> 마감 락 이후 도착한 베팅 요청을 거절할 때 돌려주는 상태 코드</td><td class="text-center">[[#5. 6대 오류 · 예외 처리 매트릭스\</td><td>5장]]</td></tr><tr><td><strong><code>HTTP 409 Conflict</code></strong></td><td>동시 정산 DB 잠금 충돌(<code>2초 초과</code>) 시 롤백 후 재시도를 안내하는 상태 코드</td><td class="text-center">[[#5. 6대 오류 · 예외 처리 매트릭스\</td><td>5장]]</td></tr><tr><td><strong><code>[DEPRECATED]</code> 비삭제 표기</strong></td><td>구 무승부 행을 CSV에서 지우지 않고 폐기 표시만 남겨 기존 인덱스 호환성을 유지하는 규칙</td><td class="text-center">[[#4.2 Proto_Editor 4대 CSV · 레거시 무승부 코드 처리\</td><td>4.2절]]</td></tr></tbody></table></div>
+<h3 id="0-3-실제-1매치-서버-클라-패킷-흐름-4단계">0.3 실제 1매치 서버-클라 패킷 흐름 (4단계)</h3>
+<ol><li><strong>1단계 (대진·사전 베팅)</strong>: <code>GET /api/v1/pit/matches</code> 조회 ➔ 유저 <code>POST /api/v1/pit/bet</code> (<code>round_num=0</code>, 사전 베팅) 체결</li><li><strong>2단계 (경기 시작·시퀀스 수신)</strong>: 사전 전용이면 <code>pit:sequence_manifest</code> 1회 수신, 인플레이 활성 시 <code>pit:sequence_step</code>으로 2블록씩 JIT 수신</li><li><strong>3단계 (실시간 배당·락)</strong>: 매 시퀀스 <code>Beat 4</code> 직전 및 <code>15s 휴식</code> 중 <code>pit:sequence_odds_sync</code> 갱신 ➔ 종료 <code>5.0s 전</code> <code>bet_status=LOCKED</code></li><li><strong>4단계 (종료·수령)</strong>: <code>POST /api/v1/pit/claim</code>으로 배당금 수령, <code>POST /api/v1/pit/settle-fight-money</code>로 출전 보상·피로도(<code>+25</code>) 반영</li></ol>
+<h2 id="1-db-3대-환경-분리-및-핵심-엔티티-스키마">1. DB 3대 환경 분리 및 핵심 엔티티 스키마</h2>
+<h3 id="1-1-데이터베이스-분리-구성표-5대-엔티티">1.1 데이터베이스 분리 구성표 (5대 엔티티)</h3>
+<ul><li><strong>환경 분리</strong>: <code>Mobile App DB</code> · <code>Online Web DB</code> · <code>VIP Lounge Local DB</code>(온·오프라인 독립 분리).</li></ul>
+<div class="table-container"><table><thead><tr><th>서비스 구분</th><th>테이블 명칭</th><th>주요 담당 데이터 영역</th></tr></thead><tbody><tr><td><strong>온라인 전용</strong></td><td><code>t_user_online</code></td><td>온라인 유저 계정 및 베팅 <code>Credit</code> 잔액 관리</td></tr><tr><td><strong>온라인 전용</strong></td><td><code>t_rooster_online</code></td><td>온라인 출전 선수 마스터 및 2차 격투 스탯 관리</td></tr><tr><td><strong>온라인 전용</strong></td><td><code>t_pit_bet_payout</code></td><td>격투 사전/라이브 베팅 접수 및 정산 기록 (멱등성 키)</td></tr><tr><td><strong>온라인 전용</strong></td><td><code>t_spa_premium_log</code></td><td>프리미엄 스파 피로 회복 및 부상 치료 로그</td></tr><tr><td><strong>모바일 전용</strong></td><td><code>t_rooster_farm</code></td><td>모바일 농장 소유 닭의 피로도·부상·격투 스타일 관리</td></tr></tbody></table></div>
+<h3 id="1-2-핵심-3대-테이블-논리-스키마-상세">1.2 핵심 3대 테이블 논리 스키마 상세</h3>
+<h4 id="1-t_pit_bet_payout-격투-사전라이브-베팅-및-정산-기록">(1) <code>t_pit_bet_payout</code> (격투 사전/라이브 베팅 및 정산 기록)</h4>
+<div class="table-container"><table><thead><tr><th>필드명</th><th>논리 데이터 타입</th><th>필수 여부</th><th>설명 및 비즈니스 제약 규칙</th></tr></thead><tbody><tr><td><code>payout_tx_id</code></td><td><code>문자열 (트랜잭션 키)</code></td><td><code>기본키 (PK)</code></td><td>정산 멱등성 키 (<code>payout:{matchId}:{round}:{userId}</code>)</td></tr><tr><td><code>match_id</code></td><td><code>문자열 (최대 30자)</code></td><td><code>필수</code></td><td>격투 경기 식별 번호 (예: <code>F-20260905-01</code>)</td></tr><tr><td><code>round_num</code></td><td><code>소형 정수</code></td><td><code>필수 (기본값 0)</code></td><td>베팅 라운드 (<code>0</code>: 프리매치 사전, <strong><code>1~2</code>: 인플레이 라이브</strong>)</td></tr><tr><td><code>user_id</code></td><td><code>UUID (문자열)</code></td><td><code>NOT NULL, FK</code></td><td>베팅 유저 ID (<code>t_user_online</code>)</td></tr><tr><td><code>bet_mode</code></td><td><code>코드값</code></td><td><code>필수</code></td><td><code>PRE_MATCH</code> / <code>IN_PLAY</code></td></tr><tr><td><code>bet_amount</code></td><td><code>대형 정수</code></td><td><code>필수</code></td><td>베팅 금액 (<code>10 ~ 10,000 Credit</code>)</td></tr><tr><td><code>target_chicken_id</code></td><td><code>UUID (문자열)</code></td><td><code>필수</code></td><td>승리 예측 선수 ID</td></tr><tr><td><code>odds</code></td><td><code>실수</code></td><td><code>필수</code></td><td>베팅 체결 당시 확정 배당률</td></tr><tr><td><code>payout_amount</code></td><td><code>대형 정수</code></td><td><code>필수 (기본값 0)</code></td><td>실수령 정산금 (<code>8%</code> 수수료 차감분, 미적중 시 <code>0</code>)</td></tr><tr><td><code>status</code></td><td><code>코드값</code></td><td><code>필수 (&#x27;UNCLAIMED&#x27;)</code></td><td><code>UNCLAIMED</code> / <code>PROCESSING</code> / <code>CLAIMED</code> / <code>EXPIRED</code></td></tr><tr><td><code>created_at</code></td><td><code>타임스탬프</code></td><td><code>필수</code></td><td>베팅 확정 일시</td></tr><tr><td><code>claimed_at</code></td><td><code>타임스탬프</code></td><td><code>선택 (Nullable)</code></td><td>배당금 수령 완료 일시</td></tr></tbody></table></div>
+<h4 id="2-t_rooster_online-온라인-출전-선수-마스터">(2) <code>t_rooster_online</code> (온라인 출전 선수 마스터)</h4>
+<div class="table-container"><table><thead><tr><th>필드명</th><th>논리 데이터 타입</th><th>필수 여부</th><th>설명 및 비즈니스 제약 규칙</th></tr></thead><tbody><tr><td><code>online_rooster_id</code></td><td><code>UUID (문자열)</code></td><td><code>기본키 (PK)</code></td><td>온라인 선수 고유 식별자 (UUID v4)</td></tr><tr><td><code>rooster_code</code></td><td><code>문자열</code></td><td><code>NOT NULL, UNIQUE</code></td><td>마스터 선수 코드 (예: <code>RST-001</code>)</td></tr><tr><td><code>name</code></td><td><code>문자열 (최대 30자)</code></td><td><code>필수</code></td><td>선수명</td></tr><tr><td><code>fight_style</code></td><td><code>문자열</code></td><td><code>필수</code></td><td><code>Infighter</code> / <code>Outfighter</code> / <code>Brawler</code> / <code>Technician</code> / <code>Balanced</code></td></tr><tr><td><code>pow</code> / <code>def</code> / <code>rec</code> / <code>tec</code> / <code>grt</code></td><td><code>정수 (10~100)</code></td><td><code>필수</code></td><td>2차 격투 스탯 5종</td></tr><tr><td><code>hp</code></td><td><code>정수 (100~1200)</code></td><td><code>필수</code></td><td>최대 체력</td></tr><tr><td><code>match_score</code></td><td><code>정수</code></td><td><code>필수</code></td><td>대진 매칭 지수 (<a href="Rumble_Pit_02_대진표_생성_정의서.html">02 대진표 생성</a> 2.1절)</td></tr><tr><td><code>created_at</code></td><td><code>타임스탬프</code></td><td><code>필수</code></td><td>등록 일시</td></tr></tbody></table></div>
+<h4 id="3-t_spa_premium_log-프리미엄-스파-유료-케어-로그">(3) <code>t_spa_premium_log</code> (프리미엄 스파 유료 케어 로그)</h4>
+<div class="table-container"><table><thead><tr><th>필드명</th><th>논리 데이터 타입</th><th>필수 여부</th><th>설명 및 비즈니스 제약 규칙</th></tr></thead><tbody><tr><td><code>log_id</code></td><td><code>UUID (문자열)</code></td><td><code>기본키 (PK)</code></td><td>스파 이용 고유 식별자</td></tr><tr><td><code>user_id</code> / <code>rooster_id</code></td><td><code>UUID (문자열)</code></td><td><code>필수</code></td><td>이용 유저 ID · 입욕 선수 ID</td></tr><tr><td><code>cost_type</code></td><td><code>코드값</code></td><td><code>필수</code></td><td><code>GEM</code> / <code>GOLD</code> (VIP: <code>POINTS</code>)</td></tr><tr><td><code>cost_amount</code></td><td><code>정수</code></td><td><code>필수</code></td><td><code>50 Gem</code> / <code>5,000 Gold</code> (VIP: <code>100P</code>)</td></tr><tr><td><code>applied_at</code></td><td><code>타임스탬프</code></td><td><code>필수</code></td><td>입욕 일시 (피로도 <code>0</code> · 부상 완치)</td></tr><tr><td><code>expires_at</code></td><td><code>타임스탬프</code></td><td><code>필수</code></td><td>최상 컨디션 만료 시점 (입욕 후 <code>24시간</code>)</td></tr></tbody></table></div>
+<h2 id="2-핵심-rest-api-엔드포인트-명세-6종">2. 핵심 REST API 엔드포인트 명세 (6종)</h2>
+<div class="table-container"><table><thead><tr><th class="text-center">No</th><th>기능 구분</th><th>HTTP 메서드 · URI</th><th>요청 본문 (Payload) 주요 필드</th><th>응답 데이터 (Response) 주요 필드</th></tr></thead><tbody><tr><td class="text-center"><strong>1</strong></td><td>격투 대진표/라이브 조회</td><td><code>GET /api/v1/pit/matches</code></td><td><code>date</code> (<code>YYYY-MM-DD</code>)</td><td><code>matches[]</code> (<code>match_id</code>, <code>red_corner</code>, <code>blue_corner</code>, <code>live_odds</code>)</td></tr><tr><td class="text-center"><strong>2</strong></td><td>사전/라이브 베팅 접수</td><td><code>POST /api/v1/pit/bet</code></td><td><code>match_id</code>, <code>round_num</code>, <code>target_chicken_id</code>, <code>amount</code></td><td><code>payout_tx_id</code>, <code>confirmed_odds</code>, <code>remaining_credit</code></td></tr><tr><td class="text-center"><strong>3</strong></td><td>배당금 수령 (Claim)</td><td><code>POST /api/v1/pit/claim</code></td><td><code>payout_tx_ids[]</code> (단건/일괄)</td><td><code>total_payout_amount</code>, <code>updated_credit_balance</code></td></tr><tr><td class="text-center"><strong>4</strong></td><td>출전 파이트 머니 정산</td><td><code>POST /api/v1/pit/settle-fight-money</code></td><td><code>match_id</code>, <code>rooster_id</code></td><td><code>fight_money_earned</code>, <code>new_fatigue</code>, <code>is_injured</code></td></tr><tr><td class="text-center"><strong>5</strong></td><td>프리미엄 스파 입욕</td><td><code>POST /api/v1/farm/spa/enter</code></td><td><code>rooster_id</code>, <code>currency_type</code></td><td><code>result_state</code> (<code>&#x27;IDLE&#x27;</code>), <code>fatigue</code> (<code>0</code>), <code>is_injured</code> (<code>false</code>)</td></tr><tr><td class="text-center"><strong>6</strong></td><td>격투 전적 히스토리 조회</td><td><code>GET /api/v1/pit/history</code></td><td><code>page</code>, <code>size</code></td><td><code>history[]</code> (<code>match_id</code>, <code>winner_id</code>, <code>my_bet</code>, <code>result_payout</code>)</td></tr></tbody></table></div>
+<h2 id="3-websocket-양방향-이벤트-및-인플레이-jit-보안">3. WebSocket 양방향 이벤트 및 인플레이 JIT 보안</h2>
+<h3 id="3-1-시퀀스-베팅-이벤트-4종-명세">3.1 시퀀스 · 베팅 이벤트 4종 명세</h3>
+<div class="table-container"><table><thead><tr><th>이벤트명</th><th class="text-center">방향</th><th>송신 조건 / 보안 규격</th><th>핵심 페이로드 필드</th></tr></thead><tbody><tr><td><strong><code>pit:sequence_manifest</code></strong></td><td class="text-center">Server ➔ Client</td><td>사전 베팅 전용 (<code>INPLAY_BETTING=false</code>) 마감 직후 1회</td><td>`match_id, round(1\</td><td>2), arc_id, profile, sequences[]`</td></tr><tr><td><strong><code>pit:sequence_step</code></strong></td><td class="text-center">Server ➔ Client</td><td>인플레이 활성 시 JIT 슬라이딩 윈도우 (현재+선행 최대 2블록)</td><td><code>round, seq_index, start_ms, duration_ms, seq_id, beats[], signature</code></td></tr><tr><td><strong><code>pit:sequence_odds_sync</code></strong></td><td class="text-center">Server ➔ Client</td><td>매 시퀀스 <code>Beat 4</code> 직전 및 <code>15s 휴식</code> 중</td><td><code>round, remaining_ms, red_hp, blue_hp, odds_red, odds_blue, bet_status</code></td></tr><tr><td><strong><code>pit:live_bet_place</code></strong></td><td class="text-center">Client ➔ Server</td><td>인플레이 베팅 요청 (<code>remaining_ms &gt; 5000</code> 서버 검증)</td><td><code>match_id, round, target_corner, bet_amount</code></td></tr></tbody></table></div>
+<h3 id="3-2-인플레이-라이브-베팅-보안-jit-슬라이딩-윈도우">3.2 인플레이 라이브 베팅 보안 (JIT 슬라이딩 윈도우)</h3>
+<ul><li><strong>사전 베팅 전용 (<code>INPLAY_BETTING = false</code>)</strong>: 마감(<code>BETS CLOSED</code>) 직후 <code>pit:sequence_manifest</code> 일괄 전송 허용(무지연 재생).</li><li><strong>인플레이 활성 (<code>INPLAY_BETTING = true</code>)</strong>:<ul><li>전체 Manifest 송신 전면 금지.</li><li>현재 재생 시퀀스(<code>N</code>) + 선행 버퍼(<code>N+1</code>) <strong>최대 <code>2개</code> 블록만</strong> <code>pit:sequence_step</code>으로 푸시.</li><li>모든 베팅 수신 시 서버 잔여 시간(<code>remaining_ms &gt; 5000</code>) 및 <strong>HMAC-SHA256 서명</strong> 재검증.</li></ul></li></ul>
+<h2 id="4-마스터-csv-및-proto_editor-연동-규격">4. 마스터 CSV 및 Proto_Editor 연동 규격</h2>
+<h3 id="4-1-rumble-pit-마스터-csv-7종-스키마">4.1 Rumble Pit 마스터 CSV 7종 스키마</h3>
+<div class="table-container"><table><thead><tr><th>파일 경로</th><th class="text-center">행 수</th><th>핵심 역할</th></tr></thead><tbody><tr><td><a href="../../data/02_rumble_pit_daily_matches_48.csv">data/02_rumble_pit_daily_matches_48.csv</a></td><td class="text-center"><code>48행</code></td><td>24시간 일일 1v1 정기 대진 스케줄</td></tr><tr><td><a href="../../data/03_roosters_base_stats_1st.csv">data/03_roosters_base_stats_1st.csv</a></td><td class="text-center"><code>30행</code></td><td>30두 선수 1차 기본 피지컬 스탯</td></tr><tr><td><a href="../../data/05_roosters_pit_stats_2nd.csv">data/05_roosters_pit_stats_2nd.csv</a></td><td class="text-center"><code>30행</code></td><td>30두 선수 2차 격투 파생 스탯</td></tr><tr><td><a href="../../data/09_rumble_pit_style_master.csv">data/09_rumble_pit_style_master.csv</a></td><td class="text-center"><code>5행</code></td><td>5대 격투 스타일 마스터 (<code>style_no 1~5</code>)</td></tr><tr><td><a href="../../data/11_pit_sequence_master.csv">data/11_pit_sequence_master.csv</a></td><td class="text-center"><code>18행</code></td><td>6대 카테고리 18종 표준 시퀀스 (<code>SEQ_A03</code> 2R 휴식, <code>SEQ_F02</code> 판정승 단일화)</td></tr><tr><td><a href="../../data/12_pit_sequence_beats.csv">data/12_pit_sequence_beats.csv</a></td><td class="text-center"><code>22행</code></td><td>핵심 시퀀스 6종(<code>B02, C03, D02, E01, F01, F02</code>) 4-Beat 타임라인·연출 큐 매핑</td></tr><tr><td><a href="../../data/13_pit_narrative_arcs.csv">data/13_pit_narrative_arcs.csv</a></td><td class="text-center"><code>6행</code></td><td>6대 서사 아크 비중·<code>r1_ko_eligible</code>·1R/2R HP 배분</td></tr></tbody></table></div>
+<h3 id="4-2-proto_editor-4대-csv-레거시-무승부-코드-처리">4.2 Proto_Editor 4대 CSV · 레거시 무승부 코드 처리</h3>
+<ul><li><strong>연동 파일</strong>: <code>cue_table_v6.csv</code>, <code>camera_frames_v3.csv</code>, <code>shake_presets_v3.csv</code>, <code>fx_names_v5.csv</code>, <code>data/10_exception_messages_master.csv</code>.</li><li><strong>비삭제 폐기 표기</strong>: 구 무승부 행은 삭제하지 않고 <strong><code>[DEPRECATED: v2.2.0 무승부 폐지]</code></strong> 표기 유지.</li><li><strong>코드 분리</strong>: 정상 동률(<code>RESULT_DRAW</code> 폐지) vs 서버 장애·데이터 손상(<code>ERR_PIT_CANCELED</code>, <code>Track 3</code> 예외 로그 적재).</li></ul>
+<h2 id="5-6대-오류-예외-처리-매트릭스">5. 6대 오류 · 예외 처리 매트릭스</h2>
+<div class="table-container"><table><thead><tr><th class="text-center">발생 예외 상황</th><th>감지 조건</th><th>서버 · 클라이언트 처리 및 UI 인터랙션</th></tr></thead><tbody><tr><td class="text-center"><strong>1. 파산 상태 감지</strong></td><td>보유 잔액 <code>&lt; 최소 베팅액(100 Credit)</code></td><td>상단 HUD 적색 배지 점등, 베팅 버튼 비활성화, 무료 충전소(농장 일일 미션) 유도 모달</td></tr><tr><td class="text-center"><strong>2. 실시간 통신 단절</strong></td><td>WebSocket / API <code>3.0초</code> 무응답</td><td>중앙 반투명 딤드 + <code>&#x27;서버 재연결 중...&#x27;</code> 토스트, <code>5.0초</code> 초과 시 대기 베팅금 자동 반환</td></tr><tr><td class="text-center"><strong>3. 마감 <code>5.0초 전</code> 초과 접수</strong></td><td><code>is_locked == true</code> (<code>remaining_ms &lt;= 5000</code>)</td><td>HTTP <strong><code>423 Locked</code></strong> 반환, 베팅 패널 잠금·토스트 출력 및 금액 미차감</td></tr><tr><td class="text-center"><strong>4. 동시 정산 DB 충돌</strong></td><td>DB 잠금 대기 <code>2.0초</code> 초과</td><td>HTTP <strong><code>409 Conflict</code></strong> 반환, 트랜잭션 롤백 후 재시도 안내 팝업</td></tr><tr><td class="text-center"><strong>5. 잔액 부족 · 한도 초과</strong></td><td>베팅금 <code>&gt; 잔액</code> 또는 단일 한도 초과</td><td>입력창 적색 테두리, 인라인 에러 툴팁, <code>Confirm Bet</code> 비활성화</td></tr><tr><td class="text-center"><strong>6. 중복 클릭 · 부상 참전 시도</strong></td><td>이전 요청 처리 중 재요청 / <code>is_injured == true</code></td><td>첫 클릭 즉시 버튼 <code>Disabled</code>+스피너(중복 방어) / 부상 시 참전 차단·스파 치료 모달</td></tr><tr><td class="text-center"><strong>시스템 예외 무효 (<code>Track 3</code>)</strong></td><td>매치 데이터 손상 · 서버 장애 (<code>ERR_PIT_CANCELED</code>)</td><td>경기 무효 선언, 베팅 원금 <strong><code>100%</code> 자동 환불</strong> 및 운영 경보 발송</td></tr></tbody></table></div>
+  
+</main>
+
+<div class="toast" id="toast"><span>ℹ️</span><span id="toast-msg">알림</span></div>
+<script>
+function toggleTheme(){const h=document.documentElement;const d=h.getAttribute('data-theme')==='dark';const n=d?'light':'dark';h.setAttribute('data-theme',n);document.getElementById('theme-icon').innerText=d?'🌙':'☀️';document.getElementById('theme-text').innerText=d?'다크':'화이트';localStorage.setItem('rr_theme',n);showToast(d?'화이트 테마 전환':'다크 테마 전환');}
+const savedTheme=localStorage.getItem('rr_theme');
+if(savedTheme==='light'){document.documentElement.setAttribute('data-theme','light');document.getElementById('theme-icon').innerText='🌙';document.getElementById('theme-text').innerText='다크';}
+function toggleGroupManual(id){const g=document.getElementById(id);if(g)g.classList.toggle('open');}
+function expandAllTOC(){document.querySelectorAll('.toc-group').forEach(g=>g.classList.add('open'));}
+function collapseAllTOC(){document.querySelectorAll('.toc-group').forEach(g=>g.classList.remove('open'));}
+function filterTOC(){const v=document.getElementById('toc-filter').value.toLowerCase();document.querySelectorAll('.toc-group').forEach(g=>{if(g.innerText.toLowerCase().includes(v)){g.style.display='';if(v)g.classList.add('open');}else{g.style.display='none';}});}
+window.addEventListener('scroll',()=>{const hs=document.querySelectorAll('h2[id],h3[id]');let cid='';hs.forEach(h=>{if(h.getBoundingClientRect().top<=130)cid=h.getAttribute('id');});if(cid){document.querySelectorAll('.toc-nav a').forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+cid));}});
+function showToast(m){const t=document.getElementById('toast');document.getElementById('toast-msg').innerText=m;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2200);}
+</script>
+</body>
+</html>

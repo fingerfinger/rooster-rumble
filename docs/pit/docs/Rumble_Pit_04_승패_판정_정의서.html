@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ROOSTER RUMBLE: 격투 모드(Rumble Pit) 전투 승패 판정 정의서 (v2.2.1)</title>
+<title>ROOSTER RUMBLE: Rumble Pit 04 - 승패 판정 정의서 (v2.3.0)</title>
 <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css">
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js"></script>
@@ -101,6 +101,10 @@ tr:hover td { background-color: var(--table-hover); }
 code { font-family: "JetBrains Mono", "Consolas", monospace; background-color: var(--inline-code-bg); border: 1px solid var(--inline-code-border); padding: 1px 6px; border-radius: 4px; color: var(--code-text); font-size: 0.84em; }
 .formula-card { background-color: var(--formula-bg); border: 1px solid var(--border); border-left: 4px solid var(--primary); border-radius: 8px; padding: 16px 20px; margin: 14px 0 22px 0; }
 .formula-box { background-color: var(--formula-desc-bg); border: 1px solid var(--border); border-radius: 6px; padding: 12px 16px; margin: 10px 0; overflow-x: auto; font-variant-numeric: tabular-nums; }
+.formula-guide { background-color: var(--bg-accent); border: 1px solid var(--border); border-left: 3px solid var(--accent-blue); border-radius: 6px; padding: 12px 16px; margin: 10px 0 12px 0; font-size: 0.88rem; }
+.formula-guide-title { font-size: 0.86rem; font-weight: 700; color: var(--text-heading); margin-bottom: 6px; }
+.formula-guide ul { margin: 0; padding-left: 18px; }
+.formula-guide li { margin-bottom: 4px; line-height: 1.66; }
 .callout-card { background-color: var(--formula-bg); border: 1px solid var(--border); border-left: 4px solid var(--primary); border-radius: 8px; padding: 14px 18px; margin: 14px 0 20px 0; }
 .callout-title { font-size: 0.94rem; font-weight: 700; color: var(--text-heading); margin-bottom: 8px; }
 .summary-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; margin: 12px 0 22px 0; }
@@ -130,7 +134,7 @@ code { font-family: "JetBrains Mono", "Consolas", monospace; background-color: v
 <body>
 <aside class="sidebar">
   <div class="sidebar-header">
-    <div class="sidebar-title"><h2>⚖️ 승패 판정 정의서</h2><p>Rumble Pit (v2.2.1)</p></div>
+    <div class="sidebar-title"><h2>04 승패 판정 정의서</h2><p>Rumble Pit (v2.3.0)</p></div>
     <button class="theme-toggle-btn" onclick="toggleTheme()" type="button"><span id="theme-icon">☀️</span><span id="theme-text">화이트</span></button>
   </div>
   <div class="sidebar-toolbar">
@@ -150,19 +154,19 @@ code { font-family: "JetBrains Mono", "Consolas", monospace; background-color: v
     </ul>
   </nav>
   <div class="sidebar-footer">
-    <div>🔗 본문서: <a href="Rumble_Pit_전투_시퀀스_구성_개편안.html">시퀀스 구성 개편안 (HTML)</a></div>
+    <div>🔗 허브: <a href="Rumble_Pit_MVP_구성안.html">MVP 총괄 허브</a> · <a href="Rumble_Pit_05_전투_진행_구성안.html">05 전투 진행</a></div>
   </div>
 </aside>
 
 <main class="content">
   <header class="doc-header">
-    <h1>⚖️ ROOSTER RUMBLE: 격투 모드(Rumble Pit) 전투 승패 판정 정의서</h1>
-    <div class="doc-sub-links">연관 문서: <a href="Rumble_Pit_전투_시퀀스_구성_개편안.html">Rumble Pit 전투 시퀀스 구성 개편안</a> · <a href="Rumble_Pit_MVP_구성안.html">Rumble Pit MVP 구성안</a> · <a href="Rumble_Pit_전투_시뮬레이션_규칙_정의서.html">전투 시뮬레이션 규칙 정의서</a></div>
+    <h1>⚖️ ROOSTER RUMBLE: Rumble Pit 04 - 승패 판정 정의서</h1>
+    <div class="doc-sub-links">마스터 허브: <a href="Rumble_Pit_MVP_구성안.html">MVP 총괄 허브</a> · <a href="Rumble_Pit_02_대진표_생성_정의서.html">02 대진표</a> · <a href="Rumble_Pit_03_베팅_배당_정산_정의서.html">03 베팅/배당</a> · <a href="Rumble_Pit_05_전투_진행_구성안.html">05 전투 진행</a> · <a href="Rumble_Pit_07_선수_스탯_스타일_육성_정의서.html">07 스탯/육성</a> · <a href="Rumble_Pit_08_DB_API_통신_예외_명세서.html">08 DB/API</a></div>
     <div class="doc-meta-grid">
-      <div class="doc-meta-card"><div class="doc-meta-label">문서 버전 / 개정일</div><div class="doc-meta-val">v2.2.1 (2026-12-22)</div></div>
+      <div class="doc-meta-card"><div class="doc-meta-label">문서 버전 / 개정일</div><div class="doc-meta-val">v2.3.0 (2026-12-22)</div></div>
       <div class="doc-meta-card"><div class="doc-meta-label">승률 모델</div><div class="doc-meta-val">로지스틱 K=55 · 클램핑 [8%, 92%]</div></div>
       <div class="doc-meta-card"><div class="doc-meta-label">결말 비중</div><div class="doc-meta-val">KO 76% · 2R 판정 24% · 무승부 0%</div></div>
-      <div class="doc-meta-card"><div class="doc-meta-label">동기화 기준</div><div class="doc-meta-val">본문서 6.2 0)·6.3·6.4절 동일 규격</div></div>
+      <div class="doc-meta-card"><div class="doc-meta-label">기준 정본</div><div class="doc-meta-val">04번 승패 판정 정본 (05번 연동)</div></div>
     </div>
   </header>
 
@@ -176,6 +180,8 @@ code { font-family: "JetBrains Mono", "Consolas", monospace; background-color: v
             <tr><td class="text-center"><strong>v2.2.1</strong></td><td class="text-center">2026-12-22</td><td>1. 본문서 6.2 <code>0)</code>·6.3·6.4절 전투 승패 판정 체계 단독 분리<br>2. 컨디션 5등급표·스타일 주력 스탯·5×5 상성 매트릭스·슬롯 보정표·실데이터 예시 4종 확정 수록<br>3. <code>OUTCOME_R2_KO</code> 4분화(<code>1 HP</code> 1%)·최종 판정 3대 트랙·4단계 타이브레이커·무승부 <code>0%</code> 배제 기준 수립</td><td><a href="#sec-1">1장 아키텍처</a> · <a href="#sec-2">2장 유효 전투력</a> · <a href="#sec-3">3장 승률 공식</a> · <a href="#sec-5">5장 3대 트랙</a></td></tr>
             <tr><td class="text-center"><strong>v2.2.1 (편집)</strong></td><td class="text-center">2026-12-22</td><td><strong>[DOT-STK100 기반 가독성·조건·경계 명료화 개편]</strong><br>1. 수치·공식·판정 규칙 변경 없음<br>2. 복문 불릿 1문장 1주장 분리 및 조건·예외 선배치<br>3. 3단계 주체·입력·출력 요약표, 수식 3행 분리, <code>ΔE</code>별 승률 기준표, <code>Step 1~3</code> 계산 전개, <code>REVERSAL</code> vs <code>LAST_STAND</code> 구분 요약, <code>6.1</code> 규칙·가드레일 구분 열 추가</td><td><a href="#sec-1-2">1.2 통합 흐름</a> · <a href="#sec-3-1">3.1 승률 공식</a> · <a href="#sec-4-1">4.1 결말 유형</a> · <a href="#sec-6-1">6.1 강제 규칙</a></td></tr>
             <tr><td class="text-center"><strong>v2.2.1 (편집 2)</strong></td><td class="text-center">2026-12-22</td><td><strong>[0장 1분 요약 신설 · HTML 가독성·색상 전면 개선]</strong><br>1. 상단 0장(30초 핵심 요약 3줄 · 낯선 용어 7종 쉬운 풀이 · 1경기 4단계 실전 예시) 신설 (기존 수치·공식 변경 없음)<br>2. HTML 어두운 배경 링크 대비 수정 및 붉은 폰트 남발 제거 (차분한 슬레이트·블루 팔레트 전환)</td><td><a href="#sec-0">0장 1분 요약</a></td></tr>
+            <tr><td class="text-center"><strong>v2.2.1 (편집 3)</strong></td><td class="text-center">2026-12-22</td><td><strong>[수식 한글 개념식 하단 상세 풀이 보강]</strong><br>1. 2.1(<code>CPI_eff</code>)·2.4(<code>ΔS_slot</code>)·3.1(<code>E_i</code>·<code>P_win</code>)·4.2(<code>P_R1_KO</code>) 수식의 <code>[한글 개념식]</code> 하단에 기호별 의미·가중치 근거·부호별 작동 원리·점수 차 체감 환산 풀이 추가 (기존 수치·공식 변경 없음)<br>2. 3.1절 <code>ΔE</code> 대표 승률 기준표에 <code>0.0(동등)</code>·<code>+16.0(상성 우위)</code> 구간 보강 및 본문서 6.2절 동일 동기화</td><td><a href="#sec-2-1">2.1 CPI_eff</a> · <a href="#sec-2-4">2.4 슬롯 보정</a> · <a href="#sec-3-1">3.1 승률 공식</a> · <a href="#sec-4-2">4.2 P_R1_KO</a></td></tr>
+            <tr><td class="text-center"><strong>v2.3.0</strong></td><td class="text-center">2026-12-22</td><td><strong>[MVP 8대 모듈 분리 개편 · 04번 정본 승격]</strong><br>1. <code>Rumble_Pit_승패_판정_정의서</code>(<code>v2.2.1 편집 3</code>)를 <strong>04번 분리 정본</strong>으로 무손실 승격<br>2. 연관 문서 링크를 <code>01~08</code> 신규 분리 체계로 일괄 갱신 (수치·공식 변경 없음)</td><td><a href="#sec-0">0장 1분 요약</a> · <a href="#sec-3">3장 승률 공식</a></td></tr>
           </tbody>
         </table>
       </div>
@@ -332,6 +338,25 @@ code { font-family: "JetBrains Mono", "Consolas", monospace; background-color: v
       <div class="formula-box">$$\text{CPI}_{\text{eff}} = 1.3\,\text{POW}_{\text{eff}} + 1.0\,\text{DEF}_{\text{eff}} + 0.08\,\text{MaxHP} + 0.9\,\text{TEC}_{\text{eff}} + 0.6\,\text{GRT}_{\text{eff}} + 0.5\,\text{REC}_{\text{eff}}$$</div>
       <ul>
         <li><strong>[한글 개념식]</strong>: 유효 종합 전투 지수 = (1.3 × 유효 공격력) + (1.0 × 유효 방어력) + (0.08 × 최대 체력) + (0.9 × 유효 기술력) + (0.6 × 유효 근성) + (0.5 × 유효 회복력)</li>
+      </ul>
+      <div class="formula-guide">
+        <div class="formula-guide-title">[수식 상세 풀이]</div>
+        <ul>
+          <li><strong>핵심 의미</strong>: 선수 1두의 6대 격투 스탯에 당일 컨디션 증감을 선반영한 뒤, 전투 기여도별 가중치를 곱해 합산하는 단일 기본 전투력 산출식.</li>
+          <li><strong>기호 및 가중치 의미</strong>
+            <ul>
+              <li><code>*_eff</code> (유효 스탯): <code>05_roosters_pit_stats_2nd.csv</code> 기본 스탯에 2.2절 컨디션 5등급 증감(<code>Best</code>/<code>Good</code>/<code>Normal</code>/<code>Unstable</code>/<code>Tired</code>)을 반영한 경기 당일 값 (<code>MaxHP</code>는 컨디션 미적용).</li>
+              <li><code>1.3 × POW_eff</code> (공격력 · 최고 가중치): 직접 타격 피해와 KO 결정력의 핵심이므로 가장 높은 가중치(<code>1.3</code>) 배정.</li>
+              <li><code>1.0 × DEF_eff</code> (방어력 · 기준선): 피격 피해 경감 기준 스탯(<code>1.0</code>).</li>
+              <li><code>0.08 × MaxHP</code> (최대 체력 · 단위 보정): <code>MaxHP</code>(<code>754~1162</code>)가 타 스탯(<code>50~88</code>)의 약 10~15배 규모이므로 <code>0.08</code>을 곱해 실효 기여 점수(<code>60.3~93.0</code>)를 공·방과 균형 맞춤.</li>
+              <li><code>0.9 × TEC_eff</code> (기술력): 치명타·패링·특공 성공 확률 기여 스탯.</li>
+              <li><code>0.6 × GRT_eff</code> (근성): 위기 구간 저항·생존 보조 스탯.</li>
+              <li><code>0.5 × REC_eff</code> (회복력): 라운드 간 15초 휴식 체력 회복(<code>MaxHP × REC / 400</code>) 기여 스탯.</li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+      <ul>
         <li><strong>[연산식 설명]</strong>:
           <ul>
             <li>입력 원본: <code>05_roosters_pit_stats_2nd.csv</code>(30두 기준) 기본 스탯에 2.2절 컨디션 5등급 보정치를 먼저 반영한 유효 스탯(<code>*_eff</code>) 투입</li>
@@ -339,7 +364,11 @@ code { font-family: "JetBrains Mono", "Consolas", monospace; background-color: v
             <li>공용 사용 범위: 컨디션 보정 없는(<code>Normal</code>) 기본값은 <code>P_R1_KO</code> 전력 격차율($\Delta\text{CPI}$) 산출에도 공통 사용</li>
           </ul>
         </li>
-        <li><strong>[계산 예시]</strong>: <code>#11 Red Bullet</code>(<code>Normal</code>, <code>POW 74, DEF 68, MaxHP 880, REC 60, TEC 67, GRT 56</code>) ➔ <code>96.2 + 68.0 + 70.4 + 60.3 + 33.6 + 30.0</code> = <strong><code>358.50</code></strong></li>
+        <li><strong>[계산 예시]</strong>: <code>#11 Red Bullet</code>(<code>Normal</code>, <code>POW 74, DEF 68, MaxHP 880, REC 60, TEC 67, GRT 56</code>) ➔ <code>96.2 + 68.0 + 70.4 + 60.3 + 33.6 + 30.0</code> = <strong><code>358.50</code></strong>
+          <ul>
+            <li>항목별 기여 비중: <code>POW 96.2(26.8%) · MaxHP 70.4(19.6%) · DEF 68.0(19.0%) · TEC 60.3(16.8%) · GRT 33.6(9.4%) · REC 30.0(8.4%)</code></li>
+          </ul>
+        </li>
       </ul>
     </div>
 
@@ -398,6 +427,22 @@ code { font-family: "JetBrains Mono", "Consolas", monospace; background-color: v
       <div class="formula-box">$$\Delta S_{\text{slot}} = \text{slot\_count} \times 2.5$$</div>
       <ul>
         <li><strong>[한글 개념식]</strong>: 기술 슬롯 보정 = 보유 장착 기술 슬롯 수 × 2.5</li>
+      </ul>
+      <div class="formula-guide">
+        <div class="formula-guide-title">[수식 상세 풀이]</div>
+        <ul>
+          <li><strong>핵심 의미</strong>: 선수 등급이 높을수록 장착 가능한 기술 슬롯(<code>2~5칸</code>)이 늘어 전술 선택 폭이 넓어지므로, 슬롯 1칸당 유효 전투력 <code>+2.5점</code>을 선형 가산하는 보정식.</li>
+          <li><strong>기호 및 체감 크기</strong>
+            <ul>
+              <li><code>slot_count</code>: 등급별 장착 기술 슬롯 수 (일반 <code>2</code> · 희귀 <code>3</code> · 영웅 <code>4</code> · 전설 <code>5</code>).</li>
+              <li><code>× 2.5</code> (1칸당 가산 계수): 슬롯 1칸 차이(<code>+2.5점</code>)는 스타일 상성 유리(<code>+8.0점</code>)의 약 1/3 수준으로, 동등 스탯 기준 승률 약 <code>51.1% : 48.9%</code>(<code>+1.1%p</code>) 미세 우위 형성.</li>
+              <li>최대 등급 격차 체감: 전설(5슬롯, <code>+12.5</code>) vs 일반(2슬롯, <code>+5.0</code>) 3칸 차이(<code>+7.5점</code>)에서도 동등 스탯 기준 승률 약 <code>53.4% : 46.6%</code>(<code>+3.4%p</code>) 수준으로 과도한 등급 쏠림 방지.</li>
+              <li>동일 슬롯 상쇄: 양측 슬롯 수가 같은 정규 매치업에서는 <code>E_R − E_B</code> 차감 시 동일 점수가 소거되어 승률 영향 <code>0.0</code>.</li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+      <ul>
         <li><strong>[연산식 설명]</strong>:
           <ul>
             <li>기본 적용: 상위 등급 선수의 추가 기술 선택지 및 대응 폭을 유효 전투력에 선형 가산</li>
@@ -437,6 +482,36 @@ P_{\text{win}}(B) &= 1 - P_{\text{win}}(R)
             <li>Blue 승률 = 1 − Red 승률</li>
           </ul>
         </li>
+      </ul>
+      <div class="formula-guide">
+        <div class="formula-guide-title">[수식 상세 풀이]</div>
+        <ul>
+          <li><strong>핵심 의미</strong>: 두 선수의 최종 전투력 점수 차이(<code>ΔE = E_R − E_B</code>)를 <code>0%~100%</code> 사이의 부드러운 S자(로지스틱) 승률 곡선으로 바꾼 뒤, 극단 승부를 막기 위해 <code>8%~92%</code> 범위로 묶는 공식.</li>
+          <li><strong>1) <code>E_i</code> (최종 유효 전투력 합산)</strong>: <code>i</code>는 선수 구분(<code>R</code>: Red, <code>B</code>: Blue). 기본+컨디션 점수(<code>CPI_eff</code>)에 스타일 상성(<code>ΔS_style</code>: <code>-8.0 / 0.0 / +8.0</code>)과 기술 슬롯 점수(<code>ΔS_slot</code>: <code>+5.0 ~ +12.5</code>)를 단순 합산.</li>
+          <li><strong>2) <code>ΔE = E_R − E_B</code> (전투력 차 부호별 작동 원리)</strong>
+            <ul>
+              <li><code>ΔE = 0</code> (동등 전력): $e^0 = 1$ ➔ $1 / (1 + 1) = 0.50$ (<strong><code>50.0% : 50.0%</code></strong> 반반).</li>
+              <li><code>ΔE &gt; 0</code> (Red 우세): 지수항 $e^{-\Delta E/55}$가 <code>1</code>보다 작아져 분모가 <code>2</code> 미만으로 축소 ➔ Red 승률 <code>50%</code> 초과 상승.</li>
+              <li><code>ΔE &lt; 0</code> (Blue 우세): 지수항 $e^{-\Delta E/55}$가 <code>1</code>보다 커져 분모가 <code>2</code> 초과로 확대 ➔ Red 승률 <code>50%</code> 미만 하락(대칭적으로 Blue 승률 상승).</li>
+            </ul>
+          </li>
+          <li><strong>3) 자연상수 <code>e</code> (≈ 2.718) S자 곡선 및 스케일 상수 <code>K = 55</code> 의미</strong>
+            <ul>
+              <li>S자 곡선 채택 이유: 점수 차에 비례해 승률을 직선으로 올리면 일정 격차에서 즉시 <code>100%</code>에 도달하지만, 로지스틱 곡선은 비슷한 전력 구간에서 민감하게 반응하고 격차가 커질수록 완만하게 수렴.</li>
+              <li><code>÷ 55</code> (<code>K = 55</code>, 승률 민감도 조절값): <code>K</code>가 작을수록 작은 점수 차에도 승률이 크게 쏠리고, 클수록 <code>50%</code>에 완만 접근.</li>
+              <li><strong>점수 차 체감 환산</strong>: <code>ΔE = +10점</code> ➔ 약 <strong><code>54.5%</code></strong>(10점 우세당 약 <code>+4.5%p</code>) · <code>ΔE = +16점</code>(상성 <code>+8 vs -8</code>) ➔ 약 <strong><code>57.2%</code></strong> · <code>ΔE = +55점</code>(<code>1 × K</code>) ➔ 약 <strong><code>73.1%</code></strong> · <code>ΔE = +110점</code>(<code>2 × K</code>) ➔ 약 <strong><code>88.1%</code></strong>.</li>
+            </ul>
+          </li>
+          <li><strong>4) <code>clamp(..., 0.08, 0.92)</code> (범위 제한) 및 <code>P_win(B) = 1 − P_win(R)</code> (보수 관계)</strong>
+            <ul>
+              <li>상·하한 고정: 계산 결과가 <code>0.92(92%)</code> 초과 시 <code>92%</code>, <code>0.08(8%)</code> 미만 시 <code>8%</code> 고정 (<code>|ΔE| ≥ 134.3</code>, 즉 $55 \times \ln(0.92/0.08) \approx 134.33$부터 작동).</li>
+              <li>목적: 일반 vs 전설 같은 극단 전력 차에서도 <code>100%</code> 확정 승부를 배제하고 약체 이변 가능성 최소 <code>8%</code> 유지.</li>
+              <li>확률 합 보존: Red 승률 확정 후 <code>1 − P_win(R)</code>로 Blue 승률을 계산해 클램핑 이후에도 합계 <code>100.0%</code>(<code>1.00</code>) 항등 유지.</li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+      <ul>
         <li><strong>[연산식 설명]</strong>:
           <ul>
             <li>스케일 상수 <code>K = 55</code>: 아래 <code>ΔE</code>별 대표 승률 기준표 적용</li>
@@ -449,9 +524,9 @@ P_{\text{win}}(B) &= 1 - P_{\text{win}}(R)
     </div>
     <div class="table-container">
       <table>
-        <thead><tr><th>유효 전투력 차 (<code>ΔE = E_R - E_B</code>)</th><th class="text-center"><code>+27.5</code></th><th class="text-center"><code>+55.0</code></th><th class="text-center"><code>+82.5</code></th><th class="text-center"><code>+110.0</code></th><th class="text-center"><code>≥ +134.3</code> (클램핑)</th></tr></thead>
+        <thead><tr><th>유효 전투력 차 (<code>ΔE = E_R - E_B</code>)</th><th class="text-center"><code>0.0</code> (동등)</th><th class="text-center"><code>+16.0</code> (상성 우위)</th><th class="text-center"><code>+27.5</code></th><th class="text-center"><code>+55.0</code></th><th class="text-center"><code>+82.5</code></th><th class="text-center"><code>+110.0</code></th><th class="text-center"><code>≥ +134.3</code> (클램핑)</th></tr></thead>
         <tbody>
-          <tr><td><strong>Red 승률 ($P_{\text{win}}(R)$)</strong></td><td class="text-center">약 <code>62.2%</code></td><td class="text-center">약 <code>73.1%</code></td><td class="text-center">약 <code>81.8%</code></td><td class="text-center">약 <code>88.1%</code></td><td class="text-center"><strong><code>92.0%</code> 상한 고정</strong></td></tr>
+          <tr><td><strong>Red 승률 ($P_{\text{win}}(R)$)</strong></td><td class="text-center"><strong><code>50.0%</code></strong></td><td class="text-center">약 <code>57.2%</code></td><td class="text-center">약 <code>62.2%</code></td><td class="text-center">약 <code>73.1%</code></td><td class="text-center">약 <code>81.8%</code></td><td class="text-center">약 <code>88.1%</code></td><td class="text-center"><strong><code>92.0%</code> 상한 고정</strong></td></tr>
         </tbody>
       </table>
     </div>
@@ -518,17 +593,33 @@ P_{\text{win}}(B) &= 1 - P_{\text{win}}(R)
       </li>
     </ul>
     <h3 id="sec-4-2">4.2 1R 조기 종료 확률(P_R1_KO) 연동 개요</h3>
-    <ul>
-      <li><strong>상세 수식 출처</strong>: <a href="Rumble_Pit_전투_시퀀스_구성_개편안.html#sec-6-2">본문서 6.2절 1) P_R1_KO</a> 참조</li>
-      <li><strong>요약 수식</strong>: $P_{\text{R1\_KO}} = \text{clamp}(0.102 \times M_{\text{gap}} \times M_{\text{leth}} \times M_{\text{style}}, 0.04, 0.22)$</li>
-      <li><strong>검증 분포</strong>
+    <div class="formula-card">
+      <div class="formula-box">$$P_{\text{R1\_KO}} = \text{clamp}\!\left(0.102 \times M_{\text{gap}} \times M_{\text{leth}} \times M_{\text{style}},\;\; 0.04,\;\; 0.22\right)$$</div>
+      <ul>
+        <li><strong>[한글 개념식]</strong>: 1R 조기 종료 확률 = 범위제한(기준 확률 10.2% × 전력 격차 배율 × 치명도 배율 × 스타일 공격성 배율, 최소 4%, 최대 22%)</li>
+      </ul>
+      <div class="formula-guide">
+        <div class="formula-guide-title">[수식 상세 풀이]</div>
         <ul>
-          <li>30두 전 조합(435종): 평균 <code>10.21%</code> (중앙 <code>9.93%</code>, 범위 <code>6.76%~16.47%</code>)</li>
-          <li>일일 정규 48경기: 평균 <code>9.26%</code></li>
-          <li>럼블 팜 극단 조합: 상한 <code>22.00%</code> 통제</li>
+          <li><strong>핵심 의미</strong>: 기준 1R KO 확률 <code>10.2%</code>에 두 선수의 전력 차·화력 대비 내구도·스타일 공격성 3가지 배율을 곱해 매치별 1R 조기 종료 확률을 산출하고 <code>4%~22%</code> 범위로 통제하는 식.</li>
+          <li><code>0.102</code> (기준 확률 <code>10.2%</code>): 30두 전 조합 평균 1R KO율이 약 <code>10%</code>에 수렴하도록 설정한 기준값.</li>
+          <li><code>M_gap</code> (전력 격차 배율): 기본 <code>CPI</code> 격차가 평균(<code>0.066</code>)보다 크면 <code>1.0</code> 초과로 상승해 일방적 매치의 1R KO 확률 확대, 비슷할수록 <code>1.0</code> 미만 하락.</li>
+          <li><code>M_leth</code> (치명도 배율): 양측 중 공격 화력(<code>POW·TEC</code>) 대비 상대 내구도(<code>MaxHP·DEF</code>) 비율이 높은 쪽을 반영. 고화력·저체력 조합일수록 <code>1.0</code> 초과 상승.</li>
+          <li><code>M_style</code> (스타일 공격성 배율): 양 선수의 스타일 공격성 계수(<code>브롤러 1.22</code>, <code>인파이터 1.15</code>, <code>밸런서 0.98</code>, <code>테크니션 0.92</code>, <code>아웃파이터 0.88</code>) 평균 반영. 난타형 조합일수록 상승, 수비·견제형일수록 하락.</li>
+          <li><code>clamp(..., 0.04, 0.22)</code> (하한 <code>4%</code> · 상한 <code>22%</code>): 극단 수비 조합에서도 1R KO 가능성 최소 <code>4%</code> 유지, 럼블 팜 극단 육성 격차(일반 vs 전설)에서도 <code>22%</code> 상한으로 1R 과다 종료 방지.</li>
         </ul>
-      </li>
-    </ul>
+      </div>
+      <ul>
+        <li><strong>상세 수식 출처</strong>: <a href="Rumble_Pit_05_전투_진행_구성안.html">05 전투 진행 구성안 5.1절 P_R1_KO</a> 참조</li>
+        <li><strong>검증 분포</strong>
+          <ul>
+            <li>30두 전 조합(435종): 평균 <code>10.21%</code> (중앙 <code>9.93%</code>, 범위 <code>6.76%~16.47%</code>)</li>
+            <li>일일 정규 48경기: 평균 <code>9.26%</code></li>
+            <li>럼블 팜 극단 조합: 상한 <code>22.00%</code> 통제</li>
+          </ul>
+        </li>
+      </ul>
+    </div>
   </section>
 
   <section id="sec-5">

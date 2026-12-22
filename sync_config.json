@@ -854,59 +854,347 @@
     },
     {
       "id": "doc_pit_mvp_html",
-      "title": "Rumble Pit MVP 구성안",
+      "title": "Rumble Pit MVP 기획 구성안 (통합 허브 · HTML)",
       "category": "docs",
       "subcat": "docs",
       "game_mode": "pit",
       "src": "Rumble_Pit_MVP_구성안.html",
       "dest": "docs/pit/docs/Rumble_Pit_MVP_구성안.html",
       "is_final": true,
-      "badge": "최종확정",
+      "badge": "통합허브·v2.3.0",
       "badge_type": "primary",
-      "desc": "1:1 투계 격투 모드 45초×2R 체력 이월제·2R KO 4분화·승패 판정·VIP 단일 포인트 기획서 (v2.2.1)",
+      "desc": "기획용 통합 마스터 허브 (실무 작업자는 01~08 개별 정본 참조)",
       "tags": [
         "격투",
         "MVP",
-        "기획서",
+        "통합허브",
+        "v2.3.0"
+      ]
+    },
+    {
+      "id": "doc_pit_mvp_md",
+      "title": "Rumble Pit MVP 기획 구성안 (통합 허브 · MD)",
+      "category": "docs",
+      "subcat": "docs",
+      "game_mode": "pit",
+      "src": "Rumble Pit MVP 구성안.md",
+      "dest": "docs/pit/docs/Rumble Pit MVP 구성안.md",
+      "is_final": true,
+      "badge": "통합허브·MD",
+      "badge_type": "info",
+      "desc": "기획용 통합 마스터 허브 마크다운 원본 (v2.3.0)",
+      "tags": [
+        "격투",
+        "MVP",
+        "Markdown",
+        "v2.3.0"
+      ]
+    },
+    {
+      "id": "doc_pit_01_ui_ux_html",
+      "title": "Rumble Pit 01 - UI/UX 구성안 (HTML)",
+      "category": "docs",
+      "subcat": "docs",
+      "game_mode": "pit",
+      "src": "Rumble_Pit_01_UI_UX_구성안.html",
+      "dest": "docs/pit/docs/Rumble_Pit_01_UI_UX_구성안.html",
+      "is_final": true,
+      "badge": "01·UI/UX",
+      "badge_type": "primary",
+      "desc": "웹 로비 5대 영역 · 단독 중계 뷰 · 2R HUD · 베팅 슬립 · 리플레이 정본 (v2.3.0)",
+      "tags": [
+        "격투",
+        "UI",
+        "UX",
+        "로비",
         "HTML"
       ]
     },
     {
-      "id": "doc_pit_sim_rules_html",
-      "title": "Rumble Pit 전투 시뮬레이션 규칙 정의서",
+      "id": "doc_pit_01_ui_ux_md",
+      "title": "Rumble Pit 01 - UI/UX 구성안 (MD)",
       "category": "docs",
       "subcat": "docs",
       "game_mode": "pit",
-      "src": "Rumble_Pit_전투_시뮬레이션_규칙_정의서.html",
-      "dest": "docs/pit/docs/Rumble_Pit_전투_시뮬레이션_규칙_정의서.html",
+      "src": "Rumble_Pit_01_UI_UX_구성안.md",
+      "dest": "docs/pit/docs/Rumble_Pit_01_UI_UX_구성안.md",
       "is_final": true,
-      "badge": "최종확정",
-      "badge_type": "warning",
-      "desc": "시퀀스 컴파일러·P_R1_KO 10% 정규화·무승부 0%·Presentation_Profile 규칙 정의서 (v2.2.0)",
+      "badge": "01·MD",
+      "badge_type": "info",
+      "desc": "01 UI/UX 구성안 마크다운 원본 (v2.3.0)",
       "tags": [
         "격투",
-        "전투",
-        "공식",
-        "밸런스"
+        "UI",
+        "UX",
+        "Markdown"
       ]
     },
     {
-      "id": "doc_pit_actions_md",
-      "title": "Rumble Pit 선수 공격 방어 동작 구성안",
+      "id": "doc_pit_02_matchmaking_html",
+      "title": "Rumble Pit 02 - 대진표 생성 정의서 (HTML)",
       "category": "docs",
       "subcat": "docs",
       "game_mode": "pit",
-      "src": "Rumble Pit 선수 공격 방어 동작 구성안.md",
-      "dest": "docs/pit/docs/Rumble Pit 선수 공격 방어 동작 구성안.md",
+      "src": "Rumble_Pit_02_대진표_생성_정의서.html",
+      "dest": "docs/pit/docs/Rumble_Pit_02_대진표_생성_정의서.html",
       "is_final": true,
-      "badge": "동작모션",
-      "badge_type": "secondary",
-      "desc": "쪼기, 발차기, 회피, 가드 등 선수의 세부 모션 리스트",
+      "badge": "02·대진표",
+      "badge_type": "primary",
+      "desc": "24시간 48회 · 105초 2R 타임라인 · Match Score · 3단계 완화 · 코너 시드 (v2.3.0)",
       "tags": [
         "격투",
-        "모션",
-        "공격",
-        "방어"
+        "대진표",
+        "매칭",
+        "HTML"
+      ]
+    },
+    {
+      "id": "doc_pit_02_matchmaking_md",
+      "title": "Rumble Pit 02 - 대진표 생성 정의서 (MD)",
+      "category": "docs",
+      "subcat": "docs",
+      "game_mode": "pit",
+      "src": "Rumble_Pit_02_대진표_생성_정의서.md",
+      "dest": "docs/pit/docs/Rumble_Pit_02_대진표_생성_정의서.md",
+      "is_final": true,
+      "badge": "02·MD",
+      "badge_type": "info",
+      "desc": "02 대진표 생성 정의서 마크다운 원본 (v2.3.0)",
+      "tags": [
+        "격투",
+        "대진표",
+        "Markdown"
+      ]
+    },
+    {
+      "id": "doc_pit_03_betting_html",
+      "title": "Rumble Pit 03 - 베팅·배당·정산 정의서 (HTML)",
+      "category": "docs",
+      "subcat": "docs",
+      "game_mode": "pit",
+      "src": "Rumble_Pit_03_베팅_배당_정산_정의서.html",
+      "dest": "docs/pit/docs/Rumble_Pit_03_베팅_배당_정산_정의서.html",
+      "is_final": true,
+      "badge": "03·베팅/배당",
+      "badge_type": "primary",
+      "desc": "사전/인플레이 베팅 · 동적 배당 · 파이트 머니 연속 함수 · 수수료 8% (v2.3.0)",
+      "tags": [
+        "격투",
+        "베팅",
+        "배당",
+        "정산",
+        "HTML"
+      ]
+    },
+    {
+      "id": "doc_pit_03_betting_md",
+      "title": "Rumble Pit 03 - 베팅·배당·정산 정의서 (MD)",
+      "category": "docs",
+      "subcat": "docs",
+      "game_mode": "pit",
+      "src": "Rumble_Pit_03_베팅_배당_정산_정의서.md",
+      "dest": "docs/pit/docs/Rumble_Pit_03_베팅_배당_정산_정의서.md",
+      "is_final": true,
+      "badge": "03·MD",
+      "badge_type": "info",
+      "desc": "03 베팅·배당·정산 정의서 마크다운 원본 (v2.3.0)",
+      "tags": [
+        "격투",
+        "베팅",
+        "Markdown"
+      ]
+    },
+    {
+      "id": "doc_pit_04_win_judgment_html",
+      "title": "Rumble Pit 04 - 승패 판정 정의서 (HTML)",
+      "category": "docs",
+      "subcat": "docs",
+      "game_mode": "pit",
+      "src": "Rumble_Pit_04_승패_판정_정의서.html",
+      "dest": "docs/pit/docs/Rumble_Pit_04_승패_판정_정의서.html",
+      "is_final": true,
+      "badge": "04·승패판정",
+      "badge_type": "primary",
+      "desc": "CPI_eff · 컨디션 5등급 · 5×5 상성 · P_win 수식 상세 풀이 · 무승부 0% (v2.3.0)",
+      "tags": [
+        "격투",
+        "승패판정",
+        "P_win",
+        "무승부배제",
+        "HTML"
+      ]
+    },
+    {
+      "id": "doc_pit_04_win_judgment_md",
+      "title": "Rumble Pit 04 - 승패 판정 정의서 (MD)",
+      "category": "docs",
+      "subcat": "docs",
+      "game_mode": "pit",
+      "src": "Rumble_Pit_04_승패_판정_정의서.md",
+      "dest": "docs/pit/docs/Rumble_Pit_04_승패_판정_정의서.md",
+      "is_final": true,
+      "badge": "04·MD",
+      "badge_type": "info",
+      "desc": "04 승패 판정 정의서 마크다운 원본 (v2.3.0)",
+      "tags": [
+        "격투",
+        "승패판정",
+        "Markdown"
+      ]
+    },
+    {
+      "id": "doc_pit_05_combat_flow_html",
+      "title": "Rumble Pit 05 - 전투 진행 구성안 (HTML)",
+      "category": "docs",
+      "subcat": "docs",
+      "game_mode": "pit",
+      "src": "Rumble_Pit_05_전투_진행_구성안.html",
+      "dest": "docs/pit/docs/Rumble_Pit_05_전투_진행_구성안.html",
+      "is_final": true,
+      "badge": "05·전투진행",
+      "badge_type": "primary",
+      "desc": "45s×2R · 원형 아레나 · 9대 기술 · 18종 시퀀스 · P_R1_KO · S01~S10 정본 (v2.3.0)",
+      "tags": [
+        "격투",
+        "전투",
+        "시퀀스",
+        "4-Act",
+        "HTML"
+      ]
+    },
+    {
+      "id": "doc_pit_05_combat_flow_md",
+      "title": "Rumble Pit 05 - 전투 진행 구성안 (MD)",
+      "category": "docs",
+      "subcat": "docs",
+      "game_mode": "pit",
+      "src": "Rumble_Pit_05_전투_진행_구성안.md",
+      "dest": "docs/pit/docs/Rumble_Pit_05_전투_진행_구성안.md",
+      "is_final": true,
+      "badge": "05·MD",
+      "badge_type": "info",
+      "desc": "05 전투 진행 구성안 마크다운 원본 (v2.3.0)",
+      "tags": [
+        "격투",
+        "전투",
+        "시퀀스",
+        "Markdown"
+      ]
+    },
+    {
+      "id": "doc_pit_06_presentation_html",
+      "title": "Rumble Pit 06 - 연출·사운드 구성안 (HTML)",
+      "category": "docs",
+      "subcat": "docs",
+      "game_mode": "pit",
+      "src": "Rumble_Pit_06_연출_사운드_구성안.html",
+      "dest": "docs/pit/docs/Rumble_Pit_06_연출_사운드_구성안.html",
+      "is_final": true,
+      "badge": "06·연출/사운드",
+      "badge_type": "primary",
+      "desc": "카메라 4모드 · VFX 7종 · 비의인화 모션 · Foley SFX 26종 · cue_table 매핑 (v2.3.0)",
+      "tags": [
+        "격투",
+        "연출",
+        "사운드",
+        "SFX",
+        "HTML"
+      ]
+    },
+    {
+      "id": "doc_pit_06_presentation_md",
+      "title": "Rumble Pit 06 - 연출·사운드 구성안 (MD)",
+      "category": "docs",
+      "subcat": "docs",
+      "game_mode": "pit",
+      "src": "Rumble_Pit_06_연출_사운드_구성안.md",
+      "dest": "docs/pit/docs/Rumble_Pit_06_연출_사운드_구성안.md",
+      "is_final": true,
+      "badge": "06·MD",
+      "badge_type": "info",
+      "desc": "06 연출·사운드 구성안 마크다운 원본 (v2.3.0)",
+      "tags": [
+        "격투",
+        "연출",
+        "사운드",
+        "Markdown"
+      ]
+    },
+    {
+      "id": "doc_pit_07_stats_growth_html",
+      "title": "Rumble Pit 07 - 선수 스탯·스타일·육성 정의서 (HTML)",
+      "category": "docs",
+      "subcat": "docs",
+      "game_mode": "pit",
+      "src": "Rumble_Pit_07_선수_스탯_스타일_육성_정의서.html",
+      "dest": "docs/pit/docs/Rumble_Pit_07_선수_스탯_스타일_육성_정의서.html",
+      "is_final": true,
+      "badge": "07·스탯/육성",
+      "badge_type": "primary",
+      "desc": "1차→2차 공식 · 5대 스타일 보정 · 30두 정본 · 슬롯 · 훈련/스파/칭호 (v2.3.0)",
+      "tags": [
+        "격투",
+        "스탯",
+        "육성",
+        "HTML"
+      ]
+    },
+    {
+      "id": "doc_pit_07_stats_growth_md",
+      "title": "Rumble Pit 07 - 선수 스탯·스타일·육성 정의서 (MD)",
+      "category": "docs",
+      "subcat": "docs",
+      "game_mode": "pit",
+      "src": "Rumble_Pit_07_선수_스탯_스타일_육성_정의서.md",
+      "dest": "docs/pit/docs/Rumble_Pit_07_선수_스탯_스타일_육성_정의서.md",
+      "is_final": true,
+      "badge": "07·MD",
+      "badge_type": "info",
+      "desc": "07 선수 스탯·스타일·육성 정의서 마크다운 원본 (v2.3.0)",
+      "tags": [
+        "격투",
+        "스탯",
+        "Markdown"
+      ]
+    },
+    {
+      "id": "doc_pit_08_db_api_spec_html",
+      "title": "Rumble Pit 08 - DB·API·통신·예외 명세서 (HTML)",
+      "category": "docs",
+      "subcat": "docs",
+      "game_mode": "pit",
+      "src": "Rumble_Pit_08_DB_API_통신_예외_명세서.html",
+      "dest": "docs/pit/docs/Rumble_Pit_08_DB_API_통신_예외_명세서.html",
+      "is_final": true,
+      "badge": "08·DB/API",
+      "badge_type": "primary",
+      "desc": "DB 5테이블 · REST 6종 · WS 4종 · JIT 보안 · CSV 7종 · 6대 예외 (v2.3.0)",
+      "tags": [
+        "격투",
+        "DB",
+        "API",
+        "WebSocket",
+        "보안",
+        "HTML"
+      ]
+    },
+    {
+      "id": "doc_pit_08_db_api_spec_md",
+      "title": "Rumble Pit 08 - DB·API·통신·예외 명세서 (MD)",
+      "category": "docs",
+      "subcat": "docs",
+      "game_mode": "pit",
+      "src": "Rumble_Pit_08_DB_API_통신_예외_명세서.md",
+      "dest": "docs/pit/docs/Rumble_Pit_08_DB_API_통신_예외_명세서.md",
+      "is_final": true,
+      "badge": "08·MD",
+      "badge_type": "info",
+      "desc": "08 DB·API·통신·예외 명세서 마크다운 원본 (v2.3.0)",
+      "tags": [
+        "격투",
+        "DB",
+        "API",
+        "Markdown"
       ]
     },
     {
@@ -927,113 +1215,10 @@
         "애니메이션",
         "현황",
         "최신"
-      ]
-    },
-    {
-      "id": "doc_pit_sequence_redesign_html",
-      "title": "Rumble Pit 전투 시퀀스 구성 개편안 (인터랙티브 HTML)",
-      "category": "docs",
-      "subcat": "docs",
-      "game_mode": "pit",
-      "src": "Rumble_Pit_전투_시퀀스_구성_개편안.html",
-      "dest": "docs/pit/docs/Rumble_Pit_전투_시퀀스_구성_개편안.html",
-      "is_final": true,
-      "badge": "최종확정·HTML",
-      "badge_type": "primary",
-      "desc": "격투 모드 시퀀스 전투·2R KO 4분화(1HP 반전 1%)·승패 판정 3대 트랙·무승부 0% 상세 구성안 (v2.2.1)",
-      "tags": [
-        "격투",
-        "시퀀스",
-        "개편안",
-        "연출",
-        "4-Act",
-        "HTML"
       ],
       "related_doc_ids": [
-        "doc_pit_sequence_redesign_md",
-        "doc_pit_win_judgment_html",
-        "doc_pit_sim_rules_html",
-        "doc_pit_actions_md",
-        "doc_pit_anim_status_md"
-      ]
-    },
-    {
-      "id": "doc_pit_sequence_redesign_md",
-      "title": "Rumble Pit 전투 시퀀스 구성 개편안 (Markdown)",
-      "category": "docs",
-      "subcat": "docs",
-      "game_mode": "pit",
-      "src": "Rumble_Pit_전투_시퀀스_구성_개편안.md",
-      "dest": "docs/pit/docs/Rumble_Pit_전투_시퀀스_구성_개편안.md",
-      "is_final": true,
-      "badge": "최종확정·MD",
-      "badge_type": "info",
-      "desc": "격투 모드 시퀀스 전투·2R KO 4분화·승패 판정 체계 마크다운 원본 (v2.2.1)",
-      "tags": [
-        "격투",
-        "시퀀스",
-        "개편안",
-        "Markdown"
-      ],
-      "related_doc_ids": [
-        "doc_pit_sequence_redesign_html",
-        "doc_pit_win_judgment_md",
-        "doc_pit_sim_rules_html",
-        "doc_pit_actions_md",
-        "doc_pit_anim_status_md"
-      ]
-    },
-    {
-      "id": "doc_pit_win_judgment_html",
-      "title": "Rumble Pit 전투 승패 판정 정의서 (HTML v2.2.1)",
-      "category": "docs",
-      "subcat": "docs",
-      "game_mode": "pit",
-      "src": "Rumble_Pit_승패_판정_정의서.html",
-      "dest": "docs/pit/docs/Rumble_Pit_승패_판정_정의서.html",
-      "is_final": true,
-      "badge": "최신개편",
-      "badge_type": "primary",
-      "desc": "Rumble Pit 사전 결정론적 승률(P_win)·5등급 컨디션·5×5 상성·슬롯 보정·최종 판정 3대 트랙·무승부 0% 전용 정의서 (v2.2.1)",
-      "tags": [
-        "격투",
-        "승패판정",
-        "P_win",
-        "상성",
-        "무승부배제",
-        "HTML"
-      ],
-      "related_doc_ids": [
-        "doc_pit_win_judgment_md",
-        "doc_pit_sequence_redesign_html",
-        "doc_pit_mvp_html",
-        "doc_pit_sim_rules_html"
-      ]
-    },
-    {
-      "id": "doc_pit_win_judgment_md",
-      "title": "Rumble Pit 전투 승패 판정 정의서 (Markdown v2.2.1)",
-      "category": "docs",
-      "subcat": "docs",
-      "game_mode": "pit",
-      "src": "Rumble_Pit_승패_판정_정의서.md",
-      "dest": "docs/pit/docs/Rumble_Pit_승패_판정_정의서.md",
-      "is_final": true,
-      "badge": "최신개편",
-      "badge_type": "info",
-      "desc": "Rumble Pit 전투 승패 판정 체계(P_win·컨디션 5등급·상성·3대 트랙·4단계 강제 결착) 마크다운 원본 (v2.2.1)",
-      "tags": [
-        "격투",
-        "승패판정",
-        "P_win",
-        "무승부배제",
-        "Markdown"
-      ],
-      "related_doc_ids": [
-        "doc_pit_win_judgment_html",
-        "doc_pit_sequence_redesign_md",
-        "doc_pit_mvp_html",
-        "doc_pit_sim_rules_html"
+        "doc_pit_05_combat_flow_html",
+        "doc_pit_06_presentation_html"
       ]
     },
     {
@@ -1200,9 +1385,9 @@
       ],
       "related_doc_ids": [
         "doc_pit_mvp_html",
-        "doc_pit_sim_rules_html",
-        "doc_pit_actions_md",
-        "doc_pit_anim_status_md",
+        "doc_pit_01_ui_ux_html",
+        "doc_pit_03_betting_html",
+        "doc_pit_06_presentation_html",
         "sb_pit_sfx_html"
       ]
     },
@@ -1504,7 +1689,7 @@
         "v2.2.0"
       ],
       "related_doc_ids": [
-        "doc_pit_sequence_redesign_html",
+        "doc_pit_05_combat_flow_html",
         "data_pit_seq_beats_csv",
         "data_pit_narrative_arcs_csv"
       ]
@@ -1529,7 +1714,7 @@
         "CSV"
       ],
       "related_doc_ids": [
-        "doc_pit_sequence_redesign_html",
+        "doc_pit_05_combat_flow_html",
         "data_pit_seq_master_csv"
       ]
     },
@@ -1552,7 +1737,8 @@
         "CSV"
       ],
       "related_doc_ids": [
-        "doc_pit_sequence_redesign_html",
+        "doc_pit_05_combat_flow_html",
+        "doc_pit_04_win_judgment_html",
         "data_pit_seq_master_csv"
       ]
     }

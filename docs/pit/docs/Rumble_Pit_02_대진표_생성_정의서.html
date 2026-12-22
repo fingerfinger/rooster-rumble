@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🥊 ROOSTER RUMBLE: Rumble Pit 02 - 대진표 생성 정의서 (v2.3.0)</title>
+<link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}]});"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg-primary: #0f172a; --bg-secondary: #151e2e; --bg-card: #192334; --bg-accent: #243146;
+  --text-main: #f1f5f9; --text-heading: #f8fafc; --text-body: #d8e1ec; --text-muted: #94a3b8; --text-dim: #64748b;
+  --primary: #60a5fa; --primary-hover: #93c5fd; --primary-tint: rgba(96, 165, 250, 0.14);
+  --link: #7dd3fc; --link-hover: #bae6fd;
+  --accent-blue: #7dd3fc; --accent-green: #4ade80; --accent-amber: #fbbf24; --accent-purple: #c4b5fd;
+  --border: #2c3a50; --code-bg: #0c1322; --code-text: #e2e8f0; --inline-code-bg: rgba(148, 163, 184, 0.14); --inline-code-border: rgba(148, 163, 184, 0.24);
+  --table-th-bg: #131c2b; --table-th-text: #e2e8f0; --table-hover: rgba(148, 163, 184, 0.08);
+  --formula-bg: #162032; --formula-desc-bg: #0f172a;
+  --sidebar-header-bg: rgba(15, 23, 42, 0.55); --sidebar-width: 320px;
+  --neg-text: #fda4af; --badge-red-bg: rgba(251, 113, 133, 0.14); --badge-red-text: #fda4af;
+}
+[data-theme="light"] {
+  --bg-primary: #f8fafc; --bg-secondary: #ffffff; --bg-card: #ffffff; --bg-accent: #f1f5f9;
+  --text-main: #0f172a; --text-heading: #0f172a; --text-body: #334155; --text-muted: #64748b; --text-dim: #94a3b8;
+  --primary: #1d4ed8; --primary-hover: #1e40af; --primary-tint: rgba(29, 78, 216, 0.08);
+  --link: #0369a1; --link-hover: #075985;
+  --accent-blue: #0284c7; --accent-green: #059669; --accent-amber: #b45309; --accent-purple: #7c3aed;
+  --border: #dde4ee; --code-bg: #f1f5f9; --code-text: #1e293b; --inline-code-bg: #eef2f6; --inline-code-border: #cbd5e1;
+  --table-th-bg: #f1f5f9; --table-th-text: #0f172a; --table-hover: #f8fafc;
+  --formula-bg: #ffffff; --formula-desc-bg: #f8fafc;
+  --sidebar-header-bg: #f8fafc;
+  --neg-text: #be123c; --badge-red-bg: rgba(225, 29, 72, 0.10); --badge-red-text: #be123c;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+a { color: var(--link); text-decoration: none; font-weight: 500; transition: color 0.15s; }
+a:visited { color: var(--link); }
+a:hover { color: var(--link-hover); text-decoration: underline; }
+a:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; border-radius: 3px; }
+body { font-family: "Pretendard", -apple-system, BlinkMacSystemFont, system-ui, Roboto, sans-serif; background-color: var(--bg-primary); color: var(--text-main); line-height: 1.72; display: flex; min-height: 100vh; }
+aside.sidebar { position: fixed; top: 0; left: 0; width: var(--sidebar-width); height: 100vh; background-color: var(--bg-secondary); border-right: 1px solid var(--border); display: flex; flex-direction: column; z-index: 100; }
+.sidebar-header { padding: 16px 20px; border-bottom: 1px solid var(--border); background-color: var(--sidebar-header-bg); display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.sidebar-title h2 { font-size: 0.96rem; font-weight: 800; color: var(--text-heading); border: none; padding: 0; margin: 0; }
+.sidebar-title p { font-size: 0.74rem; color: var(--text-muted); margin: 2px 0 0 0; }
+.theme-toggle-btn { background: var(--bg-accent); border: 1px solid var(--border); color: var(--text-main); padding: 6px 10px; border-radius: 6px; cursor: pointer; font-size: 0.78rem; font-weight: 600; display: flex; align-items: center; gap: 5px; white-space: nowrap; }
+.theme-toggle-btn:hover { background: var(--primary-tint); border-color: var(--primary); color: var(--primary); }
+.sidebar-toolbar { padding: 10px 16px; border-bottom: 1px solid var(--border); display: flex; flex-direction: column; gap: 8px; }
+.sidebar-search input { width: 100%; padding: 7px 10px; background-color: var(--bg-primary); border: 1px solid var(--border); border-radius: 6px; color: var(--text-main); font-size: 0.82rem; outline: none; }
+.sidebar-search input:focus { border-color: var(--primary); }
+.sidebar-actions { display: flex; justify-content: space-between; gap: 6px; }
+.action-btn { flex: 1; padding: 4px 8px; background: var(--bg-primary); border: 1px solid var(--border); border-radius: 4px; color: var(--text-muted); font-size: 0.72rem; font-weight: 600; cursor: pointer; text-align: center; }
+.action-btn:hover { color: var(--text-main); border-color: var(--primary); background: var(--bg-accent); }
+nav.toc-nav { flex: 1; overflow-y: auto; padding: 12px 10px; }
+.toc-nav ul { list-style: none; padding-left: 0; margin: 0; }
+.toc-group { margin-bottom: 4px; border-radius: 6px; }
+.toc-group-header { display: flex; align-items: center; justify-content: space-between; border-radius: 6px; }
+.toc-group-header:hover { background-color: var(--bg-accent); }
+.toc-group-header a.nav-h1 { flex: 1; display: block; padding: 6px 10px; color: var(--text-main); font-size: 0.82rem; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.toc-group-header a.nav-h1:visited { color: var(--text-main); }
+.toc-toggle-icon { padding: 6px 10px; cursor: pointer; color: var(--text-dim); font-size: 0.7rem; user-select: none; transition: transform 0.2s; }
+.toc-group.open .toc-toggle-icon { transform: rotate(90deg); }
+.toc-subgroup { display: none; padding-left: 10px; margin: 2px 0 4px 12px; border-left: 2px solid var(--border); }
+.toc-group.open .toc-subgroup { display: block; }
+.toc-subgroup a { display: block; padding: 4px 8px; color: var(--text-muted); font-size: 0.78rem; border-radius: 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.toc-subgroup a:visited { color: var(--text-muted); }
+.toc-subgroup a:hover { color: var(--text-main); background-color: var(--bg-accent); text-decoration: none; }
+.toc-nav a.active, .toc-nav a.active:visited { color: var(--primary) !important; background-color: var(--primary-tint); font-weight: 700; }
+.sidebar-footer { padding: 10px 14px; border-top: 1px solid var(--border); font-size: 0.76rem; color: var(--text-muted); display: flex; flex-direction: column; gap: 6px; }
+.sidebar-nav-pills { display: flex; flex-wrap: wrap; gap: 4px; }
+.nav-pill { padding: 2px 7px; border-radius: 4px; border: 1px solid var(--border); background: var(--bg-primary); font-size: 0.71rem; color: var(--link); }
+.nav-pill.current { background: var(--primary-tint); border-color: var(--primary); color: var(--primary); font-weight: 700; }
+main.content { margin-left: var(--sidebar-width); flex: 1; padding: 36px 48px; max-width: 1280px; }
+header.doc-header { margin-bottom: 28px; padding-bottom: 18px; border-bottom: 1px solid var(--border); }
+header.doc-header h1 { font-size: 1.88rem; font-weight: 800; color: var(--text-heading); margin-bottom: 10px; letter-spacing: -0.02em; }
+.doc-meta-list { list-style: none; padding: 0; margin: 10px 0 0 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 8px; }
+.doc-meta-list li { background: var(--bg-card); border: 1px solid var(--border); border-left: 3px solid var(--primary); border-radius: 6px; padding: 8px 12px; font-size: 0.84rem; color: var(--text-body); }
+.notice-banner { background: var(--primary-tint); border: 1px solid var(--primary); border-left: 4px solid var(--primary); border-radius: 8px; padding: 14px 18px; margin: 14px 0 22px 0; }
+.notice-banner-title { font-size: 0.94rem; font-weight: 800; color: var(--primary); margin-bottom: 6px; }
+.notice-banner ul { margin: 0; padding-left: 18px; }
+.notice-banner li { color: var(--text-main); font-size: 0.9rem; margin-bottom: 3px; }
+section { margin-bottom: 44px; scroll-margin-top: 28px; }
+h2 { font-size: 1.35rem; font-weight: 800; color: var(--text-heading); border-bottom: 1px solid var(--border); border-left: 4px solid var(--primary); padding: 2px 0 8px 12px; margin: 28px 0 16px 0; scroll-margin-top: 28px; }
+h3 { font-size: 1.09rem; font-weight: 700; color: var(--primary); margin: 22px 0 10px 0; scroll-margin-top: 28px; }
+h4 { font-size: 0.96rem; font-weight: 700; color: var(--text-heading); margin: 16px 0 8px 0; }
+p, ul, ol { margin-bottom: 11px; color: var(--text-body); font-size: 0.94rem; }
+ul, ol { padding-left: 22px; }
+li { margin-bottom: 5px; }
+.table-container { width: 100%; overflow-x: auto; margin: 12px 0 20px 0; background-color: var(--bg-card); border: 1px solid var(--border); border-radius: 8px; }
+table { width: 100%; border-collapse: collapse; font-size: 0.85rem; text-align: left; }
+th, td { padding: 11px 14px; border-bottom: 1px solid var(--border); vertical-align: top; font-variant-numeric: tabular-nums; }
+th { background-color: var(--table-th-bg); color: var(--table-th-text); font-weight: 700; white-space: nowrap; }
+tr:last-child td { border-bottom: none; }
+tr:hover td { background-color: var(--table-hover); }
+.text-center { text-align: center; }
+code { font-family: "JetBrains Mono", "Consolas", monospace; background-color: var(--inline-code-bg); border: 1px solid var(--inline-code-border); padding: 1px 6px; border-radius: 4px; color: var(--code-text); font-size: 0.84em; }
+pre { background-color: var(--code-bg); border: 1px solid var(--border); border-radius: 8px; padding: 14px 16px; overflow-x: auto; margin: 12px 0 18px 0; }
+pre code { background: none; border: none; padding: 0; font-size: 0.82rem; line-height: 1.55; color: var(--code-text); }
+.formula-card { background-color: var(--formula-bg); border: 1px solid var(--border); border-left: 4px solid var(--primary); border-radius: 8px; padding: 14px 18px; margin: 12px 0 18px 0; }
+.formula-box { background-color: var(--formula-desc-bg); border: 1px solid var(--border); border-radius: 6px; padding: 12px 16px; margin: 8px 0; overflow-x: auto; font-variant-numeric: tabular-nums; }
+.formula-guide { background-color: var(--bg-accent); border: 1px solid var(--border); border-left: 3px solid var(--accent-blue); border-radius: 6px; padding: 10px 14px; margin: 8px 0 10px 0; font-size: 0.88rem; }
+.callout-card { background-color: var(--formula-bg); border: 1px solid var(--border); border-left: 4px solid var(--primary); border-radius: 8px; padding: 14px 18px; margin: 12px 0 18px 0; }
+.module-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 12px; margin: 14px 0 22px 0; }
+.module-card { background: var(--bg-card); border: 1px solid var(--border); border-top: 3px solid var(--primary); border-radius: 8px; padding: 14px 16px; display: flex; flex-direction: column; gap: 6px; }
+.module-card-num { font-size: 0.74rem; font-weight: 800; color: var(--primary); }
+.module-card-title { font-size: 0.96rem; font-weight: 800; color: var(--text-heading); }
+.module-card p { font-size: 0.83rem; color: var(--text-muted); margin: 0; line-height: 1.5; }
+.csv-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 12px; margin: 14px 0 22px 0; }
+.csv-card { background-color: var(--bg-card); border: 1px solid var(--border); border-radius: 8px; padding: 14px; display: flex; flex-direction: column; gap: 8px; }
+.csv-card-title { font-size: 0.9rem; font-weight: 700; color: var(--text-heading); }
+.csv-card-desc { font-size: 0.8rem; color: var(--text-muted); }
+.csv-btn-row { display: flex; gap: 6px; flex-wrap: wrap; }
+.btn { padding: 5px 10px; border-radius: 6px; border: 1px solid var(--border); background: var(--bg-accent); color: var(--text-main); font-size: 0.76rem; font-weight: 600; cursor: pointer; }
+.btn:hover { border-color: var(--primary); color: var(--primary); }
+.btn-primary { background: var(--primary); border-color: var(--primary); color: #ffffff; }
+.modal-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.65); z-index: 1500; align-items: center; justify-content: center; padding: 20px; }
+.modal-overlay.active { display: flex; }
+.modal-container { background: var(--bg-secondary); border: 1px solid var(--border); border-radius: 10px; max-width: 96vw; max-height: 88vh; width: 1040px; display: flex; flex-direction: column; overflow: hidden; }
+.modal-header { padding: 14px 18px; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; }
+.modal-body { padding: 14px 18px; overflow: auto; }
+.flow-box { background: var(--bg-card); border: 1px solid var(--border); border-radius: 8px; padding: 12px 16px; margin: 12px 0 18px 0; }
+.flow-box-title { font-size: 0.78rem; font-weight: 700; color: var(--primary); margin-bottom: 6px; }
+.flow-steps { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-size: 0.84rem; color: var(--text-main); }
+.flow-node { background: var(--bg-accent); border: 1px solid var(--border); border-radius: 6px; padding: 6px 10px; }
+.flow-arrow { color: var(--primary); font-weight: 700; }
+.toast { position: fixed; bottom: 24px; right: 24px; background-color: var(--bg-secondary); border: 1px solid var(--primary); color: var(--text-main); padding: 10px 18px; border-radius: 8px; box-shadow: 0 10px 15px -3px rgba(0,0,0,0.25); font-size: 0.84rem; font-weight: 600; z-index: 2000; opacity: 0; transform: translateY(20px); transition: opacity 0.2s, transform 0.2s; pointer-events: none; }
+.toast.show { opacity: 1; transform: translateY(0); }
+hr { border: none; border-top: 1px solid var(--border); margin: 22px 0; }
+@media (max-width: 960px) { aside.sidebar { position: static; width: 100%; height: auto; } body { flex-direction: column; } main.content { margin-left: 0; padding: 20px 16px; } }
+</style>
+</head>
+<body>
+<aside class="sidebar">
+  <div class="sidebar-header">
+    <div class="sidebar-title"><h2>02 대진표 생성</h2><p>Rumble Pit (v2.3.0)</p></div>
+    <button class="theme-toggle-btn" onclick="toggleTheme()" type="button"><span id="theme-icon">☀️</span><span id="theme-text">화이트</span></button>
+  </div>
+  <div class="sidebar-toolbar">
+    <div class="sidebar-search"><input type="text" id="toc-filter" placeholder="목차 검색..." oninput="filterTOC()" /></div>
+    <div class="sidebar-actions"><button class="action-btn" onclick="expandAllTOC()" type="button">전체 펼치기</button><button class="action-btn" onclick="collapseAllTOC()" type="button">전체 접기</button></div>
+  </div>
+  <nav class="toc-nav"><ul><li class="toc-group open" id="grp-0"><div class="toc-group-header"><a class="nav-h1" href="#0-1분-핵심-요약-용어-풀이-1대진-생성-예시">0. 1분 핵심 요약 · 용어 풀이 · 1대진 생성 예시</a><span class="toc-toggle-icon" onclick="toggleGroupManual('grp-0')">▶</span></div><div class="toc-subgroup"><a href="#0-1-30초-핵심-요약-결론-3줄">0.1 30초 핵심 요약 (결론 3줄)</a><a href="#0-2-처음-보는-용어-쉬운-풀이">0.2 처음 보는 용어 쉬운 풀이</a><a href="#0-3-실제-1대진-생성-흐름-4단계">0.3 실제 1대진 생성 흐름 (4단계)</a></div></li><li class="toc-group open" id="grp-1"><div class="toc-group-header"><a class="nav-h1" href="#1-24시간-48회-스케줄-및-단일-경기-타임라인">1. 24시간 48회 스케줄 및 단일 경기 타임라인</a><span class="toc-toggle-icon" onclick="toggleGroupManual('grp-1')">▶</span></div><div class="toc-subgroup"><a href="#1-1-24시간-자동-인터벌-및-경기-id-규칙">1.1 24시간 자동 인터벌 및 경기 ID 규칙</a><a href="#1-2-단일-경기-진행-타임라인-총-2r-최대-105초-전투">1.2 단일 경기 진행 타임라인 (총 2R 최대 105초 전투)</a><a href="#1-3-출전-쿨다운-및-부상피로도-배제-규칙">1.3 출전 쿨다운 및 부상·피로도 배제 규칙</a></div></li><li class="toc-group open" id="grp-2"><div class="toc-group-header"><a class="nav-h1" href="#2-1v1-자동-매칭-알고리즘-및-격투-종합-지수">2. 1v1 자동 매칭 알고리즘 및 격투 종합 지수</a><span class="toc-toggle-icon" onclick="toggleGroupManual('grp-2')">▶</span></div><div class="toc-subgroup"><a href="#2-1-격투-종합-지수-match-score-산출-공식">2.1 격투 종합 지수 (Match Score) 산출 공식</a><a href="#2-2-매칭-지수-vs-승률-지수cpi_eff-용도-구분">2.2 매칭 지수 vs 승률 지수(CPI_eff) 용도 구분</a></div></li><li class="toc-group open" id="grp-3"><div class="toc-group-header"><a class="nav-h1" href="#3-단계별-대기시간-매칭-조건-완화-규칙-3단계">3. 단계별 대기시간 매칭 조건 완화 규칙 (3단계)</a></div></li><li class="toc-group open" id="grp-4"><div class="toc-group-header"><a class="nav-h1" href="#4-코너-배정-시드-난수-규칙-및-csv-스키마">4. 코너 배정 시드 난수 규칙 및 CSV 스키마</a><span class="toc-toggle-icon" onclick="toggleGroupManual('grp-4')">▶</span></div><div class="toc-subgroup"><a href="#4-1-결정론적-redblue-코너-셔플-규칙">4.1 결정론적 Red/Blue 코너 셔플 규칙</a><a href="#4-2-일일-48회-대진표-마스터-csv-스키마">4.2 일일 48회 대진표 마스터 CSV 스키마</a></div></li></ul></nav>
+  <div class="sidebar-footer">
+    <div>📂 <strong>럼블핏 v2.3.0 분리 문서</strong></div>
+    <div class="sidebar-nav-pills"><a class="nav-pill" href="Rumble_Pit_MVP_구성안.html">허브</a><a class="nav-pill" href="Rumble_Pit_01_UI_UX_구성안.html">01 UI/UX</a><a class="nav-pill current" href="Rumble_Pit_02_대진표_생성_정의서.html">02 대진표</a><a class="nav-pill" href="Rumble_Pit_03_베팅_배당_정산_정의서.html">03 베팅/배당</a><a class="nav-pill" href="Rumble_Pit_04_승패_판정_정의서.html">04 승패판정</a><a class="nav-pill" href="Rumble_Pit_05_전투_진행_구성안.html">05 전투진행</a><a class="nav-pill" href="Rumble_Pit_06_연출_사운드_구성안.html">06 연출/사운드</a><a class="nav-pill" href="Rumble_Pit_07_선수_스탯_스타일_육성_정의서.html">07 스탯/육성</a><a class="nav-pill" href="Rumble_Pit_08_DB_API_통신_예외_명세서.html">08 DB/API</a></div>
+  </div>
+</aside>
+<main class="content">
+  <header class="doc-header">
+    <h1>🥊 ROOSTER RUMBLE: Rumble Pit 02 - 대진표 생성 정의서</h1>
+    <ul class="doc-meta-list"><li><strong>현재 문서 버전</strong>: <code>v2.3.0</code></li><li><strong>최종 개정일</strong>: 2026-12-22</li><li><strong>문서 정체성</strong>:</li><li>적용 대상: Rumble Pit(격투 모드) 24시간 48회 자동 대진 스케줄 · 1v1 매칭 알고리즘 · 코너 시드 배정 명세서</li><li>기준 정본: 서버 매칭 엔진 · 스케줄러 · QA 실무 담당자 참조 정본</li><li><strong>마스터 허브 및 연관 분리 문서</strong>: <a href="Rumble_Pit_MVP_구성안.html">Rumble Pit MVP 구성안.md</a> · <a href="Rumble_Pit_01_UI_UX_구성안.html">01 UI/UX 구성</a> · <a href="Rumble_Pit_04_승패_판정_정의서.html">04 승패 판정</a> · <a href="Rumble_Pit_07_선수_스탯_스타일_육성_정의서.html">07 선수 스탯/육성</a> · <a href="Rumble_Pit_08_DB_API_통신_예외_명세서.html">08 DB/API/예외</a></li><li><strong>연동 마스터 데이터</strong>: <a href="../../data/02_rumble_pit_daily_matches_48.csv">data/02_rumble_pit_daily_matches_48.csv</a> · <a href="../../data/05_roosters_pit_stats_2nd.csv">data/05_roosters_pit_stats_2nd.csv</a></li></ul>
+  </header>
+  <h3 id="문서-개정-이력-revision-history">■ 문서 개정 이력 (Revision History)</h3>
+<div class="table-container"><table><thead><tr><th class="text-center">버전 (Version)</th><th class="text-center">개정일 (Date)</th><th>주요 개정 내역 및 상세 변경 사항</th><th>관련 절 바로가기</th></tr></thead><tbody><tr><td class="text-center"><strong>v2.3.0</strong></td><td class="text-center">2026-12-22</td><td><strong>[MVP 8대 모듈 분리 개편 · 단일 기준선 v2.3.0 통합]</strong><br>1. <code>Rumble Pit MVP 구성안</code> 2.1~2.4절 단독 분리 신설<br>2. <code>45초 × 총 2R 체력 이월제</code>(최대 <code>105초</code> 전투) 타임라인 및 <code>04번</code> 승률용 <code>CPI_eff</code>와의 공식 용도 구분 명시<br>3. <code>격투 종합 지수</code> 수식에 <code>[한글 개념식]</code> + <code>[수식 상세 풀이]</code> + 실데이터 계산 예시 보강</td><td>• [[#0. 1분 핵심 요약 · 용어 풀이 · 1대진 생성 예시\</td><td>0장 1분 요약]]<br>• [[#1. 24시간 48회 스케줄 및 단일 경기 타임라인\</td><td>1장 스케줄·타임라인]]<br>• [[#2. 1v1 자동 매칭 알고리즘 및 격투 종합 지수\</td><td>2장 매칭 지수]]<br>• [[#4. 코너 배정 시드 난수 규칙 및 CSV 스키마\</td><td>4장 코너 배정·CSV]]</td></tr></tbody></table></div>
+<h2 id="0-1분-핵심-요약-용어-풀이-1대진-생성-예시">0. 1분 핵심 요약 · 용어 풀이 · 1대진 생성 예시</h2>
+<h3 id="0-1-30초-핵심-요약-결론-3줄">0.1 30초 핵심 요약 (결론 3줄)</h3>
+<ol><li><strong>24시간 48회 · 30분 정각 개설</strong>: 매시 <code>00분</code>/<code>30분</code> 정각에 1v1 매치 자동 생성(<code>F-YYYYMMDD-01~48</code>). 전투 본편은 <strong><code>45초 × 총 2R + 15초 휴식</code>(최대 <code>105초</code>)</strong>.</li><li><strong>대등 전력 + 상성 우선 매칭</strong>: <code>격투 종합 지수(Match Score)</code> 격차 <strong><code>±10</code> 이내</strong>·상성 스타일 우선으로 짝짓고, 대기 시간에 따라 <code>±15</code> ➔ <code>±20</code> 3단계 완화.</li><li><strong>쿨다운·피로·부상 배제 + 시드 코너 배정</strong>: 직전 참전 1경기(30분) 쿨다운·피로도 <code>90</code> 이상·부상(<code>INJURED</code>) 선수 완전 배제. <code>matchSeed</code> 해시로 Red/Blue 코너 재현 가능 배정.</li></ol>
+<h3 id="0-2-처음-보는-용어-쉬운-풀이">0.2 처음 보는 용어 쉬운 풀이</h3>
+<div class="table-container"><table><thead><tr><th>용어</th><th>한 줄 쉬운 뜻</th><th class="text-center">상세 위치</th></tr></thead><tbody><tr><td><strong><code>Match Score</code> (격투 종합 지수)</strong></td><td>비슷한 실력의 닭 2두를 짝짓기 위해 6대 스탯과 컨디션을 합산한 매칭 전용 점수</td><td class="text-center">[[#2.1 격투 종합 지수 (Match Score) 산출 공식\</td><td>2.1절]]</td></tr><tr><td><strong><code>CPI_eff</code> (승률 산출 지수)</strong></td><td>매칭 완료 후 <code>04번</code> 승패 판정에서 실제 승률(<code>P_win</code>)을 구할 때 쓰는 가중치 점수 (매칭 지수와 별도)</td><td class="text-center">[[#2.2 매칭 지수 vs 승률 지수(CPI_eff) 용도 구분\</td><td>2.2절]]</td></tr><tr><td><strong>출전 쿨다운 (<code>Cooldown Lock</code>)</strong></td><td>1회 출전한 닭이 연달아 뛰지 않도록 최소 1경기(30분) 동안 매칭 풀에서 잠그는 규칙</td><td class="text-center">[[#1.3 출전 쿨다운 및 부상·피로도 배제 규칙\</td><td>1.3절]]</td></tr><tr><td><strong>3단계 조건 완화</strong></td><td>대기 시간이 길어질수록 허용 점수 차(<code>±10 → ±15 → ±20</code>)와 동종 매칭을 점진 허용해 공백 방지</td><td class="text-center">[[#3. 단계별 대기시간 매칭 조건 완화 규칙 (3단계)\</td><td>3장]]</td></tr><tr><td><strong>코너 셔플 키</strong></td><td>같은 경기 ID와 선수 ID 조합으로 항상 동일한 Red/Blue 좌우 배치를 재현하는 시드 난수값</td><td class="text-center">[[#4.1 결정론적 Red/Blue 코너 셔플 규칙\</td><td>4.1절]]</td></tr></tbody></table></div>
+<h3 id="0-3-실제-1대진-생성-흐름-4단계">0.3 실제 1대진 생성 흐름 (4단계)</h3>
+<ol><li><strong>1단계 (후보 필터링)</strong>: 30두 풀에서 직전 경기 쿨다운(30분)·피로도 <code>90</code> 이상·부상(<code>INJURED</code>) 선수 제외</li><li><strong>2단계 (지수 산출·페어링)</strong>: <code>#11 Red Bullet</code>(지수 <code>413</code>)과 <code>#1 Blazing Wing</code>(지수 <code>403</code>, 격차 <code>10</code>) 상성 페어링(<code>인파이터 vs 아웃파이터</code>) 통과</li><li><strong>3단계 (코너 시드 배정)</strong>: <code>matchSeed + &quot;:corner:&quot; + chickenId</code> 비교 결과 상위 선수를 <code>Red Corner</code>(좌), 하위를 <code>Blue Corner</code>(우) 배정</li><li><strong>4단계 (타임라인 등록)</strong>: 매치 코드 <code>F-YYYYMMDD-01</code> 부여 ➔ <code>3분 전</code> 대기실 오픈 ➔ <code>1R 45s</code> + <code>휴식 15s</code> + <code>2R 45s</code> 편성 완료</li></ol>
+<h2 id="1-24시간-48회-스케줄-및-단일-경기-타임라인">1. 24시간 48회 스케줄 및 단일 경기 타임라인</h2>
+<h3 id="1-1-24시간-자동-인터벌-및-경기-id-규칙">1.1 24시간 자동 인터벌 및 경기 ID 규칙</h3>
+<ul><li><strong>운영 인터벌</strong>: 하루 24시간 동안 <strong><code>30분</code> 간격</strong>(매시 <code>00분</code>, <code>30분</code> 정각) 총 <strong><code>48회</code></strong> 1v1 아레나 매치 자동 개설.</li><li><strong>매치 ID 규칙</strong>: <code>F-YYYYMMDD-01</code> ~ <code>F-YYYYMMDD-48</code> (예: <code>F-20260905-01</code>).</li></ul>
+<h3 id="1-2-단일-경기-진행-타임라인-총-2r-최대-105초-전투">1.2 단일 경기 진행 타임라인 (총 2R 최대 105초 전투)</h3>
+<div class="table-container"><table><thead><tr><th>단계</th><th class="text-center">시간 구간</th><th class="text-center">소요 시간</th><th>핵심 처리 사항</th></tr></thead><tbody><tr><td><strong>1. 프리매치 대기실</strong></td><td class="text-center">시작 <code>3분 전 ~ 0초</code></td><td class="text-center"><code>180초</code></td><td>대진 확정, 초기 배당 공개, 사전 베팅 오픈 (시작 <code>10초 전</code> 사전 베팅 마감)</td></tr><tr><td><strong>2. 1라운드 (<code>1R</code>)</strong></td><td class="text-center"><code>0초 ~ 45초</code></td><td class="text-center"><code>45초</code></td><td>시퀀스 타임라인 재생 및 인플레이 베팅 (<code>1R 조기 KO ~10%</code> 시 즉시 종료, 종료 <code>5.0초 전</code> 락)</td></tr><tr><td><strong>3. 라운드 간 휴식</strong></td><td class="text-center"><code>45초 ~ 60초</code></td><td class="text-center"><code>15초</code></td><td><code>SEQ_A03</code> 체력 이월 회복(<code>REC/400</code>) 및 2R 라이브 배당 리밸런싱</td></tr><tr><td><strong>4. 2라운드 (<code>2R</code>)</strong></td><td class="text-center"><code>60초 ~ 최대 105초</code></td><td class="text-center">최대 <code>45초</code></td><td>최종 결전 시퀀스 (<code>2R KO ~66%</code> / <code>2R 판정 ~24%</code> / <code>무승부 0%</code>, 종료 <code>5.0초 전</code> 락)</td></tr><tr><td><strong>5. 결과 발표 · 정산</strong></td><td class="text-center">종료 직후 ~ <code>+45초</code></td><td class="text-center"><code>45초</code></td><td>즉시 KO/판정 선언, 6초 하이라이트, 배당금 지급 및 <code>Claim Payout</code> 활성화</td></tr></tbody></table></div>
+<ul><li><strong>총 소요 시간</strong>: 전투 본편 최대 <strong><code>105초</code>(1분 45초)</strong> · 대기·정산 포함 단일 슬롯 약 <strong><code>3분 30초 ~ 5분 30초</code></strong>.</li></ul>
+<h3 id="1-3-출전-쿨다운-및-부상피로도-배제-규칙">1.3 출전 쿨다운 및 부상·피로도 배제 규칙</h3>
+<ul><li><strong>연속 참전 제한 (<code>Cooldown Lock</code>)</strong>: 1회 출전 선수 대상 최소 <strong><code>1경기(30분)</code></strong> 참전 쿨다운 잠금.</li><li><strong>피로도 배제</strong>: 누적 피로도 <strong><code>90 이상</code></strong> 선수 자동 매칭 풀 제외 (1경기 출전 시 피로도 <code>+25</code> 증가, 스파 치료 시 <code>0</code> 초기화).</li><li><strong>부상 배제</strong>: <code>is_injured == true</code> (<code>INJURED</code>) 선수 자동 매칭 및 수동 참전 전면 차단 (치료 가이드: <a href="Rumble_Pit_07_선수_스탯_스타일_육성_정의서.html">07 선수 스탯/육성</a> 5장).</li></ul>
+<h2 id="2-1v1-자동-매칭-알고리즘-및-격투-종합-지수">2. 1v1 자동 매칭 알고리즘 및 격투 종합 지수</h2>
+<h3 id="2-1-격투-종합-지수-match-score-산출-공식">2.1 격투 종합 지수 (Match Score) 산출 공식</h3>
+<div class="formula-box">$$\text{격투 종합 지수} = \text{POW} + \text{DEF} + \text{버림}\left(\frac{\text{HP}}{10}\right) + \text{REC} + \text{TEC} + \text{GRT} + \text{당일 컨디션 보정}$$</div>
+<ul><li><strong>[한글 개념식]</strong>: 격투 종합 지수 = 공격력 + 방어력 + 버림(최대 체력 ÷ 10) + 회복력 + 기술력 + 근성 + 당일 컨디션 보정</li><li><strong>[수식 상세 풀이]</strong>:<ul><li><strong>핵심 의미</strong>: 2차 격투 스탯 6종을 비슷한 단위(<code>50~116</code>)로 맞춘 뒤 단순 합산해 매칭 상대 탐색에 쓰는 단일 실력 점수.</li><li><strong><code>버림(HP ÷ 10)</code> 단위 보정 이유</strong>: <code>MaxHP</code>(<code>754~1162</code>)는 타 스탯(<code>50~88</code>)의 약 10~15배 크기이므로 <code>10</code>으로 나눈 정수(<code>75~116</code>)로 축소해 체력 편중 방지.</li><li><strong>대등 매칭 원칙</strong>: 두 선수의 <code>격투 종합 지수</code> 차이 절댓값이 최소화되도록 짝지어 일방적 학살 매치 감소.</li></ul></li><li><strong>[계산 예시]</strong>: <code>#11 Red Bullet</code> (<code>Normal</code> 보정 <code>0</code>, <code>POW 74, DEF 68, HP 880, REC 60, TEC 67, GRT 56</code>)<ul><li>전개: <code>74 + 68 + floor(880/10) + 60 + 67 + 56 + 0</code> = <code>74 + 68 + 88 + 60 + 67 + 56</code> = <strong><code>413</code></strong></li><li>비교 대상 <code>#1 Blazing Wing</code> (<code>Normal</code>, <code>63 + 72 + 82 + 60 + 72 + 54</code>) = <strong><code>403</code></strong> ➔ 격차 <strong><code>10</code></strong> (<code>1단계 ±10 이내</code> 통과).</li></ul></li></ul>
+<h3 id="2-2-매칭-지수-vs-승률-지수cpi_eff-용도-구분">2.2 매칭 지수 vs 승률 지수(CPI_eff) 용도 구분</h3>
+<div class="table-container"><table><thead><tr><th>구분</th><th class="text-center">사용 단계</th><th>산출 공식 핵심</th><th class="text-center">참조 문서</th></tr></thead><tbody><tr><td><strong><code>Match Score</code> (격투 종합 지수)</strong></td><td class="text-center"><strong>대진 생성 (사전 매칭)</strong></td><td><code>POW + DEF + floor(HP/10) + REC + TEC + GRT + 컨디션 보정</code></td><td class="text-center">본 문서 2.1절</td></tr><tr><td><strong><code>CPI_eff</code> (유효 종합 전투 지수)</strong></td><td class="text-center"><strong>승패 판정 (<code>P_win</code> 산출)</strong></td><td><code>1.3POW + 1.0DEF + 0.08MaxHP + 0.9TEC + 0.6GRT + 0.5REC</code> (컨디션 선반영)</td><td class="text-center"><a href="Rumble_Pit_04_승패_판정_정의서.html">04 승패 판정</a> 2.1절</td></tr></tbody></table></div>
+<h2 id="3-단계별-대기시간-매칭-조건-완화-규칙-3단계">3. 단계별 대기시간 매칭 조건 완화 규칙 (3단계)</h2>
+<div class="table-container"><table><thead><tr><th class="text-center">단계</th><th class="text-center">대기 시간</th><th class="text-center">허용 지수 격차</th><th>스타일 매칭 조건</th><th>중복·제외 규칙</th></tr></thead><tbody><tr><td class="text-center"><strong>1단계</strong></td><td class="text-center"><code>0 ~ 5초</code></td><td class="text-center"><strong><code>±10</code> 이내</strong></td><td>상성 스타일 우선 페어링 (<code>인파이터↔아웃파이터</code>, <code>브롤러↔테크니션</code>, <code>밸런서↔브롤러</code>)</td><td>동일 선수 중복·피로도 <code>90</code> 이상·부상(<code>INJURED</code>) 완전 배제</td></tr><tr><td class="text-center"><strong>2단계</strong></td><td class="text-center"><code>5 ~ 10초</code></td><td class="text-center"><strong><code>±15</code> 이내</strong></td><td>동종 격투 스타일 매칭 허용</td><td>동일 선수 중복·쿨다운·부상 배제 유지</td></tr><tr><td class="text-center"><strong>3단계</strong></td><td class="text-center"><code>10초 초과</code></td><td class="text-center"><strong><code>±20</code> 확장</strong></td><td>스타일 제한 없음 (즉시 2두 확정)</td><td>동일 선수 중복·쿨다운·부상 배제 유지</td></tr></tbody></table></div>
+<h2 id="4-코너-배정-시드-난수-규칙-및-csv-스키마">4. 코너 배정 시드 난수 규칙 및 CSV 스키마</h2>
+<h3 id="4-1-결정론적-redblue-코너-셔플-규칙">4.1 결정론적 Red/Blue 코너 셔플 규칙</h3>
+<div class="formula-box">$$\text{코너 셔플 키} = \text{시드 기반 난수 함수}(\text{matchSeed} + \text{&quot;:corner:&quot;} + \text{chickenId})$$</div>
+<ul><li><strong>[한글 개념식]</strong>: 코너 셔플 키 = PRNG(경기 시드 + <code>&quot;:corner:&quot;</code> + 선수 ID)</li><li><strong>[수식 상세 풀이]</strong>:<ul><li><code>&quot;:corner:&quot;</code> 네임스페이스 분리로 승자 확정 시드(<code>&quot;:winner&quot;</code>)와 난수 독립성 유지.</li><li>동일 <code>matchSeed</code> 재실행 시 항상 동일한 좌/우 코너 배치 재현.</li></ul></li><li><strong>배정 규칙</strong>:<ul><li>셔플 키 <strong>상위</strong> 선수: <strong><code>Red Corner</code> (좌측)</strong> 배정.</li><li>셔플 키 <strong>하위</strong> 선수: <strong><code>Blue Corner</code> (우측)</strong> 배정.</li><li><strong>동률 예외</strong>: <code>chickenId</code> 오름차순 기준 우선 배정.</li></ul></li></ul>
+<h3 id="4-2-일일-48회-대진표-마스터-csv-스키마">4.2 일일 48회 대진표 마스터 CSV 스키마</h3>
+<ul><li><strong>파일 경로</strong>: <a href="../../data/02_rumble_pit_daily_matches_48.csv">data/02_rumble_pit_daily_matches_48.csv</a> (<code>48행</code>)</li><li><strong>연동 DB·API</strong>: <code>t_rooster_online.match_score</code> 및 <code>GET /api/v1/pit/matches</code> (상세: <a href="Rumble_Pit_08_DB_API_통신_예외_명세서.html">08 DB/API/예외</a>).</li><li><strong>활용 규칙</strong>: 하루 48회 정기 대진은 CSV 스케줄 및 <code>matchSeed</code>로 고정 생성하며, 실시간 유저 참전 큐 매칭 시 3장 3단계 완화 규칙 적용.</li></ul>
+  
+</main>
+
+<div class="toast" id="toast"><span>ℹ️</span><span id="toast-msg">알림</span></div>
+<script>
+function toggleTheme(){const h=document.documentElement;const d=h.getAttribute('data-theme')==='dark';const n=d?'light':'dark';h.setAttribute('data-theme',n);document.getElementById('theme-icon').innerText=d?'🌙':'☀️';document.getElementById('theme-text').innerText=d?'다크':'화이트';localStorage.setItem('rr_theme',n);showToast(d?'화이트 테마 전환':'다크 테마 전환');}
+const savedTheme=localStorage.getItem('rr_theme');
+if(savedTheme==='light'){document.documentElement.setAttribute('data-theme','light');document.getElementById('theme-icon').innerText='🌙';document.getElementById('theme-text').innerText='다크';}
+function toggleGroupManual(id){const g=document.getElementById(id);if(g)g.classList.toggle('open');}
+function expandAllTOC(){document.querySelectorAll('.toc-group').forEach(g=>g.classList.add('open'));}
+function collapseAllTOC(){document.querySelectorAll('.toc-group').forEach(g=>g.classList.remove('open'));}
+function filterTOC(){const v=document.getElementById('toc-filter').value.toLowerCase();document.querySelectorAll('.toc-group').forEach(g=>{if(g.innerText.toLowerCase().includes(v)){g.style.display='';if(v)g.classList.add('open');}else{g.style.display='none';}});}
+window.addEventListener('scroll',()=>{const hs=document.querySelectorAll('h2[id],h3[id]');let cid='';hs.forEach(h=>{if(h.getBoundingClientRect().top<=130)cid=h.getAttribute('id');});if(cid){document.querySelectorAll('.toc-nav a').forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+cid));}});
+function showToast(m){const t=document.getElementById('toast');document.getElementById('toast-msg').innerText=m;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2200);}
+</script>
+</body>
+</html>
