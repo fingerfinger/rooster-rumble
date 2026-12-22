@@ -152,6 +152,7 @@ code { font-family: "JetBrains Mono", "Consolas", monospace; background-color: v
           <thead><tr><th class="text-center">버전</th><th class="text-center">개정일</th><th>주요 개정 내역 및 상세 변경 사항</th><th>관련 절 바로가기</th></tr></thead>
           <tbody>
             <tr><td class="text-center"><strong>v2.2.1</strong></td><td class="text-center">2026-12-22</td><td>1. 본문서 6.2 <code>0)</code>·6.3·6.4절 전투 승패 판정 체계 단독 분리<br>2. 컨디션 5등급표·스타일 주력 스탯·5×5 상성 매트릭스·슬롯 보정표·실데이터 예시 4종 확정 수록<br>3. <code>OUTCOME_R2_KO</code> 4분화(<code>1 HP</code> 1%)·최종 판정 3대 트랙·4단계 타이브레이커·무승부 <code>0%</code> 배제 기준 수립</td><td><a href="#sec-1">1장 아키텍처</a> · <a href="#sec-2">2장 유효 전투력</a> · <a href="#sec-3">3장 승률 공식</a> · <a href="#sec-5">5장 3대 트랙</a></td></tr>
+            <tr><td class="text-center"><strong>v2.2.1 (편집)</strong></td><td class="text-center">2026-12-22</td><td><strong>[DOT-STK100 기반 가독성·조건·경계 명료화 개편]</strong><br>1. 수치·공식·판정 규칙 변경 없음<br>2. 복문 불릿 1문장 1주장 분리 및 조건·예외 선배치<br>3. 3단계 주체·입력·출력 요약표, 수식 3행 분리, <code>ΔE</code>별 승률 기준표, <code>Step 1~3</code> 계산 전개, <code>REVERSAL</code> vs <code>LAST_STAND</code> 구분 요약, <code>6.1</code> 규칙·가드레일 구분 열 추가</td><td><a href="#sec-1-2">1.2 통합 흐름</a> · <a href="#sec-3-1">3.1 승률 공식</a> · <a href="#sec-4-1">4.1 결말 유형</a> · <a href="#sec-6-1">6.1 강제 규칙</a></td></tr>
           </tbody>
         </table>
       </div>
@@ -162,10 +163,31 @@ code { font-family: "JetBrains Mono", "Consolas", monospace; background-color: v
     <h2>1. 승패 판정 개요 및 2단계 판정 아키텍처</h2>
     <h3 id="sec-1-1">1.1 승패 판정 핵심 원칙</h3>
     <ul>
-      <li><strong>사전 결정론적 승자 선확정</strong>: 베팅 마감 직후 서버에서 유효 전투력($E_i$), 로지스틱 승률($P_{\text{win}}$), 고유 시드(<code>match_seed</code>)로 승자 선확정</li>
-      <li><strong>무승부 <code>0%</code> 완전 배제</strong>: 정상 경기 전원 <code>RED</code> 또는 <code>BLUE</code> 승 수렴, 시스템 장애(<code>ERR_PIT_CANCELED</code>)만 무효·환불 분리</li>
-      <li><strong>시퀀스 역산 일치 구조</strong>: 선확정 승자·결말 유형에 맞춰 <code>45초 × 2라운드</code> 체력 이월 타임라인·Beat 피해량 역산 배정으로 연출·판정 오차 <code>0</code> 유지</li>
-      <li><strong>이변 가능성 보존</strong>: 로지스틱 승률 클램핑 <code>[8%, 92%]</code>로 극단 전력 차 매치업에서도 약체 승리 확률 최소 <code>8%</code> 유지</li>
+      <li><strong>사전 결정론적 승자 선확정</strong>
+        <ul>
+          <li>확정 시점: 베팅 마감 직후 (경기 시작 시점) / 처리 주체: 서버</li>
+          <li>확정 입력: 유효 전투력($E_i$), 로지스틱 승률($P_{\text{win}}$), 고유 시드(<code>match_seed</code>)</li>
+          <li>목적: 클라이언트 조작·네트워크 지연에 따른 결과 불일치 배제</li>
+        </ul>
+      </li>
+      <li><strong>무승부 <code>0%</code> 배제</strong>
+        <ul>
+          <li>정상 경기 결말: <code>RED</code> 승 또는 <code>BLUE</code> 승으로만 수렴</li>
+          <li>예외 경기 결말: 시스템 예외(<code>ERR_PIT_CANCELED</code>)만 무효·환불 분리</li>
+        </ul>
+      </li>
+      <li><strong>시퀀스 역산 일치 구조</strong>
+        <ul>
+          <li>선확정 승자·결말 유형 기준으로 <code>45초 × 2라운드</code> 체력 이월 타임라인(<code>MaxHP%</code> 예산 정규화)·Beat별 피해량 역산 조립</li>
+          <li>목적: 시각 연출과 공식 판정 수치의 오차 <code>0</code> 유지</li>
+        </ul>
+      </li>
+      <li><strong>이변 가능성 보존</strong>
+        <ul>
+          <li>로지스틱 승률 클램핑 구간: <code>[8%, 92%]</code></li>
+          <li>보장 범위: 극단 전력 차 매치업에서도 약체 승리 가능성 최소 <code>8%</code> 유지</li>
+        </ul>
+      </li>
     </ul>
 
     <h3 id="sec-1-2">1.2 사전 확정-인게임 결착 통합 흐름도</h3>
@@ -208,6 +230,16 @@ code { font-family: "JetBrains Mono", "Consolas", monospace; background-color: v
         <text x="767" y="189" text-anchor="middle" fill="currentColor" font-size="11">ERR_PIT_CANCELED · 원금 100% 환불</text>
       </svg>
     </div>
+    <div class="table-container">
+      <table>
+        <thead><tr><th class="text-center">단계</th><th class="text-center">처리 주체</th><th>주요 입력</th><th>핵심 출력</th></tr></thead>
+        <tbody>
+          <tr><td class="text-center"><strong>1단계: 사전 승자 확정</strong></td><td class="text-center">서버</td><td>$\text{CPI}_{\text{eff}}$, $\Delta S_{\text{style}}$, $\Delta S_{\text{slot}}$, <code>match_seed + ":winner"</code></td><td>승자 단일 확정 (<code>RED</code> 또는 <code>BLUE</code>)</td></tr>
+          <tr><td class="text-center"><strong>2단계: 결말 유형 분기</strong></td><td class="text-center">서버</td><td>선확정 승자, <code>P_R1_KO</code>, <code>13_pit_narrative_arcs.csv</code> 비중</td><td>6대 결말 유형 코드 1종 배정 (무승부 <code>0.0%</code>)</td></tr>
+          <tr><td class="text-center"><strong>3단계: 최종 판정 3대 트랙</strong></td><td class="text-center">서버 · 클라이언트</td><td>시퀀스 종료 상태 (<code>HP=0</code> / <code>2R 45.0s</code> / 시스템 예외)</td><td><code>Track 1(KO)</code> · <code>Track 2(판정)</code> · <code>Track 3(취소)</code> 정산·환불</td></tr>
+        </tbody>
+      </table>
+    </div>
   </section>
 
   <section id="sec-2">
@@ -217,12 +249,19 @@ code { font-family: "JetBrains Mono", "Consolas", monospace; background-color: v
       <div class="formula-box">$$\text{CPI}_{\text{eff}} = 1.3\,\text{POW}_{\text{eff}} + 1.0\,\text{DEF}_{\text{eff}} + 0.08\,\text{MaxHP} + 0.9\,\text{TEC}_{\text{eff}} + 0.6\,\text{GRT}_{\text{eff}} + 0.5\,\text{REC}_{\text{eff}}$$</div>
       <ul>
         <li><strong>[한글 개념식]</strong>: 유효 종합 전투 지수 = (1.3 × 유효 공격력) + (1.0 × 유효 방어력) + (0.08 × 최대 체력) + (0.9 × 유효 기술력) + (0.6 × 유효 근성) + (0.5 × 유효 회복력)</li>
-        <li><strong>[연산식 설명]</strong>: <code>05_roosters_pit_stats_2nd.csv</code>(30두) 기본 스탯에 2.2절 컨디션 5등급 보정 반영 후 계산; <code>MaxHP</code>(<code>754~1162</code>)는 스케일 균형을 위해 가중치 <code>0.08</code> 적용</li>
+        <li><strong>[연산식 설명]</strong>:
+          <ul>
+            <li>입력 원본: <code>05_roosters_pit_stats_2nd.csv</code>(30두 기준) 기본 스탯에 2.2절 컨디션 5등급 보정치를 먼저 반영한 유효 스탯(<code>*_eff</code>) 투입</li>
+            <li><code>MaxHP</code> 가중치 근거: <code>MaxHP</code> 범위(<code>754~1162</code>)는 타 스탯(<code>50~88</code>)의 약 10~15배이므로 가중치 <code>0.08</code> 적용(실효 기여도 <code>60.3~93.0</code>)</li>
+            <li>공용 사용 범위: 컨디션 보정 없는(<code>Normal</code>) 기본값은 <code>P_R1_KO</code> 전력 격차율($\Delta\text{CPI}$) 산출에도 공통 사용</li>
+          </ul>
+        </li>
         <li><strong>[계산 예시]</strong>: <code>#11 Red Bullet</code>(<code>Normal</code>, <code>POW 74, DEF 68, MaxHP 880, REC 60, TEC 67, GRT 56</code>) ➔ <code>96.2 + 68.0 + 70.4 + 60.3 + 33.6 + 30.0</code> = <strong><code>358.50</code></strong></li>
       </ul>
     </div>
 
     <h3 id="sec-2-2">2.2 컨디션 5등급 세부 보정표 및 스타일별 주력 스탯 매핑</h3>
+    <p><strong>사전 조건</strong>: 경기 전 시드로 선수별 1회 배정. <code>MaxHP</code>는 컨디션 보정 대상 제외.</p>
     <h4>1) 컨디션 5등급 보정표 (경기 전 시드 부여)</h4>
     <div class="table-container">
       <table>
@@ -253,7 +292,9 @@ code { font-family: "JetBrains Mono", "Consolas", monospace; background-color: v
 
     <h3 id="sec-2-3">2.3 5대 격투 스타일 순환 상성 5×5 매트릭스 (ΔS_style)</h3>
     <ul>
-      <li><strong>순환 상성 고리</strong>: <strong><code>인파이터 &gt; 아웃파이터 &gt; 브롤러 &gt; 테크니션 &gt; 인파이터</code></strong> (영합 반대칭: 유리 <span class="num-pos">+8.0</span>, 불리 <span class="num-neg">-8.0</span>, 동종·밸런서 <span class="num-zero">0.0</span>)</li>
+      <li><strong>순환 상성 고리</strong>: <strong><code>인파이터 &gt; 아웃파이터 &gt; 브롤러 &gt; 테크니션 &gt; 인파이터</code></strong></li>
+      <li><strong>보정값 규칙</strong>: 유리 <span class="num-pos">+8.0</span>, 불리 <span class="num-neg">-8.0</span>, 동종·밸런서 <span class="num-zero">0.0</span> (영합 반대칭)</li>
+      <li><strong>대칭성 검증</strong>: 모든 $(A, B)$ 쌍에서 $\Delta S_{\text{style}}(A, B) + \Delta S_{\text{style}}(B, A) = 0$ 성립</li>
       <li><strong>동등 CPI 기준 영향</strong>: 유리-불리 유효 격차 <code>16.0</code> ➔ <code>K=55</code> 기준 승률 <code>57.2% : 42.8%</code></li>
     </ul>
     <div class="table-container">
@@ -274,7 +315,12 @@ code { font-family: "JetBrains Mono", "Consolas", monospace; background-color: v
       <div class="formula-box">$$\Delta S_{\text{slot}} = \text{slot\_count} \times 2.5$$</div>
       <ul>
         <li><strong>[한글 개념식]</strong>: 기술 슬롯 보정 = 보유 장착 기술 슬롯 수 × 2.5</li>
-        <li><strong>[연산식 설명]</strong>: 상위 등급 선수의 추가 기술 선택지 보정치; 동일 슬롯 수 매치업 시 상호 상쇄</li>
+        <li><strong>[연산식 설명]</strong>:
+          <ul>
+            <li>기본 적용: 상위 등급 선수의 추가 기술 선택지 및 대응 폭을 유효 전투력에 선형 가산</li>
+            <li>동일 슬롯 예외: 양측 슬롯 수가 동일한 정규 매치업에서는 상호 상쇄 (<code>ΔE</code> 기여 <code>0.0</code>)</li>
+          </ul>
+        </li>
         <li><strong>[계산 예시]</strong>: 영웅(4슬롯) <code>+10.0</code> vs 희귀(3슬롯) <code>+7.5</code> ➔ 슬롯 격차 <strong><code>+2.5</code></strong></li>
       </ul>
     </div>
@@ -295,12 +341,36 @@ code { font-family: "JetBrains Mono", "Consolas", monospace; background-color: v
     <h2>3. 로지스틱 승률 공식(P_win) 및 시드 난수 승자 확정</h2>
     <h3 id="sec-3-1">3.1 로지스틱 승률 공식 및 클램핑 규격</h3>
     <div class="formula-card">
-      <div class="formula-box">$$E_i = \text{CPI}_{\text{eff}, i} + \Delta S_{\text{style}, i} + \Delta S_{\text{slot}, i}, \qquad P_{\text{win}}(R) = \text{clamp}\!\left(\frac{1}{1 + e^{-(E_R - E_B)/55}},\;\; 0.08,\;\; 0.92\right), \quad P_{\text{win}}(B) = 1 - P_{\text{win}}(R)$$</div>
+      <div class="formula-box">$$\begin{aligned}
+E_i &= \text{CPI}_{\text{eff}, i} + \Delta S_{\text{style}, i} + \Delta S_{\text{slot}, i} \\
+P_{\text{win}}(R) &= \text{clamp}\!\left(\frac{1}{1 + e^{-(E_R - E_B)/55}},\;\; 0.08,\;\; 0.92\right) \\
+P_{\text{win}}(B) &= 1 - P_{\text{win}}(R)
+\end{aligned}$$</div>
       <ul>
-        <li><strong>[한글 개념식]</strong>: 유효 전투력 = 컨디션 반영 종합 지수 + 5대 스타일 상성 보정 + 장착 기술 슬롯 보정 / Red 승률 = 범위제한(로지스틱 함수(유효 전투력 차 ÷ 55), 최소 8%, 최대 92%) / Blue 승률 = 1 − Red 승률</li>
-        <li><strong>[연산식 설명]</strong>: 스케일 상수 <code>K = 55</code>(<code>ΔE = +27.5 ➔ 62.2%</code>, <code>+55 ➔ 73.1%</code>, <code>+82.5 ➔ 81.8%</code>, <code>+110 ➔ 88.1%</code>); 클램핑 <code>[0.08, 0.92]</code>로 극단 조합 역배 여지 보존 및 $P_{\text{win}}(R)+P_{\text{win}}(B)=1.00$ 유지</li>
+        <li><strong>[한글 개념식]</strong>:
+          <ul>
+            <li>유효 전투력 = 컨디션 반영 종합 지수 + 5대 스타일 상성 보정 + 장착 기술 슬롯 보정</li>
+            <li>Red 승률 = 범위제한(로지스틱 함수(유효 전투력 차 ÷ 55), 최소 8%, 최대 92%)</li>
+            <li>Blue 승률 = 1 − Red 승률</li>
+          </ul>
+        </li>
+        <li><strong>[연산식 설명]</strong>:
+          <ul>
+            <li>스케일 상수 <code>K = 55</code>: 아래 <code>ΔE</code>별 대표 승률 기준표 적용</li>
+            <li>클램핑 구간 <code>[0.08, 0.92]</code>: <code>|ΔE| ≥ 134.3</code> 극단 매치업에서도 정배 상한 <code>92%</code>·역배 하한 <code>8%</code> 제한</li>
+            <li>확률 보존: 클램핑 이후에도 $P_{\text{win}}(R) + P_{\text{win}}(B) = 1.00$ (<code>100%</code>) 항등 유지</li>
+          </ul>
+        </li>
         <li><strong>[계산 예시]</strong>: <code>#11 Red Bullet</code> vs <code>#1 Blazing Wing</code>(<code>Normal</code>·동일 슬롯·인파이터 우위) ➔ <code>ΔE = +27.64</code> ➔ <strong><code>62.3% : 37.7%</code></strong></li>
       </ul>
+    </div>
+    <div class="table-container">
+      <table>
+        <thead><tr><th>유효 전투력 차 (<code>ΔE = E_R - E_B</code>)</th><th class="text-center"><code>+27.5</code></th><th class="text-center"><code>+55.0</code></th><th class="text-center"><code>+82.5</code></th><th class="text-center"><code>+110.0</code></th><th class="text-center"><code>≥ +134.3</code> (클램핑)</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Red 승률 ($P_{\text{win}}(R)$)</strong></td><td class="text-center">약 <code>62.2%</code></td><td class="text-center">약 <code>73.1%</code></td><td class="text-center">약 <code>81.8%</code></td><td class="text-center">약 <code>88.1%</code></td><td class="text-center"><strong><code>92.0%</code> 상한 고정</strong></td></tr>
+        </tbody>
+      </table>
     </div>
 
     <h3 id="sec-3-2">3.2 결정론적 시드 난수(PRNG) 승자 확정 규칙</h3>
@@ -310,7 +380,7 @@ code { font-family: "JetBrains Mono", "Consolas", monospace; background-color: v
         <tbody>
           <tr><td><strong>1. 전용 시드 파생</strong></td><td><code>seed_win = match_seed + ":winner"</code></td><td>아크·연출·피해 배분용 난수 스트림과 분리해 승률 독립성 유지</td></tr>
           <tr><td><strong>2. 균등 난수 생성</strong></td><td><code>u_win = PRNG(seed_win) ∈ [0.0, 1.0)</code></td><td>동일 <code>match_seed</code> 재실행 시 동일 결과 재현</td></tr>
-          <tr><td><strong>3. 승자 단일 확정</strong></td><td><code>u_win &lt; P_win(R) ? RED : BLUE</code></td><td>이상 구간(<code>==</code> 포함)은 <code>BLUE</code> 배정, <strong>무승부 분기 없음</strong></td></tr>
+          <tr><td><strong>3. 승자 단일 확정</strong></td><td><code>u_win &lt; P_win(R) ? RED : BLUE</code></td><td>• <code>u_win &lt; P_win(R)</code> (<strong>미만</strong>): <code>RED</code> 승<br>• <code>u_win &gt;= P_win(R)</code> (<strong>이상</strong>, 경계 <code>==</code> 포함): <code>BLUE</code> 승<br>• <strong>무승부 분기 없음</strong></td></tr>
         </tbody>
       </table>
     </div>
@@ -328,13 +398,20 @@ code { font-family: "JetBrains Mono", "Consolas", monospace; background-color: v
       </table>
     </div>
     <ul>
-      <li><strong>④ 복합 케이스 상세 산출</strong>: Red(<code>358.50 + POW4(+5.2) + TEC4(+3.6) + 시드DEF2(+2.0) = 369.30</code>, <code>E_R = 387.30</code>) vs Blue(<code>346.86 + REC-5(-2.5) + GRT-3(-1.8) = 342.56</code>, <code>E_B = 342.06</code>) ➔ <code>ΔE = +45.24</code> ➔ <code>69.48% ≈ 69.5% : 30.5%</code></li>
+      <li><strong>[계산 예시 — ④ 복합 케이스 단계별 전개]</strong>
+        <ul>
+          <li><strong>Step 1 (Red <code>#11 Red Bullet</code>)</strong>: 기본 <code>358.50</code> + <code>Best</code>(<code>POW +4</code>: <code>+5.2</code>, <code>TEC +4</code>: <code>+3.6</code>, 시드 <code>DEF +2</code>: <code>+2.0</code>) = <code>369.30</code> / 상성 <code>+8.0</code> + 슬롯 <code>+10.0</code> ➔ <strong><code>E_R = 387.30</code></strong></li>
+          <li><strong>Step 2 (Blue <code>#1 Blazing Wing</code>)</strong>: 기본 <code>346.86</code> + <code>Tired</code>(<code>REC -5</code>: <code>-2.5</code>, <code>GRT -3</code>: <code>-1.8</code>) = <code>342.56</code> / 상성 <code>-8.0</code> + 슬롯 <code>+7.5</code> ➔ <strong><code>E_B = 342.06</code></strong></li>
+          <li><strong>Step 3 (<code>ΔE</code> 및 <code>P_win</code>)</strong>: <code>ΔE = 387.30 - 342.06 = +45.24</code> ➔ <strong><code>69.48% ≈ 69.5% : 30.5%</code></strong></li>
+        </ul>
+      </li>
     </ul>
   </section>
 
   <section id="sec-4">
     <h2>4. 결말 유형 확률 배분 및 2R KO 4단계 분화</h2>
     <h3 id="sec-4-1">4.1 6대 결말 유형 확률·종료 시각·특성표</h3>
+    <p><strong>사전 조건</strong>: 사전 승자 확정 이후 배정. <code>13_pit_narrative_arcs.csv</code> 연동 6대 결말 비중 합계 <code>100.0%</code>, 무승부 <code>0.0%</code>.</p>
     <div class="table-container">
       <table>
         <thead><tr><th>결말 코드</th><th class="text-center">목표 비중</th><th class="text-center">종료 시점</th><th>핵심 서사·연출 특성</th><th class="text-center">최종 판정 트랙</th></tr></thead>
@@ -342,17 +419,32 @@ code { font-family: "JetBrains Mono", "Consolas", monospace; background-color: v
           <tr><td><code>OUTCOME_R1_KO</code></td><td class="text-center"><strong>~10.0%</strong></td><td class="text-center"><code>1R 28.0~43.5s</code></td><td>1라운드 조기 KO (<code>P_R1_KO</code> 확률 연동, 2R 미진행)</td><td class="text-center"><span class="badge badge-red">Track 1</span></td></tr>
           <tr><td><code>OUTCOME_R2_KO_PRESSURE</code></td><td class="text-center"><strong>~28.0%</strong></td><td class="text-center"><code>2R 22.0~36.0s</code></td><td>1R 우세 선수 압박·굳히기 KO (<code>ARC_DOMINANCE</code>)</td><td class="text-center"><span class="badge badge-red">Track 1</span></td></tr>
           <tr><td><code>OUTCOME_R2_KO_CLASH</code></td><td class="text-center"><strong>~25.0%</strong></td><td class="text-center"><code>2R 34.0~44.5s</code></td><td>접전 난타(격차 <code>15%p</code> 이내) 후 <code>F33</code>/강타 결착 (<code>ARC_BRUTAL_SLAM</code>)</td><td class="text-center"><span class="badge badge-red">Track 1</span></td></tr>
-          <tr><td><code>OUTCOME_R2_KO_REVERSAL</code></td><td class="text-center"><strong>~12.0%</strong></td><td class="text-center"><code>2R 32.0~44.0s</code></td><td>1R 열세 생존 후 일반 역전 KO (<strong><code>1 HP</code> 미발동</strong>)</td><td class="text-center"><span class="badge badge-red">Track 1</span></td></tr>
-          <tr><td><code>OUTCOME_R2_KO_LAST_STAND</code></td><td class="text-center"><strong>~1.0%</strong></td><td class="text-center"><code>2R 36.0~44.5s</code></td><td>2R KO 중 <code>1%p</code> 한정 희소 명장면 (<strong><code>1 HP</code> 반전</strong>)</td><td class="text-center"><span class="badge badge-amber">Track 1 (희소)</span></td></tr>
+          <tr><td><code>OUTCOME_R2_KO_REVERSAL</code></td><td class="text-center"><strong>~12.0%</strong></td><td class="text-center"><code>2R 32.0~44.0s</code></td><td>1R 열세(<code>HP 25~45%</code>) 생존 후 일반 역전 KO (<strong><code>1 HP</code> 미발동</strong>, <code>ARC_COMEBACK</code>/<code>COUNTER_MASTER</code>)</td><td class="text-center"><span class="badge badge-red">Track 1</span></td></tr>
+          <tr><td><code>OUTCOME_R2_KO_LAST_STAND</code></td><td class="text-center"><strong>~1.0%</strong></td><td class="text-center"><code>2R 36.0~44.5s</code></td><td>2R KO 중 <code>1%p</code> 한정 희소 명장면 (<strong><code>1 HP</code> 클램핑</strong> 직후 투혼 역전 KO, <code>ARC_LAST_STAND</code>)</td><td class="text-center"><span class="badge badge-amber">Track 1 (희소)</span></td></tr>
           <tr><td><code>OUTCOME_R2_DECISION</code></td><td class="text-center"><strong>~24.0%</strong></td><td class="text-center"><code>2R 45.0s</code></td><td>90초 완주 후 최소 <code>1.5%p</code> 격차 판정승 (<code>ARC_SEESAW</code>)</td><td class="text-center"><span class="badge badge-green">Track 2</span></td></tr>
           <tr><td><code>DRAW</code> (무승부)</td><td class="text-center"><strong>0.0%</strong></td><td class="text-center">-</td><td><strong>전면 폐지</strong> (정상 경기 발생 불가)</td><td class="text-center">-</td></tr>
         </tbody>
       </table>
     </div>
+    <ul>
+      <li><strong>역전 KO 2종 구분 기준</strong>
+        <ul>
+          <li><code>OUTCOME_R2_KO_REVERSAL</code> (<code>~12.0%</code>): 1R 열세(<code>HP 25~45%</code>) 생존 후 일반 역전 KO (<strong><code>1 HP</code> 클램핑 미발동</strong>)</li>
+          <li><code>OUTCOME_R2_KO_LAST_STAND</code> (<code>~1.0%</code>): 2R KO 중 <code>1%p</code> 한정 희소 역전 KO (<strong><code>1 HP</code> 클램핑 발동</strong>)</li>
+        </ul>
+      </li>
+    </ul>
     <h3 id="sec-4-2">4.2 1R 조기 종료 확률(P_R1_KO) 연동 개요</h3>
     <ul>
       <li><strong>상세 수식 출처</strong>: <a href="Rumble_Pit_전투_시퀀스_구성_개편안.html#sec-6-2">본문서 6.2절 1) P_R1_KO</a> 참조</li>
-      <li><strong>검증 분포</strong>: 30두 전 조합(435종) 평균 <code>10.21%</code>(중앙 <code>9.93%</code>, <code>6.76%~16.47%</code>), 일일 48경기 평균 <code>9.26%</code>, 팜 극단 조합 상한 <code>22.00%</code></li>
+      <li><strong>요약 수식</strong>: $P_{\text{R1\_KO}} = \text{clamp}(0.102 \times M_{\text{gap}} \times M_{\text{leth}} \times M_{\text{style}}, 0.04, 0.22)$</li>
+      <li><strong>검증 분포</strong>
+        <ul>
+          <li>30두 전 조합(435종): 평균 <code>10.21%</code> (중앙 <code>9.93%</code>, 범위 <code>6.76%~16.47%</code>)</li>
+          <li>일일 정규 48경기: 평균 <code>9.26%</code></li>
+          <li>럼블 팜 극단 조합: 상한 <code>22.00%</code> 통제</li>
+        </ul>
+      </li>
     </ul>
   </section>
 
@@ -363,13 +455,14 @@ code { font-family: "JetBrains Mono", "Consolas", monospace; background-color: v
       <table>
         <thead><tr><th>판정 트랙</th><th class="text-center">목표 비중</th><th>판정 트리거 조건</th><th>최종 승패 확정 규칙</th><th>연동 시퀀스 · 베팅 정산</th></tr></thead>
         <tbody>
-          <tr><td><strong>Track 1: 즉시 KO 승</strong></td><td class="text-center"><strong>76.0%</strong></td><td>1R/2R 중 상대 <code>HP=0</code> 및 <code>13_Down_Land_60f</code></td><td>카운트·재기립 없는 즉시 KO(<code>SEQ_C03</code>는 <code>Clamp 1 HP</code>)</td><td><code>SEQ_F01</code> · Red/Blue 100% 정산</td></tr>
-          <tr><td><strong>Track 2: 2R 판정승</strong></td><td class="text-center"><strong>24.0%</strong></td><td>2R <code>45.0s</code> 종료 양측 생존(<code>HP ≥ 1</code>)</td><td>① 잔여 HP%(<code>≥1.5%p</code>) ➔ ② 총 누적 피해 ➔ ③ 크리·특공·패링·가브 ➔ ④ <code>+1</code> 보정</td><td><code>SEQ_F02</code> · Red/Blue 100% 정산</td></tr>
-          <tr><td><strong>Track 3: 시스템 예외</strong></td><td class="text-center">예외 전용</td><td>매치 데이터 오류·서버 장애</td><td><code>ERR_PIT_CANCELED</code> 무효 처리 (정상 무승부 <code>0%</code> 유지)</td><td>원금 100% 자동 환불</td></tr>
+          <tr><td><strong>Track 1: 즉시 KO 승</strong></td><td class="text-center"><strong>76.0%</strong><br><small>(1R 10% + 2R 66%)</small></td><td>1R/2R 중 상대 <code>HP=0</code> 및 <code>13_Down_Land_60f</code></td><td>• 카운트·재기립 없이 <strong>즉시 KO 승 확정</strong><br>• 상호 격돌(<code>SEQ_C03</code>) 시 <code>Winner Survival Clamp(≥ 1 HP)</code>로 승자 단독 생존</td><td><code>SEQ_F01</code> + <code>SFX_PIT_KO_BELL</code><br>➔ Red/Blue 100% 정산</td></tr>
+          <tr><td><strong>Track 2: 2R 판정승</strong></td><td class="text-center"><strong>24.0%</strong></td><td>2R <code>45.0s</code> 종료 양측 생존(<code>HP ≥ 1</code>)</td><td>4단계 타이브레이커 순서 적용 (<a href="#sec-5-2">5.2절 참조</a>)<br>① 잔여 HP%(<code>≥1.5%p</code>) ➔ ② 누적 피해량 ➔ ③ 특수 공방 합계 ➔ ④ 최종 Beat <code>+1</code> 보정</td><td><code>SEQ_F02</code> + <code>F_WINNER</code><br>➔ Red/Blue 100% 정산</td></tr>
+          <tr><td><strong>Track 3: 시스템 예외</strong></td><td class="text-center">예외 전용</td><td>매치 데이터 오류·서버 장애</td><td><strong><code>ERR_PIT_CANCELED</code></strong> 무효 처리<br>(정상 경기 무승부 <code>0%</code> 유지)</td><td>베팅 원금 100% 자동 환불</td></tr>
         </tbody>
       </table>
     </div>
     <h3 id="sec-5-2">5.2 Track 2: 2R 시간 종료 4단계 타이브레이커 상세</h3>
+    <p><strong>적용 조건</strong>: <code>Track 2</code> 진입(2R <code>45.0s</code> 종료 시 양측 <code>HP ≥ 1</code>) 시 1순위부터 순차 판정.</p>
     <div class="table-container">
       <table>
         <thead><tr><th class="text-center">우선순위</th><th>판정 지표</th><th>산출·비교 기준</th><th>동률 시 처리</th></tr></thead>
@@ -388,21 +481,36 @@ code { font-family: "JetBrains Mono", "Consolas", monospace; background-color: v
     <h3 id="sec-6-1">6.1 3대 강제 규칙 및 경계값 처리 매트릭스</h3>
     <div class="table-container">
       <table>
-        <thead><tr><th>규칙 / 경계값</th><th>적용 대상</th><th>서버 컴파일러 및 클라이언트 강제 처리 규칙</th></tr></thead>
+        <thead><tr><th class="text-center">구분</th><th>규칙 / 경계값</th><th>적용 대상</th><th>서버 컴파일러 및 클라이언트 강제 처리 규칙</th></tr></thead>
         <tbody>
-          <tr><td><strong>① Winner Survival Clamp</strong></td><td><code>SEQ_C03</code> 동시 크로스 카운터 등</td><td>선확정 승자 잔여 HP 최소 <strong><code>1 HP</code> 하한</strong> 고정; 패자만 <code>0 HP</code> 다운</td></tr>
-          <tr><td><strong>② Minimum Decision Margin</strong></td><td><code>OUTCOME_R2_DECISION</code> 2R 판정승</td><td>승·패자 잔여 HP 비율 격차 <strong>최소 <code>1.5%p</code> 이상</strong> 강제 확보</td></tr>
-          <tr><td><strong>③ Fail-Safe 4단계 강제 결착</strong></td><td>부동소수점 예외 동률 시</td><td>① 2R 잔여 HP% ➔ ② 총 누적 피해 ➔ ③ 크리·특공·패링·가브 ➔ ④ 최종 Beat <code>+1</code> 보정</td></tr>
-          <tr><td><strong>④ 1R 생존 가드레일</strong></td><td><code>OUTCOME_R2_KO / DECISION</code> 1R</td><td>1R 종료 시 양측 잔여 HP <code>20%~78%</code> 범위 유지</td></tr>
-          <tr><td><strong>⑤ 시간 예산 과부족 보정</strong></td><td>누적 길이와 <code>45.0s</code> 차이 시</td><td>인접 <code>SEQ_A02</code> Beat 1·4 길이를 <code>±750ms</code> 신축해 <code>45,000ms</code> 정렬</td></tr>
+          <tr><td class="text-center"><span class="badge badge-red">강제 규칙</span></td><td><strong>① Winner Survival Clamp</strong></td><td><code>SEQ_C03</code> 동시 크로스 카운터 등</td><td>선확정 승자 잔여 HP 최소 <strong><code>1 HP</code> 하한(<code>HP_winner ≥ 1</code>)</strong> 고정. 패자만 <code>0 HP</code> 도달 후 끝내기 KO 승 확정</td></tr>
+          <tr><td class="text-center"><span class="badge badge-red">강제 규칙</span></td><td><strong>② Minimum Decision Margin</strong></td><td><code>OUTCOME_R2_DECISION</code> 2R 판정승</td><td>승·패자 잔여 HP 비율 격차 <strong>최소 <code>1.5%p</code> 이상</strong> 강제 확보 (마지막 Beat 피해량 자동 보정)</td></tr>
+          <tr><td class="text-center"><span class="badge badge-red">강제 규칙</span></td><td><strong>③ Fail-Safe 4단계 강제 결착</strong></td><td>부동소수점 반올림 예외 동률 시</td><td>① 2R 잔여 HP% ➔ ② 총 누적 피해량 ➔ ③ 치명타·특공·패링·가드브레이크 합계 ➔ ④ 최종 Beat <code>+1</code> 보정 (<code>RESULT_DRAW</code> 폐지)</td></tr>
+          <tr><td class="text-center"><span class="badge badge-blue">가드레일</span></td><td><strong>④ 1R 생존 가드레일</strong></td><td><code>OUTCOME_R2_KO / DECISION</code> 1R</td><td>1R 종료 시 양측 잔여 HP <code>20%~78%</code> 범위 유지</td></tr>
+          <tr><td class="text-center"><span class="badge badge-blue">가드레일</span></td><td><strong>⑤ 시간 예산 과부족 보정</strong></td><td>누적 길이와 <code>45.0s</code> 차이 시</td><td>인접 <code>SEQ_A02</code> Beat 1·4 길이를 <code>±750ms</code> 신축해 <code>45,000ms</code> 정렬</td></tr>
         </tbody>
       </table>
     </div>
     <h3 id="sec-6-2">6.2 구 무승부 코드 처리 및 SEQ_F02 단일화 정책</h3>
     <ul>
-      <li><strong><code>SEQ_F02</code> 판정승 단일화</strong>: 판정승·무승부 겸용 연출을 2R 판정승 전용(<code>F_TWO_SHOT ➔ F_WINNER</code> + <code>SFX_PIT_BELL_SINGLE</code>)으로 단일화</li>
-      <li><strong>레거시 행 비삭제 폐기 표기</strong>: <code>10_exception_messages_master.csv</code>, <code>cue_table_v6.csv</code>, <code>camera_frames_v3.csv</code>, <code>fx_names_v5.csv</code>의 구 무승부 행 <code>[DEPRECATED: v2.2.0 무승부 폐지]</code> 표기 유지</li>
-      <li><strong>예외 무효 코드 분리</strong>: 정상 경기 동률(<code>RESULT_DRAW</code>)과 서버 장애 환불(<code>ERR_PIT_CANCELED</code>) 엄격 분리</li>
+      <li><strong><code>SEQ_F02</code> 판정승 단일화</strong>
+        <ul>
+          <li>변경 대상: 기존 판정승·무승부 겸용 연출</li>
+          <li>변경 후: 2R 판정승 전용(<code>F_TWO_SHOT ➔ F_WINNER</code> + <code>SFX_PIT_BELL_SINGLE</code>)으로 단일화</li>
+        </ul>
+      </li>
+      <li><strong>레거시 행 비삭제 폐기 표기</strong>
+        <ul>
+          <li>대상 파일: <code>data/10_exception_messages_master.csv</code>, <code>cue_table_v6.csv</code>, <code>camera_frames_v3.csv</code>, <code>fx_names_v5.csv</code></li>
+          <li>처리 규칙: 구 무승부 행 삭제 없이 <code>[DEPRECATED: v2.2.0 무승부 폐지]</code> 표기 유지</li>
+        </ul>
+      </li>
+      <li><strong>예외 무효 코드 분리</strong>
+        <ul>
+          <li>분리 대상: 정상 경기 동률(<code>RESULT_DRAW</code>) vs 서버 장애·데이터 손상(<code>ERR_PIT_CANCELED</code>)</li>
+          <li>처리 규칙: 두 코드 분리 관리, 장애 환불만 예외 로그 적재</li>
+        </ul>
+      </li>
     </ul>
   </section>
 
@@ -410,9 +518,24 @@ code { font-family: "JetBrains Mono", "Consolas", monospace; background-color: v
     <h2>7. 베팅 정산 연동 및 서버-클라이언트 검증 게이트</h2>
     <h3 id="sec-7-1">7.1 베팅 정산·예외 환불 연동 규격</h3>
     <ul>
-      <li><strong>2지선다 100% 정산</strong>: <code>Track 1 / Track 2</code> 종료 시 <code>RED</code> 또는 <code>BLUE</code> 단일 승자 확정으로 유효 베팅 전액 정산</li>
-      <li><strong>인플레이 마감 락</strong>: 라운드 종료 <code>5.0초 전</code>(<code>remaining_ms &lt;= 5000</code>) 시점 <code>LOCKED</code> 전환 및 지연 베팅 거부</li>
-      <li><strong>시스템 취소(<code>Track 3</code>)</strong>: <code>ERR_PIT_CANCELED</code> 발생 시 원금 <code>100%</code> 자동 환불 및 경보 발송</li>
+      <li><strong>정상 종료 (<code>Track 1 / Track 2</code>)</strong>
+        <ul>
+          <li>조건: <code>RED</code> 또는 <code>BLUE</code> 단일 승자 확정</li>
+          <li>정산 결과: 모든 유효 베팅 슬립 <code>100%</code> 정산 (무승부 몰수·환불 분기 없음)</li>
+        </ul>
+      </li>
+      <li><strong>인플레이 베팅 마감 락</strong>
+        <ul>
+          <li>조건: 라운드 종료 <code>5.0초 전</code>(<code>remaining_ms &lt;= 5000</code>) 도달</li>
+          <li>서버 처리: <code>pit:sequence_odds_sync</code>로 <code>LOCKED</code> 전환 및 이후 수신 베팅 거부</li>
+        </ul>
+      </li>
+      <li><strong>시스템 취소 (<code>Track 3</code>)</strong>
+        <ul>
+          <li>조건: <code>ERR_PIT_CANCELED</code> 발생</li>
+          <li>환불·알림 결과: 베팅 원금 <code>100%</code> 자동 환불 및 운영 경보 발송</li>
+        </ul>
+      </li>
     </ul>
     <h3 id="sec-7-2">7.2 10,000경기 배치 검증 통과 기준</h3>
     <div class="table-container">
