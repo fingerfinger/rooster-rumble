@@ -532,8 +532,21 @@ def main():
                 print(" 약 1~2분 후 아래 웹사이트에 자동으로 최신 내용이 반영됩니다:")
                 print(" 👉 https://fingerfinger.github.io/rooster-rumble/")
                 print("=" * 64)
+
+                # 웹보드 배포 완료 직후 공유 폴더(01_Documents) 자동 동일 상태 동기화
+                share_script = Path(__file__).resolve().parent / "tools" / "sync_share_docs.py"
+                if share_script.exists():
+                    print("\n[연동] 공유 폴더(01_Documents) 동일 상태 자동 동기화 실행...")
+                    subprocess.run([sys.executable, str(share_script)], check=True)
         except Exception as e:
             print(f"\n❌ Git 푸시 중 오류 발생: {e}")
+    elif "--share" in sys.argv:
+        import subprocess
+        share_script = Path(__file__).resolve().parent / "tools" / "sync_share_docs.py"
+        if share_script.exists():
+            subprocess.run([sys.executable, str(share_script)], check=True)
+    else:
+        print("\n[안내] 공유 폴더(01_Documents) 동시 동기화: --share 또는 --push 옵션 사용")
 
 if __name__ == "__main__":
     main()
