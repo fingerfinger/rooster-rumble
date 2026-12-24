@@ -8,12 +8,12 @@ SEQ_B03,B_OFFENSE,비상 발톱 도약 급습(공3),Tier 1,4500,LONG,MID,12_Jump
 SEQ_B04,B_OFFENSE,광폭 난타·벽면 몰림(공4),Tier 1,5000,CLOSE,WALL,11_Attack_x2+12_Jump_Attack_crit,15_Down_Land_30f,F05;Wall,45,95,Brawler;Infighter,수비자 외곽 벽면(WALL) 넉백 및 FX_Wall_01 트리거
 SEQ_C01,C_DEFENSE,사이드 홉 회피·즉시 반격(방2+공),Tier 1,4200,CLOSE,MID,09_Jump_L_Mirror_48f+08_Jump_F_atk,11_Attack_40f,F05,30,85,Outfighter;Technician;Balanced,회피 후 1.5배 카운터 및 벽면 몰림 탈출
 SEQ_C02,C_DEFENSE,깃털 버티기 가드·돌파 반격(방1+공),Tier 2,4400,CLOSE,CENTER,Guard_Brace+08_Jump_F_atk,11_Attack_x2,F03,30,80,Brawler;Balanced,신규 모션 수령 전 06_B_Walk_34f+08_Jump_F_atk Tier 1 대체
-SEQ_C03,C_DEFENSE,동시 격돌 크로스 카운터(Clash),Tier 1,4400,CLOSE,MID,12_Jump_Attack_crit+21_Hit_25f,12_Jump_Attack_crit+21_Hit_25f,Clash,40,95,ALL,상호 피격 및 1.5m 넉백(KO 구간 시 Winner Survival Clamp 1 HP 적용)
+SEQ_C03,C_DEFENSE,동시 격돌 크로스 카운터(Clash),Tier 1,4400,CLOSE,MID,12_Jump_Attack_crit+21_Hit_25f,12_Jump_Attack_crit+21_Hit_25f,Clash,40,95,ALL,상호 피격 및 1.5m 넉백(KO 결착 시 승자 극한 생존 1HP~8% 가중 클램핑 적용)
 SEQ_C04,C_DEFENSE,맞발톱 쳐내기 패링(방3 1.8배 역습),Tier 2,4500,CLOSE,MID,Spur_Parry+12_Jump_Attack_crit,Standing_Groggy,F05,45,95,Technician;Outfighter,상대 연속기 강제 캔슬 및 1.8배 확정 카운터
 SEQ_D01,D_SPECIAL,가드 브레이크·스탠딩 그로기,Tier 2,4600,CLOSE,CLOSE,12_Jump_Attack_crit+11_Attack_x2,Guard_Break+Standing_Groggy,GuardBreak,55,95,Brawler;Infighter,가드 내구도 0 도달 시 방어 붕괴 및 1.5배 관통
 SEQ_D02,D_SPECIAL,특공 F33 머리 잡아 바닥 찍기(3대 분기),Tier 1_PROTO,4800,CLOSE,CENTER,12_Jump_Attack_crit+20_Win_B_60f,13_Down_Land_60f/15_Down_Land_30f,F33,65,100,Infighter;Brawler;Balanced,Tier1 좌표동기화 프로토타입 이후 Tier2 2인 페어 교체
 SEQ_D03,D_SPECIAL,특방 F34 잡힌 머리 풀고 반격,Tier 2,4500,CLOSE,MID,Pair_Break_Counter,Pair_Grab_Fail,F34,55,95,Technician;Outfighter,F33 피격 유예 구간 탈출 및 역공 우선권 탈취
-SEQ_E01,E_CLIMAX,라스트 스탠드 1 HP 생존·투혼 반격,Tier 1,5400,WALL,MID,21_Hit_25f+20_Win_B_60f+11_Attack_x2,21_Hit_25f+16_Up_Land_crit,F10;LastStand,70,100,ALL,HP 1 클램핑 생존 직후 F_LOW_PUSH 투혼 반격
+SEQ_E01,E_CLIMAX,라스트 스탠드 극한 생존(1HP~8%)·투혼 반격,Tier 1,5400,WALL,MID,21_Hit_25f+20_Win_B_60f+11_Attack_x2,21_Hit_25f+16_Up_Land_crit,F10;LastStand,70,100,ALL,1HP~MaxHP 8% 가중 생존 직후 F_LOW_PUSH 투혼 반격
 SEQ_E02,E_CLIMAX,막판 10초 클라이맥스 난타전,Tier 1,5000,CLOSE,CLOSE,11_Attack_x2+08_Jump_F_atk,11_Attack_40f+21_Hit_25f,F08;F11,80,100,ALL,잔여 10초 LT_EdgeDim + Climax_Rumble 동시 가동
 SEQ_F01,F_FINISH,브루탈 KO 피니셔·승자 포효·하이라이트,Tier 1,3400,ANY,KO,20_Win_B_60f,13_Down_Land_60f,KO,85,100,ALL,1R/2R KO 확정 시 F_PULL_BACK -> F_WINNER -> 6초 F_HIGHLIGHT 연계
 SEQ_F02,F_FINISH,2R 판정 종료·판정승(무승부 배제),Tier 1,3000,ANY,CENTER,20_Win_B_60f,06_B_Walk_34f,Decision,75,100,ALL,2R 45초 완주 시 최소 격차 1.5%p 확보 후 F_WINNER 판정승 단일 실행

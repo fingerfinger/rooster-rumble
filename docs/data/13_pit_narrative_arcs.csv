@@ -1,7 +1,7 @@
 arc_id,arc_name,outcome_subtype,target_weight_pct,power_diff_min,power_diff_max,r1_ko_eligible,r1_hp_loss_share,r2_hp_loss_share,min_swing_cnt,preferred_finish_seq,note
 ARC_DOMINANCE,일방 압도전,OUTCOME_R1_KO / OUTCOME_R2_KO_PRESSURE,38.0,0.18,1.00,true,0.58,0.42,0,SEQ_F01,1R 조기 KO(10%) 또는 2R 우세 압박·굳히기 KO(28%)
 ARC_SEESAW,시소 접전,OUTCOME_R2_DECISION,24.0,0.00,0.12,false,0.44,0.56,3,SEQ_F02,리드 2~3회 교차 후 2R 막판 10초 난타·최소 1.5%p 격차 판정승(24%)
-ARC_COMEBACK,대역전극(추입형),OUTCOME_R2_KO_REVERSAL,6.0,0.00,0.35,false,0.46,0.54,2,SEQ_D02,1R 열세(HP 25~45%) 생존 후 2R 일반 역전 KO(1 HP 미발동)
-ARC_LAST_STAND,1 HP 투지 기적,OUTCOME_R2_KO_LAST_STAND,1.0,0.05,0.40,false,0.48,0.52,2,SEQ_E01,2R KO 중 1%p 한정 희소 명장면(HP 1 클램핑 생존 직후 기적 KO)
+ARC_COMEBACK,대역전극(추입형),OUTCOME_R2_KO_REVERSAL,6.0,0.00,0.35,false,0.46,0.54,2,SEQ_D02,1R 열세(HP 25~45%) 생존 후 2R 일반 역전 KO(Last Stand 미발동)
+ARC_LAST_STAND,극한 생존 투지 역전,OUTCOME_R2_KO_LAST_STAND,1.0,0.05,0.40,false,0.48,0.52,2,SEQ_E01,2R KO 중 1%p 한정 희소 명장면(1HP~MaxHP 8% 가중 생존 직후 역전 KO)
 ARC_BRUTAL_SLAM,특공 잡기 피니시,OUTCOME_R2_KO_CLASH,25.0,0.05,0.30,false,0.50,0.50,1,SEQ_D02,2R 접전 난타(HP 격차 15%p 이내) 후 막판 34~44.5s F33/강타 결착 KO
-ARC_COUNTER_MASTER,회피·패링 카운터승,OUTCOME_R2_KO_REVERSAL,6.0,0.00,0.25,false,0.50,0.50,2,SEQ_C04,1R 열세 생존 후 2R 회피·패링 1.8배 카운터 일반 역전 KO(1 HP 미발동)
+ARC_COUNTER_MASTER,회피·패링 카운터승,OUTCOME_R2_KO_REVERSAL,6.0,0.00,0.25,false,0.50,0.50,2,SEQ_C04,1R 열세 생존 후 2R 회피·패링 1.8배 카운터 일반 역전 KO(Last Stand 미발동)
