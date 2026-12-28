@@ -18,16 +18,20 @@
 </script>
 <style>
 :root {
-  --bg-canvas: #0b0d12;
-  --bg-surface: #11141c;
-  --bg-panel: #151b26;
-  --bg-panel-2: #1d2536;
-  --bg-recessed: #0c1018;
-  --bg-slate: #161d2b;
-  --border: #334155;
-  --border-subtle: #263144;
-  --border-strong: rgba(245, 184, 46, 0.62);
-  --stub-khaki: #181c26;
+  --bg-canvas: #0e1015;
+  --bg-surface: #14171f;
+  --bg-panel: #191d27;
+  --bg-panel-2: #222836;
+  --bg-recessed: #0f1218;
+  --bg-slate: #1b212e;
+  --border: #384152;
+  --border-subtle: #283040;
+  --border-strong: rgba(245, 184, 46, 0.68);
+  --wood-accent: #c98a4a;
+  --wood-muted: rgba(201, 138, 74, 0.16);
+  --farm-green: #4ade80;
+  --farm-green-muted: rgba(74, 222, 128, 0.14);
+  --stub-khaki: #1c2029;
   --stub-text: #f5b82e;
   --lime: #f5b82e;
   --lime-hover: #ffc94d;
@@ -37,7 +41,7 @@
   --rust: #e53935;
   --crimson: #e53935;
   --cobalt: #2979ff;
-  --text-main: #ffffff;
+  --text-main: #f8fafc;
   --text-sub: #cbd5e1;
   --text-muted: #94a3b8;
   --font-display: 'Barlow Condensed', 'Pretendard', -apple-system, sans-serif;
@@ -55,14 +59,14 @@ html, body {
   user-select: none;
 }
 
-/* Rumble Pit TV Deep Slate & Corner Spotlight Vignette */
+/* Warm Farm Broadcast Atmosphere Vignette */
 body::before {
   content: '';
   position: fixed; inset: 0; pointer-events: none; z-index: 0;
   background:
-    radial-gradient(ellipse 52% 45% at 16% 0%, rgba(229, 57, 53, 0.075), transparent 64%),
-    radial-gradient(ellipse 52% 45% at 84% 0%, rgba(41, 121, 255, 0.075), transparent 64%),
-    radial-gradient(ellipse 60% 35% at 50% 0%, rgba(245, 184, 46, 0.05), transparent 60%);
+    radial-gradient(ellipse 58% 42% at 14% 0%, rgba(245, 184, 46, 0.085), transparent 64%),
+    radial-gradient(ellipse 52% 40% at 86% 0%, rgba(74, 222, 128, 0.065), transparent 64%),
+    radial-gradient(ellipse 64% 38% at 50% 100%, rgba(201, 138, 74, 0.055), transparent 62%);
 }
 
 .ui-ico { width: 14px; height: 14px; display: inline-block; vertical-align: -2px; flex-shrink: 0; }
@@ -191,25 +195,50 @@ body::before {
 }
 .stage-top-strip {
   position: absolute; top: 12px; left: 12px; right: 12px; z-index: 10;
-  display: flex; align-items: center; justify-content: space-between; pointer-events: none;
+  display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; pointer-events: none;
+}
+.stage-top-left {
+  display: flex; flex-direction: column; align-items: flex-start; gap: 5px; pointer-events: none;
 }
 .stage-pill {
   pointer-events: auto;
   display: inline-flex; align-items: center; gap: 7px;
-  background: rgba(11, 13, 18, 0.88); border: 1px solid var(--border);
-  backdrop-filter: blur(12px); border-radius: 6px; padding: 5px 11px;
+  background: rgba(14, 16, 22, 0.86); border: 1px solid rgba(245, 184, 46, 0.34);
+  backdrop-filter: blur(12px); border-radius: 7px; padding: 5px 12px;
   font-family: var(--font-mono); font-size: 0.72rem; font-weight: 700;
-  letter-spacing: 0.1em; color: var(--text-main); text-transform: uppercase;
+  letter-spacing: 0.08em; color: var(--text-main); text-transform: uppercase;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.32), inset 0 1px 0 rgba(255,255,255,0.08);
 }
 .stage-pill::before {
-  content: ''; width: 6px; height: 6px; border-radius: 50%;
-  background: var(--gold); box-shadow: 0 0 8px rgba(245, 184, 46, 0.8);
+  content: ''; width: 7px; height: 7px; border-radius: 50%;
+  background: var(--gold); box-shadow: 0 0 10px rgba(245, 184, 46, 0.9);
+}
+.stage-hint-chip {
+  pointer-events: none;
+  display: inline-flex; align-items: center; gap: 5px;
+  background: rgba(14, 16, 22, 0.68); border: 1px solid rgba(255,255,255,0.1);
+  backdrop-filter: blur(8px); border-radius: 99px; padding: 3px 10px;
+  font-size: 0.68rem; font-weight: 600; color: rgba(248,250,252,0.88);
+  text-shadow: 0 1px 2px rgba(0,0,0,0.45);
 }
 .stage-cam-box {
   pointer-events: auto;
-  background: rgba(11, 13, 18, 0.88); border: 1px solid var(--border-subtle);
-  backdrop-filter: blur(12px); border-radius: 6px; padding: 3px;
+  background: rgba(14, 16, 22, 0.84); border: 1px solid rgba(255,255,255,0.14);
+  backdrop-filter: blur(12px); border-radius: 7px; padding: 3px;
   display: flex; align-items: center; gap: 3px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.32);
+}
+.cam-sep { width: 1px; height: 16px; background: rgba(255,255,255,0.14); margin: 0 2px; }
+.mood-pill {
+  display: inline-flex; align-items: center; justify-content: center; gap: 4px;
+  padding: 4px 8px; border-radius: 5px; border: 1px solid transparent;
+  background: transparent; color: var(--text-sub);
+  font-family: var(--font-display); font-size: 0.78rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase;
+  cursor: pointer; transition: all 0.15s; white-space: nowrap;
+}
+.mood-pill:hover { color: #fff; background: rgba(255,255,255,0.08); }
+.mood-pill.active {
+  border-color: rgba(245, 184, 46, 0.45); color: var(--gold); background: rgba(245, 184, 46, 0.16);
 }
 .eyebrow {
   font-family: var(--font-mono); font-size: 0.66rem; font-weight: 700;
@@ -347,7 +376,51 @@ body::before {
 .panel-scroll::-webkit-scrollbar-thumb { background: rgba(245, 184, 46, 0.24); border-radius: 99px; }
 
 .tab-view { display: none; flex-direction: column; gap: 12px; min-width: 0; }
-.tab-view.active { display: flex; }
+.tab-view.active { display: flex; animation: tabFadeIn 0.22s ease-out; }
+@keyframes tabFadeIn {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.pity-pips {
+  display: grid; grid-template-columns: repeat(10, 1fr); gap: 4px; margin-top: 8px;
+}
+.pity-pip {
+  height: 7px; border-radius: 3px;
+  background: var(--bg-recessed); border: 1px solid var(--border-subtle);
+  transition: background 0.2s, border-color 0.2s, box-shadow 0.2s;
+}
+.pity-pip.filled {
+  background: linear-gradient(180deg, #ffd466, #d99b1e);
+  border-color: rgba(255, 212, 102, 0.72);
+  box-shadow: 0 0 6px rgba(245, 184, 46, 0.35);
+}
+.pity-pip.last {
+  border-color: rgba(245, 184, 46, 0.55);
+}
+.prob-strip {
+  display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-wrap: wrap;
+  margin-top: 10px; padding: 6px 9px; border-radius: 6px;
+  background: var(--bg-recessed); border: 1px solid var(--border-subtle);
+  font-family: var(--font-mono); font-size: 0.66rem; color: var(--text-sub);
+  font-variant-numeric: tabular-nums;
+}
+.prob-strip b.sup { color: #9be236; }
+.prob-strip b.rare { color: #60a5fa; }
+.prob-strip b.leg { color: #fbbf24; }
+.nest-slot-empty {
+  border-style: dashed;
+  border-color: rgba(201, 138, 74, 0.45);
+  background: linear-gradient(90deg, rgba(201, 138, 74, 0.08) 0%, var(--bg-panel) 60%);
+}
+.ticket-card.nest-ready {
+  border-color: rgba(74, 222, 128, 0.55);
+  box-shadow: inset 3px 0 0 var(--farm-green), inset 0 1px 0 rgba(255,255,255,0.06);
+}
+.ticket-card.nest-warm {
+  border-color: rgba(245, 184, 46, 0.42);
+  box-shadow: inset 3px 0 0 var(--gold), inset 0 1px 0 rgba(255,255,255,0.06);
+}
 
 .panel-head {
   display: flex; align-items: center; justify-content: space-between; gap: 10px;
@@ -418,14 +491,17 @@ body::before {
   display: inline-flex; align-items: center; justify-content: center; gap: 6px;
   padding: 8px 14px; border-radius: 6px; border: 1px solid var(--border-subtle);
   background: var(--bg-panel-2); color: var(--text-main);
-  font-family: var(--font-display); font-size: 0.9rem; font-weight: 700; letter-spacing: 0.03em; cursor: pointer; transition: all 0.15s;
+  font-family: var(--font-display); font-size: 0.9rem; font-weight: 700; letter-spacing: 0.03em; cursor: pointer;
+  transition: transform 0.12s ease, border-color 0.15s ease, background 0.15s ease, color 0.15s ease;
   font-variant-numeric: tabular-nums; white-space: nowrap; flex-shrink: 0;
 }
-.btn:hover:not(:disabled) { border-color: var(--border-strong); color: #fff; background: #232a3d; }
+.btn:hover:not(:disabled) { border-color: var(--border-strong); color: #fff; background: #293142; transform: translateY(-1px); }
+.btn:active:not(:disabled) { transform: scale(0.97) translateY(0); }
 .btn:disabled { opacity: 0.36; cursor: not-allowed; }
 .btn-lime {
-  background: linear-gradient(180deg, #ffd15c 0%, #f0ad1c 100%);
+  background: linear-gradient(180deg, #ffd15c 0%, #eda81a 100%);
   color: #0b0d12; border-color: var(--gold); font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em;
+  box-shadow: 0 4px 12px rgba(245, 184, 46, 0.22), inset 0 1px 0 rgba(255,255,255,0.45);
 }
 .btn-lime:hover:not(:disabled) { background: linear-gradient(180deg, #ffdc7a 0%, #f5b82e 100%); border-color: #ffdc7a; color: #0b0d12; }
 .btn-gold { background: rgba(245, 184, 46, 0.12); color: var(--gold); border-color: rgba(245, 184, 46, 0.38); font-weight: 700; }
@@ -665,6 +741,8 @@ select.vip-select:focus, input.vip-input:focus { border-color: var(--gold); }
   .nav-tab .tab-badge { font-size: 0.56rem; padding: 1px 4px; }
   .workspace { padding: 10px 10px 18px; gap: 10px; }
   .stage-card { height: 330px; border-radius: 8px; }
+  .stage-hint-chip { display: none; }
+  .mood-pill { padding: 3px 6px; font-size: 0.7rem; }
   .stage-bottom-bar { padding: 6px 8px; bottom: 8px; left: 8px; right: 8px; }
   .stage-bar-mode { flex-wrap: wrap; gap: 6px; }
   .action-dock { width: 100%; justify-content: flex-end; flex-wrap: wrap; }
@@ -705,6 +783,11 @@ select.vip-select:focus, input.vip-input:focus { border-color: var(--gold); }
 .action-row {
   background: var(--bg-panel);
   border-color: var(--border-subtle);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+}
+.rooster-avatar {
+  background: radial-gradient(circle at 50% 30%, #313a4d, #151923);
+  border-color: rgba(201, 138, 74, 0.3);
 }
 .ticket-card:hover,
 .rooster-card:hover,
@@ -800,8 +883,15 @@ input:focus-visible {
     <!-- LEFT: REAL 3D CHICKEN GLB STAGE -->
     <section class="stage-card" aria-label="VIP 3D Rumble Farm Stage">
       <div class="stage-top-strip">
-        <div class="stage-pill" id="stage-pill">RANCH</div>
+        <div class="stage-top-left">
+          <div class="stage-pill" id="stage-pill">RANCH</div>
+          <div class="stage-hint-chip" id="stage-hint-chip">Drag to orbit · Click roosters to pet</div>
+        </div>
         <div class="stage-cam-box">
+          <button class="mood-pill active" data-mood="day" onclick="setEnvMood('day')" title="Daytime Sunlight" aria-label="Day">Day</button>
+          <button class="mood-pill" data-mood="sunset" onclick="setEnvMood('sunset')" title="Golden Sunset" aria-label="Sunset">Sunset</button>
+          <button class="mood-pill" data-mood="night" onclick="setEnvMood('night')" title="Lantern Night" aria-label="Night">Night</button>
+          <span class="cam-sep" aria-hidden="true"></span>
           <button class="cam-pill" id="btn-cam-toggle" onclick="toggleCameraPreset()">Zoom</button>
           <button class="cam-pill" onclick="resetCamera()" title="Reset Camera" aria-label="Reset Camera">
             <svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
@@ -837,7 +927,7 @@ input:focus-visible {
         </div>
         <div class="stage-bar-mode" id="stage-bar-gacha" style="display:none;">
           <div class="stage-zone-info">
-            <span class="stage-zone-title" data-i18n="stageGachaZone">VIP Egg Sanctuary</span>
+            <span class="stage-zone-title" data-i18n="stageGachaZone">Golden Egg Nest</span>
             <span class="badge badge-gold" id="stage-gacha-pity">Pity 0/10</span>
             <span class="badge badge-lime" id="stage-gacha-inv">Eggs 0</span>
           </div>
@@ -848,7 +938,7 @@ input:focus-visible {
         </div>
         <div class="stage-bar-mode" id="stage-bar-hatch" style="display:none;">
           <div class="stage-zone-info">
-            <span class="stage-zone-title" data-i18n="stageHatchZone">Smart Hatchery</span>
+            <span class="stage-zone-title" data-i18n="stageHatchZone">Wooden Coop</span>
             <span class="badge badge-lime" id="stage-hatch-summary">Active 0/2</span>
             <span class="badge badge-muted" id="stage-hatch-wait">Queue 0</span>
           </div>
@@ -897,7 +987,13 @@ input:focus-visible {
               <span style="font-family:var(--font-mono);font-size:0.74rem;color:var(--gold);font-weight:700;" data-i18n="gachaPitySub">100% Legendary at 10</span>
             </div>
             <div class="prog-track"><div class="prog-fill gold" id="gacha-pity-bar" style="width:0%"></div></div>
-            <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px;">
+            <div class="pity-pips" id="gacha-pity-pips" aria-label="Pity 10 steps"></div>
+            <div class="prob-strip">
+              <span><b class="sup">Superior</b> 66.7%</span>
+              <span><b class="rare">Rare</b> 26.7%</span>
+              <span><b class="leg">Legendary</b> 6.7%</span>
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px;">
               <button class="btn btn-gold" data-i18n="gachaBtn1" onclick="pullGacha(1)">Draw 1x · 100P</button>
               <button class="btn btn-lime" data-i18n="gachaBtn10" onclick="pullGacha(10)">Draw 10x · 1,000P ↗</button>
             </div>
@@ -1425,6 +1521,11 @@ const Stage3D = {
   vfxGroup: new THREE.Group(),
   revealGroup: new THREE.Group(),
   skyObj: null,
+  skyDome: null,
+  skyMats: {},
+  farmTex: null,
+  envMood: "day",
+  animEnv: { clouds: [], windmill: null, lanternLights: [], farmMotes: null },
   lights: { hemi: null, sun: null, rim: null },
   gachaFx: { burstTime: 0, tierCode: "PAID_T3", ringMesh: null, heroEgg: null, haloRing: null, motes: null, pillars: [] },
   hatchBays: [],
@@ -1453,56 +1554,45 @@ const Stage3D = {
       this.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
       this.renderer.setSize(initW, initH);
       this.renderer.outputColorSpace = THREE.SRGBColorSpace;
+      this.renderer.toneMapping = THREE.ACESFilmicToneMapping;
+      this.renderer.toneMappingExposure = 1.06;
       this.renderer.shadowMap.enabled = true;
       this.renderer.shadowMap.type = THREE.PCFSoftShadowMap;
       mount.insertBefore(this.renderer.domElement, mount.firstChild);
 
       this.scene = new THREE.Scene();
-      this.scene.background = new THREE.Color(0x131611);
-      this.scene.fog = new THREE.FogExp2(0x131611, 0.032);
+      this.scene.background = new THREE.Color(0x9ecdf0);
+      this.scene.fog = new THREE.FogExp2(0xcbe4f5, 0.017);
 
-      this.camera = new THREE.PerspectiveCamera(42, initW / initH, 0.1, 160);
+      this.camera = new THREE.PerspectiveCamera(42, initW / initH, 0.1, 180);
       this.controls = new OrbitControls(this.camera, this.renderer.domElement);
       this.controls.enableDamping = true;
       this.controls.maxPolarAngle = Math.PI * 0.46;
       this.controls.minDistance = 2.4;
-      this.controls.maxDistance = 14;
+      this.controls.maxDistance = 16;
 
-      // Warm VIP Paddock Lighting
-      this.lights.hemi = new THREE.HemisphereLight(0xffeed6, 0x26291e, 1.15);
+      // Daylight Farm Lighting (dynamically updated by envMood & zone)
+      this.lights.hemi = new THREE.HemisphereLight(0xdff0ff, 0x4f6134, 1.05);
       this.scene.add(this.lights.hemi);
-      this.lights.sun = new THREE.DirectionalLight(0xfff1d4, 2.2);
-      this.lights.sun.position.set(6, 10, 5);
+      this.lights.sun = new THREE.DirectionalLight(0xfff4d9, 2.35);
+      this.lights.sun.position.set(8, 13, 7);
       this.lights.sun.castShadow = true;
-      this.lights.sun.shadow.mapSize.set(1024, 1024);
+      this.lights.sun.shadow.mapSize.set(2048, 2048);
+      this.lights.sun.shadow.bias = -0.0005;
+      this.lights.sun.shadow.camera.left = -14;
+      this.lights.sun.shadow.camera.right = 14;
+      this.lights.sun.shadow.camera.top = 14;
+      this.lights.sun.shadow.camera.bottom = -14;
+      this.lights.sun.shadow.camera.near = 1;
+      this.lights.sun.shadow.camera.far = 42;
       this.scene.add(this.lights.sun);
-      this.lights.rim = new THREE.DirectionalLight(0xf5b82e, 0.55);
-      this.lights.rim.position.set(-6, 4, -5);
+      this.lights.rim = new THREE.DirectionalLight(0xffcf78, 0.65);
+      this.lights.rim.position.set(-7, 5, -6);
       this.scene.add(this.lights.rim);
 
-      // Paddock Turf + Wooden Ring Floor (isolated inside ranchBaseGroup)
-      const floorGeo = new THREE.CircleGeometry(18, 48);
-      const floorMat = new THREE.MeshStandardMaterial({ color: 0x2a3122, roughness: 0.92, metalness: 0.02 });
-      const floor = new THREE.Mesh(floorGeo, floorMat);
-      floor.rotation.x = -Math.PI / 2;
-      floor.receiveShadow = true;
-      this.ranchBaseGroup.add(floor);
-
-      const dirtGeo = new THREE.CircleGeometry(4.38, 48);
-      const dirtMat = new THREE.MeshStandardMaterial({ color: 0x433627, roughness: 0.95 });
-      const dirt = new THREE.Mesh(dirtGeo, dirtMat);
-      dirt.rotation.x = -Math.PI / 2;
-      dirt.position.y = 0.005;
-      dirt.receiveShadow = true;
-      this.ranchBaseGroup.add(dirt);
-
-      const trimGeo = new THREE.RingGeometry(4.32, 4.68, 48);
-      const trimMat = new THREE.MeshStandardMaterial({ color: 0x312a1d, roughness: 0.95 });
-      const trim = new THREE.Mesh(trimGeo, trimMat);
-      trim.rotation.x = -Math.PI / 2;
-      trim.position.y = 0.003;
-      trim.receiveShadow = true;
-      this.ranchBaseGroup.add(trim);
+      this.createFarmTextures();
+      this.buildSkyDome();
+      this.buildFarmEnvironment();
 
       this.scene.add(this.ranchBaseGroup);
       this.scene.add(this.propsGroup);
@@ -1533,6 +1623,755 @@ const Stage3D = {
     }
   },
 
+  createCanvasTex(w, h, drawFn, opts = {}) {
+    const cv = document.createElement("canvas");
+    cv.width = w; cv.height = h;
+    const ctx = cv.getContext("2d");
+    drawFn(ctx, w, h);
+    const tex = new THREE.CanvasTexture(cv);
+    tex.colorSpace = opts.srgb === false ? THREE.NoColorSpace : THREE.SRGBColorSpace;
+    tex.wrapS = tex.wrapT = opts.clamp ? THREE.ClampToEdgeWrapping : THREE.RepeatWrapping;
+    if (opts.rx || opts.ry) tex.repeat.set(opts.rx || 1, opts.ry || 1);
+    return tex;
+  },
+
+  createFarmTextures() {
+    if (this.farmTex) return this.farmTex;
+    // Seeded pseudo-random for deterministic rich textures
+    const rng = (seed) => { let s = seed >>> 0; return () => { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; }; };
+
+    const grass = this.createCanvasTex(512, 512, (ctx, w, h) => {
+      const r = rng(101);
+      ctx.fillStyle = "#5b853a";
+      ctx.fillRect(0, 0, w, h);
+      for (let i = 0; i < 420; i++) {
+        ctx.fillStyle = r() > 0.5 ? "rgba(116,162,68,0.22)" : "rgba(62,96,38,0.24)";
+        ctx.beginPath();
+        ctx.ellipse(r() * w, r() * h, 10 + r() * 28, 6 + r() * 18, r() * Math.PI, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      for (let i = 0; i < 2400; i++) {
+        const x = r() * w, y = r() * h;
+        ctx.strokeStyle = r() > 0.45 ? "rgba(142,190,82,0.52)" : "rgba(48,79,28,0.45)";
+        ctx.lineWidth = 1.2 + r() * 1.1;
+        ctx.beginPath();
+        ctx.moveTo(x, y);
+        ctx.lineTo(x + (r() - 0.5) * 6, y - 5 - r() * 8);
+        ctx.stroke();
+      }
+      // tiny clover & meadow flowers
+      for (let i = 0; i < 42; i++) {
+        ctx.fillStyle = r() > 0.55 ? "#fff7d6" : "#fde047";
+        ctx.beginPath();
+        ctx.arc(r() * w, r() * h, 1.5 + r() * 1.4, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }, { rx: 9, ry: 9 });
+
+    const grassBump = this.createCanvasTex(256, 256, (ctx, w, h) => {
+      const r = rng(102);
+      ctx.fillStyle = "#808080"; ctx.fillRect(0, 0, w, h);
+      for (let i = 0; i < 1600; i++) {
+        const v = Math.floor(80 + r() * 120);
+        ctx.fillStyle = `rgb(${v},${v},${v})`;
+        ctx.fillRect(r() * w, r() * h, 2, 4);
+      }
+    }, { srgb: false, rx: 9, ry: 9 });
+
+    const dirt = this.createCanvasTex(512, 512, (ctx, w, h) => {
+      const r = rng(202);
+      ctx.fillStyle = "#8b6944";
+      ctx.fillRect(0, 0, w, h);
+      for (let i = 0; i < 360; i++) {
+        ctx.fillStyle = r() > 0.5 ? "rgba(166,128,84,0.28)" : "rgba(92,66,40,0.28)";
+        ctx.beginPath();
+        ctx.ellipse(r() * w, r() * h, 8 + r() * 26, 6 + r() * 16, r() * Math.PI, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      for (let i = 0; i < 1400; i++) {
+        const c = r();
+        ctx.fillStyle = c > 0.65 ? "rgba(218,186,128,0.45)" : c > 0.3 ? "rgba(110,80,52,0.5)" : "rgba(165,152,130,0.48)";
+        ctx.beginPath();
+        ctx.arc(r() * w, r() * h, 1 + r() * 2.5, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      // scattered stray straw flecks
+      for (let i = 0; i < 240; i++) {
+        const x = r() * w, y = r() * h, a = r() * Math.PI * 2, l = 6 + r() * 12;
+        ctx.strokeStyle = "rgba(232,192,98,0.62)";
+        ctx.lineWidth = 1.3;
+        ctx.beginPath();
+        ctx.moveTo(x, y); ctx.lineTo(x + Math.cos(a) * l, y + Math.sin(a) * l);
+        ctx.stroke();
+      }
+    }, { rx: 3, ry: 3 });
+
+    const dirtBump = this.createCanvasTex(256, 256, (ctx, w, h) => {
+      const r = rng(203);
+      ctx.fillStyle = "#7a7a7a"; ctx.fillRect(0, 0, w, h);
+      for (let i = 0; i < 1800; i++) {
+        const v = Math.floor(60 + r() * 150);
+        ctx.fillStyle = `rgb(${v},${v},${v})`;
+        ctx.beginPath(); ctx.arc(r() * w, r() * h, 1 + r() * 2.5, 0, Math.PI * 2); ctx.fill();
+      }
+    }, { srgb: false, rx: 3, ry: 3 });
+
+    const woodPlank = this.createCanvasTex(512, 512, (ctx, w, h) => {
+      const r = rng(303);
+      const planks = 8, ph = h / planks;
+      for (let p = 0; p < planks; p++) {
+        const shade = Math.floor((r() - 0.5) * 28);
+        ctx.fillStyle = `rgb(${156 + shade},${108 + Math.floor(shade * 0.7)},${62 + Math.floor(shade * 0.45)})`;
+        ctx.fillRect(0, p * ph, w, ph);
+        // grain lines
+        for (let g = 0; g < 18; g++) {
+          ctx.strokeStyle = r() > 0.5 ? "rgba(88,52,24,0.22)" : "rgba(218,176,120,0.18)";
+          ctx.lineWidth = 1 + r() * 1.4;
+          const gy = p * ph + 4 + r() * (ph - 8);
+          ctx.beginPath();
+          ctx.moveTo(0, gy);
+          ctx.bezierCurveTo(w * 0.33, gy + (r() - 0.5) * 6, w * 0.66, gy + (r() - 0.5) * 6, w, gy);
+          ctx.stroke();
+        }
+        // seam
+        ctx.fillStyle = "rgba(48,28,12,0.72)";
+        ctx.fillRect(0, p * ph, w, 3);
+        // nails & joint
+        const jx = Math.floor(((p * 173 + 90) % (w - 80)) + 40);
+        ctx.fillStyle = "rgba(48,28,12,0.6)";
+        ctx.fillRect(jx, p * ph, 2.5, ph);
+        ctx.fillStyle = "#3b2c20";
+        for (const nx of [jx - 10, jx + 12]) {
+          ctx.beginPath(); ctx.arc(nx, p * ph + 14, 3, 0, Math.PI * 2); ctx.fill();
+          ctx.beginPath(); ctx.arc(nx, p * ph + ph - 14, 3, 0, Math.PI * 2); ctx.fill();
+        }
+      }
+    }, { rx: 2, ry: 2 });
+
+    const woodBump = this.createCanvasTex(256, 256, (ctx, w, h) => {
+      const r = rng(304);
+      const planks = 8, ph = h / planks;
+      ctx.fillStyle = "#888"; ctx.fillRect(0, 0, w, h);
+      for (let p = 0; p < planks; p++) {
+        for (let g = 0; g < 12; g++) {
+          const v = Math.floor(110 + r() * 60);
+          ctx.strokeStyle = `rgb(${v},${v},${v})`;
+          ctx.beginPath();
+          const gy = p * ph + r() * ph;
+          ctx.moveTo(0, gy); ctx.lineTo(w, gy + (r() - 0.5) * 3); ctx.stroke();
+        }
+        ctx.fillStyle = "#202020";
+        ctx.fillRect(0, p * ph, w, 3);
+      }
+    }, { srgb: false, rx: 2, ry: 2 });
+
+    const darkWood = this.createCanvasTex(256, 256, (ctx, w, h) => {
+      const r = rng(305);
+      ctx.fillStyle = "#5f3e24"; ctx.fillRect(0, 0, w, h);
+      for (let i = 0; i < 90; i++) {
+        ctx.strokeStyle = r() > 0.5 ? "rgba(42,24,12,0.34)" : "rgba(130,88,50,0.22)";
+        ctx.lineWidth = 1.2 + r() * 2;
+        const x = r() * w;
+        ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x + (r() - 0.5) * 14, h); ctx.stroke();
+      }
+    });
+
+    const barnRed = this.createCanvasTex(512, 512, (ctx, w, h) => {
+      const r = rng(404);
+      const boards = 12, bw = w / boards;
+      for (let i = 0; i < boards; i++) {
+        const s = Math.floor((r() - 0.5) * 20);
+        ctx.fillStyle = `rgb(${156 + s},${46 + Math.floor(s * 0.4)},${38 + Math.floor(s * 0.35)})`;
+        ctx.fillRect(i * bw, 0, bw, h);
+        for (let g = 0; g < 12; g++) {
+          ctx.strokeStyle = "rgba(85,20,16,0.2)";
+          ctx.lineWidth = 1.5;
+          const gx = i * bw + r() * bw;
+          ctx.beginPath(); ctx.moveTo(gx, 0); ctx.lineTo(gx + (r() - 0.5) * 3, h); ctx.stroke();
+        }
+        ctx.fillStyle = "rgba(56,14,12,0.58)";
+        ctx.fillRect(i * bw, 0, 3, h);
+      }
+    }, { rx: 2, ry: 1 });
+
+    const shingle = this.createCanvasTex(512, 512, (ctx, w, h) => {
+      const r = rng(505);
+      ctx.fillStyle = "#593b2a"; ctx.fillRect(0, 0, w, h);
+      const rows = 10, cols = 8, rh = h / rows, cw = w / cols;
+      for (let row = 0; row < rows; row++) {
+        const off = (row % 2) * (cw * 0.5);
+        for (let col = -1; col <= cols; col++) {
+          const x = col * cw + off, y = row * rh;
+          const s = Math.floor((r() - 0.5) * 26);
+          ctx.fillStyle = `rgb(${112 + s},${74 + Math.floor(s * 0.7)},${48 + Math.floor(s * 0.5)})`;
+          ctx.fillRect(x + 2, y + 2, cw - 4, rh - 3);
+          ctx.fillStyle = "rgba(255,220,180,0.08)";
+          ctx.fillRect(x + 2, y + 2, cw - 4, 6);
+          ctx.fillStyle = "rgba(32,18,10,0.5)";
+          ctx.fillRect(x + 1, y + rh - 5, cw - 2, 5);
+        }
+      }
+    }, { rx: 3, ry: 2 });
+
+    const shingleBump = this.createCanvasTex(256, 256, (ctx, w, h) => {
+      const rows = 10, cols = 8, rh = h / rows, cw = w / cols;
+      ctx.fillStyle = "#666"; ctx.fillRect(0, 0, w, h);
+      for (let row = 0; row < rows; row++) {
+        const off = (row % 2) * (cw * 0.5);
+        for (let col = -1; col <= cols; col++) {
+          const x = col * cw + off, y = row * rh;
+          const g = ctx.createLinearGradient(0, y, 0, y + rh);
+          g.addColorStop(0, "#707070"); g.addColorStop(0.85, "#e0e0e0"); g.addColorStop(1, "#202020");
+          ctx.fillStyle = g;
+          ctx.fillRect(x + 1, y + 1, cw - 2, rh - 1);
+        }
+      }
+    }, { srgb: false, rx: 3, ry: 2 });
+
+    const straw = this.createCanvasTex(512, 512, (ctx, w, h) => {
+      const r = rng(606);
+      ctx.fillStyle = "#b88732"; ctx.fillRect(0, 0, w, h);
+      for (let i = 0; i < 1900; i++) {
+        const x = r() * w, y = r() * h, len = 26 + r() * 58;
+        const ang = (r() - 0.5) * 0.65;
+        const palette = ["#e8be56", "#d9a53b", "#f3d479", "#a97324", "#c79434", "#f8e29c"];
+        ctx.strokeStyle = palette[Math.floor(r() * palette.length)];
+        ctx.lineWidth = 1.8 + r() * 2.2;
+        ctx.beginPath();
+        ctx.moveTo(x - Math.cos(ang) * len * 0.5, y - Math.sin(ang) * len * 0.5);
+        ctx.lineTo(x + Math.cos(ang) * len * 0.5, y + Math.sin(ang) * len * 0.5);
+        ctx.stroke();
+      }
+    }, { rx: 3, ry: 2 });
+
+    const strawBump = this.createCanvasTex(256, 256, (ctx, w, h) => {
+      const r = rng(607);
+      ctx.fillStyle = "#666"; ctx.fillRect(0, 0, w, h);
+      for (let i = 0; i < 1200; i++) {
+        const x = r() * w, y = r() * h, len = 18 + r() * 34, ang = (r() - 0.5) * 0.7;
+        const v = Math.floor(80 + r() * 170);
+        ctx.strokeStyle = `rgb(${v},${v},${v})`;
+        ctx.lineWidth = 1.5 + r() * 1.8;
+        ctx.beginPath();
+        ctx.moveTo(x - Math.cos(ang) * len * 0.5, y - Math.sin(ang) * len * 0.5);
+        ctx.lineTo(x + Math.cos(ang) * len * 0.5, y + Math.sin(ang) * len * 0.5);
+        ctx.stroke();
+      }
+    }, { srgb: false, rx: 3, ry: 2 });
+
+    const stone = this.createCanvasTex(256, 256, (ctx, w, h) => {
+      const r = rng(707);
+      ctx.fillStyle = "#7c7a72"; ctx.fillRect(0, 0, w, h);
+      for (let i = 0; i < 40; i++) {
+        const x = r() * w, y = r() * h, rx = 14 + r() * 24, ry = 10 + r() * 18;
+        const v = Math.floor(110 + r() * 65);
+        ctx.fillStyle = `rgb(${v},${v - 2},${v - 8})`;
+        ctx.beginPath(); ctx.ellipse(x, y, rx, ry, r() * Math.PI, 0, Math.PI * 2); ctx.fill();
+        ctx.strokeStyle = "rgba(65,68,54,0.55)"; ctx.lineWidth = 2; ctx.stroke();
+      }
+    });
+
+    this.farmTex = { grass, grassBump, dirt, dirtBump, woodPlank, woodBump, darkWood, barnRed, shingle, shingleBump, straw, strawBump, stone };
+    return this.farmTex;
+  },
+
+  createSkyDomeTexture(mood = "day") {
+    return this.createCanvasTex(64, 512, (ctx, w, h) => {
+      const g = ctx.createLinearGradient(0, 0, 0, h);
+      if (mood === "sunset") {
+        g.addColorStop(0.0, "#242c54");
+        g.addColorStop(0.32, "#7e4866");
+        g.addColorStop(0.50, "#d96c52");
+        g.addColorStop(0.60, "#f8b86a");
+        g.addColorStop(0.75, "#e6a96c");
+        g.addColorStop(1.0, "#4c4334");
+      } else if (mood === "night") {
+        g.addColorStop(0.0, "#070c18");
+        g.addColorStop(0.38, "#121d38");
+        g.addColorStop(0.58, "#1f2e4d");
+        g.addColorStop(0.74, "#233045");
+        g.addColorStop(1.0, "#141a18");
+      } else {
+        g.addColorStop(0.0, "#3b82d6");
+        g.addColorStop(0.34, "#7cc0f0");
+        g.addColorStop(0.54, "#cbe8fa");
+        g.addColorStop(0.62, "#f7e8c6");
+        g.addColorStop(0.78, "#94b878");
+        g.addColorStop(1.0, "#4b6a32");
+      }
+      ctx.fillStyle = g;
+      ctx.fillRect(0, 0, w, h);
+      if (mood === "night") {
+        for (let i = 0; i < 48; i++) {
+          const sx = (i * 29) % w;
+          const sy = (i * 47) % Math.floor(h * 0.45);
+          ctx.fillStyle = `rgba(255,250,220,${0.4 + (i % 5) * 0.14})`;
+          ctx.fillRect(sx, sy, 1.5, 1.5);
+        }
+      }
+    }, { clamp: true });
+  },
+
+  buildSkyDome() {
+    ["day", "sunset", "night"].forEach(m => {
+      this.skyMats[m] = new THREE.MeshBasicMaterial({
+        map: this.createSkyDomeTexture(m),
+        side: THREE.BackSide,
+        fog: false,
+        depthWrite: false
+      });
+    });
+    this.skyDome = new THREE.Mesh(new THREE.SphereGeometry(68, 28, 18), this.skyMats[this.envMood] || this.skyMats.day);
+    this.scene.add(this.skyDome);
+  },
+
+  createWovenNest(outerR = 0.44, tubeR = 0.11, strawCount = 24, opts = {}) {
+    const tex = this.createFarmTextures();
+    const g = new THREE.Group();
+    const nestMat = new THREE.MeshStandardMaterial({
+      map: tex.straw, bumpMap: tex.strawBump, bumpScale: 0.045,
+      color: opts.tint || 0xffffff, roughness: 0.92, metalness: 0.02
+    });
+    const ring = new THREE.Mesh(new THREE.TorusGeometry(outerR, tubeR, 14, 32), nestMat);
+    ring.rotation.x = Math.PI / 2;
+    ring.scale.set(1, 1, opts.tall ? 1.15 : 0.86);
+    ring.position.y = tubeR * 0.72;
+    ring.castShadow = true;
+    ring.receiveShadow = true;
+    g.add(ring);
+
+    // Inner rim braid layer for lush depth
+    const innerRing = new THREE.Mesh(new THREE.TorusGeometry(outerR * 0.86, tubeR * 0.62, 10, 28), nestMat);
+    innerRing.rotation.x = Math.PI / 2;
+    innerRing.position.y = tubeR * 1.1;
+    innerRing.receiveShadow = true;
+    g.add(innerRing);
+
+    // Cushioned straw floor inside the nest
+    const cushion = new THREE.Mesh(
+      new THREE.CylinderGeometry(outerR * 0.92, outerR * 0.82, tubeR * 0.95, 24),
+      new THREE.MeshStandardMaterial({
+        map: tex.straw, bumpMap: tex.strawBump, bumpScale: 0.035,
+        color: 0xe8c46d, roughness: 0.96
+      })
+    );
+    cushion.position.y = tubeR * 0.48;
+    cushion.receiveShadow = true;
+    g.add(cushion);
+
+    // Radial sticking-out straw twigs & golden stalks
+    const stalkCols = [0xe8be56, 0xc99432, 0xf2d379, 0xa87627];
+    const stalkGeo = new THREE.CylinderGeometry(0.010 * (outerR / 0.44), 0.015 * (outerR / 0.44), outerR * 0.92, 5);
+    for (let i = 0; i < strawCount; i++) {
+      const a = (i / strawCount) * Math.PI * 2 + (i % 3) * 0.11;
+      const mat = new THREE.MeshStandardMaterial({ color: stalkCols[i % stalkCols.length], roughness: 0.9 });
+      const stalk = new THREE.Mesh(stalkGeo, mat);
+      const rad = outerR * (0.85 + (i % 4) * 0.07);
+      stalk.position.set(Math.cos(a) * rad, tubeR * (0.5 + (i % 3) * 0.36), Math.sin(a) * rad);
+      stalk.rotation.z = Math.PI * 0.5 + (i % 2 === 0 ? 0.24 : -0.18);
+      stalk.rotation.y = -a + 0.48 + ((i % 5) - 2) * 0.18;
+      stalk.castShadow = true;
+      g.add(stalk);
+    }
+
+    // Soft downy feathers nestled on the straw rim
+    if (opts.richFeathers) {
+      const fMat = new THREE.MeshStandardMaterial({ color: 0xfff8e6, roughness: 0.85 });
+      const fGeo = new THREE.SphereGeometry(outerR * 0.09, 8, 6);
+      for (let i = 0; i < 8; i++) {
+        const a = (i / 8) * Math.PI * 2 + 0.35;
+        const f = new THREE.Mesh(fGeo, fMat);
+        f.scale.set(1.6, 0.22, 0.65);
+        f.position.set(Math.cos(a) * outerR * 0.92, tubeR * 1.42, Math.sin(a) * outerR * 0.92);
+        f.rotation.y = -a + 0.6;
+        f.rotation.z = (i % 2 === 0 ? 0.2 : -0.2);
+        g.add(f);
+      }
+    }
+    return g;
+  },
+
+  createFarmTree(kind = "oak", scale = 1.0) {
+    const tex = this.createFarmTextures();
+    const g = new THREE.Group();
+    const trunkMat = new THREE.MeshStandardMaterial({ map: tex.darkWood, color: 0x7b5638, roughness: 0.92 });
+    const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.26, kind === "pine" ? 1.8 : 1.55, 8), trunkMat);
+    trunk.position.y = kind === "pine" ? 0.9 : 0.775;
+    trunk.castShadow = true; trunk.receiveShadow = true;
+    g.add(trunk);
+
+    if (kind === "pine") {
+      const greens = [0x2d5a34, 0x396e3d, 0x488446];
+      [[1.55, 1.35, 1.7], [2.35, 1.05, 1.35], [3.05, 0.72, 1.05]].forEach(([y, r, h], idx) => {
+        const cone = new THREE.Mesh(
+          new THREE.ConeGeometry(r, h, 9),
+          new THREE.MeshStandardMaterial({ color: greens[idx], roughness: 0.86 })
+        );
+        cone.position.y = y;
+        cone.castShadow = true; cone.receiveShadow = true;
+        g.add(cone);
+      });
+    } else {
+      const foliageCols = kind === "apple" ? [0x4c8534, 0x5f9c3d, 0x74b14b] : [0x3d7430, 0x4d8938, 0x62a246];
+      [[0, 2.05, 0, 1.05], [0.58, 1.85, 0.35, 0.72], [-0.55, 1.9, -0.3, 0.75], [0.1, 2.65, -0.2, 0.68], [-0.35, 2.15, 0.5, 0.65]].forEach(([x, y, z, r], i) => {
+        const puff = new THREE.Mesh(
+          new THREE.DodecahedronGeometry(r, 1),
+          new THREE.MeshStandardMaterial({ color: foliageCols[i % foliageCols.length], roughness: 0.84 })
+        );
+        puff.position.set(x, y, z);
+        puff.castShadow = true; puff.receiveShadow = true;
+        g.add(puff);
+      });
+      if (kind === "apple") {
+        const appleMat = new THREE.MeshStandardMaterial({ color: 0xd93830, roughness: 0.4 });
+        [[0.72, 1.75, 0.78], [-0.62, 1.85, 0.68], [0.22, 2.02, 0.96], [-0.28, 2.38, -0.68], [0.65, 2.12, -0.45]].forEach(([x, y, z]) => {
+          const ap = new THREE.Mesh(new THREE.SphereGeometry(0.11, 8, 8), appleMat);
+          ap.position.set(x, y, z);
+          g.add(ap);
+        });
+      }
+    }
+    g.scale.setScalar(scale);
+    return g;
+  },
+
+  createHangingLantern(opts = {}) {
+    const g = new THREE.Group();
+    const chainLen = opts.chainLen || 0.36;
+    const brassMat = new THREE.MeshStandardMaterial({ color: 0xc29242, roughness: 0.32, metalness: 0.72 });
+    const darkMetal = new THREE.MeshStandardMaterial({ color: 0x3b332c, roughness: 0.42, metalness: 0.62 });
+
+    const chain = new THREE.Mesh(new THREE.CylinderGeometry(0.016, 0.016, chainLen, 6), darkMetal);
+    chain.position.y = -chainLen * 0.5;
+    g.add(chain);
+
+    const hood = new THREE.Mesh(new THREE.ConeGeometry(0.19, 0.14, 12), darkMetal);
+    hood.position.y = -chainLen - 0.04;
+    g.add(hood);
+
+    const rim = new THREE.Mesh(new THREE.TorusGeometry(0.16, 0.018, 6, 16), brassMat);
+    rim.rotation.x = Math.PI / 2;
+    rim.position.y = -chainLen - 0.10;
+    g.add(rim);
+
+    const bulbMat = new THREE.MeshBasicMaterial({ color: opts.bulbColor || 0xffd175 });
+    const bulb = new THREE.Mesh(new THREE.SphereGeometry(0.085, 12, 10), bulbMat);
+    bulb.position.y = -chainLen - 0.15;
+    g.add(bulb);
+
+    const glass = new THREE.Mesh(
+      new THREE.CylinderGeometry(0.105, 0.085, 0.14, 10, 1, true),
+      new THREE.MeshBasicMaterial({ color: opts.glassColor || 0xffe4a0, transparent: true, opacity: 0.30, side: THREE.DoubleSide, depthWrite: false })
+    );
+    glass.position.y = -chainLen - 0.16;
+    g.add(glass);
+
+    return { group: g, bulb, bulbMat, hood };
+  },
+
+  buildFarmEnvironment() {
+    const tex = this.createFarmTextures();
+    this.animEnv.clouds = [];
+    this.animEnv.windmill = null;
+    this.animEnv.lanternLights = [];
+
+    // 1. Lush Meadow Ground + Central Dirt Paddock + Cobble Border Ring
+    const floor = new THREE.Mesh(
+      new THREE.CircleGeometry(46, 64),
+      new THREE.MeshStandardMaterial({ map: tex.grass, bumpMap: tex.grassBump, bumpScale: 0.05, roughness: 0.94, metalness: 0.02 })
+    );
+    floor.rotation.x = -Math.PI / 2;
+    floor.receiveShadow = true;
+    this.ranchBaseGroup.add(floor);
+
+    const dirt = new THREE.Mesh(
+      new THREE.CircleGeometry(4.42, 48),
+      new THREE.MeshStandardMaterial({ map: tex.dirt, bumpMap: tex.dirtBump, bumpScale: 0.04, roughness: 0.96 })
+    );
+    dirt.rotation.x = -Math.PI / 2;
+    dirt.position.y = 0.008;
+    dirt.receiveShadow = true;
+    this.ranchBaseGroup.add(dirt);
+
+    const trim = new THREE.Mesh(
+      new THREE.RingGeometry(4.32, 4.74, 48),
+      new THREE.MeshStandardMaterial({ map: tex.stone, roughness: 0.92 })
+    );
+    trim.rotation.x = -Math.PI / 2;
+    trim.position.y = 0.005;
+    trim.receiveShadow = true;
+    this.ranchBaseGroup.add(trim);
+
+    // 2. Stepping Stones leading out from the open paddock gate (i=1..3 direction)
+    const stoneMat = new THREE.MeshStandardMaterial({ map: tex.stone, color: 0xbcb6a8, roughness: 0.9 });
+    [[3.9, 3.6, 0.42], [4.5, 4.4, 0.36], [5.2, 5.1, 0.44], [5.9, 5.9, 0.38], [6.7, 6.7, 0.42]].forEach(([sx, sz, sr], idx) => {
+      const st = new THREE.Mesh(new THREE.CylinderGeometry(sr, sr * 1.08, 0.06, 9), stoneMat);
+      st.position.set(sx + (idx % 2) * 0.25, 0.02, sz - (idx % 2) * 0.18);
+      st.rotation.y = idx * 0.9;
+      st.receiveShadow = true;
+      this.ranchBaseGroup.add(st);
+    });
+
+    // 3. Rolling Green Hills in the background
+    const hillCols = [0x4c7a33, 0x558639, 0x3f6b2d, 0x619242];
+    [
+      [-18, -22, 11.5, 4.6], [0, -26, 14.0, 5.4], [19, -22, 12.2, 4.8],
+      [-26, -6, 10.5, 3.9], [26, -5, 11.0, 4.2], [-22, 14, 11.5, 3.5],
+      [23, 15, 10.8, 3.2], [6, -21, 9.5, 3.3], [-9, -19, 8.8, 2.9]
+    ].forEach(([hx, hz, hr, hh], idx) => {
+      const hill = new THREE.Mesh(
+        new THREE.SphereGeometry(hr, 20, 14, 0, Math.PI * 2, 0, Math.PI * 0.5),
+        new THREE.MeshStandardMaterial({ color: hillCols[idx % hillCols.length], roughness: 0.95 })
+      );
+      hill.scale.set(1.25, hh / hr, 0.95);
+      hill.position.set(hx, -0.35, hz);
+      hill.receiveShadow = true;
+      this.ranchBaseGroup.add(hill);
+    });
+
+    // 4. Classic Red Wooden Barn (Back-Left landmark)
+    const barn = new THREE.Group();
+    const bWallMat = new THREE.MeshStandardMaterial({ map: tex.barnRed, roughness: 0.84 });
+    const bTrimMat = new THREE.MeshStandardMaterial({ color: 0xf4efe4, roughness: 0.72 });
+    const bRoofMat = new THREE.MeshStandardMaterial({ map: tex.shingle, bumpMap: tex.shingleBump, bumpScale: 0.05, roughness: 0.82 });
+    const bBody = new THREE.Mesh(new THREE.BoxGeometry(5.6, 3.4, 4.2), bWallMat);
+    bBody.position.y = 1.7;
+    bBody.castShadow = true; bBody.receiveShadow = true;
+    barn.add(bBody);
+
+    // Gable roof slopes
+    const roofSlopeGeo = new THREE.BoxGeometry(3.85, 0.22, 4.85);
+    const roofL = new THREE.Mesh(roofSlopeGeo, bRoofMat);
+    roofL.position.set(-1.55, 4.15, 0); roofL.rotation.z = 0.58; roofL.castShadow = true;
+    const roofR = new THREE.Mesh(roofSlopeGeo, bRoofMat);
+    roofR.position.set(1.55, 4.15, 0); roofR.rotation.z = -0.58; roofR.castShadow = true;
+    barn.add(roofL, roofR);
+
+    // Triangular gable front & back fill
+    const gShape = new THREE.Shape();
+    gShape.moveTo(-2.8, 0); gShape.lineTo(2.8, 0); gShape.lineTo(0, 1.85); gShape.closePath();
+    const gableGeo = new THREE.ExtrudeGeometry(gShape, { depth: 4.18, bevelEnabled: false });
+    gableGeo.translate(0, 0, -2.09);
+    const gable = new THREE.Mesh(gableGeo, bWallMat);
+    gable.position.y = 3.38; gable.castShadow = true;
+    barn.add(gable);
+
+    // Barn double doors with white X cross-braces
+    const door = new THREE.Mesh(new THREE.BoxGeometry(2.1, 2.2, 0.14), new THREE.MeshStandardMaterial({ color: 0x7c221d, roughness: 0.85 }));
+    door.position.set(0, 1.1, 2.12);
+    barn.add(door);
+    [[0, 2.2, 2.18, 2.28, 0.12], [0, 0.08, 2.18, 2.28, 0.12], [-1.06, 1.1, 2.18, 0.12, 2.28], [1.06, 1.1, 2.18, 0.12, 2.28]].forEach(([x, y, z, w, h]) => {
+      const f = new THREE.Mesh(new THREE.BoxGeometry(w, h, 0.08), bTrimMat);
+      f.position.set(x, y, z); barn.add(f);
+    });
+    const x1 = new THREE.Mesh(new THREE.BoxGeometry(2.6, 0.1, 0.09), bTrimMat);
+    x1.position.set(0, 1.1, 2.2); x1.rotation.z = 0.78;
+    const x2 = x1.clone(); x2.rotation.z = -0.78;
+    barn.add(x1, x2);
+
+    // Loft hay window
+    const loftWin = new THREE.Mesh(new THREE.BoxGeometry(1.15, 0.9, 0.12), new THREE.MeshStandardMaterial({ color: 0xffe49c, emissive: 0x7a4e12, emissiveIntensity: 0.55 }));
+    loftWin.position.set(0, 3.65, 2.12);
+    barn.add(loftWin);
+    const loftTrim = new THREE.Mesh(new THREE.BoxGeometry(1.32, 0.1, 0.15), bTrimMat);
+    loftTrim.position.set(0, 4.12, 2.14);
+    barn.add(loftTrim);
+
+    // Barn Cupola & weathervane
+    const cupola = new THREE.Mesh(new THREE.BoxGeometry(0.95, 0.65, 0.95), bTrimMat);
+    cupola.position.set(0, 5.25, 0);
+    const cupRoof = new THREE.Mesh(new THREE.ConeGeometry(0.8, 0.55, 4), bRoofMat);
+    cupRoof.position.set(0, 5.82, 0); cupRoof.rotation.y = Math.PI * 0.25;
+    barn.add(cupola, cupRoof);
+
+    // Barn Door Lantern
+    const barnLantern = this.createHangingLantern({ chainLen: 0.16 });
+    barnLantern.group.position.set(0, 2.55, 2.38);
+    barn.add(barnLantern.group);
+    const bLight = new THREE.PointLight(0xffb85c, 1.4, 9);
+    bLight.position.set(0, 2.3, 2.7);
+    barn.add(bLight);
+    this.animEnv.lanternLights.push(bLight);
+
+    barn.position.set(-9.4, 0, -8.8);
+    barn.lookAt(0, 0, 0);
+    this.ranchBaseGroup.add(barn);
+
+    // 5. Wooden Windmill & Grain Silo (Back-Right landmark)
+    const millGroup = new THREE.Group();
+    const siloMat = new THREE.MeshStandardMaterial({ color: 0xc8c0ae, roughness: 0.68, metalness: 0.15 });
+    const silo = new THREE.Mesh(new THREE.CylinderGeometry(1.25, 1.32, 4.8, 18), siloMat);
+    silo.position.set(2.3, 2.4, -0.4); silo.castShadow = true; silo.receiveShadow = true;
+    const siloCap = new THREE.Mesh(new THREE.SphereGeometry(1.28, 18, 12, 0, Math.PI * 2, 0, Math.PI * 0.5), new THREE.MeshStandardMaterial({ color: 0x8f949a, roughness: 0.42, metalness: 0.55 }));
+    siloCap.position.set(2.3, 4.8, -0.4); siloCap.castShadow = true;
+    millGroup.add(silo, siloCap);
+
+    const towerMat = new THREE.MeshStandardMaterial({ map: tex.woodPlank, roughness: 0.85 });
+    const tower = new THREE.Mesh(new THREE.CylinderGeometry(0.65, 1.35, 5.4, 8), towerMat);
+    tower.position.y = 2.7; tower.castShadow = true; tower.receiveShadow = true;
+    const millRoof = new THREE.Mesh(new THREE.ConeGeometry(0.95, 1.15, 8), bRoofMat);
+    millRoof.position.y = 5.95; millRoof.castShadow = true;
+    millGroup.add(tower, millRoof);
+
+    // Rotating 4-blade Windmill Hub
+    const blades = new THREE.Group();
+    blades.position.set(0, 5.0, 0.78);
+    const hub = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.22, 0.34, 10), new THREE.MeshStandardMaterial({ color: 0x4b3522, roughness: 0.75 }));
+    hub.rotation.x = Math.PI * 0.5;
+    blades.add(hub);
+    const sailMat = new THREE.MeshStandardMaterial({ color: 0xf6ebd2, roughness: 0.78 });
+    const armMat = new THREE.MeshStandardMaterial({ map: tex.darkWood, roughness: 0.86 });
+    for (let i = 0; i < 4; i++) {
+      const armGrp = new THREE.Group();
+      armGrp.rotation.z = (i * Math.PI) / 2;
+      const arm = new THREE.Mesh(new THREE.BoxGeometry(0.14, 2.55, 0.08), armMat);
+      arm.position.y = 1.32;
+      const sail = new THREE.Mesh(new THREE.BoxGeometry(0.56, 1.95, 0.04), sailMat);
+      sail.position.set(0.32, 1.55, 0.04);
+      armGrp.add(arm, sail);
+      blades.add(armGrp);
+    }
+    millGroup.add(blades);
+    this.animEnv.windmill = blades;
+
+    millGroup.position.set(8.6, 0, -8.5);
+    millGroup.lookAt(0, 0, 0);
+    this.ranchBaseGroup.add(millGroup);
+
+    // 6. Outer Farm Props (left vegetable bed, barrels, firewood, right signpost)
+    const bedGroup = new THREE.Group();
+    const plankMat = new THREE.MeshStandardMaterial({ map: tex.woodPlank, roughness: 0.86 });
+    const soilMat = new THREE.MeshStandardMaterial({ color: 0x523722, roughness: 0.96 });
+    const bedFrame = new THREE.Mesh(new THREE.BoxGeometry(2.1, 0.36, 1.25), plankMat);
+    bedFrame.position.y = 0.18; bedFrame.castShadow = true; bedFrame.receiveShadow = true;
+    const bedSoil = new THREE.Mesh(new THREE.BoxGeometry(1.9, 0.32, 1.05), soilMat);
+    bedSoil.position.y = 0.21;
+    bedGroup.add(bedFrame, bedSoil);
+    for (let r = 0; r < 2; r++) {
+      for (let c = 0; c < 4; c++) {
+        const crop = new THREE.Mesh(
+          new THREE.DodecahedronGeometry(0.16, 0),
+          new THREE.MeshStandardMaterial({ color: (r + c) % 2 === 0 ? 0x4ca642 : 0xea8b24, roughness: 0.8 })
+        );
+        crop.position.set(-0.68 + c * 0.45, 0.42, -0.25 + r * 0.5);
+        crop.castShadow = true;
+        bedGroup.add(crop);
+      }
+    }
+    bedGroup.position.set(-6.9, 0, -1.6);
+    bedGroup.rotation.y = 0.42;
+    this.ranchBaseGroup.add(bedGroup);
+
+    // Wooden Barrels beside the barn side
+    [[-6.2, -3.5], [-5.55, -3.85]].forEach(([bx, bz]) => {
+      const barrel = new THREE.Mesh(new THREE.CylinderGeometry(0.32, 0.36, 0.72, 12), plankMat);
+      barrel.position.set(bx, 0.36, bz); barrel.castShadow = true;
+      const hoop = new THREE.Mesh(new THREE.TorusGeometry(0.34, 0.025, 6, 16), new THREE.MeshStandardMaterial({ color: 0x3b3f47, metalness: 0.7, roughness: 0.4 }));
+      hoop.rotation.x = Math.PI / 2; hoop.position.set(bx, 0.55, bz);
+      const hoop2 = hoop.clone(); hoop2.position.y = 0.18;
+      this.ranchBaseGroup.add(barrel, hoop, hoop2);
+    });
+
+    // Farm Wooden Signpost (Right outer edge, clear of camera)
+    const signGrp = new THREE.Group();
+    const sPost = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.10, 1.85, 8), new THREE.MeshStandardMaterial({ map: tex.darkWood, roughness: 0.88 }));
+    sPost.position.y = 0.925; sPost.castShadow = true;
+    const signTex = this.createCanvasTex(256, 96, (ctx, w, h) => {
+      ctx.fillStyle = "#6d4829"; ctx.fillRect(0, 0, w, h);
+      ctx.strokeStyle = "#f2c154"; ctx.lineWidth = 6; ctx.strokeRect(5, 5, w - 10, h - 10);
+      ctx.fillStyle = "#fff5d6"; ctx.font = "800 32px sans-serif";
+      ctx.textAlign = "center"; ctx.textBaseline = "middle";
+      ctx.fillText("RUMBLE FARM", w / 2, h / 2);
+    }, { clamp: true });
+    const board = new THREE.Mesh(
+      new THREE.BoxGeometry(1.55, 0.56, 0.09),
+      new THREE.MeshStandardMaterial({ map: signTex, roughness: 0.78 })
+    );
+    board.position.set(0, 1.55, 0.08); board.castShadow = true;
+    signGrp.add(sPost, board);
+    signGrp.position.set(6.4, 0, -2.1);
+    signGrp.lookAt(0, 0, 4);
+    this.ranchBaseGroup.add(signGrp);
+
+    // 7. Layered Farm Trees (Oak / Apple / Pine)
+    [
+      [-7.2, -5.8, "apple", 1.05], [-13.5, -5.2, "oak", 1.25], [-4.8, -8.5, "pine", 1.15],
+      [4.4, -7.8, "apple", 0.98], [12.4, -5.0, "oak", 1.2], [7.8, -4.6, "pine", 0.92],
+      [-9.8, 2.8, "oak", 1.08], [-11.5, -0.5, "pine", 1.1], [11.2, 1.5, "oak", 1.1],
+      [-1.2, -10.8, "oak", 1.32], [1.8, -12.0, "pine", 1.25]
+    ].forEach(([tx, tz, kind, sc]) => {
+      const tree = this.createFarmTree(kind, sc);
+      tree.position.set(tx, 0, tz);
+      this.ranchBaseGroup.add(tree);
+    });
+
+    // 8. Wildflower Bushes & Mossy Rocks around the fence perimeter
+    const bushMat = new THREE.MeshStandardMaterial({ color: 0x3e7532, roughness: 0.9 });
+    const flowerCols = [0xfef08a, 0xffffff, 0xf9a8d4, 0xfb923c];
+    [
+      [-5.1, 1.8], [-5.3, -0.4], [-4.6, -4.2], [-2.0, -5.4], [1.4, -5.3],
+      [4.6, -3.9], [5.4, -0.8], [-3.8, 4.4], [-1.2, 5.2], [5.8, 1.8]
+    ].forEach(([fx, fz], i) => {
+      const bg = new THREE.Group();
+      const b = new THREE.Mesh(new THREE.DodecahedronGeometry(0.42 + (i % 3) * 0.08, 0), bushMat);
+      b.scale.set(1.2, 0.72, 1.1); b.position.y = 0.22; b.castShadow = true;
+      bg.add(b);
+      for (let k = 0; k < 4; k++) {
+        const fl = new THREE.Mesh(new THREE.SphereGeometry(0.065, 6, 6), new THREE.MeshBasicMaterial({ color: flowerCols[(i + k) % flowerCols.length] }));
+        const fa = (k / 4) * Math.PI * 2 + i * 0.4;
+        fl.position.set(Math.cos(fa) * 0.34, 0.34 + (k % 2) * 0.08, Math.sin(fa) * 0.30);
+        bg.add(fl);
+      }
+      bg.position.set(fx, 0, fz);
+      this.ranchBaseGroup.add(bg);
+    });
+
+    [[-5.8, 0.6, 0.36], [5.2, -4.7, 0.42], [-0.4, -6.2, 0.45], [-6.8, -4.8, 0.38], [6.8, -0.6, 0.32]].forEach(([rx, rz, rr]) => {
+      const rock = new THREE.Mesh(new THREE.DodecahedronGeometry(rr, 0), stoneMat);
+      rock.scale.set(1.3, 0.72, 1.05);
+      rock.position.set(rx, rr * 0.32, rz);
+      rock.castShadow = true; rock.receiveShadow = true;
+      this.ranchBaseGroup.add(rock);
+    });
+
+    // 9. Fluffy Floating 3D Clouds
+    const cloudMat = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.96, metalness: 0.0, emissive: 0xffe8cc, emissiveIntensity: 0.08 });
+    for (let i = 0; i < 6; i++) {
+      const cg = new THREE.Group();
+      [[0, 0, 0, 1.4], [1.2, -0.2, 0.2, 1.0], [-1.25, -0.15, -0.1, 1.05], [0.4, 0.55, -0.2, 0.85]].forEach(([x, y, z, r]) => {
+        const p = new THREE.Mesh(new THREE.SphereGeometry(r, 12, 10), cloudMat);
+        p.scale.set(1.3, 0.72, 1.0); p.position.set(x, y, z);
+        cg.add(p);
+      });
+      const ang = (i / 6) * Math.PI * 2;
+      const rad = 18 + (i % 3) * 5;
+      cg.position.set(Math.cos(ang) * rad, 13.5 + (i % 3) * 1.9, Math.sin(ang) * rad - 4);
+      cg.userData.cloudAngle = ang;
+      cg.userData.cloudRad = rad;
+      cg.userData.cloudSpeed = 0.012 + (i % 3) * 0.005;
+      this.ranchBaseGroup.add(cg);
+      this.animEnv.clouds.push(cg);
+    }
+
+    // 10. Warm Floating Pollen / Sunlight Motes
+    const farmMotes = new THREE.Group();
+    for (let i = 0; i < 18; i++) {
+      const m = new THREE.Mesh(
+        new THREE.SphereGeometry(0.032, 6, 6),
+        new THREE.MeshBasicMaterial({ color: 0xfff0a6, transparent: true, opacity: 0.55, depthWrite: false })
+      );
+      const a = (i / 18) * Math.PI * 2;
+      const rad = 1.4 + (i % 5) * 0.95;
+      m.position.set(Math.cos(a) * rad, 0.7 + (i % 4) * 0.55, Math.sin(a) * rad);
+      m.userData.phase = i * 0.7;
+      m.userData.baseX = m.position.x;
+      m.userData.baseZ = m.position.z;
+      farmMotes.add(m);
+    }
+    this.ranchBaseGroup.add(farmMotes);
+    this.animEnv.farmMotes = farmMotes;
+  },
+
   async loadSharedAssets() {
     const loader = new GLTFLoader();
     const loadOne = (url) => new Promise((res, rej) => loader.load(url, res, undefined, rej));
@@ -1555,6 +2394,7 @@ const Stage3D = {
       if (sky) {
         const skyObj = sky.scene;
         skyObj.scale.setScalar(0.6);
+        skyObj.visible = false; // replaced by procedural sunlit farm sky dome
         this.skyObj = skyObj;
         this.scene.add(skyObj);
       }
@@ -1662,94 +2502,133 @@ const Stage3D = {
     const tab = (typeof state !== "undefined" && state.activeTab) ? state.activeTab : "tab-home";
     if (tab === "tab-gacha") {
       if (preset === "close") {
-        this.camera.position.set(0, 1.55, 3.85);
-        this.controls.target.set(0, 1.12, 0);
+        this.camera.position.set(0, 1.55, 3.65);
+        this.controls.target.set(0, 1.05, 0);
       } else {
-        this.camera.position.set(0, 2.15, 6.45);
-        this.controls.target.set(0, 1.05, -0.45);
+        this.camera.position.set(0, 2.25, 6.25);
+        this.controls.target.set(0, 1.02, -0.55);
       }
     } else if (tab === "tab-hatch") {
       if (this.hatchReveal) {
-        this.camera.position.set(0, 1.92, 4.05);
+        this.camera.position.set(0, 1.98, 4.15);
         this.controls.target.set(0, 0.72, 0.18);
       } else if (preset === "close") {
-        this.camera.position.set(0, 2.05, 3.65);
-        this.controls.target.set(0, 0.48, 0.25);
+        this.camera.position.set(0, 2.1, 4.15);
+        this.controls.target.set(0, 0.65, -0.15);
       } else {
-        this.camera.position.set(0, 3.35, 5.55);
-        this.controls.target.set(0, 0.42, -0.20);
+        this.camera.position.set(0, 2.85, 7.15);
+        this.controls.target.set(0, 1.05, -0.35);
       }
     } else if (preset === "close") {
       this.camera.position.set(2.1, 1.55, 2.7);
       this.controls.target.set(0, 0.55, 0);
     } else if (this.scene && tab === "tab-breed") {
-      this.camera.position.set(0, 2.2, 5.2);
+      this.camera.position.set(0, 2.2, 5.4);
       this.controls.target.set(0, 0.55, 0);
     } else {
-      this.camera.position.set(4.5, 3.2, 5.4);
-      this.controls.target.set(0, 0.45, 0);
+      this.camera.position.set(4.6, 3.15, 5.85);
+      this.controls.target.set(0, 0.65, -0.4);
     }
     this.camera.lookAt(this.controls.target);
     this.controls.update();
     this.controls.enableDamping = prevDamp;
   },
 
+  setEnvMood(mood) {
+    this.envMood = (mood === "sunset" || mood === "night") ? mood : "day";
+    this.applyZoneAtmosphere(typeof state !== "undefined" ? state.activeTab : "tab-home");
+    if (this.renderer && this.scene && this.camera) this.renderer.render(this.scene, this.camera);
+  },
+
   applyZoneAtmosphere(tab) {
     if (!this.scene) return;
-    const isEggZone = (tab === "tab-gacha" || tab === "tab-hatch");
-    this.ranchBaseGroup.visible = !isEggZone;
-    if (this.skyObj) this.skyObj.visible = !isEggZone;
+    const mood = this.envMood || "day";
+    const isGacha = (tab === "tab-gacha");
+    const isHatch = (tab === "tab-hatch");
+    const isOutdoor = !isGacha;
+    this.ranchBaseGroup.visible = (!isGacha && !isHatch);
+    if (this.skyObj) this.skyObj.visible = false;
+    if (this.skyDome) {
+      this.skyDome.visible = isOutdoor;
+      if (this.skyMats[mood]) this.skyDome.material = this.skyMats[mood];
+    }
 
-    if (tab === "tab-gacha") {
-      this.scene.background.setHex(0x0b0e15);
-      this.scene.fog.color.setHex(0x0b0e15);
-      this.scene.fog.density = 0.044;
+    const lanternBoost = mood === "night" ? 2.8 : mood === "sunset" ? 1.85 : 0.9;
+    this.animEnv.lanternLights.forEach(l => { l.intensity = lanternBoost; });
+
+    if (isGacha) {
+      // Cozy sunlit wooden barn loft nest atmosphere
+      const bg = mood === "night" ? 0x1a120c : mood === "sunset" ? 0x3b2214 : 0x452f1c;
+      this.scene.background.setHex(bg);
+      this.scene.fog.color.setHex(bg);
+      this.scene.fog.density = 0.036;
       if (this.lights.hemi) {
-        this.lights.hemi.color.setHex(0xffe9b5);
-        this.lights.hemi.groundColor.setHex(0x161924);
-        this.lights.hemi.intensity = 0.85;
+        this.lights.hemi.color.setHex(mood === "night" ? 0xffcb80 : 0xffeec8);
+        this.lights.hemi.groundColor.setHex(0x3a2414);
+        this.lights.hemi.intensity = mood === "night" ? 0.65 : mood === "sunset" ? 0.95 : 1.15;
       }
       if (this.lights.sun) {
-        this.lights.sun.color.setHex(0xffe3a8);
-        this.lights.sun.intensity = 1.65;
+        this.lights.sun.color.setHex(mood === "night" ? 0xffc472 : 0xffe6b0);
+        this.lights.sun.intensity = mood === "night" ? 0.85 : mood === "sunset" ? 1.55 : 2.1;
       }
       if (this.lights.rim) {
-        this.lights.rim.color.setHex(0xf2be42);
-        this.lights.rim.intensity = 0.90;
+        this.lights.rim.color.setHex(0xffbe55);
+        this.lights.rim.intensity = 0.85;
       }
-    } else if (tab === "tab-hatch") {
-      this.scene.background.setHex(0x10141a);
-      this.scene.fog.color.setHex(0x10141a);
-      this.scene.fog.density = 0.040;
+    } else if (mood === "sunset") {
+      this.scene.background.setHex(0xd9845e);
+      this.scene.fog.color.setHex(0xe0956a);
+      this.scene.fog.density = isHatch ? 0.022 : 0.018;
       if (this.lights.hemi) {
-        this.lights.hemi.color.setHex(0xfff0d4);
-        this.lights.hemi.groundColor.setHex(0x1b2028);
-        this.lights.hemi.intensity = 1.05;
+        this.lights.hemi.color.setHex(0xffcfa0);
+        this.lights.hemi.groundColor.setHex(0x453021);
+        this.lights.hemi.intensity = 0.92;
       }
       if (this.lights.sun) {
-        this.lights.sun.color.setHex(0xffebd0);
-        this.lights.sun.intensity = 1.80;
+        this.lights.sun.color.setHex(0xffb46e);
+        this.lights.sun.intensity = 2.05;
+        this.lights.sun.position.set(-10, 6, 6);
       }
       if (this.lights.rim) {
-        this.lights.rim.color.setHex(0x7fd8ff);
+        this.lights.rim.color.setHex(0xff7d54);
         this.lights.rim.intensity = 0.72;
       }
-    } else {
-      this.scene.background.setHex(0x0c0f16);
-      this.scene.fog.color.setHex(0x0c0f16);
-      this.scene.fog.density = 0.032;
+    } else if (mood === "night") {
+      this.scene.background.setHex(0x131d33);
+      this.scene.fog.color.setHex(0x162238);
+      this.scene.fog.density = isHatch ? 0.024 : 0.022;
       if (this.lights.hemi) {
-        this.lights.hemi.color.setHex(0xffeed6);
-        this.lights.hemi.groundColor.setHex(0x1b202b);
-        this.lights.hemi.intensity = 1.15;
+        this.lights.hemi.color.setHex(0x6b8fd4);
+        this.lights.hemi.groundColor.setHex(0x1f1d18);
+        this.lights.hemi.intensity = 0.58;
       }
       if (this.lights.sun) {
-        this.lights.sun.color.setHex(0xfff1d4);
-        this.lights.sun.intensity = 2.2;
+        this.lights.sun.color.setHex(0x9dc2ff);
+        this.lights.sun.intensity = 0.78;
+        this.lights.sun.position.set(7, 11, -5);
       }
       if (this.lights.rim) {
-        this.lights.rim.color.setHex(0xf5b82e);
+        this.lights.rim.color.setHex(0xffb85c);
         this.lights.rim.intensity = 0.55;
+      }
+    } else {
+      // Bright sunlit daytime farm
+      this.scene.background.setHex(0x9ecdf0);
+      this.scene.fog.color.setHex(0xcbe4f5);
+      this.scene.fog.density = isHatch ? 0.019 : 0.015;
+      if (this.lights.hemi) {
+        this.lights.hemi.color.setHex(0xdff2ff);
+        this.lights.hemi.groundColor.setHex(0x566c34);
+        this.lights.hemi.intensity = 1.12;
+      }
+      if (this.lights.sun) {
+        this.lights.sun.color.setHex(0xfff4d9);
+        this.lights.sun.intensity = 2.35;
+        this.lights.sun.position.set(8, 13, 7);
+      }
+      if (this.lights.rim) {
+        this.lights.rim.color.setHex(0xffcf78);
+        this.lights.rim.intensity = 0.62;
       }
     }
   },
@@ -2411,165 +3290,211 @@ const Stage3D = {
   },
 
   buildGachaSanctuary() {
+    const tex = this.createFarmTextures();
     const vault = new THREE.Group();
     vault.name = "gachaVault";
     this.gachaFx.pillars = [];
 
-    // 1. 원형 옵시디언 대리석 바닥 + 동심원 금빛 인레이 링
-    const floor = new THREE.Mesh(
-      new THREE.CircleGeometry(10, 48),
-      new THREE.MeshStandardMaterial({ color: 0x12151f, roughness: 0.42, metalness: 0.28 })
-    );
+    const plankMat = new THREE.MeshStandardMaterial({ map: tex.woodPlank, bumpMap: tex.woodBump, bumpScale: 0.03, roughness: 0.84 });
+    const darkWoodMat = new THREE.MeshStandardMaterial({ map: tex.darkWood, roughness: 0.88 });
+    const barnWallMat = new THREE.MeshStandardMaterial({ map: tex.barnRed, color: 0xb97c56, roughness: 0.86 });
+    const strawMat = new THREE.MeshStandardMaterial({ map: tex.straw, bumpMap: tex.strawBump, bumpScale: 0.04, roughness: 0.94 });
+    const brassMat = new THREE.MeshStandardMaterial({ color: 0xd9a74a, emissive: 0x5c3c08, emissiveIntensity: 0.4, roughness: 0.28, metalness: 0.72 });
+
+    // 1. 따뜻한 원목 헛간 다락 마루 + 흩어진 짚 패드
+    const floor = new THREE.Mesh(new THREE.CircleGeometry(10.5, 48), plankMat);
     floor.rotation.x = -Math.PI / 2;
     floor.receiveShadow = true;
     vault.add(floor);
 
-    [1.75, 3.15, 4.45].forEach((r, idx) => {
-      const inlay = new THREE.Mesh(
-        new THREE.RingGeometry(r - 0.03, r + 0.03, 56),
-        new THREE.MeshStandardMaterial({
-          color: 0xf2be42, emissive: 0x7a560b, emissiveIntensity: idx === 0 ? 0.9 : 0.45,
-          roughness: 0.3, metalness: 0.7, side: THREE.DoubleSide
-        })
-      );
-      inlay.rotation.x = -Math.PI / 2;
-      inlay.position.y = 0.008;
-      vault.add(inlay);
+    const strawRug = new THREE.Mesh(
+      new THREE.CircleGeometry(2.65, 36),
+      new THREE.MeshStandardMaterial({ map: tex.straw, bumpMap: tex.strawBump, bumpScale: 0.03, color: 0xe3b959, roughness: 0.95 })
+    );
+    strawRug.rotation.x = -Math.PI / 2;
+    strawRug.position.y = 0.01;
+    strawRug.receiveShadow = true;
+    vault.add(strawRug);
+
+    // 2. 아늑한 목조 헛간 다락 벽면 & 후방 햇살 창문
+    const backWall = new THREE.Mesh(new THREE.BoxGeometry(10.8, 5.2, 0.28), barnWallMat);
+    backWall.position.set(0, 2.6, -4.15);
+    backWall.receiveShadow = true;
+    vault.add(backWall);
+
+    [-4.6, 4.6].forEach(sx => {
+      const sideWall = new THREE.Mesh(new THREE.BoxGeometry(0.28, 5.2, 6.8), barnWallMat);
+      sideWall.position.set(sx, 2.6, -0.8);
+      sideWall.receiveShadow = true;
+      vault.add(sideWall);
     });
 
-    // 2. 중앙 2단 로열 제단
-    const baseMat = new THREE.MeshStandardMaterial({ color: 0x1b1f2b, roughness: 0.38, metalness: 0.42 });
-    const topMat = new THREE.MeshStandardMaterial({ color: 0x23293a, roughness: 0.35, metalness: 0.48 });
-    const goldMat = new THREE.MeshStandardMaterial({
-      color: 0xf2be42, emissive: 0x5c3d04, emissiveIntensity: 0.65, roughness: 0.25, metalness: 0.75
+    // 후방 아치형/격자 창문 (따뜻한 오전 햇살)
+    const winBg = new THREE.Mesh(
+      new THREE.PlaneGeometry(3.2, 2.0),
+      new THREE.MeshBasicMaterial({ color: this.envMood === "night" ? 0x26395c : (this.envMood === "sunset" ? 0xffb36b : 0xfff0c2) })
+    );
+    winBg.position.set(0, 3.25, -3.99);
+    vault.add(winBg);
+    [[-1.62, 3.25, 0.14, 2.15], [1.62, 3.25, 0.14, 2.15], [0, 4.28, 3.38, 0.14], [0, 2.22, 3.38, 0.14], [0, 3.25, 0.09, 2.05], [0, 3.25, 3.25, 0.09]].forEach(([x, y, w, h]) => {
+      const bar = new THREE.Mesh(new THREE.BoxGeometry(w, h, 0.14), darkWoodMat);
+      bar.position.set(x, y, -3.96);
+      vault.add(bar);
     });
 
-    const step1 = new THREE.Mesh(new THREE.CylinderGeometry(1.48, 1.62, 0.16, 36), baseMat);
-    step1.position.y = 0.08;
-    step1.receiveShadow = true;
-    vault.add(step1);
+    // 천장 들보 & 좌우 목조 기둥
+    [[-3.6, -3.8], [3.6, -3.8], [-3.9, -0.8], [3.9, -0.8]].forEach(([px, pz]) => {
+      const post = new THREE.Mesh(new THREE.BoxGeometry(0.28, 5.0, 0.28), darkWoodMat);
+      post.position.set(px, 2.5, pz);
+      post.castShadow = true;
+      vault.add(post);
+    });
+    const topBeam = new THREE.Mesh(new THREE.BoxGeometry(9.6, 0.26, 0.30), darkWoodMat);
+    topBeam.position.set(0, 4.55, -0.8);
+    vault.add(topBeam);
+    const backBeam = new THREE.Mesh(new THREE.BoxGeometry(9.6, 0.26, 0.30), darkWoodMat);
+    backBeam.position.set(0, 4.55, -3.8);
+    vault.add(backBeam);
 
-    const step2 = new THREE.Mesh(new THREE.CylinderGeometry(0.98, 1.12, 0.24, 36), topMat);
-    step2.position.y = 0.28;
-    step2.castShadow = true;
-    step2.receiveShadow = true;
-    vault.add(step2);
+    // 기둥에 매달린 따뜻한 황동 랜턴 4개
+    [[-3.2, -3.35], [3.2, -3.35], [-3.5, -0.55], [3.5, -0.55]].forEach(([lx, lz]) => {
+      const lt = this.createHangingLantern({ chainLen: 0.48 });
+      lt.group.position.set(lx, 3.65, lz);
+      vault.add(lt.group);
+      const lLight = new THREE.PointLight(0xffc163, this.envMood === "night" ? 2.6 : 1.5, 6.5);
+      lLight.position.set(lx, 3.05, lz);
+      vault.add(lLight);
+    });
 
-    const rimBot = new THREE.Mesh(new THREE.TorusGeometry(1.49, 0.032, 10, 40), goldMat);
-    rimBot.rotation.x = Math.PI / 2;
-    rimBot.position.y = 0.16;
-    vault.add(rimBot);
+    // 3. 중앙 원목 그루터기 받침대 + 대형 황금 짚 닭 둥지
+    const stump = new THREE.Mesh(new THREE.CylinderGeometry(1.18, 1.32, 0.42, 24), darkWoodMat);
+    stump.position.y = 0.21;
+    stump.castShadow = true; stump.receiveShadow = true;
+    vault.add(stump);
 
-    const rimTop = new THREE.Mesh(new THREE.TorusGeometry(1.00, 0.036, 10, 40), goldMat);
-    rimTop.rotation.x = Math.PI / 2;
-    rimTop.position.y = 0.40;
-    vault.add(rimTop);
+    const stumpTop = new THREE.Mesh(new THREE.CylinderGeometry(1.22, 1.22, 0.06, 24), plankMat);
+    stumpTop.position.y = 0.44;
+    stumpTop.receiveShadow = true;
+    vault.add(stumpTop);
 
-    // 3. 상부 스포트라이트 빛기둥 & 전용 조명
+    const brassHoop = new THREE.Mesh(new THREE.TorusGeometry(1.24, 0.032, 8, 36), brassMat);
+    brassHoop.rotation.x = Math.PI / 2;
+    brassHoop.position.y = 0.32;
+    vault.add(brassHoop);
+
+    // 메인 대형 닭 둥지 (엮인 짚 + 방사형 지푸라기 + 솜털 깃털)
+    const heroNest = this.createWovenNest(1.06, 0.24, 34, { richFeathers: true, tall: true });
+    heroNest.position.y = 0.46;
+    vault.add(heroNest);
+
+    // 상부 창문/들보에서 내려오는 따뜻한 햇살 기둥(Sunbeam)
     const beam = new THREE.Mesh(
-      new THREE.ConeGeometry(1.45, 5.2, 28, 1, true),
+      new THREE.ConeGeometry(1.65, 5.2, 28, 1, true),
       new THREE.MeshBasicMaterial({
-        color: 0xffd466, transparent: true, opacity: 0.075, depthWrite: false, side: THREE.DoubleSide
+        color: 0xffdf8c, transparent: true, opacity: this.envMood === "night" ? 0.045 : 0.09, depthWrite: false, side: THREE.DoubleSide
       })
     );
-    beam.position.y = 2.85;
+    beam.position.set(0, 2.85, -0.15);
     vault.add(beam);
 
-    const keyLight = new THREE.PointLight(0xffd269, 4.8, 10);
-    keyLight.position.set(0, 3.3, 0.6);
+    const keyLight = new THREE.PointLight(0xffd782, 4.6, 11);
+    keyLight.position.set(0, 3.1, 0.8);
     vault.add(keyLight);
 
-    const backLight = new THREE.PointLight(0x528bff, 2.2, 9);
-    backLight.position.set(0, 2.2, -3.0);
+    const backLight = new THREE.PointLight(0xffae4a, 2.4, 9);
+    backLight.position.set(0, 2.4, -3.2);
     vault.add(backLight);
 
-    // 4. 중앙 히어로 알 (러시아 파베르제 문양) + 궤도 링 + 쇼크웨이브 링
+    // 4. 중앙 히어로 알 (러시아 파베르제 문양) + 황금 궤도 링 + 쇼크웨이브 링
     const initTier = this.gachaFx.tierCode || "PAID_T3";
     const pal = this.getEggTierPalette(initTier);
     const heroEgg = this.createFabergeEggMesh(initTier, 0.48, { tagName: "heroEgg", isHeroEgg: true });
-    heroEgg.position.set(0, 1.18, 0);
+    heroEgg.position.set(0, 1.05, 0);
     vault.add(heroEgg);
     this.gachaFx.heroEgg = heroEgg;
 
     const haloRing = new THREE.Mesh(
-      new THREE.TorusGeometry(0.68, 0.022, 10, 40),
+      new THREE.TorusGeometry(0.68, 0.020, 10, 40),
       new THREE.MeshStandardMaterial({
-        color: pal.accent, emissive: pal.color, emissiveIntensity: 0.85, roughness: 0.25, metalness: 0.7
+        color: pal.accent, emissive: pal.color, emissiveIntensity: 0.72, roughness: 0.25, metalness: 0.7
       })
     );
-    haloRing.position.set(0, 1.18, 0);
+    haloRing.position.set(0, 1.05, 0);
     haloRing.rotation.set(Math.PI * 0.36, 0.3, 0);
     vault.add(haloRing);
     this.gachaFx.haloRing = haloRing;
 
     const ringMesh = new THREE.Mesh(
-      new THREE.RingGeometry(0.95, 1.14, 36),
+      new THREE.RingGeometry(1.18, 1.38, 36),
       new THREE.MeshBasicMaterial({
         color: 0xffd269, transparent: true, opacity: 0.0, side: THREE.DoubleSide, depthWrite: false
       })
     );
     ringMesh.rotation.x = -Math.PI / 2;
-    ringMesh.position.y = 0.42;
+    ringMesh.position.y = 0.49;
     vault.add(ringMesh);
     this.gachaFx.ringMesh = ringMesh;
 
-    // 5. 후방 3등급 파베르제 알 쇼케이스 기둥 (Superior / Legendary / Rare)
-    const showcaseSpecs = [
-      { x: -2.35, z: -1.65, h: 0.72, tier: "PAID_T1", phase: 0.0 },
-      { x:  0.00, z: -2.55, h: 1.72, tier: "PAID_T3", phase: 1.6 },
-      { x:  2.35, z: -1.65, h: 0.72, tier: "PAID_T2", phase: 3.1 },
+    // 5. 후방 계단식 건초더미·목조 선반 위 3등급 미니 닭 둥지 (Superior / Legendary / Rare)
+    const shelfSpecs = [
+      { x: -2.25, z: -2.15, h: 0.68, tier: "PAID_T1", phase: 0.0 },
+      { x:  0.00, z: -2.85, h: 1.32, tier: "PAID_T3", phase: 1.6 },
+      { x:  2.25, z: -2.15, h: 0.68, tier: "PAID_T2", phase: 3.1 },
     ];
-    showcaseSpecs.forEach(sp => {
+    shelfSpecs.forEach(sp => {
       const spPal = this.getEggTierPalette(sp.tier);
-      const col = new THREE.Mesh(new THREE.CylinderGeometry(0.36, 0.44, sp.h, 20), topMat);
-      col.position.set(sp.x, sp.h / 2, sp.z);
-      col.castShadow = true;
-      col.receiveShadow = true;
-      vault.add(col);
+      // 묶인 나무 상자 / 건초 받침
+      const crate = new THREE.Mesh(new THREE.BoxGeometry(1.12, sp.h, 0.96), sp.tier === "PAID_T3" ? darkWoodMat : strawMat);
+      crate.position.set(sp.x, sp.h * 0.5, sp.z);
+      crate.castShadow = true; crate.receiveShadow = true;
+      vault.add(crate);
 
+      const capBoard = new THREE.Mesh(new THREE.BoxGeometry(1.22, 0.07, 1.06), plankMat);
+      capBoard.position.set(sp.x, sp.h + 0.035, sp.z);
+      vault.add(capBoard);
+
+      // 등급 색상 리본 링
       const capRing = new THREE.Mesh(
-        new THREE.TorusGeometry(0.38, 0.022, 8, 28),
-        new THREE.MeshStandardMaterial({ color: spPal.accent, emissive: spPal.color, emissiveIntensity: 0.8 })
+        new THREE.TorusGeometry(0.42, 0.022, 8, 28),
+        new THREE.MeshStandardMaterial({ color: spPal.accent, emissive: spPal.color, emissiveIntensity: 0.72 })
       );
       capRing.rotation.x = Math.PI / 2;
-      capRing.position.set(sp.x, sp.h + 0.01, sp.z);
+      capRing.position.set(sp.x, sp.h + 0.08, sp.z);
       vault.add(capRing);
 
+      // 미니 짚 둥지
+      const miniNest = this.createWovenNest(0.36, 0.09, 16, { richFeathers: sp.tier === "PAID_T3" });
+      miniNest.position.set(sp.x, sp.h + 0.07, sp.z);
+      vault.add(miniNest);
+
       const sEgg = this.createFabergeEggMesh(sp.tier, 0.25);
-      sEgg.position.set(sp.x, sp.h + 0.38, sp.z);
+      sEgg.position.set(sp.x, sp.h + 0.42, sp.z);
       vault.add(sEgg);
-      this.gachaFx.pillars.push({ mesh: sEgg, baseY: sp.h + 0.38, phase: sp.phase });
+      this.gachaFx.pillars.push({ mesh: sEgg, baseY: sp.h + 0.42, phase: sp.phase });
     });
 
-    // 6. 성소 외곽 실내 갤러리 기둥 4개 (카메라 정면 시야 확보용 좌우 대칭 후방/측면 배치)
-    const colCoords = [
-      { x: -3.5, z: -2.8 },
-      { x:  3.5, z: -2.8 },
-      { x: -4.1, z: -0.3 },
-      { x:  4.1, z: -0.3 },
-    ];
-    colCoords.forEach(({ x: px, z: pz }) => {
-      const pillar = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.22, 3.2, 12), baseMat);
-      pillar.position.set(px, 1.6, pz);
-      vault.add(pillar);
-      const orb = new THREE.Mesh(
-        new THREE.SphereGeometry(0.12, 12, 10),
-        new THREE.MeshBasicMaterial({ color: 0xffc65c })
-      );
-      orb.position.set(px, 3.28, pz);
-      vault.add(orb);
+    // 6. 좌우 코너 건초더미 & 나무 계란 바구니
+    [[-3.25, -1.1, 0.3], [3.25, -1.1, -0.3]].forEach(([hx, hz, ry]) => {
+      const bale = new THREE.Mesh(new THREE.BoxGeometry(1.1, 0.62, 0.74), strawMat);
+      bale.position.set(hx, 0.31, hz); bale.rotation.y = ry;
+      bale.castShadow = true; bale.receiveShadow = true;
+      vault.add(bale);
+      const rope = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.66, 0.78), darkWoodMat);
+      rope.position.set(hx - 0.24, 0.31, hz); rope.rotation.y = ry;
+      const rope2 = rope.clone(); rope2.position.set(hx + 0.24, 0.31, hz);
+      vault.add(rope, rope2);
     });
 
-    // 7. 부유 골드 입자 16개
+    // 7. 따뜻한 햇살 먼지 & 솜털 깃털 입자 16개
     const motes = new THREE.Group();
     for (let i = 0; i < 16; i++) {
       const m = new THREE.Mesh(
-        new THREE.SphereGeometry(0.032 + (i % 3) * 0.012, 8, 8),
-        new THREE.MeshBasicMaterial({ color: i % 3 === 0 ? 0xffe27a : 0xf2be42, transparent: true, opacity: 0.72 })
+        new THREE.SphereGeometry(0.03 + (i % 3) * 0.012, 8, 8),
+        new THREE.MeshBasicMaterial({ color: i % 3 === 0 ? 0xfff3c4 : 0xf2c65e, transparent: true, opacity: 0.7 })
       );
       const a = (i / 16) * Math.PI * 2;
-      const rad = 1.15 + (i % 4) * 0.45;
-      m.position.set(Math.cos(a) * rad, 0.45 + (i % 5) * 0.35, Math.sin(a) * rad);
+      const rad = 1.15 + (i % 4) * 0.48;
+      m.position.set(Math.cos(a) * rad, 0.55 + (i % 5) * 0.38, Math.sin(a) * rad);
       m.userData.moteAngle = a;
       m.userData.moteRad = rad;
       m.userData.motePhase = i * 0.55;
@@ -2582,71 +3507,187 @@ const Stage3D = {
   },
 
   buildHatcheryChamber() {
+    const tex = this.createFarmTextures();
     const chamber = new THREE.Group();
     chamber.name = "hatchChamber";
     this.hatchBays = [];
 
-    // 1. 원형 스마트 부화실 바닥 + 중앙 플랫폼
-    const floor = new THREE.Mesh(
-      new THREE.CircleGeometry(10, 48),
-      new THREE.MeshStandardMaterial({ color: 0x161a21, roughness: 0.55, metalness: 0.18 })
-    );
-    floor.rotation.x = -Math.PI / 2;
-    floor.receiveShadow = true;
-    chamber.add(floor);
+    const grassMat = new THREE.MeshStandardMaterial({ map: tex.grass, bumpMap: tex.grassBump, bumpScale: 0.04, roughness: 0.94 });
+    const dirtMat = new THREE.MeshStandardMaterial({ map: tex.dirt, bumpMap: tex.dirtBump, bumpScale: 0.035, roughness: 0.96 });
+    const plankMat = new THREE.MeshStandardMaterial({ map: tex.woodPlank, bumpMap: tex.woodBump, bumpScale: 0.03, roughness: 0.84 });
+    const darkWoodMat = new THREE.MeshStandardMaterial({ map: tex.darkWood, roughness: 0.88 });
+    const shingleMat = new THREE.MeshStandardMaterial({ map: tex.shingle, bumpMap: tex.shingleBump, bumpScale: 0.055, roughness: 0.82 });
+    const stoneMat = new THREE.MeshStandardMaterial({ map: tex.stone, roughness: 0.92 });
+    const trimMat = new THREE.MeshStandardMaterial({ color: 0xf4ece0, roughness: 0.74 });
+    const brassMat = new THREE.MeshStandardMaterial({ color: 0xd4a348, roughness: 0.32, metalness: 0.68 });
 
-    const deck = new THREE.Mesh(
-      new THREE.CylinderGeometry(2.65, 2.82, 0.08, 44),
-      new THREE.MeshStandardMaterial({ color: 0x1f2530, roughness: 0.48, metalness: 0.30 })
-    );
-    deck.position.y = 0.04;
+    // 1. 외부 농장 잔디 마당 & 닭장 앞 흙마당
+    const yard = new THREE.Mesh(new THREE.CircleGeometry(28, 48), grassMat);
+    yard.rotation.x = -Math.PI / 2;
+    yard.receiveShadow = true;
+    chamber.add(yard);
+
+    const frontDirt = new THREE.Mesh(new THREE.CircleGeometry(3.8, 36), dirtMat);
+    frontDirt.rotation.x = -Math.PI / 2;
+    frontDirt.position.set(0, 0.008, 1.3);
+    frontDirt.receiveShadow = true;
+    chamber.add(frontDirt);
+
+    // 뒷마당 낮은 원목 울타리 & 초록 나무 4그루
+    [[-5.2, -3.5, "apple", 0.92], [5.4, -3.2, "oak", 0.96], [-4.2, -6.2, "pine", 1.05], [4.5, -5.8, "pine", 1.02]].forEach(([tx, tz, kind, sc]) => {
+      const tr = this.createFarmTree(kind, sc);
+      tr.position.set(tx, 0, tz);
+      chamber.add(tr);
+    });
+    for (let i = -3; i <= 3; i++) {
+      const p = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.075, 0.92, 8), darkWoodMat);
+      p.position.set(i * 1.45, 0.46, -3.85); p.castShadow = true;
+      chamber.add(p);
+    }
+    [0.36, 0.68].forEach(ry => {
+      const rail = new THREE.Mesh(new THREE.BoxGeometry(8.9, 0.075, 0.06), plankMat);
+      rail.position.set(0, ry, -3.85);
+      chamber.add(rail);
+    });
+
+    // 2. 앞면 개방형 박공지붕 나무 집 형태의 닭장 (Wooden Chicken Coop House)
+    // 돌 주춧돌 6개
+    [[-2.55, 1.4], [0, 1.4], [2.55, 1.4], [-2.55, -2.05], [0, -2.05], [2.55, -2.05]].forEach(([sx, sz]) => {
+      const footing = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.14, 0.42), stoneMat);
+      footing.position.set(sx, 0.04, sz);
+      chamber.add(footing);
+    });
+
+    // 원목 바닥 데크 (bayCoords의 y=0.08과 일치)
+    const deck = new THREE.Mesh(new THREE.BoxGeometry(5.55, 0.12, 3.85), plankMat);
+    deck.position.set(0, 0.04, -0.32);
     deck.receiveShadow = true;
     chamber.add(deck);
 
-    const deckRing = new THREE.Mesh(
-      new THREE.TorusGeometry(2.68, 0.028, 8, 48),
-      new THREE.MeshStandardMaterial({ color: 0x5bc0be, emissive: 0x1e5c63, emissiveIntensity: 0.75 })
-    );
-    deckRing.rotation.x = Math.PI / 2;
-    deckRing.position.y = 0.082;
-    chamber.add(deckRing);
+    // 정면 닭 출입 나무 경사로 (Chicken Ramp with wooden cleats)
+    const rampGrp = new THREE.Group();
+    const rampBoard = new THREE.Mesh(new THREE.BoxGeometry(1.15, 0.07, 1.1), plankMat);
+    rampBoard.rotation.x = 0.22;
+    rampBoard.castShadow = true; rampBoard.receiveShadow = true;
+    rampGrp.add(rampBoard);
+    for (let c = -2; c <= 2; c++) {
+      const cleat = new THREE.Mesh(new THREE.BoxGeometry(1.06, 0.04, 0.06), darkWoodMat);
+      cleat.position.set(0, 0.045 - c * 0.042, c * 0.19);
+      cleat.rotation.x = 0.22;
+      rampGrp.add(cleat);
+    }
+    rampGrp.position.set(0, 0.03, 2.02);
+    chamber.add(rampGrp);
 
-    // 2. 후방 중앙 온도/습도 제어 코어
-    const coreX = 0, coreZ = -2.25;
-    const coreMat = new THREE.MeshStandardMaterial({ color: 0x262d3a, roughness: 0.35, metalness: 0.52 });
-    const corePillar = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.52, 1.75, 24), coreMat);
-    corePillar.position.set(coreX, 0.875, coreZ);
-    corePillar.castShadow = true;
-    chamber.add(corePillar);
-
-    [0.55, 0.95, 1.35].forEach(ry => {
-      const cRing = new THREE.Mesh(
-        new THREE.TorusGeometry(0.45, 0.025, 8, 28),
-        new THREE.MeshStandardMaterial({ color: 0xffbe55, emissive: 0xd97d16, emissiveIntensity: 0.9 })
-      );
-      cRing.rotation.x = Math.PI / 2;
-      cRing.position.set(coreX, ry, coreZ);
-      chamber.add(cRing);
+    // 코너 원목 기둥 (앞면 처마 높이 2.48로 시야 확보)
+    const wallH = 2.48;
+    [[-2.62, 1.48], [2.62, 1.48], [-2.62, -2.12], [2.62, -2.12]].forEach(([px, pz]) => {
+      const post = new THREE.Mesh(new THREE.BoxGeometry(0.18, wallH, 0.18), darkWoodMat);
+      post.position.set(px, wallH * 0.5 + 0.06, pz);
+      post.castShadow = true;
+      chamber.add(post);
     });
 
-    const coreBeacon = new THREE.Mesh(
-      new THREE.SphereGeometry(0.18, 16, 14),
-      new THREE.MeshBasicMaterial({ color: 0xffd175 })
-    );
-    coreBeacon.position.set(coreX, 1.88, coreZ);
-    chamber.add(coreBeacon);
+    // 후면 & 좌/우 목조 판재 벽체
+    const backWall = new THREE.Mesh(new THREE.BoxGeometry(5.38, wallH, 0.14), plankMat);
+    backWall.position.set(0, wallH * 0.5 + 0.06, -2.14);
+    backWall.castShadow = true; backWall.receiveShadow = true;
+    chamber.add(backWall);
 
-    const warmLight = new THREE.PointLight(0xffbe6b, 4.0, 11);
-    warmLight.position.set(0, 3.2, 0.4);
+    [-2.64, 2.64].forEach(sx => {
+      const sWall = new THREE.Mesh(new THREE.BoxGeometry(0.14, wallH, 3.68), plankMat);
+      sWall.position.set(sx, wallH * 0.5 + 0.06, -0.32);
+      sWall.castShadow = true; sWall.receiveShadow = true;
+      chamber.add(sWall);
+    });
+
+    // 후면 격자 창문 2개 + 측면 창문 2개
+    const winGlassMat = new THREE.MeshBasicMaterial({ color: this.envMood === "night" ? 0x26395c : (this.envMood === "sunset" ? 0xffb870 : 0xd8f1ff) });
+    [[-1.15, 1.62], [1.15, 1.62]].forEach(([wx, wy]) => {
+      const pane = new THREE.Mesh(new THREE.PlaneGeometry(0.86, 0.68), winGlassMat);
+      pane.position.set(wx, wy, -2.06);
+      chamber.add(pane);
+      [[0, 0.36, 0.96, 0.07], [0, -0.36, 0.96, 0.07], [-0.45, 0, 0.07, 0.78], [0.45, 0, 0.07, 0.78], [0, 0, 0.05, 0.68], [0, 0, 0.86, 0.05]].forEach(([ox, oy, w, h]) => {
+        const bar = new THREE.Mesh(new THREE.BoxGeometry(w, h, 0.08), trimMat);
+        bar.position.set(wx + ox, wy + oy, -2.05);
+        chamber.add(bar);
+      });
+    });
+
+    // 후면 내부 나무 횃대 & 작은 간판 (COOP HATCHERY)
+    const perch = new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.045, 1.9, 8), darkWoodMat);
+    perch.rotation.z = Math.PI * 0.5;
+    perch.position.set(0, 0.92, -1.82);
+    chamber.add(perch);
+    [-0.7, 0.7].forEach(bx => {
+      const br = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.08, 0.34), darkWoodMat);
+      br.position.set(bx, 0.92, -1.96);
+      chamber.add(br);
+    });
+
+    // 상부 들보(서까래) & 정면 박공 간판
+    const frontBeam = new THREE.Mesh(new THREE.BoxGeometry(5.55, 0.16, 0.18), darkWoodMat);
+    frontBeam.position.set(0, wallH + 0.08, 1.48);
+    chamber.add(frontBeam);
+    const backBeam = frontBeam.clone();
+    backBeam.position.z = -2.12;
+    chamber.add(backBeam);
+
+    const coopSignTex = this.createCanvasTex(320, 72, (ctx, w, h) => {
+      ctx.fillStyle = "#5c3b21"; ctx.fillRect(0, 0, w, h);
+      ctx.strokeStyle = "#f2c154"; ctx.lineWidth = 5; ctx.strokeRect(4, 4, w - 8, h - 8);
+      ctx.fillStyle = "#fff4d4"; ctx.font = "800 28px sans-serif";
+      ctx.textAlign = "center"; ctx.textBaseline = "middle";
+      ctx.fillText("COOP HATCHERY", w / 2, h / 2);
+    }, { clamp: true });
+    const coopSign = new THREE.Mesh(
+      new THREE.BoxGeometry(2.15, 0.46, 0.08),
+      new THREE.MeshStandardMaterial({ map: coopSignTex, roughness: 0.75 })
+    );
+    coopSign.position.set(0, wallH + 0.34, 1.56);
+    chamber.add(coopSign);
+
+    // 박공 너와 지붕 (Pitched Shingled Roof)
+    const roofSlopeW = 3.45;
+    const roofGeo = new THREE.BoxGeometry(roofSlopeW, 0.16, 4.45);
+    const roofL = new THREE.Mesh(roofGeo, shingleMat);
+    roofL.position.set(-1.44, wallH + 0.76, -0.32);
+    roofL.rotation.z = 0.42;
+    roofL.castShadow = true; roofL.receiveShadow = true;
+    const roofR = new THREE.Mesh(roofGeo, shingleMat);
+    roofR.position.set(1.44, wallH + 0.76, -0.32);
+    roofR.rotation.z = -0.42;
+    roofR.castShadow = true; roofR.receiveShadow = true;
+    chamber.add(roofL, roofR);
+
+    // 용마루 보 & 꼭대기 황동 풍향계 장식
+    const ridgeCap = new THREE.Mesh(new THREE.BoxGeometry(0.28, 0.18, 4.55), darkWoodMat);
+    ridgeCap.position.set(0, wallH + 1.48, -0.32);
+    chamber.add(ridgeCap);
+
+    const vanePole = new THREE.Mesh(new THREE.CylinderGeometry(0.025, 0.025, 0.52, 8), brassMat);
+    vanePole.position.set(0, wallH + 1.82, 1.42);
+    const vaneCross = new THREE.Mesh(new THREE.BoxGeometry(0.46, 0.035, 0.035), brassMat);
+    vaneCross.position.set(0, wallH + 1.98, 1.42);
+    const vaneFin = new THREE.Mesh(new THREE.ConeGeometry(0.08, 0.22, 6), brassMat);
+    vaneFin.rotation.z = -Math.PI * 0.5;
+    vaneFin.position.set(0.22, wallH + 1.98, 1.42);
+    chamber.add(vanePole, vaneCross, vaneFin);
+
+    // 후면 박공 삼각 벽 채움
+    const gShape = new THREE.Shape();
+    gShape.moveTo(-2.72, 0); gShape.lineTo(2.72, 0); gShape.lineTo(0, 1.32); gShape.closePath();
+    const backGable = new THREE.Mesh(new THREE.ExtrudeGeometry(gShape, { depth: 0.14, bevelEnabled: false }), plankMat);
+    backGable.position.set(0, wallH + 0.06, -2.21);
+    chamber.add(backGable);
+
+    // 천장 따뜻한 보온 조명
+    const warmLight = new THREE.PointLight(0xffc978, 3.8, 12);
+    warmLight.position.set(0, 2.35, 0.2);
     chamber.add(warmLight);
 
-    const bayCoords = [
-      { x: -1.35, y: 0.08, z:  0.65 },
-      { x:  1.35, y: 0.08, z:  0.65 },
-      { x: -1.50, y: 0.08, z: -1.00 },
-      { x:  1.50, y: 0.08, z: -1.00 },
-    ];
-
+    // 3. 4개 나무 산란상자 (Wooden Nesting Boxes) + 짚 둥지 + 매달린 황동 랜턴
+    const bayCoords = this.getBayCoords();
     const slotCount = (typeof state !== "undefined") ? state.slotCount : 2;
     const slots = (typeof state !== "undefined" && state.hatchSlots) ? state.hatchSlots : [];
 
@@ -2656,128 +3697,93 @@ const Stage3D = {
       const isActive = unlocked && !!slot;
       const isDone = isActive && !!slot.done;
 
-      // 제어 코어 -> 베이 연결 도관 라인
-      const dx = coord.x - coreX;
-      const dz = coord.z - coreZ;
-      const len = Math.hypot(dx, dz);
-      const conduit = new THREE.Mesh(
-        new THREE.BoxGeometry(0.055, 0.02, len),
-        new THREE.MeshStandardMaterial({
-          color: unlocked ? (isDone ? 0xb8e932 : isActive ? 0xffbe55 : 0x4ca6a8) : 0x2c3340,
-          emissive: unlocked ? (isDone ? 0x5d7a10 : isActive ? 0x7d4b0a : 0x18434a) : 0x000000,
-          emissiveIntensity: 0.8
-        })
-      );
-      conduit.position.set((coreX + coord.x) / 2, 0.088, (coreZ + coord.z) / 2);
-      conduit.rotation.y = Math.atan2(dx, dz);
-      chamber.add(conduit);
-
       const bayGroup = new THREE.Group();
       bayGroup.position.set(coord.x, coord.y, coord.z);
       bayGroup.userData.hatchSlotIdx = i;
 
-      // 받침대
-      const baseColor = unlocked ? 0x252c38 : 0x191d25;
-      const ped = new THREE.Mesh(
-        new THREE.CylinderGeometry(0.64, 0.74, 0.22, 24),
-        new THREE.MeshStandardMaterial({ color: baseColor, roughness: 0.42, metalness: 0.38 })
-      );
-      ped.position.y = 0.11;
-      ped.castShadow = true;
-      ped.receiveShadow = true;
-      bayGroup.add(ped);
+      // 나무 산란상자 (바닥 + 좌/우/후면 목조 판재 + 낮은 전면 턱)
+      const boxWood = unlocked ? plankMat : new THREE.MeshStandardMaterial({ map: tex.darkWood, color: 0x6b5c4e, roughness: 0.92 });
+      const bFloor = new THREE.Mesh(new THREE.BoxGeometry(1.24, 0.08, 1.08), boxWood);
+      bFloor.position.y = 0.04;
+      bFloor.castShadow = true; bFloor.receiveShadow = true;
+      bayGroup.add(bFloor);
 
-      // 상태 링
-      const ringColor = !unlocked ? 0x3f4756 : isDone ? 0xb8e932 : isActive ? 0xf2be42 : 0x62d69b;
+      [-0.58, 0.58].forEach(wx => {
+        const sPanel = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.36, 1.08), boxWood);
+        sPanel.position.set(wx, 0.22, 0);
+        sPanel.castShadow = true; sPanel.receiveShadow = true;
+        bayGroup.add(sPanel);
+      });
+      const bPanel = new THREE.Mesh(new THREE.BoxGeometry(1.24, 0.42, 0.08), boxWood);
+      bPanel.position.set(0, 0.25, -0.50);
+      bPanel.castShadow = true;
+      bayGroup.add(bPanel);
+      const frontLip = new THREE.Mesh(new THREE.BoxGeometry(1.24, 0.14, 0.08), darkWoodMat);
+      frontLip.position.set(0, 0.12, 0.50);
+      bayGroup.add(frontLip);
+
+      // 상태 링 (둥지 테두리 앞쪽 인디케이터)
+      const ringColor = !unlocked ? 0x5c5349 : isDone ? 0x7ef25a : isActive ? 0xffc645 : 0x62d69b;
       const ringMat = new THREE.MeshStandardMaterial({
         color: ringColor,
         emissive: unlocked ? ringColor : 0x000000,
-        emissiveIntensity: isDone ? 1.1 : isActive ? 0.85 : unlocked ? 0.45 : 0.0,
-        roughness: 0.3
+        emissiveIntensity: isDone ? 0.95 : isActive ? 0.72 : unlocked ? 0.35 : 0.0,
+        roughness: 0.35
       });
-      const ringMesh = new THREE.Mesh(new THREE.TorusGeometry(0.66, 0.032, 10, 32), ringMat);
+      const ringMesh = new THREE.Mesh(new THREE.TorusGeometry(0.49, 0.022, 8, 28), ringMat);
       ringMesh.rotation.x = Math.PI / 2;
-      ringMesh.position.y = 0.225;
+      ringMesh.position.y = 0.095;
       bayGroup.add(ringMesh);
 
-      // 보온 둥지 (짚 톤 토러스)
-      const nest = new THREE.Mesh(
-        new THREE.TorusGeometry(0.38, 0.095, 10, 24),
-        new THREE.MeshStandardMaterial({
-          color: unlocked ? 0xb58642 : 0x4b473e, roughness: 0.88
-        })
-      );
-      nest.rotation.x = Math.PI / 2;
-      nest.position.y = 0.26;
-      nest.receiveShadow = true;
+      // 짚 둥지 (createWovenNest 공용 헬퍼)
+      const nest = this.createWovenNest(0.39, 0.10, 20, { tint: unlocked ? 0xffffff : 0x8b7e6b });
+      nest.position.y = 0.08;
       bayGroup.add(nest);
 
-      // 상부 온열 램프 아치
-      const archStem = new THREE.Mesh(
-        new THREE.CylinderGeometry(0.032, 0.038, 0.96, 8),
-        new THREE.MeshStandardMaterial({ color: 0x394150, roughness: 0.4, metalness: 0.55 })
-      );
-      archStem.position.set(0, 0.68, -0.52);
-      bayGroup.add(archStem);
-
-      const archArm = new THREE.Mesh(
-        new THREE.BoxGeometry(0.06, 0.055, 0.58),
-        new THREE.MeshStandardMaterial({ color: 0x394150, roughness: 0.4, metalness: 0.55 })
-      );
-      archArm.position.set(0, 1.15, -0.25);
-      bayGroup.add(archArm);
-
-      const lampHead = new THREE.Mesh(
-        new THREE.ConeGeometry(0.16, 0.14, 16),
-        new THREE.MeshStandardMaterial({ color: 0x465063, roughness: 0.35, metalness: 0.6 })
-      );
-      lampHead.position.set(0, 1.11, 0);
-      bayGroup.add(lampHead);
-
-      const bulbMat = new THREE.MeshBasicMaterial({
-        color: !unlocked ? 0x2c313b : isDone ? 0xd9ff66 : isActive ? 0xffcc66 : 0x8be8b4
+      // 천장 들보에서 내려오는 따뜻한 황동 보온 램프
+      const lObj = this.createHangingLantern({
+        chainLen: 0.85,
+        bulbColor: !unlocked ? 0x45413c : isDone ? 0xbeff75 : isActive ? 0xffd066 : 0x9be8be,
+        glassColor: !unlocked ? 0x3b3835 : isDone ? 0xc8ff88 : isActive ? 0xffe49e : 0xaef0cc
       });
-      const bulb = new THREE.Mesh(new THREE.SphereGeometry(0.075, 12, 10), bulbMat);
-      bulb.position.set(0, 1.04, 0);
-      bayGroup.add(bulb);
+      lObj.group.position.set(0, 2.38, 0);
+      bayGroup.add(lObj.group);
 
       let eggMesh = null;
       const sparkles = [];
 
       if (!unlocked) {
-        // 잠금 상태: 어두운 반투명 잠금 캡
-        const lockCap = new THREE.Mesh(
-          new THREE.SphereGeometry(0.54, 18, 14, 0, Math.PI * 2, 0, Math.PI * 0.55),
-          new THREE.MeshStandardMaterial({
-            color: 0x3a4252, transparent: true, opacity: 0.32, roughness: 0.3, depthWrite: false
-          })
-        );
-        lockCap.position.y = 0.22;
-        bayGroup.add(lockCap);
+        // 잠금 상태: X자 나무 빗장 판자 + 황동 자물쇠
+        const bar1 = new THREE.Mesh(new THREE.BoxGeometry(1.22, 0.09, 0.06), darkWoodMat);
+        bar1.position.set(0, 0.34, 0.52); bar1.rotation.z = 0.22;
+        const bar2 = bar1.clone(); bar2.rotation.z = -0.22;
+        const lockBody = new THREE.Mesh(new THREE.BoxGeometry(0.18, 0.18, 0.08), brassMat);
+        lockBody.position.set(0, 0.34, 0.56);
+        bayGroup.add(bar1, bar2, lockBody);
       } else if (isActive) {
-        eggMesh = this.createFabergeEggMesh(slot.egg.code, 0.32);
-        eggMesh.position.y = 0.56;
+        eggMesh = this.createFabergeEggMesh(slot.egg.code, 0.30);
+        eggMesh.position.y = 0.44;
         bayGroup.add(eggMesh);
 
         if (!isDone) {
-          // 부화 중 투명 유리 인큐베이터 돔
-          const glassDome = new THREE.Mesh(
-            new THREE.SphereGeometry(0.54, 22, 16, 0, Math.PI * 2, 0, Math.PI * 0.58),
-            new THREE.MeshStandardMaterial({
-              color: 0xaee6ff, transparent: true, opacity: 0.16, roughness: 0.12, metalness: 0.1, depthWrite: false
+          // 부화 중: SF 유리돔 대신 랜턴에서 내려오는 따뜻한 보온 빛 원뿔
+          const heatCone = new THREE.Mesh(
+            new THREE.ConeGeometry(0.48, 1.15, 20, 1, true),
+            new THREE.MeshBasicMaterial({
+              color: 0xffd275, transparent: true, opacity: 0.11, depthWrite: false, side: THREE.DoubleSide
             })
           );
-          glassDome.position.y = 0.22;
-          bayGroup.add(glassDome);
+          heatCone.position.y = 0.78;
+          bayGroup.add(heatCone);
         } else {
-          // 부화 완료 스파클 3개
+          // 부화 완료 황금 스파클 3개
           for (let k = 0; k < 3; k++) {
             const spk = new THREE.Mesh(
               new THREE.OctahedronGeometry(0.065, 0),
               new THREE.MeshBasicMaterial({ color: 0xe6ff6b })
             );
             const sa = (k / 3) * Math.PI * 2;
-            spk.position.set(Math.cos(sa) * 0.42, 0.72 + k * 0.08, Math.sin(sa) * 0.42);
+            spk.position.set(Math.cos(sa) * 0.42, 0.62 + k * 0.08, Math.sin(sa) * 0.42);
             spk.userData.baseAngle = sa;
             bayGroup.add(spk);
             sparkles.push(spk);
@@ -2796,7 +3802,7 @@ const Stage3D = {
         eggMesh,
         ringMesh,
         sparkles,
-        baseEggY: 0.56,
+        baseEggY: 0.44,
         tapShake: 0
       });
     });
@@ -2983,24 +3989,29 @@ const Stage3D = {
       );
     }
 
-    // 2. 중앙 쇼케이스 포디움 + 막 부화한 3D 약병아리(병아리) 캐릭터 & 깨진 파베르제 알껍질
+    // 2. 중앙 목조 짚 둥지 포디움 + 막 부화한 3D 병아리 캐릭터 & 깨진 파베르제 알껍질
     if (this.supported) {
-      const podMat = new THREE.MeshStandardMaterial({ color: 0x1b212c, roughness: 0.38, metalness: 0.45 });
-      const pod = new THREE.Mesh(new THREE.CylinderGeometry(0.88, 1.02, 0.14, 32), podMat);
+      const tex = this.createFarmTextures();
+      const podMat = new THREE.MeshStandardMaterial({ map: tex.darkWood, roughness: 0.85 });
+      const pod = new THREE.Mesh(new THREE.CylinderGeometry(0.88, 1.02, 0.16, 28), podMat);
       pod.position.set(0, 0.10, 0.28);
       pod.receiveShadow = true;
       this.revealGroup.add(pod);
 
+      const revealNest = this.createWovenNest(0.76, 0.15, 26, { richFeathers: true });
+      revealNest.position.set(0, 0.18, 0.28);
+      this.revealGroup.add(revealNest);
+
       const glowRing = new THREE.Mesh(
-        new THREE.TorusGeometry(0.90, 0.036, 10, 36),
+        new THREE.TorusGeometry(0.92, 0.032, 10, 36),
         new THREE.MeshStandardMaterial({
-          color: isPaid ? 0xffca3a : 0xb8e932,
-          emissive: isPaid ? 0xb57b00 : 0x5c8510,
-          emissiveIntensity: 1.2
+          color: isPaid ? 0xffca3a : 0x9be84d,
+          emissive: isPaid ? 0xb57b00 : 0x3b7a10,
+          emissiveIntensity: 1.05
         })
       );
       glowRing.rotation.x = Math.PI / 2;
-      glowRing.position.set(0, 0.175, 0.28);
+      glowRing.position.set(0, 0.185, 0.28);
       this.revealGroup.add(glowRing);
 
       const spot = new THREE.PointLight(isPaid ? 0xffd773 : 0xd8ff6b, 4.5, 8);
@@ -3009,7 +4020,7 @@ const Stage3D = {
 
       const chickRig = this.createRealisticChick(rooster, { withShell: true, tierCode: rooster.tierCode });
       const grp = chickRig.root;
-      grp.position.set(0, 0.17, 0.28);
+      grp.position.set(0, 0.27, 0.28);
       grp.rotation.y = 0.24;
       grp.scale.setScalar(0.28);
       this.revealGroup.add(grp);
@@ -3161,16 +4172,14 @@ const Stage3D = {
   },
 
   buildRanchFence() {
+    const tex = this.createFarmTextures();
     const fenceGroup = new THREE.Group();
     fenceGroup.name = "ranchFence";
     const N = 16;
     const R = 4.48;
-    const postMat = new THREE.MeshStandardMaterial({ color: 0x6b472a, roughness: 0.85 });
-    const capMat = new THREE.MeshStandardMaterial({ color: 0x8c603c, roughness: 0.78 });
-    const railMat = new THREE.MeshStandardMaterial({ color: 0x7c5332, roughness: 0.84 });
-    const lanternMat = new THREE.MeshStandardMaterial({
-      color: 0xffb444, emissive: 0xff9a1f, emissiveIntensity: 0.95, roughness: 0.25
-    });
+    const postMat = new THREE.MeshStandardMaterial({ map: tex.darkWood, roughness: 0.86 });
+    const capMat = new THREE.MeshStandardMaterial({ map: tex.woodPlank, roughness: 0.80 });
+    const railMat = new THREE.MeshStandardMaterial({ map: tex.woodPlank, color: 0xe6d4b8, roughness: 0.84 });
 
     const pts = [];
     for (let i = 0; i < N; i++) {
@@ -3183,23 +4192,26 @@ const Stage3D = {
       if (i === 2) continue; // 게이트 개방 구간 중앙 기둥 생략
       const { x, z } = pts[i];
       const isGatePost = (i === 1 || i === 3);
-      const h = isGatePost ? 1.38 : 0.92;
-      const rTop = isGatePost ? 0.105 : 0.065;
-      const rBot = isGatePost ? 0.115 : 0.08;
+      const h = isGatePost ? 1.44 : 0.96;
+      const rTop = isGatePost ? 0.11 : 0.068;
+      const rBot = isGatePost ? 0.125 : 0.084;
       const post = new THREE.Mesh(new THREE.CylinderGeometry(rTop, rBot, h, 8), postMat);
       post.position.set(x, h / 2, z);
       post.castShadow = true;
       post.receiveShadow = true;
       fenceGroup.add(post);
 
-      const cap = new THREE.Mesh(new THREE.CylinderGeometry(rTop * 1.12, rTop * 1.12, 0.06, 8), capMat);
+      const cap = new THREE.Mesh(new THREE.CylinderGeometry(rTop * 1.18, rTop * 1.24, 0.07, 8), capMat);
       cap.position.set(x, h + 0.02, z);
       fenceGroup.add(cap);
 
       if (isGatePost) {
-        const lantern = new THREE.Mesh(new THREE.SphereGeometry(0.11, 14, 12), lanternMat);
-        lantern.position.set(x, h + 0.14, z);
-        fenceGroup.add(lantern);
+        const lt = this.createHangingLantern({ chainLen: 0.04 });
+        lt.group.position.set(x, h + 0.34, z);
+        fenceGroup.add(lt.group);
+        const gLight = new THREE.PointLight(0xffb85c, this.envMood === "night" ? 2.4 : 0.9, 6.5);
+        gLight.position.set(x, h + 0.25, z);
+        fenceGroup.add(gLight);
       }
     }
 
@@ -3210,10 +4222,10 @@ const Stage3D = {
       const b = pts[(i + 1) % N];
       const dx = b.x - a.x;
       const dz = b.z - a.z;
-      const segLen = Math.hypot(dx, dz) + 0.05;
+      const segLen = Math.hypot(dx, dz) + 0.06;
       const yaw = -Math.atan2(dz, dx);
-      for (const ry of [0.34, 0.68]) {
-        const rail = new THREE.Mesh(new THREE.BoxGeometry(segLen, 0.085, 0.065), railMat);
+      for (const ry of [0.34, 0.70]) {
+        const rail = new THREE.Mesh(new THREE.BoxGeometry(segLen, 0.09, 0.068), railMat);
         rail.position.set((a.x + b.x) / 2, ry, (a.z + b.z) / 2);
         rail.rotation.y = yaw;
         rail.castShadow = true;
@@ -3253,7 +4265,8 @@ const Stage3D = {
     // 16각형 원형 목장 울타리
     this.buildRanchFence();
 
-    // 좌후방 울타리 안쪽 건초더미 2개 배치
+    // 좌후방 울타리 안쪽 건초더미 2개 배치 (GLB 실패 시 밧줄 건초더미 폴백)
+    const tex = this.createFarmTextures();
     if (this.glbs.hay) {
       const haySpecs = [
         { x: -3.1, z: -2.2, rotY: 0.35, scale: 0.58 },
@@ -3267,31 +4280,56 @@ const Stage3D = {
         hay.traverse(o => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } });
         this.propsGroup.add(hay);
       });
+    } else {
+      const hayMat = new THREE.MeshStandardMaterial({ map: tex.straw, bumpMap: tex.strawBump, bumpScale: 0.04, roughness: 0.94 });
+      const ropeMat = new THREE.MeshStandardMaterial({ color: 0x6c4829, roughness: 0.9 });
+      [[-3.1, -2.2, 0.35], [-2.25, -3.05, -0.25]].forEach(([hx, hz, ry]) => {
+        const hg = new THREE.Group();
+        const b = new THREE.Mesh(new THREE.BoxGeometry(1.05, 0.58, 0.68), hayMat);
+        b.position.y = 0.29; b.castShadow = true; b.receiveShadow = true;
+        const r1 = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.62, 0.72), ropeMat);
+        r1.position.set(-0.22, 0.29, 0);
+        const r2 = r1.clone(); r2.position.x = 0.22;
+        hg.add(b, r1, r2);
+        hg.position.set(hx, 0, hz); hg.rotation.y = ry;
+        this.propsGroup.add(hg);
+      });
     }
 
-    // 우후방 원목 사료/물통 소품
+    // 우후방 원목 사료/물통 소품 (철제 띠 & 곡물 자루 포함)
     const troughGroup = new THREE.Group();
     troughGroup.position.set(2.6, 0, -2.9);
     troughGroup.rotation.y = -0.75;
-    const troughWood = new THREE.MeshStandardMaterial({ color: 0x6c4829, roughness: 0.85 });
-    const troughBody = new THREE.Mesh(new THREE.BoxGeometry(1.15, 0.32, 0.54), troughWood);
-    troughBody.position.y = 0.16;
+    const troughWood = new THREE.MeshStandardMaterial({ map: tex.woodPlank, roughness: 0.85 });
+    const ironBandMat = new THREE.MeshStandardMaterial({ color: 0x3f434a, metalness: 0.65, roughness: 0.42 });
+    const troughBody = new THREE.Mesh(new THREE.BoxGeometry(1.22, 0.34, 0.56), troughWood);
+    troughBody.position.y = 0.17;
     troughBody.castShadow = true;
     troughBody.receiveShadow = true;
+    const tBandL = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.36, 0.6), ironBandMat);
+    tBandL.position.set(-0.42, 0.17, 0);
+    const tBandR = tBandL.clone(); tBandR.position.x = 0.42;
     const troughWater = new THREE.Mesh(
-      new THREE.PlaneGeometry(0.98, 0.38),
-      new THREE.MeshStandardMaterial({ color: 0x46b8e6, roughness: 0.18, metalness: 0.1 })
+      new THREE.PlaneGeometry(1.04, 0.40),
+      new THREE.MeshStandardMaterial({ color: 0x48b9e6, roughness: 0.14, metalness: 0.22 })
     );
     troughWater.rotation.x = -Math.PI / 2;
-    troughWater.position.y = 0.325;
-    troughGroup.add(troughBody, troughWater);
+    troughWater.position.y = 0.345;
+    const feedBag = new THREE.Mesh(
+      new THREE.SphereGeometry(0.24, 10, 8),
+      new THREE.MeshStandardMaterial({ color: 0xc9a975, roughness: 0.92 })
+    );
+    feedBag.scale.set(0.95, 1.15, 0.78);
+    feedBag.position.set(0.84, 0.24, 0.05);
+    feedBag.castShadow = true;
+    troughGroup.add(troughBody, tBandL, tBandR, troughWater, feedBag);
     this.propsGroup.add(troughGroup);
 
     // Tab-specific thematic props (Spa hot pool / Breeding VS spotlights)
     if (tab === "tab-care") {
       const rim = new THREE.Mesh(
-        new THREE.TorusGeometry(1.55, 0.18, 12, 32),
-        new THREE.MeshStandardMaterial({ color: 0x7c5c3e, roughness: 0.8 })
+        new THREE.TorusGeometry(1.55, 0.19, 12, 32),
+        new THREE.MeshStandardMaterial({ map: tex.stone, roughness: 0.88 })
       );
       rim.rotation.x = Math.PI / 2;
       rim.position.y = 0.12;
@@ -4464,12 +5502,12 @@ const Stage3D = {
       if (this.gachaFx.heroEgg) {
         const egg = this.gachaFx.heroEgg;
         egg.rotation.y += dt * (0.85 + p * 7.5);
-        egg.position.y = 1.18 + Math.sin(t * 2.1) * 0.07 + Math.sin(p * Math.PI) * 0.28;
+        egg.position.y = 1.05 + Math.sin(t * 2.1) * 0.055 + Math.sin(p * Math.PI) * 0.28;
       }
       if (this.gachaFx.haloRing) {
         this.gachaFx.haloRing.rotation.z += dt * (0.75 + p * 4.2);
         this.gachaFx.haloRing.rotation.x = Math.PI * 0.36 + Math.sin(t * 1.4) * 0.08;
-        this.gachaFx.haloRing.position.y = 1.18 + Math.sin(t * 2.1) * 0.07 + Math.sin(p * Math.PI) * 0.14;
+        this.gachaFx.haloRing.position.y = 1.05 + Math.sin(t * 2.1) * 0.055 + Math.sin(p * Math.PI) * 0.14;
       }
       if (this.gachaFx.ringMesh) {
         const ring = this.gachaFx.ringMesh;
@@ -4608,6 +5646,28 @@ const Stage3D = {
       }
     }
 
+    // Animate farm windmill, clouds & sunlit pollen motes
+    if (this.ranchBaseGroup.visible) {
+      if (this.animEnv.windmill) {
+        this.animEnv.windmill.rotation.z -= dt * 0.55;
+      }
+      for (const cg of this.animEnv.clouds) {
+        cg.userData.cloudAngle += dt * (cg.userData.cloudSpeed || 0.012);
+        const a = cg.userData.cloudAngle, rad = cg.userData.cloudRad;
+        cg.position.x = Math.cos(a) * rad;
+        cg.position.z = Math.sin(a) * rad - 4;
+      }
+      if (this.animEnv.farmMotes) {
+        for (const m of this.animEnv.farmMotes.children) {
+          const ph = t * 0.75 + m.userData.phase;
+          m.position.x = m.userData.baseX + Math.sin(ph) * 0.22;
+          m.position.y += Math.cos(ph * 1.3) * dt * 0.12;
+          if (m.position.y < 0.45) m.position.y = 2.4;
+          if (m.position.y > 2.6) m.position.y = 0.6;
+        }
+      }
+    }
+
     this.updateVfx(dt);
     this.controls?.update();
 
@@ -4630,19 +5690,19 @@ const Stage3D = {
     const box = document.getElementById("fallback-roosters");
     if (!box) return;
     if (state.activeTab === "tab-gacha") {
-      box.innerHTML = `<div style="padding:16px 22px;background:rgba(17,20,14,0.94);border:1px solid var(--gold);border-radius:10px;text-align:center;">
-        <div class="eyebrow gold">VIP EGG SANCTUARY</div>
-        <div style="font-weight:700;color:#fff;margin-top:4px;">${L('Royal Fabergé Vault', '로열 파베르제 알 성소')}</div>
+      box.innerHTML = `<div style="padding:16px 22px;background:rgba(25,20,14,0.94);border:1px solid var(--gold);border-radius:10px;text-align:center;">
+        <div class="eyebrow gold">GOLDEN EGG NEST</div>
+        <div style="font-weight:700;color:#fff;margin-top:4px;">${L('Barn Loft Golden Nest', '헛간 다락 황금 닭 둥지')}</div>
         <div style="font-family:var(--font-mono);font-size:0.74rem;color:var(--text-sub);margin-top:4px;">${L(`Pity ${state.pity}/10 · Eggs ${state.eggs.length}`, `천장 ${state.pity}/10 · 보유 알 ${state.eggs.length}개`)}</div>
       </div>`;
       return;
     }
     if (state.activeTab === "tab-hatch") {
       const used = state.hatchSlots.filter((s, i) => i < state.slotCount && s).length;
-      box.innerHTML = `<div style="padding:16px 22px;background:rgba(17,20,14,0.94);border:1px solid var(--lime);border-radius:10px;text-align:center;">
-        <div class="eyebrow lime">SMART HATCHERY</div>
-        <div style="font-weight:700;color:#fff;margin-top:4px;">${L('VIP Incubator Chamber', 'VIP 스마트 부화실')}</div>
-        <div style="font-family:var(--font-mono);font-size:0.74rem;color:var(--text-sub);margin-top:4px;">${L(`Bays ${used}/${state.slotCount} · Queue ${state.eggs.length}`, `가동 베이 ${used}/${state.slotCount} · 대기 알 ${state.eggs.length}개`)}</div>
+      box.innerHTML = `<div style="padding:16px 22px;background:rgba(25,20,14,0.94);border:1px solid var(--wood-accent);border-radius:10px;text-align:center;">
+        <div class="eyebrow lime">WOODEN COOP</div>
+        <div style="font-weight:700;color:#fff;margin-top:4px;">${L('Wooden Chicken Coop House', '목조 집 닭장 부화장')}</div>
+        <div style="font-family:var(--font-mono);font-size:0.74rem;color:var(--text-sub);margin-top:4px;">${L(`Nests ${used}/${state.slotCount} · Queue ${state.eggs.length}`, `가동 둥지 ${used}/${state.slotCount} · 대기 알 ${state.eggs.length}개`)}</div>
       </div>`;
       return;
     }
@@ -4690,21 +5750,49 @@ window.dismissHatchReveal = () => {
 function getStagePillText(tabId) {
   const pillMap = isEn() ? {
     "tab-home": "RANCH",
-    "tab-gacha": "VIP EGG SANCTUARY",
-    "tab-hatch": "SMART HATCHERY",
+    "tab-gacha": "GOLDEN EGG NEST",
+    "tab-hatch": "WOODEN COOP",
     "tab-train": "TRAINING",
     "tab-breed": "BREEDING",
     "tab-care":  "CARE & MATCH"
   } : {
     "tab-home": "목장",
-    "tab-gacha": "VIP 알 성소",
-    "tab-hatch": "스마트 부화실",
+    "tab-gacha": "황금 닭 둥지",
+    "tab-hatch": "목조 닭장",
     "tab-train": "훈련",
     "tab-breed": "교배",
     "tab-care":  "케어"
   };
   return pillMap[tabId] || (isEn() ? "RANCH" : "목장");
 }
+
+function getStageHintText(tabId) {
+  const hintMap = isEn() ? {
+    "tab-home": "Drag to orbit · Click roosters to pet",
+    "tab-gacha": "Click the golden nest egg to preview glow",
+    "tab-hatch": "Click wooden nest boxes to incubate or tap",
+    "tab-train": "Start a drill to watch 3D training props",
+    "tab-breed": "Red & Blue corners showcase Sire vs Dam",
+    "tab-care": "Hot spring steam restores stamina & health"
+  } : {
+    "tab-home": "드래그 회전 · 닭 클릭 시 선택/쓰다듬기",
+    "tab-gacha": "둥지 속 황금 알을 클릭해 효과 미리보기",
+    "tab-hatch": "나무 산란상자 클릭 시 알 안치 또는 깨기",
+    "tab-train": "훈련 시작 시 전용 3D 소품·동작 재생",
+    "tab-breed": "레드·블루 코너에 수컷과 암컷 배치",
+    "tab-care": "온천 스파에서 피로·부상 즉시 회복"
+  };
+  return hintMap[tabId] || "";
+}
+
+window.setEnvMood = function(mood) {
+  playSfx("click");
+  Stage3D.setEnvMood(mood);
+  document.querySelectorAll(".mood-pill").forEach(b => b.classList.toggle("active", b.dataset.mood === mood));
+  if (state.activeTab === "tab-gacha" || state.activeTab === "tab-hatch") {
+    Stage3D.buildPropsForTab(state.activeTab);
+  }
+};
 
 // ==================== GLOBAL INTERACTIONS & VIP BUSINESS LOGIC ====================
 window.switchTab = function(tabId) {
@@ -4715,6 +5803,8 @@ window.switchTab = function(tabId) {
   document.querySelectorAll(".tab-view").forEach(v => v.classList.toggle("active", v.id === tabId));
 
   document.getElementById("stage-pill").textContent = getStagePillText(tabId);
+  const hintEl = document.getElementById("stage-hint-chip");
+  if (hintEl) hintEl.textContent = getStageHintText(tabId);
   Stage3D.camPreset = "paddock";
   const camBtn = document.getElementById("btn-cam-toggle");
   if (camBtn) {
@@ -5552,8 +6642,8 @@ window.openSettingsModal = () => {
 const I18N = {
   ko: {
     navHome:"목장", navGacha:"알 가차", navHatch:"부화장", navTrain:"훈련", navBreed:"교배", navCare:"케어", btnExchange:"환전",
-    stageGachaZone:"VIP 알 성소", stageGachaPull1:"1회 · 100P", stageGachaPull10:"10연 · 1,000P ↗",
-    stageHatchZone:"스마트 부화실", stageBtnMg:"알 깨기", stageBtnGoGacha:"알 뽑기 ↗",
+    stageGachaZone:"황금 닭 둥지", stageGachaPull1:"1회 · 100P", stageGachaPull10:"10연 · 1,000P ↗",
+    stageHatchZone:"목조 닭장", stageBtnMg:"알 깨기", stageBtnGoGacha:"알 뽑기 ↗",
     homeTitle:"보유 선수", btnGoGacha:"알 뽑기 ↗",
     gachaTitle:"유료 알 가차", gachaTabDraw:"뽑기", gachaTabDirect:"확정 구매", gachaTabInvLabel:"보유 알",
     gachaPityTitle:"전설 확정 천장 게이지", gachaPitySub:"10회 시 전설 100%", gachaBtn1:"1회 · 100P", gachaBtn10:"10연 · 1,000P ↗",
@@ -5572,8 +6662,8 @@ const I18N = {
   },
   en: {
     navHome:"Ranch", navGacha:"Gacha", navHatch:"Hatchery", navTrain:"Train", navBreed:"Breed", navCare:"Care", btnExchange:"Exchange",
-    stageGachaZone:"VIP Egg Sanctuary", stageGachaPull1:"1x · 100P", stageGachaPull10:"10x · 1,000P ↗",
-    stageHatchZone:"Smart Hatchery", stageBtnMg:"Tap Egg", stageBtnGoGacha:"Egg Gacha ↗",
+    stageGachaZone:"Golden Egg Nest", stageGachaPull1:"1x · 100P", stageGachaPull10:"10x · 1,000P ↗",
+    stageHatchZone:"Wooden Coop", stageBtnMg:"Tap Egg", stageBtnGoGacha:"Egg Gacha ↗",
     homeTitle:"ROSTER", btnGoGacha:"Get Eggs ↗",
     gachaTitle:"VIP EGG GACHA", gachaTabDraw:"Draw", gachaTabDirect:"Direct Buy", gachaTabInvLabel:"My Eggs",
     gachaPityTitle:"Legendary Pity Gauge", gachaPitySub:"100% Legendary at 10", gachaBtn1:"Draw 1x · 100P", gachaBtn10:"Draw 10x · 1,000P ↗",
@@ -5603,6 +6693,12 @@ window.setLang = lang => {
   if (camBtn) camBtn.textContent = Stage3D.camPreset === "close" ? L("Full View", "전체") : L("Zoom", "확대");
   const pillEl = document.getElementById("stage-pill");
   if (pillEl) pillEl.textContent = getStagePillText(state.activeTab);
+  const hintEl = document.getElementById("stage-hint-chip");
+  if (hintEl) hintEl.textContent = getStageHintText(state.activeTab);
+  document.querySelectorAll(".mood-pill").forEach(b => {
+    const m = b.dataset.mood;
+    b.textContent = m === "day" ? L("Day", "낮") : m === "sunset" ? L("Sunset", "노을") : L("Night", "밤");
+  });
   const guideEl = document.getElementById("api-drawer-guide");
   if (guideEl) {
     guideEl.innerHTML = isEn()
@@ -5765,6 +6861,14 @@ function renderHome() {
 function renderGacha() {
   document.getElementById("gacha-pity-txt").textContent = L(`Pity ${state.pity} / 10`, `천장 ${state.pity} / 10`);
   document.getElementById("gacha-pity-bar").style.width = `${state.pity * 10}%`;
+  const pipsEl = document.getElementById("gacha-pity-pips");
+  if (pipsEl) {
+    pipsEl.innerHTML = Array.from({ length: 10 }, (_, idx) => {
+      const filled = idx < state.pity ? " filled" : "";
+      const last = idx === 9 ? " last" : "";
+      return `<span class="pity-pip${filled}${last}" title="${idx + 1}/10"></span>`;
+    }).join("");
+  }
   document.getElementById("inv-egg-count").textContent = state.eggs.length;
 
   document.querySelectorAll("[data-gacha]").forEach(b => b.classList.toggle("active", b.dataset.gacha === state.gachaSubTab));
@@ -5821,10 +6925,10 @@ function renderHatch() {
   grid.innerHTML = Array.from({ length: state.slotCount }, (_, i) => {
     const s = state.hatchSlots[i];
     if (!s) {
-      return `<div class="action-row" style="border-style:dashed;">
+      return `<div class="action-row nest-slot-empty">
         <div>
-          <div style="font-weight:700;font-size:0.86rem;color:var(--lime);">${L(`Empty Bay #${i+1}`, `빈 슬롯 #${i+1}`)}</div>
-          <div style="font-size:0.74rem;color:var(--text-sub);">${state.eggs.length ? L('Select a waiting egg below to incubate', '아래 대기 알을 클릭해 안치하세요') : L('Draw eggs in the Gacha tab', '알 가차 탭에서 알을 획득하세요')}</div>
+          <div style="font-weight:700;font-size:0.86rem;color:var(--gold);">${L(`Empty Nest #${i+1}`, `빈 둥지 #${i+1}`)}</div>
+          <div style="font-size:0.74rem;color:var(--text-sub);">${state.eggs.length ? L('Select a waiting egg below to place in nest', '아래 대기 알을 클릭해 둥지에 안치하세요') : L('Draw eggs in the Gacha tab', '알 가차 탭에서 알을 획득하세요')}</div>
         </div>
         ${state.eggs.length ? `<button class="btn btn-sm btn-lime" onclick="placeEggInSlot('${state.eggs[0].eggUid}', ${i})">${L('Place 1st Egg', '첫 알 안치')}</button>` : ''}
       </div>`;
@@ -5832,8 +6936,8 @@ function renderHatch() {
     const pct = Math.min(100, Math.round(((s.totalSec - s.remainSec) / s.totalSec) * 100));
     const mm = String(Math.floor(s.remainSec / 60)).padStart(2, "0");
     const ss = String(s.remainSec % 60).padStart(2, "0");
-    return `<div class="ticket-card">
-      <div class="ticket-stub ${s.done ? 'lime' : 'gold'}"><span class="stub-top">BAY</span><span class="stub-num">0${i+1}</span></div>
+    return `<div class="ticket-card ${s.done ? 'nest-ready' : 'nest-warm'}">
+      <div class="ticket-stub ${s.done ? 'lime' : 'gold'}"><span class="stub-top">${L('NEST', '둥지')}</span><span class="stub-num">0${i+1}</span></div>
       <div class="ticket-body">
         <div style="display:flex;justify-content:space-between;align-items:center;">
           <strong style="color:#fff;font-size:0.86rem;">${s.egg.name}</strong>
