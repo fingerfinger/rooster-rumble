@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🏇 ROOSTER RUMBLE: Derby Race 01 - UI/UX 구성안 (v2.3.0)</title>
+<link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}]});"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg-primary: #0f172a; --bg-secondary: #151e2e; --bg-card: #192334; --bg-accent: #243146;
+  --text-main: #f1f5f9; --text-heading: #f8fafc; --text-body: #d8e1ec; --text-muted: #94a3b8; --text-dim: #64748b;
+  --primary: #60a5fa; --primary-hover: #93c5fd; --primary-tint: rgba(96, 165, 250, 0.14);
+  --link: #7dd3fc; --link-hover: #bae6fd;
+  --accent-blue: #7dd3fc; --accent-green: #4ade80; --accent-amber: #fbbf24; --accent-purple: #c4b5fd;
+  --border: #2c3a50; --code-bg: #0c1322; --code-text: #e2e8f0; --inline-code-bg: rgba(148, 163, 184, 0.14); --inline-code-border: rgba(148, 163, 184, 0.24);
+  --table-th-bg: #131c2b; --table-th-text: #e2e8f0; --table-hover: rgba(148, 163, 184, 0.08);
+  --formula-bg: #162032; --formula-desc-bg: #0f172a;
+  --sidebar-header-bg: rgba(15, 23, 42, 0.55); --sidebar-width: 320px;
+  --neg-text: #fda4af; --badge-red-bg: rgba(251, 113, 133, 0.14); --badge-red-text: #fda4af;
+}
+[data-theme="light"] {
+  --bg-primary: #f8fafc; --bg-secondary: #ffffff; --bg-card: #ffffff; --bg-accent: #f1f5f9;
+  --text-main: #0f172a; --text-heading: #0f172a; --text-body: #334155; --text-muted: #64748b; --text-dim: #94a3b8;
+  --primary: #1d4ed8; --primary-hover: #1e40af; --primary-tint: rgba(29, 78, 216, 0.08);
+  --link: #0369a1; --link-hover: #075985;
+  --accent-blue: #0284c7; --accent-green: #059669; --accent-amber: #b45309; --accent-purple: #7c3aed;
+  --border: #dde4ee; --code-bg: #f1f5f9; --code-text: #1e293b; --inline-code-bg: #eef2f6; --inline-code-border: #cbd5e1;
+  --table-th-bg: #f1f5f9; --table-th-text: #0f172a; --table-hover: #f8fafc;
+  --formula-bg: #ffffff; --formula-desc-bg: #f8fafc;
+  --sidebar-header-bg: #f8fafc;
+  --neg-text: #be123c; --badge-red-bg: rgba(225, 29, 72, 0.10); --badge-red-text: #be123c;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+a { color: var(--link); text-decoration: none; font-weight: 500; transition: color 0.15s; }
+a:visited { color: var(--link); }
+a:hover { color: var(--link-hover); text-decoration: underline; }
+a:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; border-radius: 3px; }
+body { font-family: "Pretendard", -apple-system, BlinkMacSystemFont, system-ui, Roboto, sans-serif; background-color: var(--bg-primary); color: var(--text-main); line-height: 1.72; display: flex; min-height: 100vh; }
+aside.sidebar { position: fixed; top: 0; left: 0; width: var(--sidebar-width); height: 100vh; background-color: var(--bg-secondary); border-right: 1px solid var(--border); display: flex; flex-direction: column; z-index: 100; }
+.sidebar-header { padding: 16px 20px; border-bottom: 1px solid var(--border); background-color: var(--sidebar-header-bg); display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.sidebar-title h2 { font-size: 0.96rem; font-weight: 800; color: var(--text-heading); border: none; padding: 0; margin: 0; }
+.sidebar-title p { font-size: 0.74rem; color: var(--text-muted); margin: 2px 0 0 0; }
+.theme-toggle-btn { background: var(--bg-accent); border: 1px solid var(--border); color: var(--text-main); padding: 6px 10px; border-radius: 6px; cursor: pointer; font-size: 0.78rem; font-weight: 600; display: flex; align-items: center; gap: 5px; white-space: nowrap; }
+.theme-toggle-btn:hover { background: var(--primary-tint); border-color: var(--primary); color: var(--primary); }
+.sidebar-toolbar { padding: 10px 16px; border-bottom: 1px solid var(--border); display: flex; flex-direction: column; gap: 8px; }
+.sidebar-search input { width: 100%; padding: 7px 10px; background-color: var(--bg-primary); border: 1px solid var(--border); border-radius: 6px; color: var(--text-main); font-size: 0.82rem; outline: none; }
+.sidebar-search input:focus { border-color: var(--primary); }
+.sidebar-actions { display: flex; justify-content: space-between; gap: 6px; }
+.action-btn { flex: 1; padding: 4px 8px; background: var(--bg-primary); border: 1px solid var(--border); border-radius: 4px; color: var(--text-muted); font-size: 0.72rem; font-weight: 600; cursor: pointer; text-align: center; }
+.action-btn:hover { color: var(--text-main); border-color: var(--primary); background: var(--bg-accent); }
+nav.toc-nav { flex: 1; overflow-y: auto; padding: 12px 10px; }
+.toc-nav ul { list-style: none; padding-left: 0; margin: 0; }
+.toc-group { margin-bottom: 4px; border-radius: 6px; }
+.toc-group-header { display: flex; align-items: center; justify-content: space-between; border-radius: 6px; }
+.toc-group-header:hover { background-color: var(--bg-accent); }
+.toc-group-header a.nav-h1 { flex: 1; display: block; padding: 6px 10px; color: var(--text-main); font-size: 0.82rem; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.toc-group-header a.nav-h1:visited { color: var(--text-main); }
+.toc-toggle-icon { padding: 6px 10px; cursor: pointer; color: var(--text-dim); font-size: 0.7rem; user-select: none; transition: transform 0.2s; }
+.toc-group.open .toc-toggle-icon { transform: rotate(90deg); }
+.toc-subgroup { display: none; padding-left: 10px; margin: 2px 0 4px 12px; border-left: 2px solid var(--border); }
+.toc-group.open .toc-subgroup { display: block; }
+.toc-subgroup a { display: block; padding: 4px 8px; color: var(--text-muted); font-size: 0.78rem; border-radius: 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.toc-subgroup a:visited { color: var(--text-muted); }
+.toc-subgroup a:hover { color: var(--text-main); background-color: var(--bg-accent); text-decoration: none; }
+.toc-nav a.active, .toc-nav a.active:visited { color: var(--primary) !important; background-color: var(--primary-tint); font-weight: 700; }
+.sidebar-footer { padding: 10px 14px; border-top: 1px solid var(--border); font-size: 0.76rem; color: var(--text-muted); display: flex; flex-direction: column; gap: 6px; }
+.sidebar-nav-pills { display: flex; flex-wrap: wrap; gap: 4px; }
+.nav-pill { padding: 2px 7px; border-radius: 4px; border: 1px solid var(--border); background: var(--bg-primary); font-size: 0.71rem; color: var(--link); }
+.nav-pill.current { background: var(--primary-tint); border-color: var(--primary); color: var(--primary); font-weight: 700; }
+main.content { margin-left: var(--sidebar-width); flex: 1; padding: 36px 48px; max-width: 1280px; }
+header.doc-header { margin-bottom: 28px; padding-bottom: 18px; border-bottom: 1px solid var(--border); }
+header.doc-header h1 { font-size: 1.88rem; font-weight: 800; color: var(--text-heading); margin-bottom: 10px; letter-spacing: -0.02em; }
+.doc-meta-list { list-style: none; padding: 0; margin: 10px 0 0 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 8px; }
+.doc-meta-list li { background: var(--bg-card); border: 1px solid var(--border); border-left: 3px solid var(--primary); border-radius: 6px; padding: 8px 12px; font-size: 0.84rem; color: var(--text-body); }
+.notice-banner { background: var(--primary-tint); border: 1px solid var(--primary); border-left: 4px solid var(--primary); border-radius: 8px; padding: 14px 18px; margin: 14px 0 22px 0; }
+.notice-banner-title { font-size: 0.94rem; font-weight: 800; color: var(--primary); margin-bottom: 6px; }
+.notice-banner ul { margin: 0; padding-left: 18px; }
+.notice-banner li { color: var(--text-main); font-size: 0.9rem; margin-bottom: 3px; }
+h2 { font-size: 1.35rem; font-weight: 800; color: var(--text-heading); border-bottom: 1px solid var(--border); border-left: 4px solid var(--primary); padding: 2px 0 8px 12px; margin: 28px 0 16px 0; scroll-margin-top: 28px; }
+h3 { font-size: 1.09rem; font-weight: 700; color: var(--primary); margin: 22px 0 10px 0; scroll-margin-top: 28px; }
+h4 { font-size: 0.96rem; font-weight: 700; color: var(--text-heading); margin: 16px 0 8px 0; }
+p, ul, ol { margin-bottom: 11px; color: var(--text-body); font-size: 0.94rem; }
+ul, ol { padding-left: 22px; }
+li { margin-bottom: 5px; }
+.table-container { width: 100%; overflow-x: auto; margin: 12px 0 20px 0; background-color: var(--bg-card); border: 1px solid var(--border); border-radius: 8px; }
+table { width: 100%; border-collapse: collapse; font-size: 0.85rem; text-align: left; }
+th, td { padding: 11px 14px; border-bottom: 1px solid var(--border); vertical-align: top; font-variant-numeric: tabular-nums; }
+th { background-color: var(--table-th-bg); color: var(--table-th-text); font-weight: 700; white-space: nowrap; }
+tr:last-child td { border-bottom: none; }
+tr:hover td { background-color: var(--table-hover); }
+.text-center { text-align: center; }
+.text-right { text-align: right; }
+code { font-family: "JetBrains Mono", "Consolas", monospace; background-color: var(--inline-code-bg); border: 1px solid var(--inline-code-border); padding: 1px 6px; border-radius: 4px; color: var(--code-text); font-size: 0.84em; }
+pre { background-color: var(--code-bg); border: 1px solid var(--border); border-radius: 8px; padding: 14px 16px; overflow-x: auto; margin: 12px 0 18px 0; }
+pre code { background: none; border: none; padding: 0; font-size: 0.82rem; line-height: 1.55; color: var(--code-text); }
+.formula-box { background-color: var(--formula-desc-bg); border: 1px solid var(--border); border-left: 4px solid var(--primary); border-radius: 6px; padding: 12px 16px; margin: 10px 0 14px 0; overflow-x: auto; font-variant-numeric: tabular-nums; }
+.callout-card { background-color: var(--formula-bg); border: 1px solid var(--border); border-left: 4px solid var(--primary); border-radius: 8px; padding: 14px 18px; margin: 12px 0 18px 0; }
+.flow-box { background: var(--bg-card); border: 1px solid var(--border); border-radius: 8px; padding: 12px 16px; margin: 12px 0 18px 0; }
+.flow-box-title { font-size: 0.78rem; font-weight: 700; color: var(--primary); margin-bottom: 6px; }
+.flow-steps { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-size: 0.84rem; color: var(--text-main); }
+.flow-node { background: var(--bg-accent); border: 1px solid var(--border); border-radius: 6px; padding: 6px 10px; }
+.flow-arrow { color: var(--primary); font-weight: 700; }
+.toast { position: fixed; bottom: 24px; right: 24px; background-color: var(--bg-secondary); border: 1px solid var(--primary); color: var(--text-main); padding: 10px 18px; border-radius: 8px; box-shadow: 0 10px 15px -3px rgba(0,0,0,0.25); font-size: 0.84rem; font-weight: 600; z-index: 2000; opacity: 0; transform: translateY(20px); transition: opacity 0.2s, transform 0.2s; pointer-events: none; }
+.toast.show { opacity: 1; transform: translateY(0); }
+@media (max-width: 960px) { aside.sidebar { position: static; width: 100%; height: auto; } body { flex-direction: column; } main.content { margin-left: 0; padding: 20px 16px; } }
+</style>
+</head>
+<body>
+<aside class="sidebar">
+  <div class="sidebar-header">
+    <div class="sidebar-title"><h2>01 UI/UX 구성안</h2><p>Derby Race (v2.3.0)</p></div>
+    <button class="theme-toggle-btn" onclick="toggleTheme()" type="button"><span id="theme-icon">☀️</span><span id="theme-text">화이트</span></button>
+  </div>
+  <div class="sidebar-toolbar">
+    <div class="sidebar-search"><input type="text" id="toc-filter" placeholder="목차 검색..." oninput="filterTOC()" /></div>
+    <div class="sidebar-actions"><button class="action-btn" onclick="expandAllTOC()" type="button">전체 펼치기</button><button class="action-btn" onclick="collapseAllTOC()" type="button">전체 접기</button></div>
+  </div>
+  <nav class="toc-nav"><ul><li class="toc-group open" id="grp-0"><div class="toc-group-header"><a class="nav-h1" href="#0-핵심-요약-주요-용어-단일-화면-흐름-예시">0. 핵심 요약 · 주요 용어 · 단일 화면 흐름 예시</a><span class="toc-toggle-icon" onclick="toggleGroupManual('grp-0')">▶</span></div><div class="toc-subgroup"><a href="#01-핵심-요약">0.1 핵심 요약</a><a href="#02-주요-용어-정의">0.2 주요 용어 정의</a><a href="#03-단일-베팅관전-ui-흐름-예시-4단계">0.3 단일 베팅·관전 UI 흐름 예시 (4단계)</a></div></li><li class="toc-group open" id="grp-1"><div class="toc-group-header"><a class="nav-h1" href="#1-로비-파산-구제-출전-로스터-화면">1. 로비 · 파산 구제 · 출전 로스터 화면</a><span class="toc-toggle-icon" onclick="toggleGroupManual('grp-1')">▶</span></div><div class="toc-subgroup"><a href="#11-로비-3단-화면-구조">1.1 로비 3단 화면 구조</a><a href="#12-파산-감지-및-무료-충전소-복귀-동선">1.2 파산 감지 및 무료 충전소 복귀 동선</a><a href="#13-경주-일정-및-출전-로스터-화면">1.3 경주 일정 및 출전 로스터 화면</a><a href="#14-출전-선수-상세-정보창-및-확인토스트-알림">1.4 출전 선수 상세 정보창 및 확인/토스트 알림</a></div></li><li class="toc-group open" id="grp-2"><div class="toc-group-header"><a class="nav-h1" href="#2-베팅-슬립-및-퀵-베팅-9대-컴포넌트-명세">2. 베팅 슬립 및 퀵 베팅 9대 컴포넌트 명세</a><span class="toc-toggle-icon" onclick="toggleGroupManual('grp-2')">▶</span></div><div class="toc-subgroup"><a href="#21-단승식복승식-하단-베팅-슬립-분리-구조">2.1 단승식·복승식 하단 베팅 슬립 분리 구조</a><a href="#22-베팅-조작-시퀀스-및-예외-처리">2.2 베팅 조작 시퀀스 및 예외 처리</a><a href="#23-베팅-시스템-9대-ui-컴포넌트-상세">2.3 베팅 시스템 9대 UI 컴포넌트 상세</a></div></li><li class="toc-group open" id="grp-3"><div class="toc-group-header"><a class="nav-h1" href="#3-인게임-주행-화면-ui-구성">3. 인게임 주행 화면 UI 구성</a></div></li><li class="toc-group open" id="grp-4"><div class="toc-group-header"><a class="nav-h1" href="#4-결과-정산-화면-및-피드백-연출">4. 결과 정산 화면 및 피드백 연출</a><span class="toc-toggle-icon" onclick="toggleGroupManual('grp-4')">▶</span></div><div class="toc-subgroup"><a href="#41-결과-및-정산-영수증-화면">4.1 결과 및 정산 영수증 화면</a><a href="#42-결과-화면-베팅-내역-표시-항목">4.2 결과 화면 베팅 내역 표시 항목</a><a href="#43-confirm-bet-인터랙션-잠금-카운트업-연출">4.3 Confirm Bet 인터랙션 · 잠금 · 카운트업 연출</a></div></li></ul></nav>
+  <div class="sidebar-footer">
+    <div>📂 <strong>더비레이스 v2.3.0 분리 문서</strong></div>
+    <div class="sidebar-nav-pills"><a class="nav-pill" href="Derby_Race_MVP_구성안.html">허브</a><a class="nav-pill current" href="Derby_Race_01_UI_UX_구성안.html">01 UI/UX</a><a class="nav-pill" href="Derby_Race_02_대진표_스케줄_정의서.html">02 대진표</a><a class="nav-pill" href="Derby_Race_03_베팅_배당_정산_정의서.html">03 베팅/배당</a><a class="nav-pill" href="Derby_Race_04_순위_산출_정의서.html">04 순위산출</a><a class="nav-pill" href="Derby_Race_05_인게임_주행_구성안.html">05 주행</a><a class="nav-pill" href="Derby_Race_06_연출_사운드_에셋_구성안.html">06 사운드/에셋</a><a class="nav-pill" href="Derby_Race_07_선수_스탯_스타일_정의서.html">07 스탯/스타일</a><a class="nav-pill" href="Derby_Race_08_DB_API_통신_예외_명세서.html">08 DB/API</a><a class="nav-pill" href="Derby_Race_배당률_쉬운_요약_가이드.html">배당요약</a></div>
+  </div>
+</aside>
+<main class="content">
+  <header class="doc-header">
+    <h1>🏇 ROOSTER RUMBLE: Derby Race 01 - UI/UX 구성안</h1>
+    <ul class="doc-meta-list"><li>현재 문서 버전**: <code>v2.3.0</code></li><li>최종 개정일**: 2026-12-29</li><li>문서 정체성**:</li><li>적용 대상: Derby Race(경주 모드) 로비 · 파산 구제 · 출전 로스터 · 단승/복승 베팅 슬립 · 퀵 베팅 9대 컴포넌트 · 인게임 주행 HUD · 결과 영수증/정산 UI 명세서</li><li>기준 정본: UI/UX · 프론트엔드 · 클라이언트 실무 담당자 참조 정본</li><li>마스터 허브 및 연관 분리 문서**: <a href="Derby_Race_MVP_구성안.html">Derby Race MVP 구성안.md</a> · <a href="Derby_Race_02_대진표_스케줄_정의서.html">02 대진표·스케줄</a> · <a href="Derby_Race_03_베팅_배당_정산_정의서.html">03 베팅·배당·정산</a> · <a href="Derby_Race_08_DB_API_통신_예외_명세서.html">08 DB·API·예외</a></li></ul>
+  </header>
+  <h3 id="문서-개정-이력-revision-history">■ 문서 개정 이력 (Revision History)</h3>
+<div class="table-container"><table><thead><tr><th class="text-center">버전 (Version)</th><th class="text-center">개정일 (Date)</th><th>주요 개정 내역 및 상세 변경 사항</th><th>관련 절 바로가기</th></tr></thead><tbody><tr><td class="text-center"><strong>v2.3.0</strong></td><td class="text-center">2026-12-29</td><td><strong>[MVP 8대 모듈 분리 개편 · 무베팅 초기 배당 표기 동기화]</strong><br>1. 기존 <code>Derby Race MVP 구성안</code> §2·§3.3·§3.8·§4·§5.1 및 <code>베팅 및 배당 정의</code> §2.2·§4.6·§5 통합 분리 신설<br>2. 무베팅(<code>P=0</code>) 초기 배당(<code>0.98~1.24x</code>) 표시 및 실베팅(<code>P&gt;0</code>) 무베팅 대상 <code>&quot;-&quot;</code> 표기 기준 반영</td><td>• <a href="#0-핵심-요약-주요-용어-단일-화면-흐름-예시">0장 핵심 요약</a><br>• <a href="#2-베팅-슬립-및-퀵-베팅-9대-컴포넌트-명세">2장 베팅 UI</a><br>• <a href="#4-결과-정산-화면-및-피드백-연출">4장 결과·피드백</a></td></tr></tbody></table></div>
+<h2 id="0-핵심-요약-주요-용어-단일-화면-흐름-예시">0. 핵심 요약 · 주요 용어 · 단일 화면 흐름 예시</h2>
+<h3 id="01-핵심-요약">0.1 핵심 요약</h3>
+<ol><li><strong>화면 레이아웃 분리</strong>: 로비·로스터·베팅 슬립은 모바일 세로 비율, 인게임 3D 중계 뷰·VIP 태블릿은 가로 비율 대응.</li><li><strong>단승/복승 분리 슬립 및 9대 컴포넌트</strong>: <code>Win</code>(단일 선택, 기본 테마)과 <code>Quinella</code>(2두 조합, 주황 포인트)를 별도 하단 팝업으로 분리. 금액 입력 후 <code>[조회하기]</code>로 본인 금액(<code>X</code>) 반영 예상 배당 조회.</li><li><strong>실시간 잠금 및 수동 정산 UI</strong>: <code>Confirm Bet</code> 즉시 패널 전체 입력 잠금, 시작 <code>30초 전</code> 마감 오버레이, 결과 화면 <code>[Claim]</code> / <code>[Claim All]</code> 수령 및 <code>Credit</code> 카운트업 연출 제공.</li></ol>
+<h3 id="02-주요-용어-정의">0.2 주요 용어 정의</h3>
+<div class="table-container"><table><thead><tr><th>용어</th><th>정의</th><th class="text-center">상세 위치</th></tr></thead><tbody><tr><td><strong>퀵 베팅 확장 패널</strong></td><td>로비 <code>Upcoming</code> 경기 카드 내 <code>Quick Bet</code> 토글로 펼쳐지는 인라인 6두 베팅 영역</td><td class="text-center"><a href="#23-베팅-시스템-9대-ui-컴포넌트-상세">2.3절</a></td></tr><tr><td><strong>베팅 슬립 잠금 (<code>Lock</code>)</strong></td><td>중복 요청 및 마감 후 유입 방지를 위해 패널 전체를 반투명 딤드 레이어로 차단하는 상태</td><td class="text-center"><a href="#43-confirm-bet-인터랙션-잠금-카운트업-연출">4.3절</a></td></tr><tr><td><strong>초기 배당 / <code>&quot;-&quot;</code> 표기</strong></td><td>전체 무베팅(<code>P=0</code>) 시 초기 참고 배당(<code>0.98~1.24x</code>) 노출, <code>P&gt;0</code> 중 개별 무베팅(<code>B=0</code>) 대상은 <code>&quot;-&quot;</code> 표기</td><td class="text-center"><a href="#23-베팅-시스템-9대-ui-컴포넌트-상세">2.3절</a></td></tr><tr><td><strong>VIP 내부 환전 버튼</strong></td><td>상단 HUD 내 <code>[환전: Cashable ➔ Points]</code> 1:1 단방향 전환 진입 모달</td><td class="text-center"><a href="#11-로비-3단-화면-구조">1.1절</a></td></tr></tbody></table></div>
+<h3 id="03-단일-베팅관전-ui-흐름-예시-4단계">0.3 단일 베팅·관전 UI 흐름 예시 (4단계)</h3>
+<ol><li><strong>1단계 (로비 · 로스터 진입)</strong>: <code>Upcoming</code> 탭 5개 예정 경기 중 첫 카드 선택 ➔ 6두 목록·컨디션(▲/●/▼)·배당률 확인</li><li><strong>2단계 (슬립 선택 · 조회)</strong>: 단승 1번 또는 복승 <code>1-2</code> 선택 ➔ 금액 <code>1,000</code> 입력 후 <code>[조회하기]</code>로 예상 당첨금 확인</li><li><strong>3단계 (확정 · 관전)</strong>: <code>Confirm Bet</code> 터치 시 잠금·선차감 후 인게임 3D 주행 뷰 진입 (상단 남은 거리·베팅 요약 툴팁·2D 미니맵)</li><li><strong>4단계 (결과 · 수령)</strong>: 결승 통과 후 순위표·적중 스탬프·정산 영수증 표출 ➔ <code>[Claim]</code> 터치 시 <code>Credit</code> 카운트업 실행</li></ol>
+<h2 id="1-로비-파산-구제-출전-로스터-화면">1. 로비 · 파산 구제 · 출전 로스터 화면</h2>
+<h3 id="11-로비-3단-화면-구조">1.1 로비 3단 화면 구조</h3>
+<div class="table-container"><table><thead><tr><th>구분</th><th>화면 요소</th><th>세부 설명</th></tr></thead><tbody><tr><td><strong>상단 고정 영역</strong></td><td>헤더 (Header)</td><td>유저 프로필 썸네일, 닉네임, 현재 게임 머니 잔액(모바일 <code>Gold</code> / 웹 <code>Credit</code> / <strong>VIP: <code>Points</code>·<code>Cashable</code>·<code>[환전: Cashable ➔ Points]</code></strong>), 전체 메뉴(설정/도움말) 노출. 잔액 고갈 시 적색 충전 알림 표기</td></tr><tr><td><strong>중앙 메인 영역</strong></td><td>경기 리스트 탭</td><td><code>Live</code> / <code>Upcoming</code> / <code>Result</code> 탭 제공. <strong><code>Upcoming</code> 탭에서는 향후 5개 경기 리스트 노출</strong>. 각 항목에 <strong>날짜 및 경기 번호(예: 9월 5일 제1경기), 카운트다운 타이머, 유저 로컬 타임 기준 시작 시간(예: 14:20 시작)</strong> 병기</td></tr><tr><td><strong>하단 고정 영역</strong></td><td>하단 네비게이션</td><td>로비 홈, 전적 보기, 무료 충전소 버튼 고정 배치</td></tr><tr><td><strong>알림 팝업 (플로팅)</strong></td><td>미수령 배당금 알림</td><td>미수령 상태로 재접속 시 화면 하단(네비게이션 위)에 알림 팝업 강제 노출</td></tr></tbody></table></div>
+<h3 id="12-파산-감지-및-무료-충전소-복귀-동선">1.2 파산 감지 및 무료 충전소 복귀 동선</h3>
+<div class="table-container"><table><thead><tr><th>처리 단계</th><th>로직 및 연출</th><th>세부 설명</th></tr></thead><tbody><tr><td><strong>1단계: 감지</strong></td><td>파산 실시간 감지</td><td>보유 게임 머니가 최소 베팅 금액 미만으로 하락 시 파산 상태로 즉각 판정</td></tr><tr><td><strong>2단계: 제한</strong></td><td>비활성화 시각 처리</td><td>모든 베팅 카드 및 결정 버튼에 회색 필터 및 <code>50%</code> 반투명 처리로 입력 잠금</td></tr><tr><td><strong>3단계: 유도</strong></td><td>복귀 루프</td><td>연습 모드 유도 툴팁 활성화 및 무료 충전소 버튼 노출</td></tr></tbody></table></div>
+<h3 id="13-경주-일정-및-출전-로스터-화면">1.3 경주 일정 및 출전 로스터 화면</h3>
+<div class="table-container"><table><thead><tr><th>구분 (영역)</th><th>표시 항목</th><th>세부 설명 및 상호작용</th></tr></thead><tbody><tr><td><strong>경기 기본 정보</strong></td><td>타이틀, 타이머, 시작 시간</td><td>상단 헤더에 <strong>경기 날짜와 방 번호, 시작 카운트다운(<code>MM:SS</code>), 유저 로컬 타임 기준 시작 시간</strong> 병기</td></tr><tr><td><strong>출전 선수 리스트</strong></td><td>6마리 선수 정보</td><td>순번, 닭 초상화, 닭 이름, 주행 스타일, 컨디션 상태. 특정 선수 터치 시 선수 상세 능력치 팝업 모달 호출</td></tr><tr><td><strong>배당률 영역</strong></td><td>단승/복승 배당률</td><td>단승식(1등), 복승식(1·2위 조합) 배당률 뱃지 표출 및 터치 영역 할당</td></tr></tbody></table></div>
+<h3 id="14-출전-선수-상세-정보창-및-확인토스트-알림">1.4 출전 선수 상세 정보창 및 확인/토스트 알림</h3>
+<ul><li><strong>선수 상세 정보창</strong> (<code>Upcoming</code> 선수 카드 터치 시 팝업):</li></ul>
+<div class="table-container"><table><thead><tr><th>구분</th><th>표시 항목</th><th>설명 및 시각화 방식</th></tr></thead><tbody><tr><td><strong>상태 정보</strong></td><td>주행 스타일, 컨디션</td><td>도주/선행 등 스타일 및 컨디션 상태 텍스트 노출</td></tr><tr><td><strong>핵심 스탯</strong></td><td>속도, 출발, 기질, 집중력, 지구력, 근성</td><td>6대 스탯 수치를 진행도 막대(Progress Bar)로 표기</td></tr><tr><td><strong>전적 정보</strong></td><td>최근 전적 요약</td><td>최근 출전 기록 및 승률 요약 텍스트 노출</td></tr></tbody></table></div>
+<ul><li><strong>최종 승인 모달 및 토스트 알림</strong>:</li></ul>
+<div class="table-container"><table><thead><tr><th>구분</th><th>표시 항목</th><th>설명 및 시각화 방식</th></tr></thead><tbody><tr><td><strong>확인 창</strong></td><td>Confirm 모달</td><td><code>&quot;정말 베팅하시겠습니까?&quot;</code> 텍스트 및 <code>Confirm</code> / <code>Cancel</code> 분기 버튼 노출</td></tr><tr><td><strong>경고 문구</strong></td><td>주의 텍스트 노출</td><td>Confirm 모달 내 <code>&quot;※ 베팅 확정 후에는 변경 및 취소가 불가합니다.&quot;</code> 경고 문구 삽입</td></tr><tr><td><strong>알림 창</strong></td><td>공통 알림 (Toast)</td><td><code>&quot;베팅이 완료되었습니다&quot;</code>, <code>&quot;네트워크 불안정&quot;</code> 등 상태 메시지를 상단에 <code>2초</code>간 팝업 후 소멸</td></tr></tbody></table></div>
+<h2 id="2-베팅-슬립-및-퀵-베팅-9대-컴포넌트-명세">2. 베팅 슬립 및 퀵 베팅 9대 컴포넌트 명세</h2>
+<h3 id="21-단승식복승식-하단-베팅-슬립-분리-구조">2.1 단승식·복승식 하단 베팅 슬립 분리 구조</h3>
+<p>단승식과 복승식은 선택 대상 수와 배당 구조가 다르므로 별도 슬립 UI로 완전 분리 구성. 공통으로 화면 하단 <code>70%</code> 영역 팝업, 금액 입력 필드, <code>[조회하기]</code> 버튼, 확정 시점 경고 문구(<code>&quot;※ 최종 예상 당첨금은 베팅 마감 후 확정됩니다.&quot;</code>), 최하단 Sticky 취소/확인 버튼 배치.</p>
+<div class="table-container"><table><thead><tr><th>구분</th><th>단승식 베팅 슬립 (<code>Win</code>)</th><th>복승식 베팅 슬립 (<code>Quinella</code>)</th></tr></thead><tbody><tr><td><strong>모드 표기</strong></td><td>좌상단 고정 텍스트: <code>&quot;단승 (1등 맞히기)&quot;</code></td><td>주황색 강조 텍스트: <code>&quot;복승 (1위, 2위 맞히기)&quot;</code></td></tr><tr><td><strong>선택 구조</strong></td><td>1열 세로 나열, 선택한 닭 1마리 및 단승 배당률</td><td>상단에 기준 1번째 닭 고정, 하단에 2번째 닭 선택 버튼(나머지 5마리) 목록 제공</td></tr><tr><td><strong>배당률 표시</strong></td><td>단일 선수 배당률</td><td>2마리 묶음 조합 배당률 (오름차순 키 정규화)</td></tr><tr><td><strong>버튼 테마</strong></td><td>기본: 다크 그레이 배경·하늘색 테두리 / 비활성: <code>50%</code> 반투명·회색 필터</td><td>주황색 포인트 컬러로 단승식과 시각적 분리</td></tr><tr><td><strong>칩 입력 패널</strong></td><td><code>+10</code>, <code>+100</code>, <code>+1000</code>, <code>+MAX</code> 및 직접 입력</td><td>단승식과 동일</td></tr><tr><td><strong>예상 당첨금</strong></td><td>서버 부하 감소용 수동 <code>[조회하기]</code> 버튼 클릭 시 표출</td><td>단승식과 동일</td></tr></tbody></table></div>
+<h3 id="22-베팅-조작-시퀀스-및-예외-처리">2.2 베팅 조작 시퀀스 및 예외 처리</h3>
+<div class="flow-box"><div class="flow-box-title">상호작용 시퀀스</div><pre><code>sequenceDiagram
+    actor User as 플레이어
+    participant UI as 베팅 슬립
+    participant API as 서버
+
+    User-&gt;&gt;UI: 금액 입력
+    alt 잔액 초과 시
+        UI--&gt;&gt;User: 입력창 경고 전환 및 에러 툴팁 (Confirm 비활성화)
+    else 정상 범위
+        User-&gt;&gt;UI: Confirm Bet 터치
+        UI-&gt;&gt;UI: 전체 화면 잠금 및 로딩 스피너 작동
+        UI-&gt;&gt;API: 베팅 처리 요청
+        alt 실패 (네트워크 오류/검증 에러)
+            API--&gt;&gt;UI: 에러 응답
+            UI--&gt;&gt;User: 잠금 해제 및 에러 툴팁 표시
+        else 성공
+            API--&gt;&gt;UI: 성공 응답
+            UI--&gt;&gt;User: 슬립 닫힘, 성공 토스트, Credit 선차감
+        end
+    end</code></pre></div>
+<div class="table-container"><table><thead><tr><th>조작 단계</th><th>정상 흐름</th><th>예외 처리 및 UI 피드백</th></tr></thead><tbody><tr><td><strong>1. 타입/선수 선택</strong></td><td>타입(<code>Win</code> 1마리 / <code>Quinella</code> 2마리 조합) 선택 완료</td><td>선택 완료 전까지 <code>Confirm Bet</code> 버튼 비활성 유지</td></tr><tr><td><strong>2. 금액 입력</strong></td><td>최소(<code>10</code>)~최대(<code>10,000</code>) 한도 내 금액 설정</td><td>잔액·한도 초과: 입력창 경고 전환 및 <code>Confirm</code> 비활성화</td></tr><tr><td><strong>3. 베팅 확정</strong></td><td><code>Confirm Bet</code> 터치</td><td>중복 요청 방지: 터치 즉시 비활성화로 중복 서버 통신 차단</td></tr><tr><td><strong>4. 서버 검증</strong></td><td>슬립 잠금 유지 및 API 통신 대기</td><td>네트워크 에러/타임아웃: UI 잠금 해제 및 오류 툴팁 표시</td></tr><tr><td><strong>5. 처리 완료</strong></td><td>슬립 닫힘, 성공 토스트 노출, <code>Credit</code> 선차감</td><td>-</td></tr></tbody></table></div>
+<h3 id="23-베팅-시스템-9대-ui-컴포넌트-상세">2.3 베팅 시스템 9대 UI 컴포넌트 상세</h3>
+<div class="table-container"><table><thead><tr><th class="text-center">번호</th><th>컴포넌트</th><th>노출 정보 (View)</th><th>상태 제어 및 인터랙션 (Action/State)</th></tr></thead><tbody><tr><td class="text-center"><strong>1</strong></td><td><strong>경기 탭 컨트롤러</strong></td><td><code>Live</code> / <code>Upcoming</code> / <code>Result</code> 탭 3종 및 건수 뱃지</td><td>선택 탭 하이라이트 언더라인·고대비 텍스트, 비활성 탭 차콜 딤드</td></tr><tr><td class="text-center"><strong>2</strong></td><td><strong>경기 카드</strong></td><td><code>Race #ID</code>, 마감 카운트다운, <code>Quick Bet ∧/∨</code> 토글</td><td>접힘(기본 1행) / 펼침(슬라이드 확장) / 마감(<code>30초 전</code> 비활성 오버레이). <code>Upcoming</code> 첫 카드 자동 확장</td></tr><tr><td class="text-center"><strong>3</strong></td><td><strong>베팅 타입 선택 탭</strong></td><td><code>Win</code> / <code>Quinella</code> 명칭 및 최저~최고 Odds 범위</td><td>탭 전환 시 하위 배당판 실시간 교체. 마감 또는 통신 중 잠금</td></tr><tr><td class="text-center"><strong>4</strong></td><td><strong>출전 선수 카드</strong></td><td>번호(<code>1~6</code>), 이미지, 이름, 스타일 태그, 컨디션(<code>▲ 상승 / ● 보통 / ▼ 하락</code>), 배당률(<code>P=0</code> 초기 참고 <code>0.98~1.24x</code> / <code>P&gt;0</code> 무베팅 <code>&quot;-&quot;</code>)</td><td>대기 / 호버 / 선택(하늘색 하이라이트·<code>3%</code> 수축, 단일 선택) / 비활성(<code>50%</code> 투명·회색 필터)</td></tr><tr><td class="text-center"><strong>5</strong></td><td><strong>퀵 베팅 확장 패널</strong></td><td>3열 2행 선수 카드 그리드, 타입 탭, 금액 입력, 퀵 버튼, 예상 배당금, <code>Confirm Bet</code></td><td>슬라이드 다운/업. <code>1초</code> 스로틀링 갱신 및 <code>&quot;마감 전까지 배당률이 변동될 수 있음&quot;</code> 안내 병기</td></tr><tr><td class="text-center"><strong>6</strong></td><td><strong>금액 입력 필드·퀵 버튼</strong></td><td>입력창, 보유 잔액, 누적형 5종(<code>+10</code>, <code>+50</code>, <code>+100</code>, <code>+500</code>, <code>Max</code>), 절대값형 6종(<code>10</code>, <code>20</code>, <code>50</code>, <code>100</code>, <code>200</code>, <code>MAX BET</code>)</td><td><code>Max</code> = <code>min(보유 잔액, 10,000)</code>. 최소(<code>10</code> / VIP <code>100</code>) 미만 시 <code>Max</code> 비활성. 미입력·유효·무효(경고 테두리) 3상태</td></tr><tr><td class="text-center"><strong>7</strong></td><td><strong>예상 지급액 표시기</strong></td><td><code>예상 지급액: [계산액] Credit (Odds [적용 배당률])</code></td><td>입력 금액·선수 변경 시 <code>베팅 금액 × 배당률</code> 즉시 재연산. 상한 초과 시 고정 및 <code>MAX PAYOUT APPLIED</code> 황색 뱃지 노출</td></tr><tr><td class="text-center"><strong>8</strong></td><td><strong>베팅 최종 확정 버튼</strong></td><td><code>Confirm Bet [베팅 금액]</code> / 처리 중 스피너 + <code>PROCESSING</code></td><td>비활성(회색 딤드) / 활성(주황 고대비) / 처리 중(패널 전체 딤드 잠금, 응답 시까지 유지)</td></tr><tr><td class="text-center"><strong>9</strong></td><td><strong>컨디션 아이콘</strong></td><td><code>▲</code>(녹색 상승) / <code>●</code>(회색 보통) / <code>▼</code>(적색 하락)</td><td>직전 경기 대비 컨디션 변화 직관 표기</td></tr></tbody></table></div>
+<h2 id="3-인게임-주행-화면-ui-구성">3. 인게임 주행 화면 UI 구성</h2>
+<div class="table-container"><table><thead><tr><th>구분 (영역)</th><th>표시 항목</th><th>세부 설명 및 상호작용</th></tr></thead><tbody><tr><td><strong>메인 3D 뷰</strong></td><td>3D 경주 렌더링</td><td><code>130m</code> 주로를 달리는 6마리 닭 실시간 3D 렌더링 영역 (모바일 가로 화면 최적화)</td></tr><tr><td><strong>상단 정보창</strong></td><td>남은 거리 및 선두</td><td>전체 <code>130m</code> 중 남은 거리 표기, 선두 그룹 이름표 점멸(강조) 처리</td></tr><tr><td><strong>상단 고정 HUD</strong></td><td>내 베팅 요약 툴팁</td><td>우측 상단에 유저 선택 선수(또는 복승 조합)·배당률·당첨 예상액 상시 고정</td></tr><tr><td><strong>2D 미니맵</strong></td><td>점(Dot) 위치 요약</td><td>우측에 전체 주로 대비 6두 현재 위치 요약 표기</td></tr><tr><td><strong>뷰 전환 버튼</strong></td><td>3D ↔ 2D 전환</td><td>우측 상단 버튼 터치 시 전체 화면 3D 중계 뷰와 2D 미니맵 진행도 뷰 즉각 전환</td></tr></tbody></table></div>
+<h2 id="4-결과-정산-화면-및-피드백-연출">4. 결과 정산 화면 및 피드백 연출</h2>
+<h3 id="41-결과-및-정산-영수증-화면">4.1 결과 및 정산 영수증 화면</h3>
+<ul><li><strong>진입 동선</strong>: ① 인게임 경주 종료 직후 자동 전환 / ② 로비 <code>Result</code> 탭 과거 경기 리스트 터치.</li></ul>
+<div class="table-container"><table><thead><tr><th>화면 영역 (구분)</th><th>UI 요소 및 시각적 변화</th><th>설명 및 논리적 제약</th></tr></thead><tbody><tr><td><strong>타이틀 바</strong></td><td>상단 <code>&quot;경기 결과&quot;</code> 텍스트</td><td>다크 그레이 배경으로 시인성 확보</td></tr><tr><td><strong>순위표 (Leaderboard)</strong></td><td>1위~3위 선수 리스트 패널</td><td>도착 시간 기준 금/은/동 색상 차등 적용 (번호, 이름, 도착 시간)</td></tr><tr><td><strong>적중 여부 표기</strong></td><td>영수증 상단 스탬프 연출</td><td>적중 시 녹색 텍스트·테두리로 <code>&quot;적중 성공!&quot;</code> 스탬프 비스듬히 출력</td></tr><tr><td><strong>정산 영수증 (Receipt)</strong></td><td>베팅 금액 및 당첨금 명세</td><td>원금, 적용 배당률, 총 당첨금 산출 내역 표출</td></tr><tr><td><strong>순수익 표기</strong></td><td>녹색 볼드 텍스트</td><td><code>당첨금 - 베팅 원금</code> 강조, 미적중 시 회색 <code>0</code> 처리</td></tr><tr><td><strong>수령 (<code>Claim</code>) 버튼</strong></td><td>활성/비활성 상태 전이</td><td>적중 시 활성(<code>1회성</code>), 수령 완료 회색조, 미베팅/미적중 숨김 (<code>03번 §5</code> 기준)</td></tr><tr><td><strong>로비 복귀 버튼</strong></td><td>화면 최하단 버튼</td><td>수령 완료 또는 미적중 유저 로비 복귀 유도</td></tr></tbody></table></div>
+<h3 id="42-결과-화면-베팅-내역-표시-항목">4.2 결과 화면 베팅 내역 표시 항목</h3>
+<div class="table-container"><table><thead><tr><th>표시 항목</th><th>설명</th><th>노출 조건</th></tr></thead><tbody><tr><td><strong><code>Bet Type</code></strong></td><td><code>Win</code> / <code>Quinella</code> 중 선택한 베팅 타입</td><td>항상 노출</td></tr><tr><td><strong><code>Target</code></strong></td><td>선택한 선수 번호 및 이름 (복승식은 2마리 조합)</td><td>항상 노출</td></tr><tr><td><strong><code>Bet Amount</code></strong></td><td>확정된 베팅 금액</td><td>항상 노출</td></tr><tr><td><strong><code>Applied Odds</code></strong></td><td>마감 확정 배당률 (<code>NO_WINNER</code> 환불 시 <code>1.00</code>)</td><td>항상 노출</td></tr><tr><td><strong><code>Result Rank</code></strong></td><td>선택한 선수(또는 조합) 최종 순위</td><td>경기 완료 후 노출</td></tr><tr><td><strong><code>Payout</code></strong></td><td>적중 시 지급 <code>Credit</code> / 미적중 시 <code>0</code></td><td>경기 완료 후 노출</td></tr><tr><td><strong><code>Net Profit</code></strong></td><td><code>Payout - Bet Amount</code> (적중 양수, 미적중 음수)</td><td>경기 완료 후 노출</td></tr><tr><td><strong><code>Current Credit</code></strong></td><td>정산 반영 후 현재 보유 <code>Credit</code></td><td>경기 완료 후 노출</td></tr></tbody></table></div>
+<ul><li>동일 경기 <code>Win + Quinella</code> 동시 베팅 시 각 건을 별도 행으로 분리 표시. 적중 건은 <code>Claim Payout</code> 활성, 미적중 건은 <code>MISS</code> 또는 <code>LOST</code> 뱃지 표기.</li></ul>
+<h3 id="43-confirm-bet-인터랙션-잠금-카운트업-연출">4.3 Confirm Bet 인터랙션 · 잠금 · 카운트업 연출</h3>
+<ul><li><strong><code>Confirm Bet</code> 4상태 시각 피드백</strong>:<ul><li><strong>기본 활성</strong>: 브랜드 메인 컬러 적용(최고 주목도)</li><li><strong>터치(호버)</strong>: 축소 애니메이션 및 음영 변화</li><li><strong>통신 대기</strong>: 텍스트 숨김 + 로딩 스피너, 이중 터치 무시</li><li><strong>비활성화</strong>: 무채색(회색조) 전환</li></ul></li><li><strong>잠금 및 예외 안내</strong>:<ul><li>전송 성공: 슬립 닫힘 + <code>&quot;베팅이 성공적으로 완료되었습니다.&quot;</code> 토스트</li><li>전송 실패: 잠금 해제 + 에러 사유별 툴팁/다이얼로그</li><li>네트워크 단절(<code>5초</code> 타임아웃): 잠금 해제 + <code>&quot;네트워크 응답이 지연되었습니다. 전적 화면에서 정산 내역을 확인해 주세요.&quot;</code> 안내</li></ul></li><li><strong><code>Credit</code> 카운트업(<code>Count-Up</code>) 연출</strong> (<code>Claim</code> 성공 응답 시):<ol><li><strong>헤더 점멸</strong>: 보유 크레딧 텍스트 하이라이트 빠른 점멸</li><li><strong>숫자 롤링</strong>: 기존 잔액에서 배당금 합산치까지 빠른 숫자 상승</li><li><strong>파티클 연출</strong>: 종료 시점에 코인 획득 효과음과 미세 파티클 방출</li></ol></li></ul>
+</main>
+<div class="toast" id="toast"><span>ℹ️</span><span id="toast-msg">알림</span></div>
+<script>
+function toggleTheme(){const h=document.documentElement;const d=h.getAttribute('data-theme')==='dark';const n=d?'light':'dark';h.setAttribute('data-theme',n);document.getElementById('theme-icon').innerText=d?'🌙':'☀️';document.getElementById('theme-text').innerText=d?'다크':'화이트';localStorage.setItem('rr_theme',n);showToast(d?'화이트 테마 전환':'다크 테마 전환');}
+const savedTheme=localStorage.getItem('rr_theme');
+if(savedTheme==='light'){document.documentElement.setAttribute('data-theme','light');document.getElementById('theme-icon').innerText='🌙';document.getElementById('theme-text').innerText='다크';}
+function toggleGroupManual(id){const g=document.getElementById(id);if(g)g.classList.toggle('open');}
+function expandAllTOC(){document.querySelectorAll('.toc-group').forEach(g=>g.classList.add('open'));}
+function collapseAllTOC(){document.querySelectorAll('.toc-group').forEach(g=>g.classList.remove('open'));}
+function filterTOC(){const v=document.getElementById('toc-filter').value.toLowerCase();document.querySelectorAll('.toc-group').forEach(g=>{if(g.innerText.toLowerCase().includes(v)){g.style.display='';if(v)g.classList.add('open');}else{g.style.display='none';}});}
+window.addEventListener('scroll',()=>{const hs=document.querySelectorAll('h2[id],h3[id]');let cid='';hs.forEach(h=>{if(h.getBoundingClientRect().top<=130)cid=h.getAttribute('id');});if(cid){document.querySelectorAll('.toc-nav a').forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+cid));}});
+function showToast(m){const t=document.getElementById('toast');document.getElementById('toast-msg').innerText=m;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2200);}
+</script>
+</body>
+</html>

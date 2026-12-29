@@ -46,6 +46,13 @@ ARCHIVE_MAP: list[tuple[str, str]] = [
     ("ROOSTER_RUMBLE_Rumble_Pit_전투_장면_인게임_구성안_v2.2.0.md", "ROOSTER_RUMBLE_Rumble_Pit_전투_장면_인게임_구성안_v2.2.0.md"),
     ("ROOSTER_RUMBLE_Rumble_Pit_데모_선수_동작_프롬프트_v2.1.0.md", "ROOSTER_RUMBLE_Rumble_Pit_데모_선수_동작_프롬프트_v2.1.0.md"),
     ("Rumble_Pit_SFX_사운드보드.html", "Rumble_Pit_SFX_사운드보드_v2.2.0.html"),
+    # Derby Race v2.3.0 분리 개편으로 대체된 구버전 파일 -> versions/ 이동
+    ("ROOSTER_RUMBLE_Derby_Race_MVP_구성안_v2.1.0.md", "ROOSTER_RUMBLE_Derby_Race_MVP_구성안_v2.1.0.md"),
+    ("ROOSTER_RUMBLE_Derby_Race_순위_산출_정의_v2.1.0.md", "ROOSTER_RUMBLE_Derby_Race_순위_산출_정의_v2.1.0.md"),
+    ("ROOSTER_RUMBLE_Derby_Race_베팅_및_배당_정의_v2.1.0.md", "ROOSTER_RUMBLE_Derby_Race_베팅_및_배당_정의_v2.1.0.md"),
+    ("ROOSTER_RUMBLE_Derby_Race_배당률_산출_정의_v2.1.0.md", "ROOSTER_RUMBLE_Derby_Race_배당률_산출_정의_v2.1.0.md"),
+    ("ROOSTER_RUMBLE_Derby_Race_배당률_쉬운_요약_가이드_v2.1.0.md", "ROOSTER_RUMBLE_Derby_Race_배당률_쉬운_요약_가이드_v2.1.0.md"),
+    ("ROOSTER_RUMBLE_Derby_Race_사운드_구성안_v1.1.0.md", "ROOSTER_RUMBLE_Derby_Race_사운드_구성안_v1.1.0.md"),
 ]
 
 # 로컬 정본 -> 공유 폴더 정식 파일명 매핑
@@ -73,13 +80,34 @@ DEPLOY_MAP: list[tuple[str, str]] = [
     ("Rumble_Pit_애니메이션_연출_기획대비_작업현황_비교.md", "ROOSTER_RUMBLE_Rumble_Pit_애니메이션_연출_기획대비_작업현황_비교_v2.3.0.md"),
     ("Rumble_Pit_SFX_사운드보드.html", "ROOSTER_RUMBLE_Rumble_Pit_SFX_사운드보드_v2.3.0.html"),
     ("Rumble_Pit_웹_로비_UI_샘플.html", "ROOSTER_RUMBLE_Rumble_Pit_웹_로비_UI_샘플.html"),
-    # Derby Race 최신 갱신분
-    ("Derby Race MVP 구성안.md", "ROOSTER_RUMBLE_Derby_Race_MVP_구성안_v2.1.0.md"),
-    ("Derby Race 순위 산출 정의.md", "ROOSTER_RUMBLE_Derby_Race_순위_산출_정의_v2.1.0.md"),
-    ("Derby Race 베팅 및 배당 정의.md", "ROOSTER_RUMBLE_Derby_Race_베팅_및_배당_정의_v2.1.0.md"),
-    ("Derby Race 배당률 산출 정의.md", "ROOSTER_RUMBLE_Derby_Race_배당률_산출_정의_v2.1.0.md"),
-    ("Derby Race 배당률 쉬운 요약 가이드.md", "ROOSTER_RUMBLE_Derby_Race_배당률_쉬운_요약_가이드_v2.1.0.md"),
+    # Derby Race v2.3.0 (10쌍 = 20개)
+    ("Derby Race MVP 구성안.md", "ROOSTER_RUMBLE_Derby_Race_MVP_구성안_v2.3.0.md"),
+    ("Derby_Race_MVP_구성안.html", "ROOSTER_RUMBLE_Derby_Race_MVP_구성안_v2.3.0.html"),
+    ("Derby_Race_01_UI_UX_구성안.md", "ROOSTER_RUMBLE_Derby_Race_01_UI_UX_구성안_v2.3.0.md"),
+    ("Derby_Race_01_UI_UX_구성안.html", "ROOSTER_RUMBLE_Derby_Race_01_UI_UX_구성안_v2.3.0.html"),
+    ("Derby_Race_02_대진표_스케줄_정의서.md", "ROOSTER_RUMBLE_Derby_Race_02_대진표_스케줄_정의서_v2.3.0.md"),
+    ("Derby_Race_02_대진표_스케줄_정의서.html", "ROOSTER_RUMBLE_Derby_Race_02_대진표_스케줄_정의서_v2.3.0.html"),
+    ("Derby_Race_03_베팅_배당_정산_정의서.md", "ROOSTER_RUMBLE_Derby_Race_03_베팅_배당_정산_정의서_v2.3.0.md"),
+    ("Derby_Race_03_베팅_배당_정산_정의서.html", "ROOSTER_RUMBLE_Derby_Race_03_베팅_배당_정산_정의서_v2.3.0.html"),
+    ("Derby_Race_04_순위_산출_정의서.md", "ROOSTER_RUMBLE_Derby_Race_04_순위_산출_정의서_v2.3.0.md"),
+    ("Derby_Race_04_순위_산출_정의서.html", "ROOSTER_RUMBLE_Derby_Race_04_순위_산출_정의서_v2.3.0.html"),
+    ("Derby_Race_05_인게임_주행_구성안.md", "ROOSTER_RUMBLE_Derby_Race_05_인게임_주행_구성안_v2.3.0.md"),
+    ("Derby_Race_05_인게임_주행_구성안.html", "ROOSTER_RUMBLE_Derby_Race_05_인게임_주행_구성안_v2.3.0.html"),
+    ("Derby_Race_06_연출_사운드_에셋_구성안.md", "ROOSTER_RUMBLE_Derby_Race_06_연출_사운드_에셋_구성안_v2.3.0.md"),
+    ("Derby_Race_06_연출_사운드_에셋_구성안.html", "ROOSTER_RUMBLE_Derby_Race_06_연출_사운드_에셋_구성안_v2.3.0.html"),
+    ("Derby_Race_07_선수_스탯_스타일_정의서.md", "ROOSTER_RUMBLE_Derby_Race_07_선수_스탯_스타일_정의서_v2.3.0.md"),
+    ("Derby_Race_07_선수_스탯_스타일_정의서.html", "ROOSTER_RUMBLE_Derby_Race_07_선수_스탯_스타일_정의서_v2.3.0.html"),
+    ("Derby_Race_08_DB_API_통신_예외_명세서.md", "ROOSTER_RUMBLE_Derby_Race_08_DB_API_통신_예외_명세서_v2.3.0.md"),
+    ("Derby_Race_08_DB_API_통신_예외_명세서.html", "ROOSTER_RUMBLE_Derby_Race_08_DB_API_통신_예외_명세서_v2.3.0.html"),
+    ("Derby Race 배당률 쉬운 요약 가이드.md", "ROOSTER_RUMBLE_Derby_Race_배당률_쉬운_요약_가이드_v2.3.0.md"),
+    ("Derby_Race_배당률_쉬운_요약_가이드.html", "ROOSTER_RUMBLE_Derby_Race_배당률_쉬운_요약_가이드_v2.3.0.html"),
     ("Derby_Race_사운드보드.html", "ROOSTER_RUMBLE_Derby_Race_사운드보드.html"),
+    ("Derby_Race_보이스_261022_청음보드.html", "ROOSTER_RUMBLE_Derby_Race_보이스_261022_청음보드.html"),
+    ("Derby_Race_외부AI_보이스_생성_가이드_및_대사표.md", "ROOSTER_RUMBLE_Derby_Race_외부AI_보이스_생성_가이드_및_대사표.md"),
+    ("Derby_Race_유저_가이드.html", "ROOSTER_RUMBLE_Derby_Race_유저_가이드.html"),
+    ("cue_table_v6.csv", "cue_table_v6.csv"),
+    ("camera_frames_v3.csv", "camera_frames_v3.csv"),
+    ("fx_names_v5.csv", "fx_names_v5.csv"),
     # Rumble Farm · 통합 · 공통
     ("Rumble Farm MVP 구성안.md", "ROOSTER_RUMBLE_Rumble_Farm_MVP_구성안_v2.1.0.md"),
     ("Rumble_Farm_MVP_구성안.html", "ROOSTER_RUMBLE_Rumble_Farm_MVP_구성안_v2.1.0.html"),
@@ -256,8 +284,11 @@ def verify_share_dir() -> int:
     else:
         print("  [통과] 비표준 중복 럼블핏 파일 0건")
 
-    # 3. v2.3.0 HTML 9종 + MD 10종 로컬 문서 링크 실존 검사
-    pit_v230_docs = [dst for _, dst in DEPLOY_MAP if "Rumble_Pit_" in dst and "_v2.3.0." in dst]
+    # 3. Rumble Pit v2.3.0 & Derby Race v2.3.0 정본 로컬 문서 링크 실존 검사
+    pit_v230_docs = [
+        dst for _, dst in DEPLOY_MAP
+        if ("Rumble_Pit_" in dst or "Derby_Race_" in dst) and "_v2.3.0." in dst
+    ]
     broken_links: list[tuple[str, str]] = []
     for doc_name in pit_v230_docs:
         p = SHARE_DIR / doc_name
@@ -287,7 +318,7 @@ def verify_share_dir() -> int:
             print(f"    - {doc_name} -> {tgt}")
         errors += len(broken_links)
     else:
-        print(f"  [통과] Rumble Pit v2.3.0 정본 {len(pit_v230_docs)}개 내부 문서·CSV 링크 100% 실존 확인")
+        print(f"  [통과] Rumble Pit & Derby Race v2.3.0 정본 {len(pit_v230_docs)}개 내부 문서·CSV 링크 100% 실존 확인")
 
     return errors
 

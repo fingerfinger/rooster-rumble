@@ -391,120 +391,382 @@
       ]
     },
     {
+      "id": "doc_derby_mvp_html",
+      "title": "Derby Race MVP 기획 구성안 (통합 허브 · HTML)",
+      "category": "docs",
+      "subcat": "docs",
+      "game_mode": "race",
+      "src": "Derby_Race_MVP_구성안.html",
+      "dest": "docs/race/docs/Derby_Race_MVP_구성안.html",
+      "is_final": true,
+      "badge": "통합허브·v2.3.0",
+      "badge_type": "primary",
+      "desc": "기획용 통합 마스터 허브 (실무 작업자는 01~08 개별 정본 참조)",
+      "tags": [
+        "경주",
+        "MVP",
+        "통합허브",
+        "v2.3.0"
+      ]
+    },
+    {
       "id": "doc_derby_mvp_md",
-      "title": "Derby Race MVP 구성안",
+      "title": "Derby Race MVP 기획 구성안 (통합 허브 · MD)",
       "category": "docs",
       "subcat": "docs",
       "game_mode": "race",
       "src": "Derby Race MVP 구성안.md",
       "dest": "docs/race/docs/Derby Race MVP 구성안.md",
       "is_final": true,
-      "badge": "최종확정",
-      "badge_type": "primary",
-      "desc": "6마리 닭 경주 인게임 연출, 트랙 규칙 및 VIP 단일 포인트(Points/Cashable)·내부 환전 상세 기획서",
+      "badge": "통합허브·MD",
+      "badge_type": "info",
+      "desc": "기획용 통합 마스터 허브 마크다운 원본 (v2.3.0)",
       "tags": [
         "경주",
         "MVP",
-        "기획서"
+        "Markdown",
+        "v2.3.0"
       ]
     },
     {
-      "id": "doc_derby_ranking_md",
-      "title": "Derby Race 순위 산출 정의",
+      "id": "doc_derby_01_ui_ux_html",
+      "title": "Derby Race 01 - UI/UX 구성안 (HTML)",
       "category": "docs",
       "subcat": "docs",
       "game_mode": "race",
-      "src": "Derby Race 순위 산출 정의.md",
-      "dest": "docs/race/docs/Derby Race 순위 산출 정의.md",
+      "src": "Derby_Race_01_UI_UX_구성안.html",
+      "dest": "docs/race/docs/Derby_Race_01_UI_UX_구성안.html",
       "is_final": true,
-      "badge": "최종확정",
-      "badge_type": "info",
-      "desc": "레이스 경기 시뮬레이션 및 최종 순위 산출 공식 알고리즘 정의",
+      "badge": "01·UI/UX",
+      "badge_type": "primary",
+      "desc": "로비 3단 · 파산 구제 · 베팅 슬립/퀵 베팅 9대 컴포넌트 · 주행/결과 UI (v2.3.0)",
       "tags": [
         "경주",
-        "로직",
-        "알고리즘",
-        "순위"
+        "UI",
+        "UX",
+        "HTML"
       ]
     },
     {
-      "id": "doc_derby_betting_md",
-      "title": "Derby Race 베팅 및 배당 정의",
+      "id": "doc_derby_01_ui_ux_md",
+      "title": "Derby Race 01 - UI/UX 구성안 (MD)",
       "category": "docs",
       "subcat": "docs",
       "game_mode": "race",
-      "src": "Derby Race 베팅 및 배당 정의.md",
-      "dest": "docs/race/docs/Derby Race 베팅 및 배당 정의.md",
+      "src": "Derby_Race_01_UI_UX_구성안.md",
+      "dest": "docs/race/docs/Derby_Race_01_UI_UX_구성안.md",
       "is_final": true,
-      "badge": "최종확정",
+      "badge": "01·MD",
       "badge_type": "info",
-      "desc": "단승식(Win)·복승식(Quinella) 베팅 규칙, 순수 파리뮤추얼(단판 손실 0) 배당 정산 및 다중 접속 제어 정의 (v2.1.0)",
+      "desc": "01 UI/UX 구성안 마크다운 원본 (v2.3.0)",
+      "tags": [
+        "경주",
+        "UI",
+        "UX",
+        "Markdown"
+      ]
+    },
+    {
+      "id": "doc_derby_02_schedule_html",
+      "title": "Derby Race 02 - 대진표·스케줄 정의서 (HTML)",
+      "category": "docs",
+      "subcat": "docs",
+      "game_mode": "race",
+      "src": "Derby_Race_02_대진표_스케줄_정의서.html",
+      "dest": "docs/race/docs/Derby_Race_02_대진표_스케줄_정의서.html",
+      "is_final": true,
+      "badge": "02·대진표",
+      "badge_type": "primary",
+      "desc": "일일 72회(20분) · 편성 3단계 · 매칭 4단계 · 라인 할당 · 모바일 6대 리그 (v2.3.0)",
+      "tags": [
+        "경주",
+        "대진표",
+        "스케줄",
+        "HTML"
+      ]
+    },
+    {
+      "id": "doc_derby_02_schedule_md",
+      "title": "Derby Race 02 - 대진표·스케줄 정의서 (MD)",
+      "category": "docs",
+      "subcat": "docs",
+      "game_mode": "race",
+      "src": "Derby_Race_02_대진표_스케줄_정의서.md",
+      "dest": "docs/race/docs/Derby_Race_02_대진표_스케줄_정의서.md",
+      "is_final": true,
+      "badge": "02·MD",
+      "badge_type": "info",
+      "desc": "02 대진표·스케줄 정의서 마크다운 원본 (v2.3.0)",
+      "tags": [
+        "경주",
+        "대진표",
+        "Markdown"
+      ]
+    },
+    {
+      "id": "doc_derby_03_betting_odds_html",
+      "title": "Derby Race 03 - 베팅·배당·정산 정의서 (HTML)",
+      "category": "docs",
+      "subcat": "docs",
+      "game_mode": "race",
+      "src": "Derby_Race_03_베팅_배당_정산_정의서.html",
+      "dest": "docs/race/docs/Derby_Race_03_베팅_배당_정산_정의서.html",
+      "is_final": true,
+      "badge": "03·베팅/배당",
+      "badge_type": "primary",
+      "desc": "신규 초기 배당(0.98~1.24x) · 순수 파리뮤추얼(P>0 현행 유지) · 한도/RTP · 의사코드 (v2.3.0)",
       "tags": [
         "경주",
         "베팅",
         "배당",
-        "정산"
-      ]
+        "정산",
+        "HTML"
+      ],
+      "is_issue": true
     },
     {
-      "id": "doc_derby_odds_md",
-      "title": "Derby Race 배당률 산출 정의",
+      "id": "doc_derby_03_betting_odds_md",
+      "title": "Derby Race 03 - 베팅·배당·정산 정의서 (MD)",
       "category": "docs",
       "subcat": "docs",
       "game_mode": "race",
-      "src": "Derby Race 배당률 산출 정의.md",
-      "dest": "docs/race/docs/Derby Race 배당률 산출 정의.md",
+      "src": "Derby_Race_03_베팅_배당_정산_정의서.md",
+      "dest": "docs/race/docs/Derby_Race_03_베팅_배당_정산_정의서.md",
       "is_final": true,
-      "is_issue": true,
-      "badge": "최종확정",
-      "badge_type": "primary",
-      "desc": "단승식(Win 6종)·복승식(Quinella 15조합) 순수 파리뮤추얼(단판 손실 0) 분리 풀 산출 공식·Floor_2 절사·무베팅 참고 배당/조회·한글 개념식 명세 (v2.1.0)",
+      "badge": "03·MD",
+      "badge_type": "info",
+      "desc": "03 베팅·배당·정산 정의서 마크다운 원본 (v2.3.0)",
       "tags": [
         "경주",
-        "배당률",
-        "단승식",
-        "복승식",
-        "수식",
-        "하이브리드"
+        "베팅",
+        "배당",
+        "Markdown"
       ]
     },
     {
+      "id": "doc_derby_04_ranking_html",
+      "title": "Derby Race 04 - 순위 산출 정의서 (HTML)",
+      "category": "docs",
+      "subcat": "docs",
+      "game_mode": "race",
+      "src": "Derby_Race_04_순위_산출_정의서.html",
+      "dest": "docs/race/docs/Derby_Race_04_순위_산출_정의서.html",
+      "is_final": true,
+      "badge": "04·순위산출",
+      "badge_type": "primary",
+      "desc": "3대 데이터 · 컨디션 5등급 · raceSeed 난수 · 도착 시간(16~24초) · 동점 방지 (v2.3.0)",
+      "tags": [
+        "경주",
+        "순위",
+        "알고리즘",
+        "HTML"
+      ]
+    },
+    {
+      "id": "doc_derby_04_ranking_md",
+      "title": "Derby Race 04 - 순위 산출 정의서 (MD)",
+      "category": "docs",
+      "subcat": "docs",
+      "game_mode": "race",
+      "src": "Derby_Race_04_순위_산출_정의서.md",
+      "dest": "docs/race/docs/Derby_Race_04_순위_산출_정의서.md",
+      "is_final": true,
+      "badge": "04·MD",
+      "badge_type": "info",
+      "desc": "04 순위 산출 정의서 마크다운 원본 (v2.3.0)",
+      "tags": [
+        "경주",
+        "순위",
+        "Markdown"
+      ]
+    },
+    {
+      "id": "doc_derby_05_ingame_race_html",
+      "title": "Derby Race 05 - 인게임 주행 구성안 (HTML)",
+      "category": "docs",
+      "subcat": "docs",
+      "game_mode": "race",
+      "src": "Derby_Race_05_인게임_주행_구성안.html",
+      "dest": "docs/race/docs/Derby_Race_05_인게임_주행_구성안.html",
+      "is_final": true,
+      "badge": "05·주행",
+      "badge_type": "primary",
+      "desc": "130m 역산 보간 · 코사인 가감속 · 피니시 3단계 · 카메라 3종 · 환경 변수 3종 (v2.3.0)",
+      "tags": [
+        "경주",
+        "주행",
+        "카메라",
+        "HTML"
+      ]
+    },
+    {
+      "id": "doc_derby_05_ingame_race_md",
+      "title": "Derby Race 05 - 인게임 주행 구성안 (MD)",
+      "category": "docs",
+      "subcat": "docs",
+      "game_mode": "race",
+      "src": "Derby_Race_05_인게임_주행_구성안.md",
+      "dest": "docs/race/docs/Derby_Race_05_인게임_주행_구성안.md",
+      "is_final": true,
+      "badge": "05·MD",
+      "badge_type": "info",
+      "desc": "05 인게임 주행 구성안 마크다운 원본 (v2.3.0)",
+      "tags": [
+        "경주",
+        "주행",
+        "Markdown"
+      ]
+    },
+    {
+      "id": "doc_derby_06_sound_assets_html",
+      "title": "Derby Race 06 - 연출·사운드·에셋 구성안 (HTML)",
+      "category": "docs",
+      "subcat": "docs",
+      "game_mode": "race",
+      "src": "Derby_Race_06_연출_사운드_에셋_구성안.html",
+      "dest": "docs/race/docs/Derby_Race_06_연출_사운드_에셋_구성안.html",
+      "is_final": true,
+      "badge": "06·사운드/에셋",
+      "badge_type": "primary",
+      "desc": "단일 리그+파츠 · VFX · 4대 연출 CSV · BGM/SFX/보이스 27종 · 에셋 리스트 (v2.3.0)",
+      "tags": [
+        "경주",
+        "사운드",
+        "에셋",
+        "HTML"
+      ]
+    },
+    {
+      "id": "doc_derby_06_sound_assets_md",
+      "title": "Derby Race 06 - 연출·사운드·에셋 구성안 (MD)",
+      "category": "docs",
+      "subcat": "docs",
+      "game_mode": "race",
+      "src": "Derby_Race_06_연출_사운드_에셋_구성안.md",
+      "dest": "docs/race/docs/Derby_Race_06_연출_사운드_에셋_구성안.md",
+      "is_final": true,
+      "badge": "06·MD",
+      "badge_type": "info",
+      "desc": "06 연출·사운드·에셋 구성안 마크다운 원본 (v2.3.0)",
+      "tags": [
+        "경주",
+        "사운드",
+        "Markdown"
+      ]
+    },
+    {
+      "id": "doc_derby_07_stats_style_html",
+      "title": "Derby Race 07 - 선수 스탯·스타일 정의서 (HTML)",
+      "category": "docs",
+      "subcat": "docs",
+      "game_mode": "race",
+      "src": "Derby_Race_07_선수_스탯_스타일_정의서.html",
+      "dest": "docs/race/docs/Derby_Race_07_선수_스탯_스타일_정의서.html",
+      "is_final": true,
+      "badge": "07·스탯/스타일",
+      "badge_type": "primary",
+      "desc": "6대 스탯 · 6종 주행 스타일 가중치 · 알파 30두 정본 · 자연 깃털 HEX 팔레트 (v2.3.0)",
+      "tags": [
+        "경주",
+        "스탯",
+        "스타일",
+        "HTML"
+      ]
+    },
+    {
+      "id": "doc_derby_07_stats_style_md",
+      "title": "Derby Race 07 - 선수 스탯·스타일 정의서 (MD)",
+      "category": "docs",
+      "subcat": "docs",
+      "game_mode": "race",
+      "src": "Derby_Race_07_선수_스탯_스타일_정의서.md",
+      "dest": "docs/race/docs/Derby_Race_07_선수_스탯_스타일_정의서.md",
+      "is_final": true,
+      "badge": "07·MD",
+      "badge_type": "info",
+      "desc": "07 선수 스탯·스타일 정의서 마크다운 원본 (v2.3.0)",
+      "tags": [
+        "경주",
+        "스탯",
+        "Markdown"
+      ]
+    },
+    {
+      "id": "doc_derby_08_db_api_html",
+      "title": "Derby Race 08 - DB·API·통신·예외 명세서 (HTML)",
+      "category": "docs",
+      "subcat": "docs",
+      "game_mode": "race",
+      "src": "Derby_Race_08_DB_API_통신_예외_명세서.html",
+      "dest": "docs/race/docs/Derby_Race_08_DB_API_통신_예외_명세서.html",
+      "is_final": true,
+      "badge": "08·DB/API",
+      "badge_type": "primary",
+      "desc": "5단계 상태 머신 · REST 4종 · WS derby:odds_update · DB 스키마 · 6대 예외 (v2.3.0)",
+      "tags": [
+        "경주",
+        "DB",
+        "API",
+        "예외",
+        "HTML"
+      ]
+    },
+    {
+      "id": "doc_derby_08_db_api_md",
+      "title": "Derby Race 08 - DB·API·통신·예외 명세서 (MD)",
+      "category": "docs",
+      "subcat": "docs",
+      "game_mode": "race",
+      "src": "Derby_Race_08_DB_API_통신_예외_명세서.md",
+      "dest": "docs/race/docs/Derby_Race_08_DB_API_통신_예외_명세서.md",
+      "is_final": true,
+      "badge": "08·MD",
+      "badge_type": "info",
+      "desc": "08 DB·API·통신·예외 명세서 마크다운 원본 (v2.3.0)",
+      "tags": [
+        "경주",
+        "DB",
+        "API",
+        "Markdown"
+      ]
+    },
+    {
+      "id": "doc_derby_odds_easy_html",
+      "title": "Derby Race 배당률 쉬운 요약 가이드 (HTML)",
+      "category": "docs",
+      "subcat": "docs",
+      "game_mode": "race",
+      "src": "Derby_Race_배당률_쉬운_요약_가이드.html",
+      "dest": "docs/race/docs/Derby_Race_배당률_쉬운_요약_가이드.html",
+      "is_final": true,
+      "badge": "배당요약·v2.3.0",
+      "badge_type": "success",
+      "desc": "신규 초기 배당(0.98~1.24배) 및 순수 파리뮤추얼(현행 유지) 요약 가이드 (v2.3.0)",
+      "tags": [
+        "경주",
+        "배당률",
+        "요약",
+        "HTML"
+      ],
+      "is_issue": true
+    },
+    {
       "id": "doc_derby_odds_easy_md",
-      "title": "Derby Race 배당률 쉬운 요약 가이드",
+      "title": "Derby Race 배당률 쉬운 요약 가이드 (MD)",
       "category": "docs",
       "subcat": "docs",
       "game_mode": "race",
       "src": "Derby Race 배당률 쉬운 요약 가이드.md",
       "dest": "docs/race/docs/Derby Race 배당률 쉬운 요약 가이드.md",
       "is_final": true,
-      "is_issue": true,
-      "badge": "쉬운요약",
+      "badge": "배당요약·MD",
       "badge_type": "success",
-      "desc": "수학 기호·어려운 전문 용어 없이 사칙연산과 비유·계산기 예시만으로 3분 만에 이해하는 순수 파리뮤추얼(손실 0원) 배당률 요약 안내서 (v2.1.0)",
+      "desc": "배당률 쉬운 요약 가이드 마크다운 원본 (v2.3.0)",
       "tags": [
         "경주",
         "배당률",
-        "쉬운요약",
-        "단승식",
-        "복승식"
-      ]
-    },
-    {
-      "id": "doc_derby_sound_md",
-      "title": "Derby Race 인게임 사운드 구성안",
-      "category": "docs",
-      "subcat": "docs",
-      "game_mode": "race",
-      "src": "Derby Race 인게임 사운드 구성안.md",
-      "dest": "docs/race/docs/Derby Race 인게임 사운드 구성안.md",
-      "is_final": true,
-      "badge": "사운드기획",
-      "badge_type": "secondary",
-      "desc": "경주 각 구간별(출발/질주/역전/골인) 사운드 및 중계 보이스 연출 정의",
-      "tags": [
-        "경주",
-        "사운드",
-        "연출"
+        "요약",
+        "Markdown"
       ]
     },
     {
@@ -547,7 +809,7 @@
         "인터랙티브"
       ],
       "related_doc_ids": [
-        "doc_derby_sound_md",
+        "doc_derby_06_sound_assets_html",
         "data_cue_table",
         "demo_derby_3d"
       ]
@@ -770,7 +1032,7 @@
       ],
       "related_doc_ids": [
         "doc_derby_mvp_md",
-        "doc_derby_ranking_md",
+        "doc_derby_04_ranking_html",
         "data_camera_frames",
         "data_cue_table",
         "sb_derby_main_html"

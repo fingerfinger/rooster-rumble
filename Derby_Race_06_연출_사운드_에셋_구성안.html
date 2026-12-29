@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🏇 ROOSTER RUMBLE: Derby Race 06 - 연출 · 사운드 · 에셋 구성안 (v2.3.0)</title>
+<link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}]});"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg-primary: #0f172a; --bg-secondary: #151e2e; --bg-card: #192334; --bg-accent: #243146;
+  --text-main: #f1f5f9; --text-heading: #f8fafc; --text-body: #d8e1ec; --text-muted: #94a3b8; --text-dim: #64748b;
+  --primary: #60a5fa; --primary-hover: #93c5fd; --primary-tint: rgba(96, 165, 250, 0.14);
+  --link: #7dd3fc; --link-hover: #bae6fd;
+  --accent-blue: #7dd3fc; --accent-green: #4ade80; --accent-amber: #fbbf24; --accent-purple: #c4b5fd;
+  --border: #2c3a50; --code-bg: #0c1322; --code-text: #e2e8f0; --inline-code-bg: rgba(148, 163, 184, 0.14); --inline-code-border: rgba(148, 163, 184, 0.24);
+  --table-th-bg: #131c2b; --table-th-text: #e2e8f0; --table-hover: rgba(148, 163, 184, 0.08);
+  --formula-bg: #162032; --formula-desc-bg: #0f172a;
+  --sidebar-header-bg: rgba(15, 23, 42, 0.55); --sidebar-width: 320px;
+  --neg-text: #fda4af; --badge-red-bg: rgba(251, 113, 133, 0.14); --badge-red-text: #fda4af;
+}
+[data-theme="light"] {
+  --bg-primary: #f8fafc; --bg-secondary: #ffffff; --bg-card: #ffffff; --bg-accent: #f1f5f9;
+  --text-main: #0f172a; --text-heading: #0f172a; --text-body: #334155; --text-muted: #64748b; --text-dim: #94a3b8;
+  --primary: #1d4ed8; --primary-hover: #1e40af; --primary-tint: rgba(29, 78, 216, 0.08);
+  --link: #0369a1; --link-hover: #075985;
+  --accent-blue: #0284c7; --accent-green: #059669; --accent-amber: #b45309; --accent-purple: #7c3aed;
+  --border: #dde4ee; --code-bg: #f1f5f9; --code-text: #1e293b; --inline-code-bg: #eef2f6; --inline-code-border: #cbd5e1;
+  --table-th-bg: #f1f5f9; --table-th-text: #0f172a; --table-hover: #f8fafc;
+  --formula-bg: #ffffff; --formula-desc-bg: #f8fafc;
+  --sidebar-header-bg: #f8fafc;
+  --neg-text: #be123c; --badge-red-bg: rgba(225, 29, 72, 0.10); --badge-red-text: #be123c;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+a { color: var(--link); text-decoration: none; font-weight: 500; transition: color 0.15s; }
+a:visited { color: var(--link); }
+a:hover { color: var(--link-hover); text-decoration: underline; }
+a:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; border-radius: 3px; }
+body { font-family: "Pretendard", -apple-system, BlinkMacSystemFont, system-ui, Roboto, sans-serif; background-color: var(--bg-primary); color: var(--text-main); line-height: 1.72; display: flex; min-height: 100vh; }
+aside.sidebar { position: fixed; top: 0; left: 0; width: var(--sidebar-width); height: 100vh; background-color: var(--bg-secondary); border-right: 1px solid var(--border); display: flex; flex-direction: column; z-index: 100; }
+.sidebar-header { padding: 16px 20px; border-bottom: 1px solid var(--border); background-color: var(--sidebar-header-bg); display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.sidebar-title h2 { font-size: 0.96rem; font-weight: 800; color: var(--text-heading); border: none; padding: 0; margin: 0; }
+.sidebar-title p { font-size: 0.74rem; color: var(--text-muted); margin: 2px 0 0 0; }
+.theme-toggle-btn { background: var(--bg-accent); border: 1px solid var(--border); color: var(--text-main); padding: 6px 10px; border-radius: 6px; cursor: pointer; font-size: 0.78rem; font-weight: 600; display: flex; align-items: center; gap: 5px; white-space: nowrap; }
+.theme-toggle-btn:hover { background: var(--primary-tint); border-color: var(--primary); color: var(--primary); }
+.sidebar-toolbar { padding: 10px 16px; border-bottom: 1px solid var(--border); display: flex; flex-direction: column; gap: 8px; }
+.sidebar-search input { width: 100%; padding: 7px 10px; background-color: var(--bg-primary); border: 1px solid var(--border); border-radius: 6px; color: var(--text-main); font-size: 0.82rem; outline: none; }
+.sidebar-search input:focus { border-color: var(--primary); }
+.sidebar-actions { display: flex; justify-content: space-between; gap: 6px; }
+.action-btn { flex: 1; padding: 4px 8px; background: var(--bg-primary); border: 1px solid var(--border); border-radius: 4px; color: var(--text-muted); font-size: 0.72rem; font-weight: 600; cursor: pointer; text-align: center; }
+.action-btn:hover { color: var(--text-main); border-color: var(--primary); background: var(--bg-accent); }
+nav.toc-nav { flex: 1; overflow-y: auto; padding: 12px 10px; }
+.toc-nav ul { list-style: none; padding-left: 0; margin: 0; }
+.toc-group { margin-bottom: 4px; border-radius: 6px; }
+.toc-group-header { display: flex; align-items: center; justify-content: space-between; border-radius: 6px; }
+.toc-group-header:hover { background-color: var(--bg-accent); }
+.toc-group-header a.nav-h1 { flex: 1; display: block; padding: 6px 10px; color: var(--text-main); font-size: 0.82rem; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.toc-group-header a.nav-h1:visited { color: var(--text-main); }
+.toc-toggle-icon { padding: 6px 10px; cursor: pointer; color: var(--text-dim); font-size: 0.7rem; user-select: none; transition: transform 0.2s; }
+.toc-group.open .toc-toggle-icon { transform: rotate(90deg); }
+.toc-subgroup { display: none; padding-left: 10px; margin: 2px 0 4px 12px; border-left: 2px solid var(--border); }
+.toc-group.open .toc-subgroup { display: block; }
+.toc-subgroup a { display: block; padding: 4px 8px; color: var(--text-muted); font-size: 0.78rem; border-radius: 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.toc-subgroup a:visited { color: var(--text-muted); }
+.toc-subgroup a:hover { color: var(--text-main); background-color: var(--bg-accent); text-decoration: none; }
+.toc-nav a.active, .toc-nav a.active:visited { color: var(--primary) !important; background-color: var(--primary-tint); font-weight: 700; }
+.sidebar-footer { padding: 10px 14px; border-top: 1px solid var(--border); font-size: 0.76rem; color: var(--text-muted); display: flex; flex-direction: column; gap: 6px; }
+.sidebar-nav-pills { display: flex; flex-wrap: wrap; gap: 4px; }
+.nav-pill { padding: 2px 7px; border-radius: 4px; border: 1px solid var(--border); background: var(--bg-primary); font-size: 0.71rem; color: var(--link); }
+.nav-pill.current { background: var(--primary-tint); border-color: var(--primary); color: var(--primary); font-weight: 700; }
+main.content { margin-left: var(--sidebar-width); flex: 1; padding: 36px 48px; max-width: 1280px; }
+header.doc-header { margin-bottom: 28px; padding-bottom: 18px; border-bottom: 1px solid var(--border); }
+header.doc-header h1 { font-size: 1.88rem; font-weight: 800; color: var(--text-heading); margin-bottom: 10px; letter-spacing: -0.02em; }
+.doc-meta-list { list-style: none; padding: 0; margin: 10px 0 0 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 8px; }
+.doc-meta-list li { background: var(--bg-card); border: 1px solid var(--border); border-left: 3px solid var(--primary); border-radius: 6px; padding: 8px 12px; font-size: 0.84rem; color: var(--text-body); }
+.notice-banner { background: var(--primary-tint); border: 1px solid var(--primary); border-left: 4px solid var(--primary); border-radius: 8px; padding: 14px 18px; margin: 14px 0 22px 0; }
+.notice-banner-title { font-size: 0.94rem; font-weight: 800; color: var(--primary); margin-bottom: 6px; }
+.notice-banner ul { margin: 0; padding-left: 18px; }
+.notice-banner li { color: var(--text-main); font-size: 0.9rem; margin-bottom: 3px; }
+h2 { font-size: 1.35rem; font-weight: 800; color: var(--text-heading); border-bottom: 1px solid var(--border); border-left: 4px solid var(--primary); padding: 2px 0 8px 12px; margin: 28px 0 16px 0; scroll-margin-top: 28px; }
+h3 { font-size: 1.09rem; font-weight: 700; color: var(--primary); margin: 22px 0 10px 0; scroll-margin-top: 28px; }
+h4 { font-size: 0.96rem; font-weight: 700; color: var(--text-heading); margin: 16px 0 8px 0; }
+p, ul, ol { margin-bottom: 11px; color: var(--text-body); font-size: 0.94rem; }
+ul, ol { padding-left: 22px; }
+li { margin-bottom: 5px; }
+.table-container { width: 100%; overflow-x: auto; margin: 12px 0 20px 0; background-color: var(--bg-card); border: 1px solid var(--border); border-radius: 8px; }
+table { width: 100%; border-collapse: collapse; font-size: 0.85rem; text-align: left; }
+th, td { padding: 11px 14px; border-bottom: 1px solid var(--border); vertical-align: top; font-variant-numeric: tabular-nums; }
+th { background-color: var(--table-th-bg); color: var(--table-th-text); font-weight: 700; white-space: nowrap; }
+tr:last-child td { border-bottom: none; }
+tr:hover td { background-color: var(--table-hover); }
+.text-center { text-align: center; }
+.text-right { text-align: right; }
+code { font-family: "JetBrains Mono", "Consolas", monospace; background-color: var(--inline-code-bg); border: 1px solid var(--inline-code-border); padding: 1px 6px; border-radius: 4px; color: var(--code-text); font-size: 0.84em; }
+pre { background-color: var(--code-bg); border: 1px solid var(--border); border-radius: 8px; padding: 14px 16px; overflow-x: auto; margin: 12px 0 18px 0; }
+pre code { background: none; border: none; padding: 0; font-size: 0.82rem; line-height: 1.55; color: var(--code-text); }
+.formula-box { background-color: var(--formula-desc-bg); border: 1px solid var(--border); border-left: 4px solid var(--primary); border-radius: 6px; padding: 12px 16px; margin: 10px 0 14px 0; overflow-x: auto; font-variant-numeric: tabular-nums; }
+.callout-card { background-color: var(--formula-bg); border: 1px solid var(--border); border-left: 4px solid var(--primary); border-radius: 8px; padding: 14px 18px; margin: 12px 0 18px 0; }
+.flow-box { background: var(--bg-card); border: 1px solid var(--border); border-radius: 8px; padding: 12px 16px; margin: 12px 0 18px 0; }
+.flow-box-title { font-size: 0.78rem; font-weight: 700; color: var(--primary); margin-bottom: 6px; }
+.flow-steps { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-size: 0.84rem; color: var(--text-main); }
+.flow-node { background: var(--bg-accent); border: 1px solid var(--border); border-radius: 6px; padding: 6px 10px; }
+.flow-arrow { color: var(--primary); font-weight: 700; }
+.toast { position: fixed; bottom: 24px; right: 24px; background-color: var(--bg-secondary); border: 1px solid var(--primary); color: var(--text-main); padding: 10px 18px; border-radius: 8px; box-shadow: 0 10px 15px -3px rgba(0,0,0,0.25); font-size: 0.84rem; font-weight: 600; z-index: 2000; opacity: 0; transform: translateY(20px); transition: opacity 0.2s, transform 0.2s; pointer-events: none; }
+.toast.show { opacity: 1; transform: translateY(0); }
+@media (max-width: 960px) { aside.sidebar { position: static; width: 100%; height: auto; } body { flex-direction: column; } main.content { margin-left: 0; padding: 20px 16px; } }
+</style>
+</head>
+<body>
+<aside class="sidebar">
+  <div class="sidebar-header">
+    <div class="sidebar-title"><h2>06 연출·사운드·에셋</h2><p>Derby Race (v2.3.0)</p></div>
+    <button class="theme-toggle-btn" onclick="toggleTheme()" type="button"><span id="theme-icon">☀️</span><span id="theme-text">화이트</span></button>
+  </div>
+  <div class="sidebar-toolbar">
+    <div class="sidebar-search"><input type="text" id="toc-filter" placeholder="목차 검색..." oninput="filterTOC()" /></div>
+    <div class="sidebar-actions"><button class="action-btn" onclick="expandAllTOC()" type="button">전체 펼치기</button><button class="action-btn" onclick="collapseAllTOC()" type="button">전체 접기</button></div>
+  </div>
+  <nav class="toc-nav"><ul><li class="toc-group open" id="grp-0"><div class="toc-group-header"><a class="nav-h1" href="#0-핵심-요약-주요-용어-오디오-흐름-예시">0. 핵심 요약 · 주요 용어 · 오디오 흐름 예시</a><span class="toc-toggle-icon" onclick="toggleGroupManual('grp-0')">▶</span></div><div class="toc-subgroup"><a href="#01-핵심-요약">0.1 핵심 요약</a><a href="#02-주요-용어-정의">0.2 주요 용어 정의</a><a href="#03-단일-경주-오디오-재생덕킹-흐름-예시-4단계">0.3 단일 경주 오디오 재생·덕킹 흐름 예시 (4단계)</a></div></li><li class="toc-group open" id="grp-1"><div class="toc-group-header"><a class="nav-h1" href="#1-3d-모델링-모션-vfx-최적화-규격">1. 3D 모델링 · 모션 · VFX 최적화 규격</a><span class="toc-toggle-icon" onclick="toggleGroupManual('grp-1')">▶</span></div><div class="toc-subgroup"><a href="#11-단일-리그-등급별-파츠-블렌드-트리">1.1 단일 리그 · 등급별 파츠 · 블렌드 트리</a><a href="#12-경주-모션-10종-및-vfx-파티클-규격">1.2 경주 모션 10종 및 VFX 파티클 규격</a></div></li><li class="toc-group open" id="grp-2"><div class="toc-group-header"><a class="nav-h1" href="#2-데이터-주도형-4대-연출-csv-파이프라인">2. 데이터 주도형 4대 연출 CSV 파이프라인</a></div></li><li class="toc-group open" id="grp-3"><div class="toc-group-header"><a class="nav-h1" href="#3-사운드-아키텍처-및-에셋-명세-bgmsfx보이스-27종">3. 사운드 아키텍처 및 에셋 명세 (BGM·SFX·보이스 27종)</a><span class="toc-toggle-icon" onclick="toggleGroupManual('grp-3')">▶</span></div><div class="toc-subgroup"><a href="#31-4대-오디오-채널-레이어-및-동적-덕킹">3.1 4대 오디오 채널 레이어 및 동적 덕킹</a><a href="#32-bgm-sfx-ui-사운드-명세">3.2 BGM · SFX · UI 사운드 명세</a><a href="#33-주행-5대-오디오-윈도우-및-영문-보이스-27종">3.3 주행 5대 오디오 윈도우 및 영문 보이스 27종</a><a href="#34-사운드-마스터-리스트43종-및-풀-레이스-샘플-3종">3.4 사운드 마스터 리스트(43종) 및 풀 레이스 샘플 3종</a></div></li><li class="toc-group open" id="grp-4"><div class="toc-group-header"><a class="nav-h1" href="#4-필수-리소스-에셋-총괄-리스트">4. 필수 리소스 에셋 총괄 리스트</a></div></li></ul></nav>
+  <div class="sidebar-footer">
+    <div>📂 <strong>더비레이스 v2.3.0 분리 문서</strong></div>
+    <div class="sidebar-nav-pills"><a class="nav-pill" href="Derby_Race_MVP_구성안.html">허브</a><a class="nav-pill" href="Derby_Race_01_UI_UX_구성안.html">01 UI/UX</a><a class="nav-pill" href="Derby_Race_02_대진표_스케줄_정의서.html">02 대진표</a><a class="nav-pill" href="Derby_Race_03_베팅_배당_정산_정의서.html">03 베팅/배당</a><a class="nav-pill" href="Derby_Race_04_순위_산출_정의서.html">04 순위산출</a><a class="nav-pill" href="Derby_Race_05_인게임_주행_구성안.html">05 주행</a><a class="nav-pill current" href="Derby_Race_06_연출_사운드_에셋_구성안.html">06 사운드/에셋</a><a class="nav-pill" href="Derby_Race_07_선수_스탯_스타일_정의서.html">07 스탯/스타일</a><a class="nav-pill" href="Derby_Race_08_DB_API_통신_예외_명세서.html">08 DB/API</a><a class="nav-pill" href="Derby_Race_배당률_쉬운_요약_가이드.html">배당요약</a></div>
+  </div>
+</aside>
+<main class="content">
+  <header class="doc-header">
+    <h1>🏇 ROOSTER RUMBLE: Derby Race 06 - 연출 · 사운드 · 에셋 구성안</h1>
+    <ul class="doc-meta-list"><li>현재 문서 버전**: <code>v2.3.0</code></li><li>최종 개정일**: 2026-12-29</li><li>문서 정체성**:</li><li>적용 대상: Derby Race 3D 모델·애니메이션·VFX 최적화 제약, 4대 연출 CSV 파이프라인, 4대 오디오 레이어·동적 덕킹·BGM/SFX/영문 보이스 27종·에셋 리스트 정본</li><li>기준 정본: 테크니컬 아트 · 애니메이터 · VFX · 사운드 · 클라이언트 담당자 참조 정본</li><li>마스터 허브 및 연관 분리 문서**: <a href="Derby_Race_MVP_구성안.html">Derby Race MVP 구성안.md</a> · <a href="Derby_Race_05_인게임_주행_구성안.html">05 인게임 주행</a> · <a href="Derby_Race_07_선수_스탯_스타일_정의서.html">07 선수 스탯·스타일</a></li><li>연동 도구 및 시트**: <a href="Derby_Race_사운드보드.html">Derby_Race_사운드보드.html</a> · <a href="Derby_Race_보이스_261022_청음보드.html">Derby_Race_보이스_261022_청음보드.html</a> · <a href="cue_table_v6.csv">cue_table_v6.csv</a> · <a href="camera_frames_v3.csv">camera_frames_v3.csv</a> · <a href="fx_names_v5.csv">fx_names_v5.csv</a></li></ul>
+  </header>
+  <h3 id="문서-개정-이력-revision-history">■ 문서 개정 이력 (Revision History)</h3>
+<div class="table-container"><table><thead><tr><th class="text-center">버전 (Version)</th><th class="text-center">개정일 (Date)</th><th>주요 개정 내역 및 상세 변경 사항</th><th>관련 절 바로가기</th></tr></thead><tbody><tr><td class="text-center"><strong>v2.3.0</strong></td><td class="text-center">2026-12-29</td><td><strong>[MVP 8대 모듈 분리 개편]</strong><br>기존 <code>Derby Race MVP 구성안</code> §7~§8, <code>인게임 사운드 구성안</code>(상세/MVP), <code>통합 MVP 구성안</code> §3.6 에셋·모션·CSV 규격을 통합 분리 신설</td><td>• <a href="#0-핵심-요약-주요-용어-오디오-흐름-예시">0장 핵심 요약</a><br>• <a href="#3-사운드-아키텍처-및-에셋-명세-bgmsfx보이스-27종">3장 사운드</a><br>• <a href="#4-필수-리소스-에셋-총괄-리스트">4장 에셋</a></td></tr></tbody></table></div>
+<h2 id="0-핵심-요약-주요-용어-오디오-흐름-예시">0. 핵심 요약 · 주요 용어 · 오디오 흐름 예시</h2>
+<h3 id="01-핵심-요약">0.1 핵심 요약</h3>
+<ol><li><strong>경량 3D 단일 리그 규격</strong>: 수탉 메쉬 <code>Max 3,000 Tris</code> · <code>30 Bones</code> 이하 · 텍스처 <code>1024×1024</code>, RGB 채널 분리 마스킹(<code>Draw Call 1개</code>), 단일 기본 리그 + 3단계 등급별 외형 파츠 + 바리에이션 텍스처 <code>300종</code>(예정).</li><li><strong>4대 연출 CSV 파이프라인</strong>: <code>camera_frames_v3.csv</code> · <code>shake_presets_v3.csv</code> · <code>cue_table_v6.csv</code>(<code>R01~R27</code>) · <code>fx_names_v5.csv</code> 기반 데이터 주도 제어 및 <code>edited/</code> 격리 배포.</li><li><strong>4대 오디오 레이어 · 43종 마스터 에셋</strong>: <code>BGM 3종+합본 1종</code>, <code>주행/UI SFX 13종</code>, 순수 영문 아나운서 보이스 <code>27종</code>(5대 윈도우). 보이스 출력 시 BGM <code>-5.7~-6.5dB</code> · SFX <code>-3.0~-4.0dB</code> 자동 덕킹.</li></ol>
+<h3 id="02-주요-용어-정의">0.2 주요 용어 정의</h3>
+<div class="table-container"><table><thead><tr><th>용어</th><th>정의</th><th class="text-center">상세 위치</th></tr></thead><tbody><tr><td><strong>단일 기본 리그 (<code>Rig</code>)</strong></td><td>모델별 리깅 분리 결함 방지용 공용 골격 및 애니메이션 체계</td><td class="text-center"><a href="#11-단일-리그-등급별-파츠-블렌드-트리">1.1절</a></td></tr><tr><td><strong>동적 덕킹 (<code>Dynamic Ducking</code>)</strong></td><td>아나운서 보이스 출력 시 BGM/SFX 볼륨을 일시 감쇄해 가청도 확보</td><td class="text-center"><a href="#31-4대-오디오-채널-레이어-및-동적-덕킹">3.1절</a></td></tr><tr><td><strong><code>cooldown_s</code> / <code>min_gap_s</code></strong></td><td>연속 연출 이벤트 과다 발생·멀미 방지용 안전 제어 파라미터</td><td class="text-center"><a href="#2-데이터-주도형-4대-연출-csv-파이프라인">2장</a></td></tr><tr><td><strong>오디오 윈도우 (<code>W-1 ~ W-5</code>)</strong></td><td>출발·초반·중반·스퍼트·골인 5구간별 아나운서 보이스 편성 타임라인</td><td class="text-center"><a href="#33-주행-5대-오디오-윈도우-및-영문-보이스-27종">3.3절</a></td></tr></tbody></table></div>
+<h3 id="03-단일-경주-오디오-재생덕킹-흐름-예시-4단계">0.3 단일 경주 오디오 재생·덕킹 흐름 예시 (4단계)</h3>
+<ol><li><strong>1단계 (<code>W-1</code> 출발)</strong>: <code>&quot;Ready...&quot;</code> ➔ 3초 카운트 비프 ➔ <code>GO</code> 비프·신호총 발포, 질주 BGM 시작, 관중 함성 서지(<code>0.68</code>)</li><li><strong>2단계 (<code>W-2~W-3</code> 중반)</strong>: 보이스 출력 트리거 시 선행 어택 <code>40ms</code>로 BGM <code>0.52배</code>·SFX <code>0.75배</code> 덕킹, 종료 후 <code>120ms</code> 릴리즈 복귀</li><li><strong>3단계 (<code>W-4</code> 스퍼트)</strong>: 질주 BGM <code>0.4초</code> 페이드아웃 + 관중 크레센도(<code>0.80</code>) + 수탉 풀 포효(<code>sfx_race_cluck_3</code>)</li><li><strong>4단계 (<code>W-5</code> 골인)</strong>: 관중 대환호(<code>0.82</code>) + 우승 번호·선언 콜 + 결과 팡파레(<code>bgm_result_theme.mp3</code>, <code>5.75초</code> 전곡 완주)</li></ol>
+<h2 id="1-3d-모델링-모션-vfx-최적화-규격">1. 3D 모델링 · 모션 · VFX 최적화 규격</h2>
+<h3 id="11-단일-리그-등급별-파츠-블렌드-트리">1.1 단일 리그 · 등급별 파츠 · 블렌드 트리</h3>
+<div class="table-container"><table><thead><tr><th>에셋 분류</th><th>최적화 제약 사항</th><th>렌더링 및 연출 지침</th></tr></thead><tbody><tr><td><strong>3D 메쉬 (폴리곤)</strong></td><td>캐릭터 <code>1종</code>당 최대 <code>3,000 Tris</code></td><td>관절 뼈대(<code>Bones</code>) <code>30개</code> 이하 (WebGL 최적화)</td></tr><tr><td><strong>텍스처 및 질감</strong></td><td>최대 해상도 <code>1024×1024</code></td><td><code>Mobile/Unlit</code> 또는 아케이드 카툰 셰이더(<code>Toon Shader</code>)</td></tr><tr><td><strong>단일 리그·파츠</strong></td><td>공용 기본 리그 + 공용 골격 애니</td><td>3단계 등급별 볏·날개깃·며느리발톱 파츠 결합, 바리에이션 맵핑 <code>300종</code>(예정)</td></tr><tr><td><strong>애니메이션 전환</strong></td><td><code>0(Idle)</code>, <code>0~10(Walk)</code>, <code>10~20(Run)</code>, <code>20초과(Sprint)</code></td><td>블렌드 타임: <code>Walk↔Run</code> <code>0.2초</code>, <code>Run↔Sprint</code> <code>0.1초</code></td></tr><tr><td><strong>질감 매핑 통합</strong></td><td>RGB 색상 채널 분리 동적 매핑</td><td>화면 드로우콜(<code>Draw Call</code>) <code>1개</code> 압축</td></tr></tbody></table></div>
+<h3 id="12-경주-모션-10종-및-vfx-파티클-규격">1.2 경주 모션 10종 및 VFX 파티클 규격</h3>
+<ul><li><strong>경주 모션 10종</strong>:<ul><li><strong>출발 게이트 대기 (3종)</strong>: <code>발구르기(Foot Stomp)</code>, <code>날개털기(Wing Shake)</code>, <code>좌우 고개짓(Head Twitch)</code> 무작위 재생.</li><li><strong>질주 및 스퍼트 (4종)</strong>: 기본 질주(<code>Run Loop</code>, <code>07_Run_22f</code>) 속도·보폭 <strong><code>+30%</code> 상향</strong>, 라스트 스퍼트 <code>Spurt Wing Boost</code>, 레인 침범/몸싸움 <code>Bump &amp; Jostle</code>, 출발 실수 <code>Flinch</code>.</li><li><strong>결승선 통과 후 (3종)</strong>: 감속 런(<code>Run-down</code>), 1위 단상 도약·날개 펼침 우승 세리머니, 2~6위 완주 숨고르기.</li></ul></li><li><strong>VFX 파티클 최적화</strong>:<ul><li><strong>흙먼지 입자</strong>: 주행 속도 <code>10m/s</code> 초과 시 발동, 초당 <code>15개</code>, 유지시간 <code>0.5초</code>, 크기/투명도 감소.</li><li><strong>폭죽 세레머니</strong>: 단승/복승 적중 시 양측 <code>3회</code>, <code>1회 30개</code>, 중력 <code>1.0</code>, 유지시간 <code>1.5초</code> (복승식은 1·2위 색상 교차 매핑).</li><li><strong>가속 스피드 라인</strong>: 고속 주행/스퍼트 시 화면 측면 스피드 라인 및 부스터 황금 오라.</li></ul></li></ul>
+<h2 id="2-데이터-주도형-4대-연출-csv-파이프라인">2. 데이터 주도형 4대 연출 CSV 파이프라인</h2>
+<ul><li><strong><code>Proto_Editor</code> GUI</strong>: 실시간 경기 재생 상태에서 카메라·쉐이크·컷·라이트 튜닝 후 <code>edited/</code> 폴더 격리 저장 ➔ 무결성 검증 뒤 배포.</li><li><strong>연출 안전 파라미터</strong>: <code>cooldown_s</code>(쿨다운), <code>min_gap_s</code>(최소 간격), <code>fallback_shake</code>(예비 흔들림).</li></ul>
+<div class="table-container"><table><thead><tr><th>CSV 파일</th><th>제어 항목</th><th>비고</th></tr></thead><tbody><tr><td><a href="camera_frames_v3.csv">camera_frames_v3.csv</a></td><td>카메라 타겟, 거리, 높이, FOV, Pitch, Damping, 복귀 시간</td><td>3종 워킹 프리셋 연동</td></tr><tr><td><code>shake_presets_v3.csv</code></td><td>화면 흔들림 강도, 속도, 틸트, 감쇠 곡선</td><td>공용 흔들림 프리셋</td></tr><tr><td><a href="cue_table_v6.csv">cue_table_v6.csv</a></td><td>사건별 카메라·쉐이크·SFX 통합 허브</td><td>경주 큐 <strong><code>R01 ~ R27</code></strong> (격투 <code>F01 ~ F32</code>)</td></tr><tr><td><a href="fx_names_v5.csv">fx_names_v5.csv</a></td><td>화면 딤(Dim), 레터박스, 조명/배경 전환</td><td>환경 연출 제어</td></tr></tbody></table></div>
+<h2 id="3-사운드-아키텍처-및-에셋-명세-bgmsfx보이스-27종">3. 사운드 아키텍처 및 에셋 명세 (BGM·SFX·보이스 27종)</h2>
+<h3 id="31-4대-오디오-채널-레이어-및-동적-덕킹">3.1 4대 오디오 채널 레이어 및 동적 덕킹</h3>
+<div class="flow-box"><div class="flow-box-title">진행 흐름도</div><div class="flow-steps"><div class="flow-node">Layer 4: UI &amp; System SFX (0dB)</div><span class="flow-arrow">➔</span><div class="flow-node">Master Audio Mixer</div><span class="flow-arrow">➔</span><div class="flow-node">Layer 3: 장내 아나운서 보이스 27종 (-1~0dB)</div><span class="flow-arrow">➔</span><div class="flow-node">Layer 2: 주행 SFX (-6~-12dB)</div><span class="flow-arrow">➔</span><div class="flow-node">Layer 1: BGM 3종 + 합본 1종 (-4~-6dB)</div><span class="flow-arrow">➔</span><div class="flow-node">Layer 0: 관중 앰비언스 (-3~-8dB)</div><span class="flow-arrow">➔</span><div class="flow-node">Final Stereo Output</div></div></div>
+<div class="table-container"><table><thead><tr><th>제어 항목</th><th>규격</th><th>비고</th></tr></thead><tbody><tr><td><strong>우선순위 체계</strong></td><td><code>P0</code>(골인/판독/우승) &gt; <code>P1</code>(스퍼트/추입/역전) &gt; <code>P2</code>(출발/늦출발) &gt; <code>P3</code>(초반 선두)</td><td>Priority Queue</td></tr><tr><td><strong>BGM 덕킹</strong></td><td>보이스 출력 시 <code>-5.7dB ~ -6.5dB</code> (<code>0.52배</code>) 감쇄</td><td>비트감 유지</td></tr><tr><td><strong>SFX 덕킹</strong></td><td>보이스 출력 시 <code>-3.0dB ~ -4.0dB</code> (<code>0.75배</code>) 감쇄</td><td>주행 SFX 가청도 균형</td></tr><tr><td><strong>어택 / 릴리즈</strong></td><td>선행 어택 <code>40ms</code>, 릴리즈 <code>120ms</code></td><td>Moving Average 스무딩</td></tr><tr><td><strong>오디오 권한 / UI 덕킹</strong></td><td>로비 최초 터치 시 <code>AudioContext.resume()</code> / 팝업·오류·결승 시 <code>0.5초간 -10dB</code></td><td>브라우저 자동재생 대응</td></tr><tr><td><strong>관중 볼륨 엔벨로프</strong></td><td>출발 서지(<code>0.68</code>) ➔ 중반(<code>0.48</code>) ➔ 결승 <code>15m</code> 크레센도(<code>0.80</code>) ➔ 골인(<code>0.82</code>)</td><td><code>sfx_crowd_cheer.mp3</code></td></tr></tbody></table></div>
+<h3 id="32-bgm-sfx-ui-사운드-명세">3.2 BGM · SFX · UI 사운드 명세</h3>
+<ul><li><strong>BGM 규격</strong> (<code>Stereo, 44.1kHz, 192kbps MP3</code>):</li></ul>
+<div class="table-container"><table><thead><tr><th>에셋 ID</th><th>파일명</th><th>콘셉트 / 형식</th><th>재생 제어</th></tr></thead><tbody><tr><td><code>bgm_lobby</code></td><td><code>bgm_lobby_theme.mp3</code></td><td><code>110BPM</code> 챔버 오케스트라 (<code>Loop</code>)</td><td>로비 진입 <code>500ms</code> 페이드인</td></tr><tr><td><code>bgm_race</code></td><td><code>bgm_ingame_race.mp3</code></td><td><code>150BPM</code> 브라스/오케스트라 질주 (<code>Loop</code>)</td><td>총성 시작, 보이스 <code>-5.7dB</code>, 결승 <code>15m</code> <code>0.4s</code> 페이드아웃</td></tr><tr><td><code>bgm_result</code></td><td><code>bgm_result_theme.mp3</code></td><td>승리 축하 팡파레 <code>5.75s</code> (<code>One-shot</code>)</td><td>중간 페이드아웃 없이 전곡 완주</td></tr><tr><td><code>bgm_race_crowd</code></td><td><code>bgm_ingame_race_with_crowd.mp3</code></td><td>질주 + 관중 합본 샘플 <code>30.04s</code> (<code>Loop/Sample</code>)</td><td>단일 트랙 샘플용</td></tr></tbody></table></div>
+<ul><li><strong>주행·UI SFX 규격</strong>:</li></ul>
+<div class="table-container"><table><thead><tr><th>에셋 ID</th><th>파일명</th><th>특성 / 발동 조건</th></tr></thead><tbody><tr><td><code>sfx_ready</code></td><td><code>sfx_race_ready.mp3</code></td><td><code>&quot;Ready...&quot;</code> 단독 음성 (<code>0.40s</code>), 출발 정렬 진입</td></tr><tr><td><code>sfx_countdown_beep</code></td><td><code>sfx_race_countdown_beep.mp3</code></td><td><code>1046Hz</code> C6 전자 벨 (<code>0.25s</code>), <code>3·2·1</code> 카운트다운</td></tr><tr><td><code>sfx_go_beep</code></td><td><code>sfx_race_go_beep.mp3</code></td><td><code>2093Hz</code> C7 전자 벨 (<code>0.48s</code>), 출발 신호</td></tr><tr><td><code>sfx_startgun</code></td><td><code>sfx_race_startgun.mp3</code></td><td>스타트건 단발 총성 (<code>0.48s</code>, MVP 번들 내 합본 버전 <code>1.31s</code> 병행)</td></tr><tr><td><code>sfx_gallop_1~3</code></td><td><code>sfx_race_gallop_[1~3].mp3</code></td><td>수탉 발굽/지면 마찰 <code>3종</code> (<code>1200Hz</code> LPF, 패닝 <code>-0.35~+0.40</code>)</td></tr><tr><td><code>sfx_cluck_1~3</code></td><td><code>sfx_race_cluck_[1~3].mp3</code></td><td>기합/포효 <code>3종</code> (단발 <code>0.39s</code> / 연타 <code>0.60s</code> / 풀 포효 <code>1.78s</code>)</td></tr><tr><td><code>sfx_crowd</code></td><td><code>sfx_crowd_cheer.mp3</code></td><td>야외 관중 함성 앰비언스</td></tr><tr><td><code>sfx_heartbeat</code></td><td><code>sfx_race_heartbeat.mp3</code></td><td>심장 박동음 (옵션 에셋)</td></tr><tr><td><code>sfx_ui_click</code> / <code>confirm</code> / <code>error</code></td><td><code>sfx_ui_[click/confirm/error].mp3</code></td><td>버튼 터치 / 베팅 확정 / 에러·경고(<code>2회</code> 단속)</td></tr><tr><td><code>sfx_countup_loop</code> / <code>end</code></td><td><code>sfx_ui_countup_[loop/end].mp3</code></td><td>정산 카운트업 상승 루프 / 종료 피니시(<code>Coin_Tick_End</code>)</td></tr></tbody></table></div>
+<h3 id="33-주행-5대-오디오-윈도우-및-영문-보이스-27종">3.3 주행 5대 오디오 윈도우 및 영문 보이스 27종</h3>
+<ul><li><strong>오디오 윈도우</strong>: <code>W-1 출발(0.0~4.0s)</code> ➔ <code>W-2 초반 선두(4.0~9.0s)</code> ➔ <code>W-3 중반 역전(9.0~15.0s)</code> ➔ <code>W-4 스퍼트(15.0~22.5s)</code> ➔ <code>W-5 골인/판독(22.5~29.5s)</code>.</li><li><strong>저장 경로</strong>: <code>assets/audio/race/voice/</code> (<code>44.1kHz, 192kbps MP3</code>, 순수 보이스).</li></ul>
+<div class="table-container"><table><thead><tr><th>분류 (수량)</th><th>에셋 ID</th><th>영문 대사 (대표 길이)</th><th class="text-center">우선순위</th></tr></thead><tbody><tr><td><strong>선수 번호 호명 (6종)</strong></td><td><code>vo_rooster_num_01~06</code></td><td><code>&quot;Number 1!&quot;</code> ~ <code>&quot;Number 6!&quot;</code> (<code>1.03s</code>)</td><td class="text-center">조합용</td></tr><tr><td><strong>W-1 출발/늦출발 (5종)</strong></td><td><code>vo_us_start_01~03</code></td><td><code>&quot;And away they go!&quot;</code> (<code>1.03s</code>), <code>&quot;And they&#x27;re off in Rooster Rumble!&quot;</code> (<code>1.24s</code>), <code>&quot;Off the mark and away they sprint!&quot;</code> (<code>1.25s</code>)</td><td class="text-center"><code>P2</code></td></tr><tr><td></td><td><code>vo_us_flinch_01~02</code></td><td><code>&quot;Bad break! Stumbled off the line!&quot;</code> (<code>1.87s</code>), <code>&quot;Awkward start, losing ground early!&quot;</code> (<code>1.41s</code>)</td><td class="text-center"><code>P2</code></td></tr><tr><td><strong>W-2 초반 선두 (3종)</strong></td><td><code>vo_us_early_01~03</code></td><td><code>&quot;Showing early speed to take the lead!&quot;</code> (<code>1.29s</code>), <code>&quot;Grabs the lead early on!&quot;</code> (<code>1.12s</code>), <code>&quot;Setting the pace out front!&quot;</code> (<code>1.15s</code>)</td><td class="text-center"><code>P3</code></td></tr><tr><td><strong>W-3 중반 역전/접전 (4종)</strong></td><td><code>vo_us_over_01~03</code></td><td><code>&quot;Takes over the lead!&quot;</code> (<code>1.03s</code>), <code>&quot;Makes a powerful surge!&quot;</code> (<code>1.15s</code>), <code>&quot;Surging to the front!&quot;</code> (<code>1.04s</code>)</td><td class="text-center"><code>P1</code></td></tr><tr><td></td><td><code>vo_us_side_01</code></td><td><code>&quot;Head-to-head in a battle!&quot;</code> (<code>1.08s</code>)</td><td class="text-center"><code>P1</code></td></tr><tr><td><strong>W-4 라스트 스퍼트 (4종)</strong></td><td><code>vo_us_stretch_01~03</code></td><td><code>&quot;Down the stretch they come!&quot;</code> (<code>1.06s</code>), <code>&quot;Leading them to the wire!&quot;</code> (<code>1.06s</code>), <code>&quot;They&#x27;re sprinting for the wire!&quot;</code> (<code>1.12s</code>)</td><td class="text-center"><code>P1</code></td></tr><tr><td></td><td><code>vo_us_stretch_chui</code></td><td><code>&quot;Charging hard from behind!&quot;</code> (<code>1.12s</code>)</td><td class="text-center"><code>P1</code></td></tr><tr><td><strong>W-5 골인/판독 (5종)</strong></td><td><code>vo_us_win_01~03</code></td><td><code>&quot;Wins it wire-to-wire!&quot;</code> (<code>1.04s</code>), <code>&quot;It is all victory at the wire!&quot;</code> (<code>1.21s</code>), <code>&quot;Takes the victory in Rooster Rumble!&quot;</code> (<code>1.29s</code>)</td><td class="text-center"><code>P0</code></td></tr><tr><td></td><td><code>vo_us_photo_01~02</code></td><td><code>&quot;Too close to call! They cross the line together!&quot;</code> (<code>1.91s</code>), <code>&quot;Nose to nose at the wire! Who took it?!&quot;</code> (<code>1.74s</code>)</td><td class="text-center"><code>P0</code></td></tr></tbody></table></div>
+<h3 id="34-사운드-마스터-리스트43종-및-풀-레이스-샘플-3종">3.4 사운드 마스터 리스트(43종) 및 풀 레이스 샘플 3종</h3>
+<ul><li><strong>에셋 총수</strong>: BGM <code>4종</code> + SFX <code>12종(16파일: Ready, 카운트비프, GO비프, 스타트건, 관중, 발굽3, 기합3, 심박, UI 5)</code> + Voice <code>27종</code> = 총 <strong><code>43종</code></strong> (<code>assets/audio/race/{bgm,sfx,voice,demo}/</code>).</li><li><strong>풀 레이스 시뮬레이션 샘플 3종</strong> (<code>32.55초</code>, 결과 팡파레 <code>5.75초</code> 완주):</li></ul>
+<div class="table-container"><table><thead><tr><th>트랙 구분</th><th>파일 경로</th><th>주요 시나리오</th><th class="text-center">우승</th></tr></thead><tbody><tr><td><strong>샘플 1</strong></td><td><code>assets/audio/race/demo/demo_race_simulation_26s.mp3</code></td><td>3번 선두 ➔ 5번 외곽 급상승 ➔ 5번 우승</td><td class="text-center"><code>5번</code></td></tr><tr><td><strong>샘플 2</strong></td><td><code>assets/audio/race/demo/demo_race_simulation_sample_2.mp3</code></td><td>1번 도주 ➔ 3번 압박 ➔ 4번 폭풍 추입 역전승</td><td class="text-center"><code>4번</code></td></tr><tr><td><strong>샘플 3</strong></td><td><code>assets/audio/race/demo/demo_race_simulation_sample_3.mp3</code></td><td>6번 늦출발 ➔ 2번 단독 선두 ➔ 6번 대역전승</td><td class="text-center"><code>6번</code></td></tr></tbody></table></div>
+<h2 id="4-필수-리소스-에셋-총괄-리스트">4. 필수 리소스 에셋 총괄 리스트</h2>
+<div class="table-container"><table><thead><tr><th>분류</th><th>대표 파일명 정의</th><th>규격 및 수량</th></tr></thead><tbody><tr><td><strong>3D 캐릭터/배경</strong></td><td><code>ch_rooster_base.fbx</code>, <code>tex_rooster_albedo.png</code>, <code>tex_rooster_mask.png</code>, <code>anim_rooster_{idle,walk,run,sprint,flinch}.anim</code>, <code>bg_race_track.fbx</code>, <code>bg_start_gate.fbx</code>, <code>anim_gate_open.anim</code>, <code>bg_finish_line.fbx</code>, <code>anim_finish_break.anim</code>, <code>bg_stadium_props.fbx</code>, <code>tex_skybox_day.png</code></td><td><code>Max 3,000 Tris</code>, <code>30 Bones</code>, <code>1024px</code>, 1식</td></tr><tr><td><strong>UI / 2D 그래픽</strong></td><td><code>ui_badge_{live,upcoming,result,max_payout}.png</code>, <code>ui_icon_{coin,chip}.png</code>, <code>ui_btn_{normal,hover,active,disabled}.png</code>, <code>ui_minimap_track.png</code>, <code>ui_minimap_marker_[1~6].png</code>, <code>ui_ingame_nametag.png</code>, <code>ui_result_{bg_fx,receipt}.png</code>, <code>ui_anim_{rotate,loading}.gif</code></td><td>각 <code>1종</code> (미니맵 마커 <code>6종</code>)</td></tr><tr><td><strong>VFX / 파티클</strong></td><td><code>vfx_tex_{dust,confetti}.png</code>, <code>vfx_sys_{dust_trail,gate_burst,confetti_burst}.prefab</code>, <code>vfx_post_vignette.mat</code></td><td>흙먼지 <code>15/s</code>, 폭죽 <code>30개/회</code>, 1식</td></tr><tr><td><strong>오디오 (참조)</strong></td><td>§3.2 ~ §3.4 명세 <code>assets/audio/race/</code> 참조</td><td>총 <code>43종</code> (<code>MP3</code>) + 샘플 <code>3종</code></td></tr></tbody></table></div>
+</main>
+<div class="toast" id="toast"><span>ℹ️</span><span id="toast-msg">알림</span></div>
+<script>
+function toggleTheme(){const h=document.documentElement;const d=h.getAttribute('data-theme')==='dark';const n=d?'light':'dark';h.setAttribute('data-theme',n);document.getElementById('theme-icon').innerText=d?'🌙':'☀️';document.getElementById('theme-text').innerText=d?'다크':'화이트';localStorage.setItem('rr_theme',n);showToast(d?'화이트 테마 전환':'다크 테마 전환');}
+const savedTheme=localStorage.getItem('rr_theme');
+if(savedTheme==='light'){document.documentElement.setAttribute('data-theme','light');document.getElementById('theme-icon').innerText='🌙';document.getElementById('theme-text').innerText='다크';}
+function toggleGroupManual(id){const g=document.getElementById(id);if(g)g.classList.toggle('open');}
+function expandAllTOC(){document.querySelectorAll('.toc-group').forEach(g=>g.classList.add('open'));}
+function collapseAllTOC(){document.querySelectorAll('.toc-group').forEach(g=>g.classList.remove('open'));}
+function filterTOC(){const v=document.getElementById('toc-filter').value.toLowerCase();document.querySelectorAll('.toc-group').forEach(g=>{if(g.innerText.toLowerCase().includes(v)){g.style.display='';if(v)g.classList.add('open');}else{g.style.display='none';}});}
+window.addEventListener('scroll',()=>{const hs=document.querySelectorAll('h2[id],h3[id]');let cid='';hs.forEach(h=>{if(h.getBoundingClientRect().top<=130)cid=h.getAttribute('id');});if(cid){document.querySelectorAll('.toc-nav a').forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+cid));}});
+function showToast(m){const t=document.getElementById('toast');document.getElementById('toast-msg').innerText=m;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2200);}
+</script>
+</body>
+</html>
