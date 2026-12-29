@@ -1,6 +1,6 @@
 # 🏇 ROOSTER RUMBLE: Derby Race 06 - 연출 · 사운드 · 에셋 구성안
 
-* **현재 문서 버전**: `v2.3.0`
+* **현재 문서 버전**: `v2.4.0`
 * **최종 개정일**: 2026-12-29
 * **문서 정체성**:
   - 적용 대상: Derby Race 3D 모델·애니메이션·VFX 최적화 제약, 4대 연출 CSV 파이프라인, 4대 오디오 레이어·동적 덕킹·BGM/SFX/영문 보이스 27종·에셋 리스트 정본
@@ -14,7 +14,8 @@
 
 | 버전 (Version) | 개정일 (Date) | 주요 개정 내역 및 상세 변경 사항 | 관련 절 바로가기 |
 | :---: | :---: | :--- | :--- |
-| **v2.3.0** | 2026-12-29 | **[MVP 8대 모듈 분리 개편]**<br>기존 `Derby Race MVP 구성안` §7~§8, `인게임 사운드 구성안`(상세/MVP), `통합 MVP 구성안` §3.6 에셋·모션·CSV 규격을 통합 분리 신설 | • [[#0. 핵심 요약 · 주요 용어 · 오디오 흐름 예시\|0장 핵심 요약]]<br>• [[#3. 사운드 아키텍처 및 에셋 명세 (BGM·SFX·보이스 27종)\|3장 사운드]]<br>• [[#4. 필수 리소스 에셋 총괄 리스트\|4장 에셋]] |
+| **v2.3.0** | 2026-12-29 | **[MVP 8대 모듈 분리 개편]**<br>기존 `Derby Race MVP 구성안` §7~§8, `인게임 사운드 구성안`(상세/MVP), `통합 MVP 구성안` §3.6 에셋·모션·CSV 규격을 통합 분리 신설 | • (`versions/legacy_derby_v230/` 보관) |
+| **v2.4.0** | 2026-12-29 | **[시골 오솔길 트랙 · 충돌 연출 에셋 갱신]**<br>직선 트랙(`bg_race_track.fbx`)을 구불구불 시골 오솔길 곡선 트랙으로 전환, 침범/충돌 깃털 비산 VFX 및 `SFX_DERBY_BUMP` 에셋 목록 추가 | • [[#4. 필수 리소스 에셋 총괄 리스트\|4장 에셋]] |
 
 ---
 
@@ -185,7 +186,7 @@ flowchart TD
 
 | 분류 | 대표 파일명 정의 | 규격 및 수량 |
 | :--- | :--- | :--- |
-| **3D 캐릭터/배경** | `ch_rooster_base.fbx`, `tex_rooster_albedo.png`, `tex_rooster_mask.png`, `anim_rooster_{idle,walk,run,sprint,flinch}.anim`, `bg_race_track.fbx`, `bg_start_gate.fbx`, `anim_gate_open.anim`, `bg_finish_line.fbx`, `anim_finish_break.anim`, `bg_stadium_props.fbx`, `tex_skybox_day.png` | `Max 3,000 Tris`, `30 Bones`, `1024px`, 1식 |
-| **UI / 2D 그래픽** | `ui_badge_{live,upcoming,result,max_payout}.png`, `ui_icon_{coin,chip}.png`, `ui_btn_{normal,hover,active,disabled}.png`, `ui_minimap_track.png`, `ui_minimap_marker_[1~6].png`, `ui_ingame_nametag.png`, `ui_result_{bg_fx,receipt}.png`, `ui_anim_{rotate,loading}.gif` | 각 `1종` (미니맵 마커 `6종`) |
-| **VFX / 파티클** | `vfx_tex_{dust,confetti}.png`, `vfx_sys_{dust_trail,gate_burst,confetti_burst}.prefab`, `vfx_post_vignette.mat` | 흙먼지 `15/s`, 폭죽 `30개/회`, 1식 |
-| **오디오 (참조)** | §3.2 ~ §3.4 명세 `assets/audio/race/` 참조 | 총 `43종` (`MP3`) + 샘플 `3종` |
+| **3D 캐릭터/배경** | `ch_rooster_base.fbx`, `tex_rooster_albedo.png`, `tex_rooster_mask.png`, `anim_rooster_{idle,walk,run,sprint,flinch,bump}.anim`, `bg_country_trail_track.fbx` *(구 직선 `bg_race_track.fbx` 대체)*, `bg_start_gate.fbx`, `anim_gate_open.anim`, `bg_finish_line.fbx`, `anim_finish_break.anim`, `bg_stadium_props.fbx`, `tex_skybox_day.png` | `Max 3,000 Tris`, `30 Bones`, `1024px`, 1식 |
+| **UI / 2D 그래픽** | `ui_badge_{live,upcoming,result,max_payout,mid,long}.png`, `ui_icon_{coin,chip}.png`, `ui_btn_{normal,hover,active,disabled}.png`, `ui_minimap_track.png`, `ui_minimap_marker_[1~6].png`, `ui_ingame_nametag.png`, `ui_result_{bg_fx,receipt}.png`, `ui_anim_{rotate,loading}.gif` | 각 `1종` (미니맵 마커 `6종`) |
+| **VFX / 파티클** | `vfx_tex_{dust,confetti,feather}.png`, `vfx_sys_{dust_trail,gate_burst,confetti_burst,bump_feather}.prefab`, `vfx_post_vignette.mat` | 흙먼지 `15/s`, 폭죽 `30개/회`, 충돌 깃털 비산 1식 |
+| **오디오 (참조)** | §3.2 ~ §3.4 명세 `assets/audio/race/` + 충돌 효과음 `SFX_DERBY_BUMP` | 총 `43종` (`MP3`) + 충돌 `1종` + 샘플 `3종` |

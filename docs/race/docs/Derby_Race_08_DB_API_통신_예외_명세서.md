@@ -1,6 +1,6 @@
 # 🏇 ROOSTER RUMBLE: Derby Race 08 - DB · API · 통신 · 예외 명세서
 
-* **현재 문서 버전**: `v2.3.0`
+* **현재 문서 버전**: `v2.4.0`
 * **최종 개정일**: 2026-12-29
 * **문서 정체성**:
   - 적용 대상: Derby Race 5단계 상태 머신, REST API 4종, WebSocket `derby:odds_update`, 논리 DB 스키마(`t_derby_bet_payout`), 멱등성·잠금 제어 및 6대 예외 환불 명세서
@@ -14,7 +14,8 @@
 
 | 버전 (Version) | 개정일 (Date) | 주요 개정 내역 및 상세 변경 사항 | 관련 절 바로가기 |
 | :---: | :---: | :--- | :--- |
-| **v2.3.0** | 2026-12-29 | **[MVP 8대 모듈 분리 개편]**<br>기존 `배당률 산출 정의` §7, `베팅 및 배당 정의` §4.2~§4.5, `순위 산출 정의` §2·§10, `Derby Race MVP 구성안` §6.4·§9.1 통합 분리 신설 | • [[#0. 핵심 요약 · 주요 용어\|0장 핵심 요약]]<br>• [[#2. REST API 4종 및 WebSocket 실시간 동기화\|2장 API·WS]]<br>• [[#4. 예외 처리 · 타임아웃 · 환불 정책 (6종)\|4장 예외 6종]] |
+| **v2.3.0** | 2026-12-29 | **[MVP 8대 모듈 분리 개편]**<br>기존 `배당률 산출 정의` §7, `베팅 및 배당 정의` §4.2~§4.5, `순위 산출 정의` §2·§10, `Derby Race MVP 구성안` §6.4·§9.1 통합 분리 신설 | • (`versions/legacy_derby_v230/` 보관) |
+| **v2.4.0** | 2026-12-29 | **[중거리·장거리 API 필드 및 클라 진행 데이터 분리 반영]**<br>`GET /api/v1/derby/schedule` 응답에 `distance_type` (`MID`/`LONG`), `target_duration_sec` 추가 및 상태 머신 주행 시간(`중거리 1.5~2분 / 장거리 4~5분`) 갱신 | • [[#2.1 REST API 4종 규격\|2.1절 API]] |
 
 ---
 
@@ -50,7 +51,7 @@
 ```mermaid
 flowchart LR
     S1["1. BettingOpen<br>초기 참고(P=0) / 실시간 배당 갱신"] -->|"시작 30초 전"| S2["2. BettingClosed<br>신규 베팅 차단 · is_final=true 동결"]
-    S2 -->|"주행 완료"| S3["3. RaceResultComputed<br>1~6위 확정 · NO_WINNER 판정"]
+    S2 -->|"주행 완료<br>(MID 1.5~2분 / LONG 4~5분)"| S3["3. RaceResultComputed<br>1~6위 확정 · NO_WINNER 판정"]
     S3 -->|"정산 적재"| S4["4. PayoutCommitted<br>t_derby_bet_payout · 멱등키 고정"]
     S4 -->|"공개 완료"| S5["5. ResultPublished<br>Result 탭 노출 · Claim 수령"]
     S1 -.->|"장애/중단"| C["RACE CANCELED<br>유효 마권 전액 자동 환불"]
@@ -73,7 +74,7 @@ flowchart LR
 
 | 기능 | Method & Endpoint | 주요 요청(Request) 파라미터 | 주요 응답(Response) 필드 |
 | :--- | :--- | :--- | :--- |
-| **경주 스케줄·배당 조회** | `GET /api/v1/derby/schedule` | `date` (`YYYY-MM-DD`) | `races[]` (`race_id`, `start_time`, `status`, `is_reference`, `chickens[]`, `odds_win[6]`, `odds_quinella[15]`, `pool_win`, `pool_quinella`) |
+| **경주 스케줄·배당 조회** | `GET /api/v1/derby/schedule` | `date` (`YYYY-MM-DD`) | `races[]` (`race_id`, `start_time`, **`distance_type`** (`"MID"\|"LONG"`), **`target_duration_sec`**, `status`, `is_reference`, `chickens[]`, `odds_win[6]`, `odds_quinella[15]`, `pool_win`, `pool_quinella`) |
 | **경주 베팅 접수** | `POST /api/v1/derby/bet` | `race_id`, `bet_type` (`WIN`\|`QUINELLA`), `targets[]`, `amount`, `currency_type` (VIP: `Points`) | `payout_tx_id`, `preview_odds`, `remaining_credit` |
 | **경주 배당금 수령 (`Claim`)** | `POST /api/v1/derby/claim` | `payout_tx_ids[]` (단건 / `Claim All`) | `total_payout_amount`, `claimed_ids[]`, `updated_credit_balance` |
 | **VIP 내부 환전** | `POST /api/v1/vip/wallet/exchange` | `amount_points`, `direction: "CASHABLE_TO_POINTS"` | `Cashable` `1:1` 차감 ➔ `Points` 즉시 가산 (역환전 거부) |

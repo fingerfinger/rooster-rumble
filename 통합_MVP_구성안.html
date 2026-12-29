@@ -1182,13 +1182,12 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(-
 <div class="formula-card"><div class="formula-body">$$\text{라인 셔플 키} = \text{시드 기반 난수 함수}(\text{raceSeed} + \text{":line:"} + \text{chickenId})$$</div></div>
 <ul>
 <li><strong>게이트 배정</strong>: 생성된 라인 셔플 키를 오름차순으로 정렬한 순번(1~6)으로 게이트 라인 부여 (셔플 키 동률 시 <code>chickenId</code> 오름차순 정렬)</li>
-<li><strong>24시간 자동 인터벌 및 쿨다운</strong>: 20분 간격 하루 총 72회 레이스(R-20260905-01 ~ R-20260905-72) 자동 운영, 1회 참전 닭은 2개 레이스(40분간) 참전 쿨다운 잠금</li>
+<li><strong>24시간 자동 인터벌 및 쿨다운 (<code>v2.4.0</code> 개편)</strong>: <strong><code>30분</code> 간격 하루 총 <code>48회</code> 레이스</strong>(<code>R-20260905-01 ~ R-20260905-48</code>, <code>00:00~23:30</code>) 자동 운영. <strong>중거리(<code>MID</code> 기본, <code>1.5~2분</code>, <code>36회</code>) : 장거리(<code>LONG</code>, <code>4~5분</code>, <code>12회</code>) = <code>3:1</code> 편성</strong>. 상세 정본: <a href="../race/docs/Derby_Race_02_대진표_스케줄_정의서.html">Derby_Race_02_대진표_스케줄_정의서.md</a></li>
 </ul>
-<h4>3.1.2 하루치(72회) 경주 24시간 전체 타임 스케줄 명세표</h4>
+<h4>3.1.2 하루치(48회) 경주 24시간 전체 타임 스케줄 명세 (<code>30분</code> 간격 · 중/장거리 <code>3:1</code>)</h4>
 <ul>
-<li><strong>명세 안내</strong>: 하루 24시간 20분 간격 총 72회 경주(R-20260905-01 ~ R-20260905-72) 전수 타임 스케줄 및 로스터 배치 데이터표는 문서 가독성 유지를 위해 별도 마스터 데이터 문서 분리 수록.</li>
-<li><strong>마스터 데이터 명세표</strong>: [[통합 MVP 마스터 데이터 테이블.md#1. [경주 모드] 하루치(72회) 경주 24시간 전체 타임 스케줄 명세표|1. [경주 모드] 하루치(72회) 경주 24시간 전체 타임 스케줄 명세표]]</li>
-<li><strong>연동 마스터 데이터 CSV</strong>: <a href="data/01_derby_race_daily_schedule_72.csv">01_derby_race_daily_schedule_72.csv</a></li>
+<li><strong>명세 안내</strong>: <code>30분</code> 간격 총 <code>48회</code> 경주(<code>00:00 ~ 23:30</code>, <code>MID 36회 / LONG 12회</code>) 정본 CSV는 아래 파일 연동 (구 <code>20분</code> 간격 <code>72회</code> 표는 하위 호환 보관).</li>
+<li><strong>연동 마스터 데이터 CSV</strong>: <a href="data/01_derby_race_daily_schedule_48.csv">01_derby_race_daily_schedule_48.csv</a> <em>(구 보관본: <a href="data/01_derby_race_daily_schedule_72.csv">01_derby_race_daily_schedule_72.csv</a>)</em></li>
 </ul>
 <h3 id="32-주행-스타일-6종-명세-주요-능력치-및-컨디션-5등급-연동-규칙">3.2 주행 스타일 6종 명세, 주요 능력치 및 컨디션 5등급 연동 규칙</h3>
 <h4>■ 주행 스타일 6종 주요 능력치, 가중치 및 특성 명세표</h4>
@@ -1701,40 +1700,33 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(-
 <li><strong>[계산 예시 (도주 스타일)]</strong>: 도주 스타일(출발 40%, 속도 40%, 지구력 20%) 기준: $\text{가중 능력치} = (\text{출발} \times 0.4) + (\text{속도} \times 0.4) + (\text{지구력} \times 0.2)$ 산출 적용</li>
 </ul>
 <ol start="2">
-<li><strong>기본 경주 시간 산출 공식</strong>:</li>
+<li><strong>기본 경주 시간 산출 공식 (<code>v2.4.0</code>: <code>MID</code> / <code>LONG</code> 2타입 · 경주 시간 절대값 원칙)</strong>:</li>
 </ol>
-<div class="formula-card"><div class="formula-body">$$\text{기본 경주 시간} = 20.0\text{초} - \left(\left(\text{가중 능력치} - 60\right) \times 0.05\text{초}\right)$$</div></div>
+<div class="formula-card"><div class="formula-body">$$\text{기본 경주 시간}_{\text{MID}} = 105.0\text{초} - \left(\left(\text{가중 능력치} - 70\right) \times 0.40\text{초}\right), \qquad \text{기본 경주 시간}_{\text{LONG}} = 270.0\text{초} - \left(\left(\text{장거리 가중 능력치} - 70\right) \times 0.85\text{초}\right)$$</div></div>
 <ul>
-<li><strong>[연산식 설명]</strong>: 기준 스탯 60점 기준 기본 완주 시간 20.0초 설정 (가중 능력치 1점 상승 시 완주 시간 0.05초 단축, 1점 하락 시 0.05초 지연 적용)</li>
-<li><strong>[계산 예시]</strong>: 가중 능력치 80점 보유 선수: 기준(60점) 대비 +20점이므로 $20.0 - (20 \times 0.05) = 19.0\text{초}$ 기본 완주 시간 산출</li>
+<li><strong>[연산식 설명]</strong>: 중간 돌발 이슈 발생 여부와 무관하게 서버 출발~도착 시간(<code>finishTimeMs</code>) 절대값만으로 순위 확정 (<a href="../race/docs/Derby_Race_04_순위_산출_정의서.html">Derby_Race_04_순위_산출_정의서.md</a> 참조)</li>
+<li><strong>[계산 예시 (<code>MID</code> 가중 능력치 <code>80</code>)]</strong>: $105.0 - ((80 - 70) \times 0.40) = 101.0\text{초}$</li>
 </ul>
 <ol start="3">
 <li>
-<p><strong>레이스 무작위 보정</strong>: <code>raceSeed</code> 기반 고정 난수로 <strong><code>-3 ~ +3</code> 정수 보정치</strong> 적용
-   * <strong>[연산식 설명]</strong>: 서버 발급 경기 시드값(<code>raceSeed</code>) 기준 각 스탯에 <code>-3 ~ +3</code> 정수 난수 합산 보정 (동일 시드 및 선수 조합 시 100% 동일 결과 재현)
-   * <strong>[시드 키 구조]</strong>: <code>raceSeed + ":stat:" + chickenId + ":" + statKey</code> 해시 기반 독립 정수 추출</p>
+<p><strong>레이스 무작위 보정</strong>: <code>raceSeed</code> 기반 고정 난수로 <strong><code>-3 ~ +3</code> 정수 보정치</strong> 적용</p>
 </li>
 <li>
-<p><strong>최종 도착 시간 산출 연산</strong>:</p>
+<p><strong>최종 도착 시간 산출 연산 (<code>MID 90~120초</code> / <code>LONG 240~300초</code>)</strong>:</p>
 </li>
 </ol>
-<div class="formula-card"><div class="formula-body">$$\text{최종 경주 시간} = \text{Clamp}\left(\frac{\lfloor(\text{기본 경주 시간} + \text{시간 난수}) \times 1000\rfloor}{1000}, \;\; 16.000\text{초}, \;\; 24.000\text{초}\right)$$</div></div>
+<div class="formula-card"><div class="formula-body">$$\text{최종 경주 시간}_{\text{MID}} = \text{Clamp}\left(\frac{\lfloor(\text{기본 시간}_{\text{MID}} + \text{시간 난수}) \times 1000\rfloor}{1000}, \;\; 90.000\text{초}, \;\; 120.000\text{초}\right), \qquad \text{최종 경주 시간}_{\text{LONG}} = \text{Clamp}\left(\frac{\lfloor(\text{기본 시간}_{\text{LONG}} + \text{시간 난수}) \times 1000\rfloor}{1000}, \;\; 240.000\text{초}, \;\; 300.000\text{초}\right)$$</div></div>
 <ul>
-<li><strong>[연산식 설명]</strong>:<ul>
-<li><strong>① 미세 시간 난수 합산</strong>: 기본 경주 시간에 당일 경기 미세 오차(<code>시간 난수</code>) 합산</li>
-<li><strong>② 1/1000초(ms) 단위 절사</strong>: 소수점 셋째 자리(1ms 단위) 이하 버림(<code>Math.floor</code>) 처리 후 실제 레이스 기록(예: <code>18.452초</code>) 확정</li>
-<li><strong>③ 안전 한계값 고정(Clamp)</strong>: 스탯/난수 극단값 발생 시에도 최종 시간을 <strong>최소 16.000초 ~ 최대 24.000초 범위로 고정</strong>하여 비정상 기록 방지</li>
-</ul>
-</li>
+<li><strong>[연산식 설명]</strong>: <code>MID</code>(일반 <code>0.5~3.5초</code>/변칙 <code>0.5~6.0초</code>) · <code>LONG</code>(일반 <code>1.0~7.0초</code>/변칙 <code>1.0~12.0초</code>) 난수 합산 후 <code>1ms</code> 절사 및 구간 고정</li>
 </ul>
 <ol start="5">
-<li><strong>동점 처리 규칙 (Tie-breaking)</strong>: 동일 ms 발생 시 <code>raceSeed</code> 기반 난수(<code>0.000001 ~ 0.999999</code>)를 결합하여 단일 1위 확정
-   * <strong>[연산식 설명]</strong>: 1/1000초(ms) 단위까지 동일 기록(예: 둘 다 <code>18.234초</code>) 발생 시, 고유 시드 난수를 추가 결합하여 단일 1위 확정 처리</li>
+<li><strong>동점 처리 규칙 (Tie-breaking)</strong>: 동일 <code>ms</code> 발생 시 <code>raceSeed</code> 기반 난수(<code>0.000001 ~ 0.999999</code>) 결합으로 단일 순위 확정</li>
 </ol>
-<h4>■ 클라이언트 트랙 렌더링 및 시각 보간 연출 요구사항</h4>
+<h4>■ 시골 오솔길 트랙 · 침범 허용 · 클라이언트 진행 데이터 별도 생성 원칙 (<code>v2.4.0</code>)</h4>
 <ul>
-<li><strong>경기 결과 및 완주 기록 동기화</strong>: 서버에서 판정한 최종 도착 시간(ms) 및 1~6위 순위 데이터를 기반으로 130m(명목 1,200m 축척) 트랙에서 선수 간 순위 변동과 가감속을 자연스럽게 시각화함</li>
-<li><strong>결승선 통과 판정 일치</strong>: 결승선 통과 시점은 서버 판정 순위 및 시간과 오차 없이 일치하도록 렌더링 연출을 완결함 (세부 물리 렌더링 및 프레임 보간 알고리즘은 클라이언트 엔진 재량에 위임)</li>
+<li><strong>트랙 형태 개편</strong>: 직선 6레인 고정 트랙 폐기 ➔ <strong>구불구불 시골 오솔길 곡선 트랙(가변 노폭 미적용) + 선수 간 트랙 침범·충돌 허용</strong>.</li>
+<li><strong>서버 vs 클라이언트 R&amp;R 분리</strong>: 서버는 <code>distance_type</code>, <code>finishTimeMs</code>, 순위, <code>raceSeed</code>만 확정 전달. <strong>경주 진행 데이터(오솔길 궤적·트랙 침범·충돌·돌발 연출)는 클라이언트 파트에서 별도 생성</strong>하며, 기획 문서는 이슈 5종 발생 확률 참고 기준만 제공 (<a href="../race/docs/Derby_Race_05_인게임_주행_구성안.html">Derby_Race_05_인게임_주행_구성안.md</a> 참조).</li>
+<li><strong>결승선 통과 일치</strong>: 중간 연출 가감속은 잔여 구간에서 자동 상쇄하여 최종 결승선 통과 시각이 서버 확정 <code>finishTimeMs</code>와 일치.</li>
 </ul>
 <h3 id="36-더비-레이스-3d-모델모션카메라환경-변수-및-피니쉬-3단계-상용화-연출-규격">3.6 더비 레이스 3D 모델·모션·카메라·환경 변수 및 피니쉬 3단계 상용화 연출 규격</h3>
 <h4>1) 3D 캐릭터 모델 구조 (단일 리그 기반 + 등급별 외형 파츠) 및 게이트 번호 인디케이터 규격</h4>
