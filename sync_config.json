@@ -1679,7 +1679,7 @@
     },
     {
       "id": "demo_farm_prototype",
-      "title": "Rumble Farm VIP 라운지 3D 프로토타입",
+      "title": "Rumble Farm 통합 3D 프로토타입 (PC · 모바일 세로/가로 · VIP/APP)",
       "category": "demos",
       "subcat": "demo",
       "game_mode": "farm",
@@ -1689,17 +1689,17 @@
       "is_demo": true,
       "badge": "프로토타입",
       "badge_type": "success",
-      "desc": "미국 VIP 라운지 전용 3D 목장 시연 프로토타입 (실제 GLB + 30두 PBR 텍스처 · Points/Cashable · 내부 환전 · VIP 4대 기능)",
+      "desc": "3종 고정 화면 확대·축소 기준(390×844 / 844×390 / 1280×720) 적용 · VIP(Points/Cashable) & 캐주얼 앱(Gold/Gem/Feed/무료알/거래소/퀘스트/칭호 20종/리그 시뮬) 단일 통합 3D 프로토타입 (붉은 헛간 · 회전 풍차 · 황금 닭 둥지 · 목조 닭장)",
       "tags": [
         "농장",
-        "VIP라운지",
-        "프로토타입",
+        "통합프로토타입",
         "3D_GLB",
         "30두_PBR",
-        "Points",
-        "Cashable",
-        "내부환전",
-        "v2.0.0"
+        "화면크기기준",
+        "VIP",
+        "캐주얼앱",
+        "닭둥지",
+        "목조닭장"
       ]
     },
     {
@@ -1902,34 +1902,6 @@
         "색상개선",
         "팔레트",
         "Markdown"
-      ]
-    },
-    {
-      "id": "demo_farm_casual_app",
-      "title": "Rumble Farm 캐주얼 앱 프로토타입 (풀버전 · 인게임 통합)",
-      "category": "demos",
-      "subcat": "demo",
-      "game_mode": "farm",
-      "src": "Rumble_Farm_캐주얼_앱_프로토타입.html",
-      "dest": "docs/farm/demo/Rumble_Farm_캐주얼_앱_프로토타입.html",
-      "is_final": true,
-      "is_issue": true,
-      "is_demo": true,
-      "badge": "캐주얼앱",
-      "badge_type": "success",
-      "desc": "웹/인게임 비분리 풀스크린 3D 캐주얼 모바일 앱 프로토타입 (Gold/Gem/Feed, 3스탬프 무료알·거래소 8%·퀘스트/업적/칭호 20종·실사 병아리·인게임 Derby/Pit 리그 완결)",
-      "tags": [
-        "농장",
-        "캐주얼앱",
-        "풀버전",
-        "인게임통합",
-        "3D",
-        "프로토타입"
-      ],
-      "related_doc_ids": [
-        "demo_farm_prototype",
-        "doc_farm_mvp_html",
-        "doc_rooster_color_proposal_html"
       ]
     },
     {
