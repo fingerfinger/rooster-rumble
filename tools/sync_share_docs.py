@@ -238,10 +238,13 @@ def rewrite_links(content: str, ext: str, link_map: dict[str, str]) -> str:
                 base, anc = target.split("#", 1)
                 anchor = "#" + anc
             decoded = urllib.parse.unquote(base)
+            decoded_leaf = decoded.rsplit("/", 1)[-1]
             if base in link_map:
                 new_base = link_map[base]
             elif decoded in link_map:
                 new_base = link_map[decoded]
+            elif decoded_leaf in link_map and base.startswith(("../", "./")):
+                new_base = link_map[decoded_leaf]
             else:
                 return m.group(0)
             return f'{attr}={quote}{new_base}{anchor}{quote}'
@@ -341,7 +344,7 @@ def verify_share_dir() -> int:
         text = p.read_text(encoding="utf-8")
         if p.suffix.lower() == ".html":
             for target in re.findall(r'href="([^"]+)"', text):
-                if target.startswith(("#", "http://", "https://", "mailto:", "javascript:", "data:", "${")):
+                if target.startswith(("#", "http://", "https://", "mailto:", "javascript:", "data:", "file://", "${")):
                     continue
                 base = urllib.parse.unquote(target.split("#", 1)[0])
                 if not base:
