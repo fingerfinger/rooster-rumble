@@ -6,7 +6,7 @@
 <title>ROOSTER · RUMBLE / FARM</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;1,700;1,800&family=JetBrains+Mono:wght@500;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,500;0,600;0,700;0,800;1,700;1,800&family=JetBrains+Mono:wght@500;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
 <script type="importmap">
 {
@@ -1470,6 +1470,1196 @@ body::before { display: none; }
 .stage-bottom-bar { z-index: 10; }
 .stage-reveal-card { z-index: 15; }
 
+
+/* ==================== ROOSTER RUMBLE v3.0.0 BROADCAST TONE & MANNER ==================== */
+:root {
+  --bg: #08090B;
+  --ink: #15171C;
+  --line: #3A3F49;
+  --txt: #F2F3F5;
+  --sub: #D5DAE1;
+  --dim: #AEB5BF;
+  --lab: #9BA4B1;
+  --gold: #FFC233;
+  --goldh: #FFDC7C;
+  --red: #E03131;
+  --redD: #7C0D1E;
+  --redM: #B5182C;
+  --blue: #2D7BF0;
+  --blueM: #1756B6;
+  --blueD: #0F3A80;
+  --cream: #FFE2B0;
+  --yel: #FFD23C;
+  --grn: #43C47A;
+  --l1: #D7263D;
+  --l2: #F2F2F2;
+  --l3: #1F6FE0;
+  --l4: #FFC233;
+  --l5: #1E9E5A;
+  --l6: #17181C;
+
+  /* Map legacy prototype variables into official v3.0.0 tokens */
+  --bg-canvas: #08090B;
+  --bg-surface: #111318;
+  --bg-panel: #161920;
+  --bg-panel-2: #222631;
+  --bg-recessed: #0C0E12;
+  --bg-slate: #1A1D24;
+  --border: #3A3F49;
+  --border-subtle: rgba(255, 255, 255, 0.12);
+  --border-strong: rgba(255, 194, 51, 0.78);
+  --lime: #FFC233;
+  --lime-hover: #FFDC7C;
+  --lime-muted: rgba(255, 194, 51, 0.16);
+  --gold-hover: #FFDC7C;
+  --farm-green: #43C47A;
+  --farm-green-muted: rgba(67, 196, 122, 0.16);
+  --rust: #E03131;
+  --crimson: #E03131;
+  --cobalt: #2D7BF0;
+  --text-main: #F2F3F5;
+  --text-sub: #D5DAE1;
+  --text-muted: #AEB5BF;
+  --font-display: 'Barlow Condensed', 'Pretendard', 'Apple SD Gothic Neo', sans-serif;
+  --font-body: 'Barlow Condensed', 'Pretendard', 'Apple SD Gothic Neo', sans-serif;
+}
+
+#fit {
+  font-family: 'Barlow Condensed', 'Pretendard', 'Apple SD Gothic Neo', sans-serif;
+  color: var(--txt);
+  background: var(--bg);
+  letter-spacing: 0.01em;
+  box-shadow: 0 28px 90px rgba(0, 0, 0, 0.78), 0 0 0 1px rgba(255, 194, 51, 0.28);
+}
+
+/* Sharp 0px broadcast geometry everywhere inside #fit and modals */
+#fit .rr-hdr, #fit .rr-pbar, #fit .rr-wb,
+#fit .rr-nav-tab, #fit .rr-wb-tab, #fit .pt-dock-btn,
+#fit .mode-switch, #fit .mode-btn,
+#fit .btn, #fit .btn-sm, #fit .hud-btn, #fit .pt-icon-btn,
+#fit .bc-card, #fit .ticket-card, #fit .rooster-card, #fit .rooster-avatar, #fit .action-row,
+#fit .badge, #fit .seg-bar, #fit .seg-btn,
+#fit .vip-select, #fit .vip-input, #fit .stake-box, #fit .chip-btn,
+#fit .corner-box, #fit .corner-avatar-ring, #fit .stage-reveal-card,
+#fit .cquick-btn, #fit .rr-rcard, #fit .rr-cell, #fit .rr-drawer, #fit .pt-sheet,
+#fit .prog-track, #fit .prog-fill, #fit .pity-pip,
+#fit .cheer-track, #fit .cheer-sweet, #fit .cheer-needle,
+#fit .cam-pill, #fit .mood-pill, #fit .icon-step-btn, #fit .sel-switcher,
+#fit .pc-wallet-btn, #fit .pt-wallet-btn, #fit .rr-wallet-btn,
+#fit .rr-cam-bar, #fit .rr-chip-w, #fit .rr-tg, #fit .rr-pl,
+.vip-modal, .drawer-panel, .toast-bar, .vip-modal .btn, .vip-modal .bc-card,
+.vip-modal .action-row, .vip-modal .badge, .vip-modal .stake-box, .vip-modal .chip-btn,
+.vip-modal .lane-track, .vip-modal .lane-runner, .vip-modal .prog-track, .vip-modal .prog-fill,
+.vip-modal .settings-panel, .drawer-panel .btn {
+  border-radius: 0 !important;
+}
+
+/* Keep round status dots & live pulse circular */
+i.rr-pulse, .rr-pulse, .status-dot {
+  border-radius: 50% !important;
+}
+
+/* 100% Fullscreen Stage Shell */
+.rr-stage-shell {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--bg);
+}
+#fit[data-shape="portrait"] .rr-stage-shell {
+  width: 390px;
+  height: 776px;
+}
+#stage-slot {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background: var(--bg);
+}
+
+/* Subtle cinematic top/bottom broadcast vignette over 3D */
+.rr-shade {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background:
+    linear-gradient(180deg, rgba(5, 7, 12, 0.56) 0%, rgba(5, 7, 12, 0.10) 24%, rgba(5, 7, 12, 0.03) 56%, rgba(5, 6, 9, 0.84) 94%);
+}
+#fit[data-shape="portrait"] .rr-shade {
+  background:
+    linear-gradient(180deg, rgba(5, 7, 12, 0.72) 0%, rgba(5, 7, 12, 0.22) 26%, rgba(5, 7, 12, 0.04) 55%, rgba(5, 6, 9, 0.88) 95%);
+}
+#fit[data-shape="landscape"] .rr-shade {
+  background:
+    linear-gradient(180deg, rgba(5, 7, 12, 0.64) 0%, rgba(5, 7, 12, 0.08) 28%, rgba(5, 7, 12, 0.06) 65%, rgba(5, 6, 9, 0.82) 98%);
+}
+
+/* Broadcast Typography */
+.rr-t {
+  font-family: 'Barlow Condensed', 'Pretendard', sans-serif;
+  font-weight: 700;
+  line-height: 0.86;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+  color: #fff;
+  text-shadow: 0 4px 0 rgba(0, 0, 0, 0.36), 0 14px 30px rgba(0, 0, 0, 0.6);
+  white-space: nowrap;
+}
+.rr-lb {
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--sub);
+  line-height: 1.1;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.75);
+}
+.rr-lb.g { color: var(--gold); }
+.rr-chip-w {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 10px;
+  background: #F2F3F5;
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  line-height: 1.15;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.42);
+  white-space: nowrap;
+}
+
+/* Shield Emblem */
+.rr-shield {
+  display: block;
+  object-fit: contain;
+  filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.62));
+  flex-shrink: 0;
+  user-select: none;
+  pointer-events: none;
+}
+
+/* Official Top Header — PC (64px) */
+.rr-hdr {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 64px;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 0 10px 0 12px;
+  background: linear-gradient(180deg, rgba(16, 18, 22, 0.97), rgba(28, 31, 37, 0.94));
+  border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.55);
+}
+.rr-hdr::before, .rr-pbar::before, .rr-wb::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(118deg, rgba(255, 255, 255, 0.028) 0 26px, transparent 26px 52px);
+  pointer-events: none;
+}
+.rr-hdr > *, .rr-pbar > *, .rr-wb > * { position: relative; z-index: 1; }
+.rr-hdr-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  flex-shrink: 0;
+}
+.rr-shield-pc {
+  width: 48px;
+  height: 54px;
+  margin-top: 8px;
+  margin-bottom: -10px;
+}
+.rr-brand-stack {
+  display: flex;
+  flex-direction: column;
+  line-height: 1;
+  white-space: nowrap;
+}
+.rr-brand-stack small {
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  color: var(--gold);
+  line-height: 1;
+}
+.rr-brand-stack b {
+  font-size: 26px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  line-height: 0.95;
+  color: #fff;
+  text-shadow: 0 3px 0 rgba(0, 0, 0, 0.35);
+}
+.rr-brand-stack b .g { color: var(--gold); }
+
+/* Sharp Broadcast Mode Switch ([VIP | APP]) */
+#fit .mode-switch {
+  display: inline-flex;
+  align-items: stretch;
+  border: 1.5px solid rgba(255, 255, 255, 0.44);
+  background: rgba(8, 9, 11, 0.85);
+  padding: 0;
+  gap: 0;
+  flex-shrink: 0;
+}
+#fit .mode-btn {
+  border: none;
+  background: transparent;
+  color: #fff;
+  font-family: 'Barlow Condensed', 'Pretendard', sans-serif;
+  font-weight: 700;
+  letter-spacing: 0.10em;
+  text-transform: uppercase;
+  padding: 0 11px;
+  cursor: pointer;
+  line-height: 1;
+  white-space: nowrap;
+}
+#fit .mode-btn.active {
+  background: #fff;
+  color: var(--ink);
+}
+#fit[data-shape="pc"] .mode-btn { min-height: 44px; font-size: 15px; }
+#fit[data-shape="portrait"] .mode-btn,
+#fit[data-shape="landscape"] .mode-btn { min-height: 56px; font-size: 15px; padding: 0 10px; }
+
+/* White-Block Active Navigation Tabs */
+.rr-nav {
+  display: flex;
+  align-items: stretch;
+  height: 64px;
+  flex-shrink: 0;
+}
+.rr-nav-tab {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 64px;
+  min-height: 44px;
+  padding: 0 12px;
+  border: none;
+  background: transparent;
+  color: #DDE1E8;
+  font-family: 'Barlow Condensed', 'Pretendard', sans-serif;
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.14s ease, color 0.14s ease;
+}
+.rr-nav-tab:hover { background: rgba(255, 255, 255, 0.08); color: #fff; }
+.rr-nav-tab.active {
+  color: var(--ink);
+  background: linear-gradient(180deg, #fff, #E4E7EC);
+  font-weight: 700;
+  box-shadow: inset 0 -4px 0 var(--gold);
+}
+.rr-nav-tab u, .rr-wb-tab u {
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 22px;
+  height: 22px;
+  padding: 0 5px;
+  background: var(--gold);
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Header Right Wallet & Actions */
+.rr-hdr-right {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+.rr-wallet-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  height: 44px;
+  padding: 0 10px;
+  background: rgba(8, 9, 11, 0.65);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  color: var(--txt);
+  cursor: pointer;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.rr-wallet-btn:hover { border-color: var(--gold); }
+.rr-wal-col {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  line-height: 1.02;
+}
+.rr-wal-col small {
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--dim);
+  line-height: 1;
+}
+.rr-wal-col b {
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.05;
+  color: var(--txt);
+}
+.rr-wal-col.p b { color: var(--gold); }
+.rr-wal-col.c b { color: var(--grn); }
+.rr-wal-sep {
+  width: 1px;
+  height: 26px;
+  background: rgba(255, 255, 255, 0.16);
+}
+.rr-lob-btn {
+  min-height: 44px;
+  height: 44px;
+  padding: 0 12px;
+  border: 1.5px solid rgba(255, 255, 255, 0.44);
+  background: rgba(20, 22, 28, 0.85);
+  color: #fff;
+  font-family: 'Barlow Condensed', 'Pretendard', sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.rr-lob-btn:hover { border-color: var(--gold); color: var(--gold); }
+.rr-lob-btn.gold {
+  background: linear-gradient(180deg, #FFD868, #FFC233 48%, #F0AC1D);
+  color: var(--ink);
+  border-color: var(--gold);
+}
+
+/* Floating Hero Zone Title (Top Left) */
+.rr-hero-tl {
+  position: absolute;
+  left: 20px;
+  top: 76px;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 5px;
+  pointer-events: none;
+}
+.rr-hero-tl .rr-t { font-size: 40px; }
+#fit[data-shape="portrait"] .rr-hero-tl {
+  left: 10px;
+  top: 128px;
+  gap: 4px;
+}
+#fit[data-shape="portrait"] .rr-hero-tl .rr-t { font-size: 28px; }
+#fit[data-shape="landscape"] .rr-hero-tl {
+  left: 12px;
+  top: 68px;
+  gap: 4px;
+}
+#fit[data-shape="landscape"] .rr-hero-tl .rr-t { font-size: 28px; }
+
+/* Floating Top Right Split-Flap Cell + Camera Bar */
+.rr-hero-tr {
+  position: absolute;
+  right: 18px;
+  top: 76px;
+  z-index: 12;
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  transition: right 0.22s ease;
+}
+#fit.has-drawer[data-shape="pc"] .rr-hero-tr {
+  right: 448px;
+}
+
+/* White Split-Flap Scoreboard Cell (.cell from kit.css) */
+.rr-cell {
+  position: relative;
+  min-width: 96px;
+  height: 62px;
+  padding: 4px 14px;
+  background: linear-gradient(180deg, #fff 0 49.4%, #EEF0F3 50.6%, #DFE2E7 100%);
+  color: var(--ink);
+  text-align: center;
+  box-shadow: 0 12px 26px rgba(0, 0, 0, 0.54), inset 0 0 0 1px rgba(255, 255, 255, 0.9);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+.rr-cell::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 1px;
+  background: rgba(20, 24, 30, 0.12);
+  pointer-events: none;
+}
+.rr-cell small {
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: #545B66;
+  line-height: 1.05;
+  text-transform: uppercase;
+  white-space: nowrap;
+  z-index: 1;
+}
+.rr-cell b {
+  font-size: 30px;
+  font-weight: 700;
+  line-height: 0.95;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+  z-index: 1;
+  white-space: nowrap;
+}
+.rr-cell b.red { color: #C91D2A; }
+#fit[data-shape="portrait"] .rr-cell {
+  min-width: 82px;
+  height: 56px;
+  padding: 2px 10px;
+}
+#fit[data-shape="portrait"] .rr-cell b { font-size: 24px; }
+#fit[data-shape="landscape"] .rr-cell {
+  min-width: 82px;
+  height: 54px;
+  padding: 2px 10px;
+}
+#fit[data-shape="landscape"] .rr-cell b { font-size: 24px; }
+
+/* Broadcast Camera & Mood Strip */
+.rr-cam-bar {
+  display: inline-flex;
+  align-items: center;
+  background: rgba(12, 14, 18, 0.88);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  padding: 0;
+  gap: 0;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
+}
+#fit .rr-cam-bar .mood-pill,
+#fit .rr-cam-bar .cam-pill {
+  min-height: 44px;
+  height: 44px;
+  padding: 0 11px;
+  border: none;
+  border-right: 1px solid rgba(255, 255, 255, 0.12);
+  background: transparent;
+  color: var(--sub);
+  font-family: 'Barlow Condensed', 'Pretendard', sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  cursor: pointer;
+  white-space: nowrap;
+}
+#fit .rr-cam-bar .cam-pill:last-child { border-right: none; }
+#fit .rr-cam-bar .mood-pill.active,
+#fit .rr-cam-bar .cam-pill.active {
+  background: #fff;
+  color: var(--ink);
+  box-shadow: inset 0 -3px 0 var(--gold);
+}
+#fit .rr-cam-bar .cam-sep { display: none; }
+
+/* Official Broadcast Buttons */
+#fit .btn, .vip-modal .btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  background: linear-gradient(180deg, #363C47, #262B34);
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  font-family: 'Barlow Condensed', 'Pretendard', sans-serif;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 6px 16px rgba(0, 0, 0, 0.38);
+  cursor: pointer;
+  transition: filter 0.12s ease, transform 0.1s ease;
+}
+#fit .btn:hover, .vip-modal .btn:hover { filter: brightness(1.08); }
+#fit .btn:active, .vip-modal .btn:active { transform: translateY(1px); }
+#fit .btn.btn-gold, #fit .btn.btn-lime, .vip-modal .btn.btn-gold, .vip-modal .btn.btn-lime {
+  background: linear-gradient(180deg, #FFD868, #FFC233 48%, #F0AC1D);
+  color: var(--ink);
+  border: none;
+  box-shadow: inset 0 1.5px 0 rgba(255, 255, 255, 0.65), inset 0 -3px 0 rgba(120, 72, 0, 0.28), 0 8px 20px rgba(0, 0, 0, 0.45);
+}
+#fit .btn.btn-rust, .vip-modal .btn.btn-rust {
+  background: linear-gradient(180deg, #F0483F, #D72B2F 50%, #B21C28);
+  color: #fff;
+  border: none;
+  box-shadow: inset 0 1.5px 0 rgba(255, 255, 255, 0.38), 0 8px 20px rgba(0, 0, 0, 0.42);
+}
+#fit .btn.btn-ghost, .vip-modal .btn.btn-ghost {
+  background: rgba(12, 14, 19, 0.80);
+  border: 2px solid rgba(255, 255, 255, 0.54);
+  color: #fff;
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.38);
+}
+#fit .btn:disabled, .vip-modal .btn:disabled {
+  background: #2A2E36 !important;
+  color: #8F98A5 !important;
+  border-color: rgba(255, 255, 255, 0.08) !important;
+  box-shadow: none !important;
+  cursor: not-allowed;
+  opacity: 0.72;
+}
+
+/* Gold CTA diagonal light sweep (.cta::before from kit.css) */
+.rr-cta {
+  position: relative;
+  overflow: hidden;
+}
+.rr-cta::before {
+  content: "";
+  position: absolute;
+  top: -20%;
+  bottom: -20%;
+  width: 64px;
+  left: 0;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.72), transparent);
+  transform: translateX(-140px) skewX(-20deg);
+  animation: rrShn 4s infinite linear;
+  pointer-events: none;
+}
+@keyframes rrShn {
+  0% { transform: translateX(-140px) skewX(-20deg); }
+  28%, 100% { transform: translateX(480px) skewX(-20deg); }
+}
+
+/* Gold breathing selection glow (.glow from kit.css) */
+.rr-glow {
+  animation: rrGlw 2s infinite ease-in-out;
+}
+@keyframes rrGlw {
+  0%, 100% { box-shadow: 0 0 0 2.5px var(--gold), 0 0 16px rgba(255, 194, 51, 0.35); }
+  50% { box-shadow: 0 0 0 2.5px var(--gold), 0 0 34px rgba(255, 194, 51, 0.68); }
+}
+
+/* Pulse live indicator dot */
+.rr-pulse {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  background: #fff;
+  animation: rrPls 1s infinite ease-in-out;
+}
+@keyframes rrPls {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.25; }
+}
+
+/* PC Bottom Broadcast Card Strip + Action Dock */
+.rr-bottom-strip {
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  bottom: 54px;
+  z-index: 12;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 10px;
+  pointer-events: none;
+  transition: right 0.22s ease;
+}
+#fit.has-drawer[data-shape="pc"] .rr-bottom-strip {
+  right: 446px;
+}
+.rr-strip-cards {
+  display: flex;
+  align-items: stretch;
+  gap: 8px;
+  min-width: 0;
+  overflow: hidden;
+  pointer-events: auto;
+}
+.rr-rcard {
+  position: relative;
+  width: 146px;
+  padding: 9px 10px 8px;
+  background: linear-gradient(180deg, rgba(28, 31, 38, 0.92), rgba(12, 14, 18, 0.94));
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-top: 4px solid var(--l1);
+  color: #fff;
+  cursor: pointer;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  box-shadow: 0 12px 26px rgba(0, 0, 0, 0.52);
+  flex-shrink: 0;
+}
+.rr-rcard:hover { border-color: rgba(255, 255, 255, 0.36); }
+.rr-rcard.selected { border-color: var(--gold); }
+.rr-rcard.lane-1 { border-top-color: var(--l1); }
+.rr-rcard.lane-2 { border-top-color: var(--l2); }
+.rr-rcard.lane-3 { border-top-color: var(--l3); }
+.rr-rcard.lane-4 { border-top-color: var(--l4); }
+.rr-rcard.lane-5 { border-top-color: var(--l5); }
+.rr-rcard.lane-6 { border-top-color: var(--l6); }
+.rr-rcard-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+.rr-pl {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  height: 24px;
+  padding: 0 5px;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.35), inset 0 -6px 12px rgba(0,0,0,0.2);
+}
+.rr-pl.n1 { background: var(--l1); color: #fff; }
+.rr-pl.n2 { background: var(--l2); color: #111; }
+.rr-pl.n3 { background: var(--l3); color: #fff; }
+.rr-pl.n4 { background: var(--l4); color: #111; }
+.rr-pl.n5 { background: var(--l5); color: #fff; }
+.rr-pl.n6 { background: var(--l6); color: var(--gold); box-shadow: inset 0 0 0 1px rgba(255,255,255,0.5); }
+.rr-rcard-name {
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.05;
+  color: #fff;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.rr-rcard-sub {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--sub);
+  line-height: 1.05;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.rr-rcard-pot {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--gold);
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+#fit.has-drawer[data-shape="pc"] .rr-rcard {
+  width: 158px;
+}
+#fit.has-drawer[data-shape="pc"] .rr-rcard:nth-child(n+3) {
+  display: none;
+}
+
+.rr-strip-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+  pointer-events: auto;
+}
+.rr-strip-actions .btn {
+  min-height: 44px;
+  height: 48px;
+  padding: 0 14px;
+  font-size: 16px;
+  white-space: nowrap;
+}
+
+/* Collapsible Right Broadcast Overlay Drawer (PC & Landscape) */
+.rr-drawer {
+  position: absolute;
+  top: 64px;
+  right: 0;
+  bottom: 44px;
+  width: 432px;
+  z-index: 22;
+  background: linear-gradient(180deg, rgba(20, 23, 30, 0.94), rgba(10, 12, 16, 0.96));
+  backdrop-filter: blur(12px);
+  border-left: 3px solid var(--gold);
+  box-shadow: inset 1px 0 0 rgba(255, 255, 255, 0.08), -18px 0 44px rgba(0, 0, 0, 0.65);
+  display: flex;
+  flex-direction: column;
+  transform: translateX(104%);
+  opacity: 0;
+  pointer-events: none;
+  transition: transform 0.22s ease, opacity 0.18s ease;
+}
+.rr-drawer.open {
+  transform: translateX(0);
+  opacity: 1;
+  pointer-events: auto;
+}
+.rr-drawer-head {
+  height: 52px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 10px 0 14px;
+  background: rgba(8, 9, 11, 0.72);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+}
+.rr-drawer-head strong {
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+.rr-drawer-body {
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+
+/* Bottom Broadcast Ticker (.tick from kit.css) */
+.rr-tick {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 44px;
+  z-index: 25;
+  display: flex;
+  align-items: stretch;
+  background: linear-gradient(180deg, rgba(24, 27, 34, 0.97), rgba(10, 12, 16, 0.98));
+  border-top: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow: 0 -8px 24px rgba(0, 0, 0, 0.46);
+}
+.rr-tg {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 28px 0 16px;
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  clip-path: polygon(0 0, 100% 0, calc(100% - 14px) 100%, 0 100%);
+  background: var(--gold);
+  color: var(--ink);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.rr-tg.live { background: var(--red); color: #fff; }
+.rr-tg.res { background: #F2F3F5; color: var(--ink); }
+.rr-ms {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  padding: 0 12px;
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--txt);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.rr-rt {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 18px;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--dim);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.rr-rt b {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--gold);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Official Panel / Card Styling inside Console & Modals */
+#console-host {
+  background: transparent;
+  padding: 12px;
+  gap: 10px;
+}
+#fit .bc-card, #fit .ticket-card, #fit .rooster-card, #fit .action-row {
+  background: linear-gradient(180deg, rgba(30, 34, 42, 0.90), rgba(16, 18, 24, 0.94));
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  border-top: 2px solid rgba(255, 255, 255, 0.24);
+  box-shadow: 0 10px 22px rgba(0, 0, 0, 0.36);
+}
+#fit .rooster-card.selected {
+  border-color: var(--gold);
+  border-left: 4px solid var(--gold);
+  background: linear-gradient(90deg, rgba(255, 194, 51, 0.16) 0%, rgba(16, 18, 24, 0.94) 65%);
+}
+#fit .ticket-stub {
+  background: rgba(8, 9, 11, 0.85);
+  border-right: 1px solid rgba(255, 255, 255, 0.14);
+}
+#fit .ticket-stub.lime {
+  background: linear-gradient(180deg, #FFD868, #FFC233);
+  color: var(--ink);
+}
+#fit .ticket-stub.lime .stub-top, #fit .ticket-stub.lime .stub-num { color: var(--ink); }
+#fit .badge {
+  font-family: 'Barlow Condensed', 'Pretendard', sans-serif;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 2px 7px;
+}
+#fit .badge-lime, #fit .badge-gold {
+  background: var(--gold);
+  color: var(--ink);
+  border: none;
+}
+#fit .badge-rust {
+  background: var(--red);
+  color: #fff;
+  border: none;
+}
+#fit .badge-blue {
+  background: var(--blue);
+  color: #fff;
+  border: none;
+}
+#fit .badge-muted {
+  background: rgba(255, 255, 255, 0.10);
+  color: var(--sub);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+}
+#fit .seg-bar {
+  background: rgba(8, 9, 11, 0.78);
+  border: 1.5px solid rgba(255, 255, 255, 0.28);
+  padding: 0;
+  gap: 0;
+}
+#fit .seg-btn {
+  border: none;
+  background: transparent;
+  color: var(--sub);
+  font-family: 'Barlow Condensed', 'Pretendard', sans-serif;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+#fit .seg-btn.active {
+  background: #fff;
+  color: var(--ink);
+  box-shadow: inset 0 -3px 0 var(--gold);
+}
+#fit .prog-track {
+  background: #30353F;
+  border: none;
+  height: 7px;
+}
+#fit .prog-fill.gold, #fit .prog-fill.lime {
+  background: linear-gradient(90deg, #B77C0A, var(--gold));
+}
+#fit .prog-fill.rust {
+  background: linear-gradient(90deg, #8E1320, #F0493A);
+}
+#fit .corner-box.red {
+  border: 1px solid rgba(224, 49, 49, 0.55);
+  border-top: 4px solid var(--red);
+  background: linear-gradient(180deg, rgba(124, 13, 30, 0.34), rgba(14, 16, 22, 0.92));
+}
+#fit .corner-box.blue {
+  border: 1px solid rgba(45, 123, 240, 0.55);
+  border-top: 4px solid var(--blue);
+  background: linear-gradient(180deg, rgba(15, 58, 128, 0.34), rgba(14, 16, 22, 0.92));
+}
+#fit .cquick-btn {
+  background: linear-gradient(180deg, #2B303A, #191C22);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-top: 3px solid var(--gold);
+}
+#fit .cquick-btn:hover {
+  border-color: var(--gold);
+  background: linear-gradient(180deg, #353B47, #22262E);
+}
+#fit select.vip-select, #fit input.vip-input {
+  background: #0E1015;
+  border: 1.5px solid rgba(255, 255, 255, 0.28);
+  color: #fff;
+}
+#fit select.vip-select:focus, #fit input.vip-input:focus {
+  border-color: var(--gold);
+  outline: none;
+}
+
+/* Portrait Fullscreen Broadcast Shell (390 x 844) */
+.rr-pbar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 60px;
+  z-index: 28;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+  padding: 2px 6px;
+  background: linear-gradient(180deg, rgba(16, 18, 22, 0.97), rgba(28, 31, 37, 0.90));
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+}
+.rr-pt-row2 {
+  position: absolute;
+  left: 6px;
+  right: 6px;
+  top: 64px;
+  height: 56px;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+#fit[data-shape="portrait"] .pt-wallet-btn {
+  background: rgba(12, 14, 19, 0.88);
+  border: 1.5px solid rgba(255, 255, 255, 0.28);
+  font-family: 'Barlow Condensed', 'Pretendard', sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+  color: #fff;
+  height: 56px;
+}
+#fit[data-shape="portrait"] .pt-icon-btn,
+#fit[data-shape="landscape"] .pt-icon-btn {
+  min-width: 56px;
+  height: 56px;
+  border: 1.5px solid rgba(255, 255, 255, 0.34);
+  background: rgba(16, 19, 25, 0.90);
+  color: #fff;
+  font-family: 'Barlow Condensed', 'Pretendard', sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+#fit[data-shape="portrait"] .pt-icon-btn.gold,
+#fit[data-shape="landscape"] .pt-icon-btn.gold {
+  background: linear-gradient(180deg, #FFD868, #FFC233 48%, #F0AC1D);
+  color: var(--ink);
+  border-color: var(--gold);
+}
+.rr-pt-top-right {
+  position: absolute;
+  right: 8px;
+  top: 128px;
+  z-index: 12;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+#fit[data-shape="portrait"] .pt-float-bar {
+  position: absolute;
+  left: 8px;
+  right: 8px;
+  bottom: 44px;
+  z-index: 14;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.rr-ptk {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 36px;
+  z-index: 20;
+  display: flex;
+  align-items: stretch;
+  background: rgba(12, 14, 18, 0.95);
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+}
+.rr-ptk .rr-tg {
+  font-size: 15px;
+  padding: 0 20px 0 10px;
+}
+.rr-ptk .rr-ms {
+  font-size: 14px;
+  padding: 0 8px;
+}
+#fit[data-shape="portrait"] .pt-sheet {
+  height: 496px;
+  background: linear-gradient(180deg, rgba(20, 23, 30, 0.96), rgba(10, 12, 16, 0.98));
+  border-top: 3px solid var(--gold);
+  z-index: 26;
+}
+#fit[data-shape="portrait"] .pt-sheet-head {
+  height: 64px;
+  background: rgba(8, 9, 11, 0.85);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+}
+#fit[data-shape="portrait"] .pt-dock {
+  height: 68px;
+  background: linear-gradient(180deg, #171A20, #0C0E12);
+  border-top: 1px solid rgba(255, 255, 255, 0.16);
+  padding: 4px 2px;
+  gap: 2px;
+}
+#fit[data-shape="portrait"] .pt-dock-btn {
+  height: 58px;
+  min-height: 56px;
+  background: transparent;
+  border: none;
+  color: #D5DAE1;
+  font-family: 'Barlow Condensed', 'Pretendard', sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+#fit[data-shape="portrait"] .pt-dock-btn.active {
+  background: linear-gradient(180deg, #fff, #E4E7EC);
+  color: var(--ink);
+  box-shadow: inset 0 4px 0 var(--gold);
+}
+
+/* Landscape Fullscreen Broadcast Shell (844 x 390) — NO split-pane! */
+.rr-wb {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 60px;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+  padding: 0 4px 0 6px;
+  background: linear-gradient(180deg, rgba(16, 18, 22, 0.97), rgba(28, 31, 37, 0.92));
+  border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+}
+.rr-wb-tabs {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.rr-wb-tabs::-webkit-scrollbar { display: none; }
+.rr-wb-tab {
+  flex: 0 0 auto;
+  min-height: 56px;
+  height: 56px;
+  padding: 0 12px;
+  border: none;
+  background: transparent;
+  color: #DDE1E8;
+  font-family: 'Barlow Condensed', 'Pretendard', sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.rr-wb-tab.active {
+  background: linear-gradient(180deg, #fff, #E4E7EC);
+  color: var(--ink);
+  box-shadow: inset 0 -4px 0 var(--gold);
+}
+.rr-ls-bottom {
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  bottom: 10px;
+  z-index: 14;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  transition: right 0.22s ease;
+}
+#fit.has-drawer[data-shape="landscape"] .rr-ls-bottom {
+  right: 406px;
+}
+#fit[data-shape="landscape"] .rr-drawer {
+  top: 60px;
+  bottom: 0;
+  width: 396px;
+}
+#fit[data-shape="landscape"] .rr-drawer-head {
+  height: 60px;
+}
+#fit[data-shape="landscape"] .rr-drawer-head .btn {
+  min-height: 56px;
+  height: 56px;
+}
+
+/* Modal Broadcast Tone */
+.vip-modal {
+  background: linear-gradient(180deg, rgba(24, 27, 34, 0.98), rgba(12, 14, 18, 0.99));
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-top: 3px solid var(--gold);
+  box-shadow: 0 28px 64px rgba(0, 0, 0, 0.78);
+  font-family: 'Barlow Condensed', 'Pretendard', sans-serif;
+}
+.vip-modal .vip-modal-title {
+  font-size: 26px;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+.drawer-panel {
+  border-left: 3px solid var(--gold);
+  background: linear-gradient(180deg, rgba(20, 23, 30, 0.98), rgba(10, 12, 16, 0.99));
+}
+.toast-bar {
+  background: linear-gradient(180deg, rgba(24, 27, 34, 0.96), rgba(12, 14, 18, 0.98));
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-left: 4px solid var(--gold);
+  font-family: 'Barlow Condensed', 'Pretendard', sans-serif;
+  letter-spacing: 0.03em;
+}
+.stage-reveal-card {
+  border: 1px solid var(--gold);
+  border-top: 3px solid var(--gold);
+  background: linear-gradient(180deg, rgba(24, 27, 34, 0.96), rgba(10, 12, 16, 0.98));
+}
+
 </style>
 </head>
 <body>
@@ -1879,6 +3069,7 @@ const state = {
   petCountTodayByUid: {},
   serviceMode: "vip", // "vip" | "casual"
   portraitSheetOpen: false,
+  drawerOpen: false,
   gold: 25000,
   gem: 800,
   feed: 40,
@@ -3115,13 +4306,16 @@ const Stage3D = {
       this.camera.position.set(0, 2.2, 5.4 * portraitMul);
       this.controls.target.set(0, 0.55, 0);
     } else {
-      // Balanced framing that showcases both red barn (left) and rotating windmill (right)
+      // Balanced framing for 100% fullscreen stage behind top broadcast header & bottom strip
       if (shape === "portrait") {
-        this.camera.position.set(0.0, 4.4, 11.4);
-        this.controls.target.set(0.0, 0.85, -1.6);
+        this.camera.position.set(0.0, 4.6, 12.2);
+        this.controls.target.set(0.0, 0.75, -1.6);
+      } else if (shape === "landscape") {
+        this.camera.position.set(0.15, 3.85, 10.2);
+        this.controls.target.set(0.0, 0.85, -1.8);
       } else {
-        this.camera.position.set(0.2, 4.15, 10.6);
-        this.controls.target.set(0.0, 1.05, -2.1);
+        this.camera.position.set(0.15, 4.05, 10.8);
+        this.controls.target.set(0.0, 0.90, -1.9);
       }
     }
     this.camera.lookAt(this.controls.target);
@@ -6429,6 +7623,9 @@ window.setEnvMood = function(mood) {
 window.switchTab = function(tabId) {
   playSfx("click");
   state.activeTab = tabId;
+  if (window.LayoutMgr?.shape === "pc") {
+    state.drawerOpen = (tabId !== "tab-home");
+  }
   if (tabId !== "tab-hatch") Stage3D.clearHatchReveal(false);
   document.querySelectorAll("[data-tab]").forEach(b => b.classList.toggle("active", b.dataset.tab === tabId));
   document.querySelectorAll(".tab-view").forEach(v => v.classList.toggle("active", v.id === tabId));
@@ -7332,8 +8529,9 @@ window.setLang = lang => {
     const k = el.getAttribute("data-i18n");
     if (dict[k]) el.textContent = dict[k];
   });
-  const camBtn = document.getElementById("btn-cam-toggle");
-  if (camBtn) camBtn.textContent = Stage3D.camPreset === "close" ? L("Full View", "전체") : L("Zoom", "확대");
+  document.querySelectorAll(".js-cam-toggle").forEach(camBtn => {
+    camBtn.textContent = Stage3D.camPreset === "close" ? L("Full View", "전체") : L("Zoom", "확대");
+  });
   const pillEl = document.getElementById("stage-pill");
   if (pillEl) pillEl.textContent = getStagePillText(state.activeTab);
   const hintEl = document.getElementById("stage-hint-chip");
@@ -7408,9 +8606,9 @@ function renderHUD() {
     setTxt("pt-wallet-txt", `${(state.gold/1000).toFixed(1)}k G · ${state.gem} Gem · ${state.feed} F`);
     setTxt("btn-wallet-action", L("Shop", "상점"));
   } else {
-    setTxt("hud-lbl-1", "VIP POINTS");
+    setTxt("hud-lbl-1", "POINTS");
     setTxt("hud-points", `${state.vipPoints.toLocaleString()} P`);
-    setTxt("hud-lbl-2", "TT09 · CASHABLE");
+    setTxt("hud-lbl-2", "CASHABLE");
     setTxt("hud-cashable", `${state.vipCashable.toLocaleString()} C`);
     setTxt("pt-wallet-txt", `${state.vipPoints.toLocaleString()}P · ${state.vipCashable.toLocaleString()}C`);
     setTxt("btn-wallet-action", L("Exchange", "환전"));
@@ -7500,6 +8698,7 @@ function renderHUD() {
            <button class="btn btn-sm btn-ghost" onclick="openSelectedDetail()">${L('Detail', '상세')}</button>`;
     }
   }
+  renderBroadcastOverlays();
 }
 
 function renderHome() {
@@ -7937,44 +9136,58 @@ const LayoutMgr = {
   },
 
   buildShapeTemplate(shape) {
+    const shieldUri = "data:image/png;base64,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";
     if (shape === "portrait") {
       return `
-        <header class="pt-hud">
-          <div class="pt-hud-row">
-            <div class="pt-brand"><span class="brand-shield" style="width:26px;height:28px;font-size:14px;">RR</span><span>RUMBLE <span class="gold">FARM</span></span></div>
-            <div class="mode-switch">
-              <button class="mode-btn" data-smode="vip" onclick="switchServiceMode('vip')">VIP</button>
-              <button class="mode-btn" data-smode="casual" onclick="switchServiceMode('casual')">APP</button>
+        <div class="rr-stage-shell">
+          <div id="stage-slot"></div>
+          <div class="rr-shade"></div>
+          <header class="rr-pbar">
+            <div style="display:flex;align-items:center;gap:6px;min-width:0;">
+              <img class="rr-shield" src="${shieldUri}" alt="RR" style="width:36px;height:40px;">
+              <div class="rr-brand-stack" style="font-size:16px;">
+                <small style="font-size:14px;letter-spacing:0.10em;">ROOSTER</small>
+                <b style="font-size:20px;">FARM</b>
+              </div>
             </div>
-            <button class="pt-icon-btn" onclick="cycleEnvMood()" title="Time">${L("DAY", "낮")}</button>
-            <button class="pt-icon-btn" onclick="openSettingsModal()" aria-label="Settings">⚙</button>
-          </div>
-          <div class="pt-hud-row">
+            <div style="display:flex;align-items:center;gap:4px;">
+              <div class="mode-switch">
+                <button class="mode-btn" data-smode="vip" onclick="switchServiceMode('vip')">VIP</button>
+                <button class="mode-btn" data-smode="casual" onclick="switchServiceMode('casual')">APP</button>
+              </div>
+              <button class="pt-icon-btn" onclick="cycleEnvMood()" title="Time">${L("DAY", "낮")}</button>
+              <button class="pt-icon-btn" onclick="openSettingsModal()" aria-label="Settings">⚙</button>
+            </div>
+          </header>
+          <div class="rr-pt-row2">
             <button class="pt-wallet-btn" onclick="openWalletActionModal()"><span id="pt-wallet-txt">10,000P · 3,500C</span></button>
             <button class="pt-icon-btn gold" onclick="openWalletActionModal()" id="btn-wallet-action">${L("Exchange", "환전")}</button>
           </div>
-        </header>
-        <main class="pt-stage-wrap">
-          <div id="stage-slot" style="position:absolute;inset:0;"></div>
-          <div class="pt-stage-top">
-            <div class="stage-pill" id="stage-pill">${getStagePillText(state.activeTab)}</div>
-            <div style="display:flex;gap:4px;">
-              <button class="pt-icon-btn js-cam-toggle" onclick="toggleCameraPreset()">${L("Zoom", "확대")}</button>
-              <button class="pt-icon-btn" onclick="resetCamera()" aria-label="Reset">↻</button>
-            </div>
+          <div class="rr-hero-tl">
+            <span class="rr-lb g">ROOSTER RUMBLE</span>
+            <div class="rr-t" id="stage-pill">${getStagePillText(state.activeTab)}</div>
+          </div>
+          <div class="rr-pt-top-right">
+            <div class="rr-cell" id="rr-hero-cell"><small id="rr-cell-lb">ROOSTERS</small><b id="rr-cell-val">4</b></div>
+            <button class="pt-icon-btn js-cam-toggle" onclick="toggleCameraPreset()">${L("Zoom", "확대")}</button>
+            <button class="pt-icon-btn" onclick="resetCamera()" aria-label="Reset">↻</button>
           </div>
           <div class="pt-float-bar">
-            <button class="btn btn-lime" style="flex:1;" id="pt-ctx-action" onclick="petSelectedRooster()">${L("Pet", "쓰다듬기")}</button>
-            <button class="btn btn-gold" style="min-width:124px;" id="pt-sheet-toggle" onclick="togglePortraitSheet()">▲ ${L("Panel", "패널")}</button>
+            <button class="btn btn-gold rr-cta" style="flex:1;" id="pt-ctx-action" onclick="petSelectedRooster()">${L("Pet", "쓰다듬기")}</button>
+            <button class="btn btn-ghost" style="min-width:126px;" id="pt-sheet-toggle" onclick="togglePortraitSheet()">▲ ${L("Panel", "패널")}</button>
+          </div>
+          <div class="rr-ptk">
+            <div class="rr-tg" id="rr-tick-tag">LIVE</div>
+            <div class="rr-ms" id="rr-tick-msg">Select a rooster on stage</div>
           </div>
           <section class="pt-sheet" id="pt-sheet" aria-label="Action Panel">
             <div class="pt-sheet-head">
-              <strong id="pt-sheet-title" style="font-family:var(--font-display);font-size:18px;color:var(--gold);letter-spacing:0.04em;">${getStagePillText(state.activeTab)}</strong>
+              <strong id="pt-sheet-title" style="font-size:20px;font-weight:700;color:var(--gold);letter-spacing:0.06em;text-transform:uppercase;">${getStagePillText(state.activeTab)}</strong>
               <button class="pt-icon-btn" onclick="togglePortraitSheet()">▼ ${L("Close", "닫기")}</button>
             </div>
             <div class="pt-sheet-body" id="console-slot"></div>
           </section>
-        </main>
+        </div>
         <nav class="pt-dock" aria-label="Farm Navigation">
           <button class="pt-dock-btn" data-tab="tab-home" onclick="switchTab('tab-home')"><span>${L("Ranch", "목장")}</span></button>
           <button class="pt-dock-btn" data-tab="tab-gacha" onclick="switchTab('tab-gacha')"><span>${L("Gacha", "알")}</span></button>
@@ -7987,125 +9200,124 @@ const LayoutMgr = {
 
     if (shape === "landscape") {
       return `
-        <div class="ls-wrap">
-          <section class="ls-stage-col">
-            <div id="stage-slot" style="position:absolute;inset:0;"></div>
-            <div class="ls-top-bar">
-              <div class="stage-pill" id="stage-pill">${getStagePillText(state.activeTab)}</div>
-              <div style="display:flex;gap:4px;">
-                <button class="pt-icon-btn" onclick="cycleEnvMood()">${L("DAY", "낮")}</button>
-                <button class="pt-icon-btn js-cam-toggle" onclick="toggleCameraPreset()">${L("Zoom", "확대")}</button>
-                <button class="pt-icon-btn" onclick="openSettingsModal()" aria-label="Settings">⚙</button>
-              </div>
-            </div>
-            <div class="ls-bottom-bar">
-              <div class="mode-switch">
-                <button class="mode-btn" data-smode="vip" onclick="switchServiceMode('vip')">VIP</button>
-                <button class="mode-btn" data-smode="casual" onclick="switchServiceMode('casual')">APP</button>
-              </div>
-              <button class="btn btn-gold" style="flex:1;" onclick="openWalletActionModal()" id="btn-wallet-action">${L("Exchange", "환전")}</button>
-              <button class="btn btn-lime" style="flex:1;" id="pt-ctx-action" onclick="petSelectedRooster()">${L("Pet", "쓰다듬기")}</button>
-            </div>
-          </section>
-          <section class="ls-right-col">
-            <nav class="ls-tabs" aria-label="Landscape Tabs">
-              <button class="ls-tab-btn" data-tab="tab-home" onclick="switchTab('tab-home')">${L("Ranch", "목장")}</button>
-              <button class="ls-tab-btn" data-tab="tab-gacha" onclick="switchTab('tab-gacha')">${L("Gacha", "알")}</button>
-              <button class="ls-tab-btn" data-tab="tab-hatch" onclick="switchTab('tab-hatch')">${L("Coop", "닭장")}</button>
-              <button class="ls-tab-btn" data-tab="tab-train" onclick="switchTab('tab-train')">${L("Train", "훈련")}</button>
-              <button class="ls-tab-btn" data-tab="tab-breed" onclick="switchTab('tab-breed')">${L("Breed", "교배")}</button>
-              <button class="ls-tab-btn" data-tab="tab-care" onclick="switchTab('tab-care')">${L("Care", "케어")}</button>
+        <div class="rr-stage-shell">
+          <div id="stage-slot"></div>
+          <div class="rr-shade"></div>
+          <header class="rr-wb">
+            <img class="rr-shield" src="${shieldUri}" alt="RR" style="width:36px;height:40px;margin-left:2px;">
+            <nav class="rr-wb-tabs" aria-label="Landscape Tabs">
+              <button class="rr-wb-tab" data-tab="tab-home" onclick="switchTab('tab-home')">${L("Ranch", "목장")}</button>
+              <button class="rr-wb-tab" data-tab="tab-gacha" onclick="switchTab('tab-gacha')">${L("Gacha", "알")} <u class="js-badge-eggs">0</u></button>
+              <button class="rr-wb-tab" data-tab="tab-hatch" onclick="switchTab('tab-hatch')">${L("Coop", "닭장")} <u class="js-badge-slots">0/2</u></button>
+              <button class="rr-wb-tab" data-tab="tab-train" onclick="switchTab('tab-train')">${L("Train", "훈련")}</button>
+              <button class="rr-wb-tab" data-tab="tab-breed" onclick="switchTab('tab-breed')">${L("Breed", "교배")}</button>
+              <button class="rr-wb-tab" data-tab="tab-care" onclick="switchTab('tab-care')">${L("Care", "케어")}</button>
             </nav>
-            <div class="ls-console-slot" id="console-slot"></div>
-          </section>
+            <div class="mode-switch">
+              <button class="mode-btn" data-smode="vip" onclick="switchServiceMode('vip')">VIP</button>
+              <button class="mode-btn" data-smode="casual" onclick="switchServiceMode('casual')">APP</button>
+            </div>
+            <button class="pt-icon-btn" onclick="openSettingsModal()" aria-label="Settings">⚙</button>
+          </header>
+          <div class="rr-hero-tl" style="flex-direction:row;align-items:flex-start;gap:10px;">
+            <div class="rr-cell" id="rr-hero-cell"><small id="rr-cell-lb">ROOSTERS</small><b id="rr-cell-val">4</b></div>
+            <div style="display:flex;flex-direction:column;gap:3px;">
+              <span class="rr-lb g">ROOSTER RUMBLE</span>
+              <div class="rr-t" id="stage-pill">${getStagePillText(state.activeTab)}</div>
+            </div>
+          </div>
+          <div class="rr-ls-bottom">
+            <button class="btn btn-ghost" onclick="openWalletActionModal()" id="btn-wallet-action">${L("Exchange", "환전")}</button>
+            <button class="btn btn-gold rr-cta" style="flex:1;" id="pt-ctx-action" onclick="petSelectedRooster()">${L("Pet", "쓰다듬기")}</button>
+            <button class="pt-icon-btn" onclick="cycleEnvMood()">${L("DAY", "낮")}</button>
+            <button class="pt-icon-btn js-cam-toggle" onclick="toggleCameraPreset()">${L("Zoom", "확대")}</button>
+            <button class="btn btn-ghost" id="btn-drawer-toggle" onclick="togglePanelDrawer()">${L("PANEL", "패널")}</button>
+          </div>
+          <aside class="rr-drawer" id="pc-drawer" aria-label="Broadcast Control Drawer">
+            <div class="rr-drawer-head">
+              <strong id="drawer-title">${getStagePillText(state.activeTab)}</strong>
+              <button class="btn btn-ghost" style="min-width:56px;padding:0 12px;" onclick="togglePanelDrawer(false)" aria-label="Close">✕</button>
+            </div>
+            <div class="rr-drawer-body" id="console-slot"></div>
+          </aside>
         </div>`;
     }
 
-    // PC (1280 x 720)
+    // PC (1280 x 720) — 100% Fullscreen 3D Stage + Official Rooster Rumble v3.0.0 Broadcast Overlay
     return `
-      <header class="pc-hud">
-        <div class="pc-hud-left">
-          <div class="hud-brand">
-            <span class="brand-shield" aria-hidden="true">RR</span>
-            <span class="brand-title"><span class="white">RUMBLE</span> <span class="gold">FARM</span></span>
-            <span class="brand-tier" id="hud-brand-tier">VIP</span>
+      <div class="rr-stage-shell">
+        <div id="stage-slot"></div>
+        <div class="rr-shade"></div>
+        <header class="rr-hdr">
+          <div class="rr-hdr-left">
+            <img class="rr-shield rr-shield-pc" src="${shieldUri}" alt="Rooster Rumble">
+            <div class="rr-brand-stack">
+              <small>ROOSTER RUMBLE</small>
+              <b>RUMBLE <span class="g">FARM</span></b>
+            </div>
+            <div class="mode-switch">
+              <button class="mode-btn" data-smode="vip" onclick="switchServiceMode('vip')">VIP</button>
+              <button class="mode-btn" data-smode="casual" onclick="switchServiceMode('casual')">APP</button>
+            </div>
           </div>
-          <div class="mode-switch">
-            <button class="mode-btn" data-smode="vip" onclick="switchServiceMode('vip')">VIP</button>
-            <button class="mode-btn" data-smode="casual" onclick="switchServiceMode('casual')">APP</button>
+          <nav class="rr-nav" aria-label="Farm Navigation">
+            <button class="rr-nav-tab" data-tab="tab-home" onclick="switchTab('tab-home')"><span data-i18n="navHome">Ranch</span></button>
+            <button class="rr-nav-tab" data-tab="tab-gacha" onclick="switchTab('tab-gacha')"><span data-i18n="navGacha">Gacha</span> <u class="js-badge-eggs" id="badge-eggs">0</u></button>
+            <button class="rr-nav-tab" data-tab="tab-hatch" onclick="switchTab('tab-hatch')"><span data-i18n="navHatch">Hatch</span> <u class="js-badge-slots" id="badge-slots">0/2</u></button>
+            <button class="rr-nav-tab" data-tab="tab-train" onclick="switchTab('tab-train')"><span data-i18n="navTrain">Train</span></button>
+            <button class="rr-nav-tab" data-tab="tab-breed" onclick="switchTab('tab-breed')"><span data-i18n="navBreed">Breed</span></button>
+            <button class="rr-nav-tab" data-tab="tab-care" onclick="switchTab('tab-care')"><span data-i18n="navCare">Care</span></button>
+          </nav>
+          <div class="rr-hdr-right">
+            <button class="rr-wallet-btn" onclick="openWalletActionModal()" title="Wallet">
+              <span class="rr-wal-col p"><small id="hud-lbl-1">POINTS</small><b id="hud-points">10,000 P</b></span>
+              <span class="rr-wal-sep"></span>
+              <span class="rr-wal-col c"><small id="hud-lbl-2">CASH</small><b id="hud-cashable">3,500 C</b></span>
+            </button>
+            <button class="rr-lob-btn gold" onclick="openWalletActionModal()" id="btn-wallet-action">${L("Exchange", "환전")}</button>
+            <button class="rr-lob-btn" style="width:44px;padding:0;" onclick="openSettingsModal()" aria-label="Settings">⚙</button>
+          </div>
+        </header>
+
+        <div class="rr-hero-tl">
+          <span class="rr-lb g">ROOSTER RUMBLE · LIVE 3D STAGE</span>
+          <div class="rr-t" id="stage-pill">${getStagePillText(state.activeTab)}</div>
+          <div class="rr-chip-w" id="stage-hint-chip">${getStageHintText(state.activeTab)}</div>
+        </div>
+
+        <div class="rr-hero-tr">
+          <div class="rr-cam-bar">
+            <button class="mood-pill" data-mood="day" onclick="setEnvMood('day')">${L("Day", "낮")}</button>
+            <button class="mood-pill" data-mood="sunset" onclick="setEnvMood('sunset')">${L("Sunset", "노을")}</button>
+            <button class="mood-pill" data-mood="night" onclick="setEnvMood('night')">${L("Night", "밤")}</button>
+            <button class="cam-pill js-cam-toggle" id="btn-cam-toggle" onclick="toggleCameraPreset()">${L("Zoom", "확대")}</button>
+            <button class="cam-pill" onclick="resetCamera()" aria-label="Reset">↻</button>
+          </div>
+          <div class="rr-cell" id="rr-hero-cell">
+            <small id="rr-cell-lb">ROOSTERS</small>
+            <b id="rr-cell-val">4</b>
           </div>
         </div>
-        <nav class="pc-hud-nav" aria-label="Farm Navigation">
-          <button class="nav-tab" data-tab="tab-home" onclick="switchTab('tab-home')"><span data-i18n="navHome">Ranch</span></button>
-          <button class="nav-tab" data-tab="tab-gacha" onclick="switchTab('tab-gacha')"><span data-i18n="navGacha">Gacha</span> <span class="tab-badge js-badge-eggs" id="badge-eggs">0</span></button>
-          <button class="nav-tab" data-tab="tab-hatch" onclick="switchTab('tab-hatch')"><span data-i18n="navHatch">Hatch</span> <span class="tab-badge js-badge-slots" id="badge-slots">0/2</span></button>
-          <button class="nav-tab" data-tab="tab-train" onclick="switchTab('tab-train')"><span data-i18n="navTrain">Train</span></button>
-          <button class="nav-tab" data-tab="tab-breed" onclick="switchTab('tab-breed')"><span data-i18n="navBreed">Breed</span></button>
-          <button class="nav-tab" data-tab="tab-care" onclick="switchTab('tab-care')"><span data-i18n="navCare">Care</span></button>
-        </nav>
-        <div class="pc-hud-right">
-          <button class="pc-wallet-btn" onclick="openWalletActionModal()" title="Wallet">
-            <span class="pc-wallet-item"><span class="bal-label" id="hud-lbl-1">VIP POINTS</span><span class="bal-val points" id="hud-points">10,000 P</span></span>
-            <span class="bal-sep"></span>
-            <span class="pc-wallet-item"><span class="bal-label" id="hud-lbl-2">TT09 · CASHABLE</span><span class="bal-val cash" id="hud-cashable">3,500 C</span></span>
-          </button>
-          <button class="hud-btn exchange" onclick="openWalletActionModal()" id="btn-wallet-action">${L("Exchange", "환전")}</button>
-          <button class="hud-btn icon-sq" style="width:44px;" onclick="openSettingsModal()" aria-label="Settings">⚙</button>
+
+        <div class="rr-bottom-strip" id="rr-bottom-strip">
+          <div class="rr-strip-cards" id="rr-strip-cards"></div>
+          <div class="rr-strip-actions" id="rr-strip-actions"></div>
         </div>
-      </header>
-      <main class="pc-body">
-        <section class="pc-stage-col" aria-label="3D Rumble Farm Stage">
-          <div id="stage-slot" style="position:absolute;inset:0;"></div>
-          <div class="stage-top-strip">
-            <div class="stage-top-left">
-              <div class="stage-pill" id="stage-pill">${getStagePillText(state.activeTab)}</div>
-              <div class="stage-hint-chip" id="stage-hint-chip">${getStageHintText(state.activeTab)}</div>
-            </div>
-            <div class="stage-cam-box">
-              <button class="mood-pill" data-mood="day" onclick="setEnvMood('day')">${L("Day", "낮")}</button>
-              <button class="mood-pill" data-mood="sunset" onclick="setEnvMood('sunset')">${L("Sunset", "노을")}</button>
-              <button class="mood-pill" data-mood="night" onclick="setEnvMood('night')">${L("Night", "밤")}</button>
-              <span class="cam-sep" aria-hidden="true"></span>
-              <button class="cam-pill js-cam-toggle" id="btn-cam-toggle" onclick="toggleCameraPreset()">${L("Zoom", "확대")}</button>
-              <button class="cam-pill" onclick="resetCamera()" aria-label="Reset">↻</button>
-            </div>
+
+        <aside class="rr-drawer" id="pc-drawer" aria-label="Broadcast Control Drawer">
+          <div class="rr-drawer-head">
+            <strong id="drawer-title">${getStagePillText(state.activeTab)}</strong>
+            <button class="btn btn-ghost" style="min-width:44px;height:40px;padding:0 12px;" onclick="togglePanelDrawer(false)" aria-label="Close">✕</button>
           </div>
-          <div class="stage-bottom-bar">
-            <div class="stage-bar-mode" id="stage-bar-ranch">
-              <div class="sel-switcher">
-                <button class="icon-step-btn" onclick="cycleSelectedRooster(-1)" aria-label="Prev">‹</button>
-                <span class="name" id="stage-sel-name">-</span>
-                <span class="badge badge-lime" id="stage-sel-cond">Good</span>
-                <button class="icon-step-btn" onclick="cycleSelectedRooster(1)" aria-label="Next">›</button>
-              </div>
-              <div class="action-dock" id="stage-ranch-actions"></div>
-            </div>
-            <div class="stage-bar-mode" id="stage-bar-gacha" style="display:none;">
-              <div class="stage-zone-info">
-                <span class="stage-zone-title" data-i18n="stageGachaZone">Golden Egg Nest</span>
-                <span class="badge badge-gold" id="stage-gacha-pity">Pity 0/10</span>
-                <span class="badge badge-lime" id="stage-gacha-inv">Eggs 0</span>
-              </div>
-              <div class="action-dock">
-                <button class="btn btn-sm btn-gold" onclick="pullGacha(1)">1x · 100P</button>
-                <button class="btn btn-sm btn-lime" onclick="pullGacha(10)">10x · 1,000P</button>
-              </div>
-            </div>
-            <div class="stage-bar-mode" id="stage-bar-hatch" style="display:none;">
-              <div class="stage-zone-info">
-                <span class="stage-zone-title" data-i18n="stageHatchZone">Wooden Coop</span>
-                <span class="badge badge-lime" id="stage-hatch-summary">Active 0/2</span>
-                <span class="badge badge-muted" id="stage-hatch-wait">Queue 0</span>
-              </div>
-              <div class="action-dock">
-                <button class="btn btn-sm btn-gold" id="stage-btn-mg" onclick="startHatchMinigame()">${L("Tap Egg", "알 깨기")}</button>
-                <button class="btn btn-sm btn-ghost" onclick="switchTab('tab-gacha')">${L("Egg Gacha", "알 뽑기")}</button>
-              </div>
-            </div>
-          </div>
-        </section>
-        <section class="pc-console-col" id="console-slot"></section>
-      </main>`;
+          <div class="rr-drawer-body" id="console-slot"></div>
+        </aside>
+
+        <footer class="rr-tick">
+          <div class="rr-tg" id="rr-tick-tag">FARM</div>
+          <div class="rr-ms" id="rr-tick-msg">Click a rooster on the 3D stage to interact</div>
+          <div class="rr-rt" id="rr-tick-rt">MODE <b>VIP</b></div>
+        </footer>
+      </div>`;
   },
 
   renderShape(shape) {
@@ -8173,6 +9385,155 @@ window.togglePortraitSheet = () => {
   playSfx("click");
   renderHUD();
 };
+
+window.togglePanelDrawer = force => {
+  state.drawerOpen = (typeof force === "boolean") ? force : !state.drawerOpen;
+  playSfx("click");
+  renderBroadcastOverlays();
+};
+
+function renderBroadcastOverlays() {
+  const fitEl = document.getElementById("fit");
+  const drawerEl = document.getElementById("pc-drawer");
+  const shape = window.LayoutMgr?.shape || "pc";
+  const isOpen = !!state.drawerOpen && (shape === "pc" || shape === "landscape");
+  if (drawerEl) drawerEl.classList.toggle("open", isOpen);
+  if (fitEl) fitEl.classList.toggle("has-drawer", isOpen);
+
+  const dTitle = document.getElementById("drawer-title");
+  if (dTitle) dTitle.textContent = getStagePillText(state.activeTab);
+
+  const dToggle = document.getElementById("btn-drawer-toggle");
+  if (dToggle) dToggle.textContent = isOpen ? L("CLOSE ✕", "닫기 ✕") : L("PANEL ▸", "패널 ▸");
+
+  const usedSlots = state.hatchSlots.filter((s, i) => i < state.slotCount && s).length;
+  const sel = state.roosters.find(x => x.uid === state.selectedUid) || state.roosters[0];
+  const adultCount = state.roosters.filter(x => x.stage !== "CHICK").length;
+
+  // White Split-Flap Cell (.rr-cell)
+  const cellLb = document.getElementById("rr-cell-lb");
+  const cellVal = document.getElementById("rr-cell-val");
+  if (cellLb && cellVal) {
+    let lb = "ROOSTERS", val = String(state.roosters.length), red = false;
+    if (state.activeTab === "tab-gacha") {
+      lb = L("PITY", "천장"); val = `${state.pity}/10`; red = state.pity >= 8;
+    } else if (state.activeTab === "tab-hatch") {
+      lb = L("COOP", "닭장"); val = `${usedSlots}/${state.slotCount}`; red = usedSlots >= state.slotCount;
+    } else if (state.activeTab === "tab-train" && sel) {
+      lb = "POT"; val = String(sel.POT);
+    } else if (state.activeTab === "tab-breed") {
+      lb = L("ADULTS", "성체"); val = String(adultCount);
+    } else if (state.activeTab === "tab-care" && sel) {
+      lb = L("FATIGUE", "피로"); val = `${sel.fatigue}%`; red = sel.fatigue >= 70;
+    } else {
+      lb = L("ROOSTERS", "보유수"); val = String(state.roosters.length);
+    }
+    cellLb.textContent = lb;
+    cellVal.textContent = val;
+    cellVal.classList.toggle("red", red);
+  }
+
+  // Bottom Broadcast Ticker (.rr-tick / .rr-ptk)
+  const tg = document.getElementById("rr-tick-tag");
+  const ms = document.getElementById("rr-tick-msg");
+  const rt = document.getElementById("rr-tick-rt");
+  if (tg && ms) {
+    const modeLabel = state.serviceMode === "casual" ? "APP" : "VIP";
+    const meta = {
+      "tab-home":  { tag: L("RANCH", "목장"), cls: "", msg: sel ? `${rName(sel)} · POT ${sel.POT} · ${sel.stage === 'CHICK' ? L(`Growth ${sel.growthExp}%`, `성장 ${sel.growthExp}%`) : L(`Fatigue ${sel.fatigue}%`, `피로 ${sel.fatigue}%`)}` : L("Select a rooster on stage", "무대에서 닭을 선택하세요") },
+      "tab-gacha": { tag: L("GACHA", "가차"), cls: "", msg: L(`Golden Nest · Legendary guaranteed at 10 pulls (Current ${state.pity}/10)`, `황금 둥지 · 10회 천장 전설 확정 (현재 ${state.pity}/10)`) },
+      "tab-hatch": { tag: L("LIVE", "부화"), cls: "live", msg: L(`Wooden Coop · ${usedSlots}/${state.slotCount} active nests · ${state.eggs.length} waiting eggs`, `목조 닭장 · 가동 둥지 ${usedSlots}/${state.slotCount} · 대기 알 ${state.eggs.length}개`) },
+      "tab-train": { tag: L("TRAIN", "훈련"), cls: "live", msg: L("Select a drill in the drawer to trigger 3D training props", "패널에서 훈련을 선택하면 전용 3D 소품이 재생됩니다") },
+      "tab-breed": { tag: L("BREED", "교배"), cls: "res", msg: L(`Red vs Blue Corner · ${adultCount} adult roosters ready`, `레드·블루 코너 · 성체 ${adultCount}두 교배 가능`) },
+      "tab-care":  { tag: L("CARE", "케어"), cls: "live", msg: L("Hot Spring Spa restores Fatigue 0, Injury & Condition 100", "온천 스파에서 피로 0 · 부상 완치 · 컨디션 100 회복") }
+    }[state.activeTab] || { tag: "LIVE", cls: "", msg: "Rooster Rumble Farm" };
+    tg.className = `rr-tg ${meta.cls}`.trim();
+    tg.innerHTML = meta.cls === "live" ? `<i class="rr-pulse"></i>${meta.tag}` : meta.tag;
+    ms.textContent = meta.msg;
+    if (rt) {
+      rt.innerHTML = state.serviceMode === "casual"
+        ? `${L("GOLD", "골드")} <b>${state.gold.toLocaleString()}</b>`
+        : `${modeLabel} <b>${state.vipPoints.toLocaleString()} P</b>`;
+    }
+  }
+
+  // PC Bottom Broadcast Card Strip & Actions
+  if (shape !== "pc") return;
+  const cardsEl = document.getElementById("rr-strip-cards");
+  const actsEl = document.getElementById("rr-strip-actions");
+  if (!cardsEl || !actsEl) return;
+
+  if (state.activeTab === "tab-home") {
+    const shown = state.roosters.slice(0, 5);
+    cardsEl.innerHTML = shown.map((r, i) => {
+      const n = (i % 6) + 1;
+      const isSel = r.uid === state.selectedUid;
+      const sub = r.stage === "CHICK"
+        ? L(`CHICK ${r.growthExp}%`, `병아리 ${r.growthExp}%`)
+        : `${getCondLabel(r.condition).text} · ${r.fatigue}%`;
+      return `<button class="rr-rcard lane-${n} ${isSel ? 'selected rr-glow' : ''}" onclick="selectRooster('${r.uid}')">
+        <div class="rr-rcard-top">
+          <span class="rr-pl n${n}">${i + 1}</span>
+          <span class="rr-rcard-pot">POT ${r.POT}</span>
+        </div>
+        <div class="rr-rcard-name">${rName(r)}</div>
+        <div class="rr-rcard-sub">${r.gender === 'ROOSTER' ? '♂' : '♀'} ${sub}</div>
+      </button>`;
+    }).join("");
+    const isChick = sel?.stage === "CHICK";
+    const feedBtn = state.serviceMode === "casual"
+      ? `<button class="btn" onclick="dropFeedInYard()">${L("DROP FEED", "사료 뿌리기")}</button>`
+      : `<button class="btn" onclick="giveFreeFeedSelected()">${L("FEED", "사료")}</button>`;
+    actsEl.innerHTML = isChick
+      ? `<button class="btn btn-gold rr-cta" onclick="nurtureChick('${sel.uid}','pet')">${L("PET +25%", "쓰다듬기 +25%")}</button>
+         <button class="btn" onclick="nurtureChick('${sel.uid}','feed')">${L("FEED +35%", "이유식 +35%")}</button>
+         <button class="btn btn-ghost" onclick="openSelectedDetail()">${L("DETAIL", "상세")}</button>
+         <button class="btn ${isOpen ? 'btn-ghost' : 'btn-gold'}" id="btn-drawer-toggle" onclick="togglePanelDrawer()">${isOpen ? L("CLOSE ✕", "닫기 ✕") : L("PANEL ▸", "패널 ▸")}</button>`
+      : `<button class="btn btn-gold rr-cta" onclick="petSelectedRooster()">${L("PET", "쓰다듬기")}</button>
+         ${feedBtn}
+         <button class="btn btn-ghost" onclick="openSelectedDetail()">${L("DETAIL", "상세")}</button>
+         <button class="btn ${isOpen ? 'btn-ghost' : 'btn-gold'}" id="btn-drawer-toggle" onclick="togglePanelDrawer()">${isOpen ? L("CLOSE ✕", "닫기 ✕") : L("PANEL ▸", "패널 ▸")}</button>`;
+  } else if (state.activeTab === "tab-gacha") {
+    cardsEl.innerHTML = `
+      <div class="rr-rcard lane-4 selected" style="width:220px;cursor:default;">
+        <div class="rr-rcard-top"><span class="rr-pl n4">G</span><span class="rr-rcard-pot">${L(`PITY ${state.pity}/10`, `천장 ${state.pity}/10`)}</span></div>
+        <div class="rr-rcard-name">${L("GOLDEN EGG NEST", "황금 닭 둥지")}</div>
+        <div class="rr-rcard-sub">${L(`WAITING EGGS ${state.eggs.length}`, `보유 알 ${state.eggs.length}개`)}</div>
+      </div>`;
+    actsEl.innerHTML = `
+      <button class="btn btn-gold" onclick="pullGacha(1)">${L("1X · 100P", "1회 · 100P")}</button>
+      <button class="btn btn-gold rr-cta" onclick="pullGacha(10)">${L("10X · 1,000P", "10연 · 1,000P")}</button>
+      <button class="btn ${isOpen ? 'btn-ghost' : 'btn-gold'}" id="btn-drawer-toggle" onclick="togglePanelDrawer()">${isOpen ? L("CLOSE ✕", "닫기 ✕") : L("PANEL ▸", "패널 ▸")}</button>`;
+  } else if (state.activeTab === "tab-hatch") {
+    cardsEl.innerHTML = [0, 1, 2, 3].map(idx => {
+      const unlocked = idx < state.slotCount;
+      const slot = state.hatchSlots[idx];
+      const cls = !unlocked ? "lane-6" : slot?.done ? "lane-5 rr-glow" : slot ? "lane-4" : "lane-2";
+      const sub = !unlocked ? L("LOCKED", "잠금") : slot?.done ? L("READY!", "부화 가능!") : slot ? `${slot.remainSec}s` : L("EMPTY", "빈 둥지");
+      const name = !unlocked ? `${L("BAY", "둥지")} #${idx + 1}` : slot ? slot.egg.name : `${L("BAY", "둥지")} #${idx + 1}`;
+      return `<button class="rr-rcard ${cls}" style="width:136px;" onclick="${slot?.done ? `claimHatchedEgg(${idx})` : 'togglePanelDrawer(true)'}">
+        <div class="rr-rcard-top"><span class="rr-pl n${idx + 1}">${idx + 1}</span><span class="rr-rcard-pot">${unlocked ? L("OPEN", "개방") : "500P"}</span></div>
+        <div class="rr-rcard-name">${name}</div>
+        <div class="rr-rcard-sub">${sub}</div>
+      </button>`;
+    }).join("");
+    const canMg = state.hatchSlots.some((s, i) => i < state.slotCount && s && !s.done);
+    actsEl.innerHTML = `
+      <button class="btn btn-gold rr-cta" ${canMg ? "" : "disabled"} onclick="startHatchMinigame()">${L("TAP EGG", "알 깨기")}</button>
+      <button class="btn ${isOpen ? 'btn-ghost' : 'btn-gold'}" id="btn-drawer-toggle" onclick="togglePanelDrawer()">${isOpen ? L("CLOSE ✕", "닫기 ✕") : L("PANEL ▸", "패널 ▸")}</button>`;
+  } else {
+    cardsEl.innerHTML = sel ? `
+      <div class="rr-rcard lane-1 selected" style="width:210px;cursor:pointer;" onclick="openSelectedDetail()">
+        <div class="rr-rcard-top"><span class="rr-pl n1">★</span><span class="rr-rcard-pot">POT ${sel.POT}</span></div>
+        <div class="rr-rcard-name">${rName(sel)}</div>
+        <div class="rr-rcard-sub">${sel.gender === 'ROOSTER' ? '♂' : '♀'} ${sel.stage === 'CHICK' ? L(`CHICK ${sel.growthExp}%`, `병아리 ${sel.growthExp}%`) : `${getCondLabel(sel.condition).text} · ${sel.fatigue}%`}</div>
+      </div>` : "";
+    actsEl.innerHTML = `
+      <button class="btn btn-gold rr-cta" onclick="openLeagueModal('derby')">${L("DERBY SIM", "경주 시뮬")}</button>
+      <button class="btn btn-rust" onclick="openLeagueModal('pit')">${L("PIT SIM", "격투 시뮬")}</button>
+      <button class="btn ${isOpen ? 'btn-ghost' : 'btn-gold'}" id="btn-drawer-toggle" onclick="togglePanelDrawer()">${isOpen ? L("CLOSE ✕", "닫기 ✕") : L("PANEL ▸", "패널 ▸")}</button>`;
+  }
+}
 
 window.switchServiceMode = mode => {
   state.serviceMode = mode === "casual" ? "casual" : "vip";
@@ -8423,6 +9784,8 @@ window.__stage3dDebug = () => ({
   scale: Number((window.LayoutMgr?.scale || 1).toFixed(3)),
   base: window.LayoutMgr?.BASE?.[window.LayoutMgr?.shape || "pc"] || [1280, 720],
   dpr: Stage3D.renderer ? Number(Stage3D.renderer.getPixelRatio().toFixed(2)) : 0,
+  drawerOpen: !!state.drawerOpen,
+  stageRect: (() => { const el = document.getElementById("stage-slot"); return el ? [Math.round(el.clientWidth), Math.round(el.clientHeight)] : [0, 0]; })(),
   serviceMode: state.serviceMode,
   tab: state.activeTab,
   zone: state.activeTab === "tab-gacha" ? "gacha_vault" : state.activeTab === "tab-hatch" ? "hatchery_chamber" : "ranch_paddock",
