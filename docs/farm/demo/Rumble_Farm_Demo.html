@@ -541,10 +541,15 @@ body::before {
 }
 .rooster-card-top { display: flex; align-items: center; gap: 11px; }
 .rooster-avatar {
-  width: 44px; height: 44px; border-radius: 7px; flex-shrink: 0;
-  background: radial-gradient(circle at 50% 35%, #232a3d, #0d1018);
-  border: 1px solid var(--border-subtle);
+  width: 54px; height: 54px; border-radius: 0; flex-shrink: 0;
+  background: radial-gradient(circle at 50% 38%, #2c3342 0%, #10131a 82%);
+  border: 1px solid rgba(255,255,255,0.16);
   display: flex; align-items: center; justify-content: center; overflow: hidden;
+}
+.rr-portrait-img {
+  width: 100%; height: 100%; object-fit: contain; display: block;
+  filter: drop-shadow(0 4px 8px rgba(0,0,0,0.58));
+  pointer-events: none; user-select: none;
 }
 
 .prog-track { height: 4px; background: var(--bg-recessed); border-radius: 99px; overflow: hidden; border: 1px solid rgba(255,255,255,0.05); margin-top: 3px; }
@@ -570,9 +575,19 @@ body::before {
   border-top: 2px solid var(--cobalt);
 }
 .corner-avatar-ring {
-  width: 58px; height: 58px; border-radius: 8px;
-  display: flex; align-items: center; justify-content: center;
-  background: rgba(11, 13, 18, 0.58); border: 1px solid rgba(255,255,255,0.12);
+  width: 86px; height: 86px; border-radius: 0;
+  display: flex; align-items: center; justify-content: center; overflow: hidden;
+  background: radial-gradient(circle at 50% 42%, rgba(255,255,255,0.09), rgba(10,12,18,0.82) 78%);
+  border: 1px solid rgba(255,255,255,0.20);
+  box-shadow: inset 0 0 18px rgba(0,0,0,0.55);
+}
+.corner-box.red .corner-avatar-ring {
+  background: radial-gradient(circle at 50% 42%, rgba(224,49,49,0.34), rgba(18,12,15,0.88) 78%);
+  border-color: rgba(224,49,49,0.55);
+}
+.corner-box.blue .corner-avatar-ring {
+  background: radial-gradient(circle at 50% 42%, rgba(45,123,240,0.34), rgba(12,16,26,0.88) 78%);
+  border-color: rgba(45,123,240,0.55);
 }
 .corner-stat-strip {
   width: 100%; display: flex; align-items: center; justify-content: space-between;
@@ -3184,41 +3199,46 @@ function createRoosterInstance(src, tierCode = "PAID_T1", gender = null, gen = 1
   };
 }
 
-// SVG Stylized Rooster Portrait using exact master colorBase & colorSub
-function roosterSvgMarkup(r, size = 44) {
-  const b = r.colorBase || "#e05328";
-  const s = r.colorSub || "#f2be42";
-  return `<svg width="${size}" height="${size}" viewBox="0 0 64 64" fill="none" aria-hidden="true">
-    <path d="M18 40 C10 34 8 22 14 14 C16 20 18 23 22 25 Z" fill="${s}" stroke="#101210" stroke-width="2"/>
-    <path d="M22 24 C24 17 31 14 37 16 C40 12 45 12 46 16 C49 16 50 20 47 23 C45 29 44 38 38 44 C32 49 21 47 18 39 Z" fill="${b}" stroke="#101210" stroke-width="2"/>
-    <path d="M35 14 L38 7 L41 12 L45 7 L46 14 Z" fill="#d9383a" stroke="#101210" stroke-width="1.5"/>
-    <path d="M47 18 L55 20 L48 23 Z" fill="#f2be42" stroke="#101210" stroke-width="1.5"/>
-    <circle cx="42" cy="18" r="2" fill="#101210"/>
-    <path d="M28 45 L26 56 M26 56 L22 57 M26 56 L30 57 M36 45 L37 56 M37 56 L33 57 M37 56 L41 57" stroke="#f2be42" stroke-width="2.4" stroke-linecap="round"/>
-  </svg>`;
+// Real 3D Model Portrait Snapshot Helpers (fallback SVG only until async 3D capture finishes)
+function _fallbackRoosterDataUri(r) {
+  const b = r?.colorBase || "#e05328";
+  const s = r?.colorSub || "#f2be42";
+  const svg = `<svg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'><rect width='64' height='64' fill='none'/><circle cx='32' cy='34' r='16' fill='${b}' opacity='0.28'/><circle cx='32' cy='34' r='9' fill='${s}' opacity='0.38'/></svg>`;
+  return "data:image/svg+xml," + encodeURIComponent(svg);
 }
 
-// SVG Realistic Side-Profile Baby Chick Portrait (optional cracked shell)
-function chickSvgMarkup(r, size = 44, withShell = false) {
-  const s = r?.colorSub || "#eab949";
-  const legY = withShell ? 50 : 56;
-  const shellSvg = withShell
-    ? `<path d="M14 45 L20 50 L25 45 L31 51 L37 45 L43 50 L50 45 L46 57 C38 61 25 61 18 57 Z" fill="#e6be53" stroke="#101210" stroke-width="1.8"/>`
-    : `<path d="M28 44 L27 54 M27 54 L22 56 M27 54 L31 56 M27 54 L24 53 M35 44 L36 54 M36 54 L32 56 M36 54 L41 56" stroke="#d98a2b" stroke-width="2" stroke-linecap="round"/>`;
-  return `<svg width="${size}" height="${size}" viewBox="0 0 64 64" fill="none" aria-hidden="true">
-    ${shellSvg}
-    <path d="M14 33 C12 27 18 23 26 24 C30 16 37 14 43 16 C48 18 50 23 49 28 C48 34 45 43 37 46 C27 48 16 44 13 36 L10 31 Z" fill="#f5d76e" stroke="#101210" stroke-width="1.8" stroke-linejoin="round"/>
-    <ellipse cx="37" cy="36" rx="8" ry="6" fill="#fff2bd" opacity="0.65"/>
-    <path d="M24 31 C28 29 34 31 35 36 C32 40 23 39 20 35 Z" fill="${s}" opacity="0.72" stroke="#101210" stroke-width="1.3"/>
-    <path d="M36 15 Q39 12 42 15" stroke="#df7f73" stroke-width="2.2" stroke-linecap="round"/>
-    <path d="M48 21 L55 23 L48 26 Z" fill="#e59235" stroke="#101210" stroke-width="1.4" stroke-linejoin="round"/>
-    <circle cx="43.5" cy="21" r="2.2" fill="#17110d"/>
-    <circle cx="42.9" cy="20.3" r="0.75" fill="#fff"/>
-  </svg>`;
+function getPortraitKey(r, facing = 1, withShell = false) {
+  if (!r) return "empty";
+  if (r.stage === "CHICK") {
+    return `chick_${r.masterId || "default"}_${r.colorSub || ""}_${withShell ? 1 : 0}_${facing < 0 ? "L" : "R"}`;
+  }
+  return `rooster_${r.masterId || r.id || "blazing-wing"}_${facing < 0 ? "L" : "R"}`;
 }
 
-function getRoosterAvatarSvg(r, size = 44) {
-  return r?.stage === "CHICK" ? chickSvgMarkup(r, size, false) : roosterSvgMarkup(r, size);
+function _renderPortraitImgTag(r, size = 44, facing = 1, withShell = false) {
+  const key = getPortraitKey(r, facing, withShell);
+  const cached = (typeof V3Assets !== "undefined" && V3Assets.portraitCache) ? V3Assets.portraitCache.get(key) : null;
+  if (!cached && typeof V3Assets !== "undefined" && V3Assets.requestPortrait) {
+    V3Assets.requestPortrait(r, { facing, withShell });
+  }
+  const src = cached || _fallbackRoosterDataUri(r);
+  const label = (r?.name || "Rooster").replace(/"/g, "&quot;");
+  return `<img class="rr-portrait-img" data-portrait-key="${key}" src="${src}" width="${size}" height="${size}" alt="${label}" style="width:${size}px;height:${size}px;">`;
+}
+
+function roosterSvgMarkup(r, size = 44, facing = 1) {
+  if (!r) return "";
+  return _renderPortraitImgTag({ ...r, stage: "ADULT" }, size, facing, false);
+}
+
+function chickSvgMarkup(r, size = 44, withShell = false, facing = 1) {
+  if (!r) return "";
+  return _renderPortraitImgTag({ ...r, stage: "CHICK" }, size, facing, withShell);
+}
+
+function getRoosterAvatarSvg(r, size = 44, facing = 1) {
+  if (!r) return "";
+  return _renderPortraitImgTag(r, size, facing, false);
 }
 
 // ==================== WEBAUDIO FEEDBACK ====================
@@ -3314,9 +3334,9 @@ const V3Assets = {
   U: {
     uN: { value: null },
     uT: { value: 0 },
-    uRef: { value: 0.92 },
-    uKey: { value: new THREE.Color(1.0, 0.94, 0.80) },
-    uShade: { value: new THREE.Color(0.84, 0.91, 1.12) },
+    uRef: { value: 0.82 },
+    uKey: { value: new THREE.Color(0.96, 0.90, 0.78) },
+    uShade: { value: new THREE.Color(0.84, 0.89, 1.04) },
     uWind: { value: new THREE.Vector2(0.55, 0.22) },
     uWet: { value: 0 },
     uSnow: { value: 0 },
@@ -3329,15 +3349,15 @@ const V3Assets = {
     b: { value: new THREE.Vector3(0.70, 0.44, -0.58) },
     bc: { value: new THREE.Color(0xffd284) },
     bump: { value: 0.010 },
-    toon: { value: 0.55 },
-    glow: { value: 0.88 },
-    gain: { value: 1.05 },
-    cel: { value: 0.62 },
+    toon: { value: 0.30 },
+    glow: { value: 0.46 },
+    gain: { value: 0.92 },
+    cel: { value: 0.42 },
     mk: { value: 1.0 },
     wet: { value: 0.0 }
   },
   OUT: {
-    px: { value: 1.25 },
+    px: { value: 0.95 },
     size: { value: new THREE.Vector2(1280, 720) }
   },
 
@@ -3546,28 +3566,37 @@ const V3Assets = {
     return tex;
   },
 
-  createFeatherMaterial(map) {
+  createFeatherMaterial(map, isChick = false) {
     this.ensureNoise();
     const RIM = this.RIM, U = this.U;
     const m = new THREE.MeshPhysicalMaterial({
-      map, roughness: 0.62, metalness: 0,
-      sheen: 0.55, sheenRoughness: 0.5, sheenColor: new THREE.Color(0xffe2c0),
-      side: THREE.DoubleSide, envMapIntensity: 0.65
+      map, roughness: isChick ? 0.78 : 0.68, metalness: 0,
+      sheen: isChick ? 0.65 : 0.36, sheenRoughness: 0.62,
+      sheenColor: new THREE.Color(isChick ? 0xfff0c8 : 0xf2dfc4),
+      side: THREE.DoubleSide, envMapIntensity: 0.45
     });
-    m.userData.rk = { value: 1 };
+    m.userData.rk = { value: isChick ? 0.65 : 0.82 };
     m.userData.gr = { value: 0 };
+    m.userData.uChick = { value: isChick ? 1.0 : 0.0 };
     m.onBeforeCompile = s => {
       Object.assign(s.uniforms, {
         rimA: RIM.a, rimAC: RIM.ac, rimB: RIM.b, rimBC: RIM.bc,
         uBump: RIM.bump, uToon: RIM.toon, uGlow: RIM.glow, uGain: RIM.gain,
-        uRk: m.userData.rk, uGr: m.userData.gr, uCel: RIM.cel, uMk: RIM.mk,
-        uRef: U.uRef, uKeyC: U.uKey, uShd: U.uShade, uWetB: RIM.wet, uNz: U.uN
+        uRk: m.userData.rk, uGr: m.userData.gr, uChick: m.userData.uChick,
+        uCel: RIM.cel, uMk: RIM.mk, uRef: U.uRef, uKeyC: U.uKey, uShd: U.uShade, uWetB: RIM.wet, uNz: U.uN
       });
       s.fragmentShader =
-        "uniform float uWetB;uniform sampler2D uNz;uniform vec3 rimA,rimAC,rimB,rimBC;uniform float uBump,uToon,uGlow,uGain,uRk,uGr,uCel,uMk,uRef;uniform vec3 uKeyC,uShd;\n" +
+        "uniform float uWetB,uChick;uniform sampler2D uNz;uniform vec3 rimA,rimAC,rimB,rimBC;uniform float uBump,uToon,uGlow,uGain,uRk,uGr,uCel,uMk,uRef;uniform vec3 uKeyC,uShd;\n" +
         s.fragmentShader
           .replace("#include <map_fragment>",
-            "#include <map_fragment>\ndiffuseColor.rgb=mix(diffuseColor.rgb,dot(diffuseColor.rgb,vec3(.3,.59,.11))*vec3(.80,.92,1.10),uGr);")
+            `#include <map_fragment>
+            float _ml=dot(diffuseColor.rgb,vec3(.3,.59,.11));
+            diffuseColor.rgb=mix(vec3(_ml),diffuseColor.rgb,0.92);
+            if(uChick>0.01){
+              vec3 _down=mix(diffuseColor.rgb,vec3(0.92,0.82,0.60),0.36);
+              diffuseColor.rgb=mix(diffuseColor.rgb,_down,uChick*step(0.06,_ml));
+            }
+            diffuseColor.rgb=mix(diffuseColor.rgb,_ml*vec3(.80,.92,1.10),uGr);`)
           .replace("#include <normal_fragment_maps>",
             `{ vec3 V_=normalize(vViewPosition),g_=cross(dFdx(vViewPosition),dFdy(vViewPosition)); float l_=length(g_); g_=l_>1e-12?g_/l_:normal; if(dot(g_,V_)<0.)g_=-g_; float nv_=dot(normal,V_); normal=normalize(mix(normal-2.*min(nv_,0.)*V_,g_,smoothstep(.55,1.3,dot(g_,V_)-nv_))); nonPerturbedNormal=normal; }
             #include <normal_fragment_maps>`)
@@ -3576,27 +3605,27 @@ const V3Assets = {
               float fe=abs(dot(Nr,V)),fr=pow(1.-clamp(fe,0.,1.),2.6),fd_=1./(1.+4.5*fwidth(fe));
               if(uCel>0.){
                 vec3 lw_=vec3(.3,.59,.11),al_=max(diffuseColor.rgb,vec3(.004)),d_=reflectedLight.directDiffuse/al_;
-                float k_=dot(d_,lw_)/max(uRef,1e-3),w_=min(.12,fwidth(k_)*.8);
-                float q_=.12+.36*smoothstep(.15-w_,.20+w_,k_)+.60*smoothstep(.44-w_,.52+w_,k_)+.20*smoothstep(.96-w_,1.02+w_,k_);
-                float g_=dot(al_,lw_); vec3 a2=max(mix(vec3(g_),al_,1.14),vec3(0.));
-                float f_=smoothstep(.40,.62,abs(dot(normal,V)))*.60+.40;
-                vec3 cel_=a2*(mix(uKeyC,vec3(1.,.92,.80),.35)*uRef*(q_*1.04+.36*f_*(1.-q_*.80))+reflectedLight.indirectDiffuse/al_*mix(uShd,vec3(1.05,1.,.98),.72)*.95);
+                float k_=dot(d_,lw_)/max(uRef,1e-3),w_=min(.14,fwidth(k_)*.9);
+                float q_=.18+.30*smoothstep(.14-w_,.22+w_,k_)+.52*smoothstep(.42-w_,.54+w_,k_);
+                float g_=dot(al_,lw_); vec3 a2=max(mix(vec3(g_),al_,0.94),vec3(0.));
+                float f_=smoothstep(.38,.64,abs(dot(normal,V)))*.45+.55;
+                vec3 cel_=a2*(mix(uKeyC,vec3(0.96,.90,.80),.35)*uRef*(q_*.96+.28*f_*(1.-q_*.72))+reflectedLight.indirectDiffuse/al_*mix(uShd,vec3(1.02,1.,.98),.72)*.90);
                 outgoingLight=mix(outgoingLight,cel_,uCel);
-                fr=mix(fr,smoothstep(.16,.50,fr)*.58,uCel);
+                fr=mix(fr,smoothstep(.20,.56,fr)*.42,uCel);
               }
               fr*=fd_;
               vec3 a=normalize((viewMatrix*vec4(rimA,0.)).xyz),b=normalize((viewMatrix*vec4(rimB,0.)).xyz);
-              outgoingLight+=uGlow*uRk*(fr*(.22+diffuseColor.rgb*1.1))*(rimAC*smoothstep(-.1,.8,dot(Nr,a))*.8+rimBC*smoothstep(-.1,.8,dot(Nr,b))*.9);
+              outgoingLight+=uGlow*uRk*(fr*(.16+diffuseColor.rgb*0.75))*(rimAC*smoothstep(-.1,.8,dot(Nr,a))*.65+rimBC*smoothstep(-.1,.8,dot(Nr,b))*.75);
               float l0=max(1e-4,dot(outgoingLight,vec3(.3,.59,.11)));
-              float sq=log(l0)*3.+.5,sf=floor(sq),sw=clamp(fwidth(sq),.10,.5); sf+=smoothstep(1.-sw,1.,sq-sf);
-              float st=mix(l0,exp(sf/3.),.30*uToon*smoothstep(.04,.07,l0));
+              float sq=log(l0)*3.+.5,sf=floor(sq),sw=clamp(fwidth(sq),.12,.5); sf+=smoothstep(1.-sw,1.,sq-sf);
+              float st=mix(l0,exp(sf/3.),.18*uToon*smoothstep(.04,.07,l0));
               outgoingLight*=st/l0*uGain;
               float hx=max(outgoingLight.r,max(outgoingLight.g,outgoingLight.b));
-              if(hx>1.4)outgoingLight*=(1.4+(hx-1.4)/(1.+(hx-1.4)*.7))/hx;
+              if(hx>1.25)outgoingLight*=(1.25+(hx-1.25)/(1.+(hx-1.25)*.85))/hx;
             }
             #include <opaque_fragment>`);
     };
-    m.customProgramCacheKey = () => "v3_feather_toon";
+    m.customProgramCacheKey = () => isChick ? "v3_feather_chick" : "v3_feather_toon";
     return m;
   },
 
@@ -3677,7 +3706,7 @@ void main(){
       s.fragmentShader =
         `uniform sampler2D uN;uniform float uT,uRef;uniform vec3 uKey,uShade;varying vec3 vWp;
         float lm_(vec3 c){return dot(c,vec3(.3,.59,.11));}
-        float tone_(float x){return .16+.34*smoothstep(.09,.15,x)+.50*smoothstep(.43,.52,x);}
+        float tone_(float x){return .26+.30*smoothstep(.09,.17,x)+.44*smoothstep(.42,.54,x);}
         vec3 toned_(vec3 dl,float nz){float l=lm_(dl),k=l/max(uRef,1e-3),q=tone_(k+nz)*max(1.,k);return (dl+uKey*1e-3)/(l+1e-3*lm_(uKey))*q*uRef;}\n` +
         s.fragmentShader
           .replace("#include <normal_fragment_maps>",
@@ -3722,9 +3751,9 @@ void main(){
       cut: leaf ? Math.max(alphaTest || 0, 0.42) : (matName === "Atlas1_transparency" ? 0.38 : alphaTest),
       sway: tree ? (/Bush/.test(key) ? 0.14 : 1.2) : 0,
       leaf,
-      low: rock ? 0.62 : leaf ? 0.68 : 0.60,
-      col: leaf ? 0xe6eee0 : rock ? 0xefe9e6 : 0xffffff,
-      rim: rock ? 0.40 : 0.25
+      low: rock ? 0.68 : leaf ? 0.72 : 0.66,
+      col: leaf ? 0xc8d0c0 : rock ? 0xe4dfd8 : 0xece8e2,
+      rim: rock ? 0.22 : 0.14
     });
     this.paintMats.set(matName, mat);
     return mat;
@@ -3887,11 +3916,62 @@ void main(){
     return k ? this.moves[k] : null;
   },
 
-  buildOfficialRooster(r) {
+  COMBAT_DRILL_CLIPS: [
+    "Drill_Slash", "Drill_Jump", "Drill_Rake", "Drill_Dive",
+    "Drill_Frenzy", "Drill_Brace", "Drill_Duck", "Drill_Deflect"
+  ],
+
+  applyChickProportions(inner, growthExp = 0) {
+    if (!inner) return;
+    const g = Math.max(0, Math.min(1, (growthExp || 0) / 100));
+    const setSc = (nm, sx, sy = sx, sz = sx) => {
+      const b = inner.getObjectByName(nm);
+      if (b) b.scale.set(sx, sy, sz);
+    };
+    setSc("Bone_02", 0.24 + g * 0.24); // stubby juvenile tail
+    setSc("Bone_34", 0.26 + g * 0.26); // small comb bud
+    setSc("Bone_33", 1.24 - g * 0.12); // slightly larger cute baby head
+    setSc("Bone_06", 0.78 + g * 0.12); // compact left wing
+    setSc("Bone_08", 0.78 + g * 0.12); // compact right wing
+    setSc("Bone_01", 1.07 - g * 0.03, 0.96 + g * 0.02, 0.92 + g * 0.04); // plump baby body
+  },
+
+  buildCrackedShell(tierCode = "PAID_T1") {
+    const g = new THREE.Group();
+    const col = tierCode === "PAID_T3" ? 0xd9b35e : tierCode === "PAID_T2" ? 0xcad6e8 : 0xe8e0cc;
+    const rimCol = tierCode === "PAID_T3" ? 0xffdf8a : tierCode === "PAID_T2" ? 0x8cb8e8 : 0xf2e9d2;
+    const shellMat = new THREE.MeshStandardMaterial({ color: col, roughness: 0.42, metalness: tierCode === "PAID_T3" ? 0.28 : 0.04, side: THREE.DoubleSide });
+    const cup = new THREE.Mesh(
+      new THREE.SphereGeometry(0.185, 18, 12, 0, Math.PI * 2, Math.PI * 0.56, Math.PI * 0.44),
+      shellMat
+    );
+    cup.scale.set(1.06, 0.95, 1.06);
+    cup.position.y = 0.155;
+    cup.castShadow = true;
+    cup.receiveShadow = true;
+    g.add(cup);
+    const toothMat = new THREE.MeshStandardMaterial({ color: rimCol, roughness: 0.48, side: THREE.DoubleSide });
+    for (let i = 0; i < 10; i++) {
+      const a = (i / 10) * Math.PI * 2;
+      const tooth = new THREE.Mesh(new THREE.ConeGeometry(0.048, 0.072, 3), toothMat);
+      tooth.position.set(Math.cos(a) * 0.182, 0.125 + (i % 2) * 0.015, Math.sin(a) * 0.182);
+      tooth.rotation.y = -a;
+      tooth.rotation.z = -0.22;
+      g.add(tooth);
+    }
+    return g;
+  },
+
+  buildOfficialRooster(r, opts = {}) {
     if (!this.roosterTpl || !this.moves) return null;
+    const isChick = !!opts.isChick;
+    const growthExp = isChick ? (opts.growthExp ?? r.growthExp ?? 0) : 100;
+    const g = Math.max(0, Math.min(1, growthExp / 100));
     const inner = SkeletonUtils.clone(this.roosterTpl);
     const root = new THREE.Group();
-    inner.scale.setScalar(0.95 / 0.5923); // Official stage.js proportion (~0.95m tall)
+    const baseScale = isChick ? (0.48 + g * 0.16) : 0.95;
+    inner.scale.setScalar(baseScale / 0.5923);
+    if (isChick && opts.withShell) inner.position.y = 0.04;
     root.add(inner);
 
     let mesh = null;
@@ -3899,7 +3979,7 @@ void main(){
     if (!mesh) return null;
 
     const cachedSkin = this.skins.get(r.masterId) || null;
-    const featherMat = this.createFeatherMaterial(cachedSkin);
+    const featherMat = this.createFeatherMaterial(cachedSkin, isChick);
     mesh.material = featherMat;
     mesh.castShadow = true;
     mesh.receiveShadow = true;
@@ -3924,19 +4004,375 @@ void main(){
       }).catch(() => {});
     }
 
+    if (isChick && opts.withShell) {
+      root.add(this.buildCrackedShell(opts.tierCode || r.tierCode));
+    }
+
     const mixer = new THREE.AnimationMixer(inner);
     const actions = {};
-    const aliasNames = ["Idle", "Idle_LookAround", "Idle_Shake", "Idle_Peck", "Run", "Run_Overtake", "Sprint_Flap", "Race_Fly"];
-    for (const al of aliasNames) {
-      const def = this.clipForAlias(al, al === "Run" ? 0.5 : 1.0);
-      if (def) actions[al] = mixer.clipAction(def.clip);
+    const clipMap = {
+      Idle: "00_",
+      Idle_LookAround: "01_",
+      WaitB: "02_",
+      AtkWait: "03_",
+      Walk: "04_",
+      Run: "04_",
+      RunFast: "07_",
+      Run_Overtake: "07_",
+      Idle_Shake: "19_",
+      WinB: "20_",
+      Idle_Peck: "22_",
+      Sprint_Flap: "25_",
+      Race_Fly: "12_",
+      Drill_Slash: "11_Attack_40f",
+      Drill_Jump: "12_Jump_Attack_58f",
+      Drill_Rake: "23_Atk_Rake_24f",
+      Drill_Dive: "24_Atk_Dive_32f",
+      Drill_Frenzy: "25_Atk_Frenzy_36f",
+      Drill_Brace: "26_Def_Brace_24f",
+      Drill_Duck: "27_Def_Duck_18f",
+      Drill_Deflect: "28_Def_Deflect_22f"
+    };
+    const mKeys = Object.keys(this.moves);
+    for (const [alias, pfx] of Object.entries(clipMap)) {
+      const k = mKeys.find(x => x.startsWith(pfx));
+      if (k) actions[alias] = mixer.clipAction(this.moves[k].clip);
     }
-    const walkDef = this.clipForAlias("Run", 0.45);
-    const runDef = this.clipForAlias("Run", 1.0);
-    if (walkDef) actions["Walk"] = mixer.clipAction(walkDef.clip);
-    if (runDef) actions["RunFast"] = mixer.clipAction(runDef.clip);
 
-    return { root, mixer, actions, isOfficialV3: true };
+    if (isChick) {
+      this.applyChickProportions(inner, growthExp);
+    }
+
+    return { root, inner, mixer, actions, isOfficialV3: true, isOfficialChick: isChick, growthExp };
+  },
+
+  buildOfficialChick(r, opts = {}) {
+    return this.buildOfficialRooster(r, {
+      isChick: true,
+      growthExp: r.growthExp ?? 0,
+      withShell: !!opts.withShell,
+      tierCode: opts.tierCode || r.tierCode
+    });
+  },
+
+  // ==================== OFFSCREEN 3D PORTRAIT SNAPSHOT STUDIO (live.js 3-point rig) ====================
+  portraitCache: new Map(),
+  _portraitPending: new Set(),
+  _portraitQueue: [],
+  _portraitDraining: false,
+  _studio: null,
+
+  ensurePortraitStudio() {
+    if (this._studio) return this._studio;
+    if (typeof Stage3D === "undefined" || !Stage3D.renderer || !Stage3D.supported) return null;
+    const S = 256; // supersampled capture size -> downscaled crisp 192px PNG
+    const rt = new THREE.WebGLRenderTarget(S, S, {
+      minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter,
+      format: THREE.RGBAFormat, type: THREE.UnsignedByteType, depthBuffer: true
+    });
+    const outRt = new THREE.WebGLRenderTarget(S, S, {
+      minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter,
+      format: THREE.RGBAFormat, type: THREE.UnsignedByteType, depthBuffer: false
+    });
+    const postMat = new THREE.ShaderMaterial({
+      depthTest: false, depthWrite: false, transparent: true,
+      uniforms: { tDiffuse: { value: rt.texture }, uExp: { value: 0.94 } },
+      vertexShader: "varying vec2 vUv;void main(){vUv=uv;gl_Position=vec4(position.xy,0.,1.);}",
+      fragmentShader: `uniform sampler2D tDiffuse; uniform float uExp; varying vec2 vUv;
+        vec3 aces(vec3 x){ return clamp((x*(2.51*x+0.03))/(x*(2.43*x+0.59)+0.14),0.,1.); }
+        vec3 toSrgb(vec3 c){ return mix(c*12.92, 1.055*pow(max(c,vec3(0.)),vec3(1./2.4))-0.055, step(vec3(0.0031308),c)); }
+        void main(){
+          vec4 c = texture2D(tDiffuse, vUv);
+          if(c.a < 0.005){ gl_FragColor = vec4(0.); return; }
+          vec3 col = aces((c.rgb / max(c.a, 0.001)) * uExp);
+          gl_FragColor = vec4(toSrgb(col), c.a);
+        }`
+    });
+    const postScene = new THREE.Scene();
+    const postQuad = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), postMat);
+    postQuad.frustumCulled = false;
+    postScene.add(postQuad);
+    const postCam = new THREE.Camera();
+
+    const scene = new THREE.Scene();
+    if (Stage3D.scene?.environment) {
+      scene.environment = Stage3D.scene.environment;
+    }
+    const hemi = new THREE.HemisphereLight(0xc8d6e8, 0x6e543a, 0.90);
+    const key = new THREE.DirectionalLight(0xffe0be, 2.25);
+    key.position.set(-3.2, 5.4, 5.2);
+    const fill = new THREE.DirectionalLight(0xf5e6d2, 0.85);
+    fill.position.set(3.4, 1.4, 6.0);
+    scene.add(hemi, key, fill);
+
+    const cam = new THREE.PerspectiveCamera(26, 1, 0.1, 30);
+
+    const cv = document.createElement("canvas");
+    cv.width = 192; cv.height = 192;
+    const rawCv = document.createElement("canvas");
+    rawCv.width = S; rawCv.height = S;
+
+    this._studio = {
+      S, rt, outRt, postScene, postCam, scene, cam, hemi, key, fill,
+      cv, ctx: cv.getContext("2d"),
+      rawCv, rawCtx: rawCv.getContext("2d"),
+      buf: new Uint8Array(S * S * 4),
+      imgData: null,
+      roosterRig: null
+    };
+    this._studio.imgData = this._studio.rawCtx.createImageData(S, S);
+    return this._studio;
+  },
+
+  _captureStudioFrame(setupFn, size = 192) {
+    const st = this.ensurePortraitStudio();
+    if (!st || !Stage3D.renderer) return null;
+    const R = Stage3D.renderer;
+    const prevRT = R.getRenderTarget();
+    const prevClearCol = new THREE.Color();
+    R.getClearColor(prevClearCol);
+    const prevClearAlpha = R.getClearAlpha();
+    const prevAutoClear = R.autoClear;
+    const prevScissor = R.getScissorTest();
+    const prevSize = this.OUT.size.value.clone();
+    const prevPx = this.OUT.px.value;
+    const prevKey = this.U.uKey.value.clone();
+    const prevShade = this.U.uShade.value.clone();
+    const prevRef = this.U.uRef.value;
+    const prevRimA = this.RIM.a.value.clone();
+    const prevRimB = this.RIM.b.value.clone();
+    const prevRimAC = this.RIM.ac.value.clone();
+    const prevRimBC = this.RIM.bc.value.clone();
+    const prevGlow = this.RIM.glow.value;
+    const prevGain = this.RIM.gain.value;
+    const prevShd = R.shadowMap.enabled;
+
+    try {
+      R.shadowMap.enabled = false;
+      R.setScissorTest(false);
+      R.autoClear = true;
+      this.OUT.size.value.set(st.S, st.S);
+      this.OUT.px.value = 1.05;
+      this.U.uKey.value.setHex(0xf7dfc0);
+      this.U.uShade.value.setRGB(0.84, 0.88, 1.04);
+      this.U.uRef.value = 0.86;
+      this.RIM.ac.value.setHex(0x8cb4e6);
+      this.RIM.bc.value.setHex(0xf5c98a);
+      this.RIM.glow.value = 0.62;
+      this.RIM.gain.value = 0.94;
+
+      setupFn(st);
+
+      // 1) Render 3D subject with transparent background into st.rt
+      R.setRenderTarget(st.rt);
+      R.setClearColor(0x000000, 0);
+      R.clear(true, true, false);
+      R.render(st.scene, st.cam);
+
+      // 2) Tone-map + linear->sRGB post-pass into st.outRt
+      R.setRenderTarget(st.outRt);
+      R.setClearColor(0x000000, 0);
+      R.clear(true, false, false);
+      R.render(st.postScene, st.postCam);
+
+      // 3) Read pixels, flip vertically, and crisp-downsample to 192x192 PNG data URL
+      R.readRenderTargetPixels(st.outRt, 0, 0, st.S, st.S, st.buf);
+      const dst = st.imgData.data;
+      const rowBytes = st.S * 4;
+      for (let y = 0; y < st.S; y++) {
+        const srcOff = (st.S - 1 - y) * rowBytes;
+        dst.set(st.buf.subarray(srcOff, srcOff + rowBytes), y * rowBytes);
+      }
+      st.rawCtx.putImageData(st.imgData, 0, 0);
+      st.ctx.clearRect(0, 0, st.cv.width, st.cv.height);
+      st.ctx.drawImage(st.rawCv, 0, 0, st.cv.width, st.cv.height);
+      return st.cv.toDataURL("image/png");
+    } catch (e) {
+      console.warn("[PortraitStudio capture failed]", e);
+      return null;
+    } finally {
+      R.setRenderTarget(prevRT);
+      R.setClearColor(prevClearCol, prevClearAlpha);
+      R.autoClear = prevAutoClear;
+      R.setScissorTest(prevScissor);
+      R.shadowMap.enabled = prevShd;
+      this.OUT.size.value.copy(prevSize);
+      this.OUT.px.value = prevPx;
+      this.U.uKey.value.copy(prevKey);
+      this.U.uShade.value.copy(prevShade);
+      this.U.uRef.value = prevRef;
+      this.RIM.a.value.copy(prevRimA);
+      this.RIM.b.value.copy(prevRimB);
+      this.RIM.ac.value.copy(prevRimAC);
+      this.RIM.bc.value.copy(prevRimBC);
+      this.RIM.glow.value = prevGlow;
+      this.RIM.gain.value = prevGain;
+    }
+  },
+
+  async captureRoosterPortrait(r, facing = 1) {
+    if (!this.ready || !this.roosterTpl || !this.moves) return null;
+    const slug = r.masterId || r.id || "blazing-wing";
+    const key = getPortraitKey({ ...r, masterId: slug, stage: "ADULT" }, facing, false);
+    if (this.portraitCache.has(key)) return this.portraitCache.get(key);
+
+    const skinTex = await this.loadSkin(slug).catch(() => null);
+    if (!skinTex) return null;
+
+    const url = this._captureStudioFrame(st => {
+      if (!st.roosterRig) {
+        const inner = SkeletonUtils.clone(this.roosterTpl);
+        const root = new THREE.Group();
+        inner.scale.setScalar(0.95 / 0.5923);
+        root.add(inner);
+        let mesh = null;
+        inner.traverse(o => { if (o.isSkinnedMesh) mesh = o; });
+        const fMat = this.createFeatherMaterial(skinTex);
+        mesh.material = fMat;
+        mesh.frustumCulled = false;
+        const oMat = this.createOutlineMaterial(skinTex);
+        const oMesh = new THREE.SkinnedMesh(mesh.geometry, oMat);
+        oMesh.bind(mesh.skeleton, mesh.bindMatrix);
+        oMesh.position.copy(mesh.position);
+        oMesh.quaternion.copy(mesh.quaternion);
+        oMesh.scale.copy(mesh.scale);
+        oMesh.frustumCulled = false;
+        mesh.parent.add(oMesh);
+        const mx = new THREE.AnimationMixer(inner);
+        const idleDef = this.clipForAlias("Idle", 0);
+        const act = idleDef ? mx.clipAction(idleDef.clip) : null;
+        if (act) { act.play(); act.time = 0.25; mx.update(0); }
+        st.roosterRig = { root, mesh, fMat, oMat, mx, act };
+      }
+      const rig = st.roosterRig;
+      rig.fMat.map = skinTex; rig.fMat.needsUpdate = true;
+      rig.oMat.uniforms.map.value = skinTex;
+      if (rig.act) { rig.act.time = 0.25; rig.mx.update(0); }
+      const f = facing < 0 ? -1 : 1;
+      rig.root.rotation.set(0, f * 0.92, 0);
+      st.key.position.set(-3.2 * f, 5.4, 5.2);
+      st.fill.position.set(3.4 * f, 1.4, 6.0);
+      this.RIM.a.value.set(-0.7 * f, 0.35, -0.75);
+      this.RIM.b.value.set(0.75 * f, 0.4, -0.55);
+
+      // Remove any temporary chick model, ensure roosterRig is in scene
+      for (let i = st.scene.children.length - 1; i >= 0; i--) {
+        const ch = st.scene.children[i];
+        if (ch.userData?.isPortraitSubject) st.scene.remove(ch);
+      }
+      rig.root.userData.isPortraitSubject = true;
+      st.scene.add(rig.root);
+
+      // Crisp heroic 3/4 bust+chest framing
+      st.cam.position.set(0, 0.72, 2.28);
+      st.cam.lookAt(0, 0.56, 0);
+      st.cam.updateProjectionMatrix();
+    });
+
+    if (url) {
+      this.portraitCache.set(key, url);
+      this._applyPortraitToDom(key, url);
+    }
+    return url;
+  },
+
+  async captureChickPortrait(r, withShell = false, facing = 1) {
+    const key = getPortraitKey({ ...r, stage: "CHICK" }, facing, withShell);
+    if (this.portraitCache.has(key)) return this.portraitCache.get(key);
+    if (this.ready && this.roosterTpl && this.moves) {
+      const slug = r.masterId || r.id || "blazing-wing";
+      await this.loadSkin(slug).catch(() => null);
+    }
+
+    const url = this._captureStudioFrame(st => {
+      for (let i = st.scene.children.length - 1; i >= 0; i--) {
+        const ch = st.scene.children[i];
+        if (ch.userData?.isPortraitSubject) st.scene.remove(ch);
+      }
+      const f = facing < 0 ? -1 : 1;
+      if (this.ready && this.roosterTpl && this.moves) {
+        const chick = this.buildOfficialChick(r, { withShell, tierCode: r.tierCode });
+        if (chick) {
+          const idleAct = chick.actions["Idle"];
+          if (idleAct) { idleAct.play(); idleAct.time = 0.25; chick.mixer.update(0); }
+          this.applyChickProportions(chick.inner, r.growthExp ?? 0);
+          chick.root.rotation.set(0, f * 0.85, 0);
+          chick.root.userData.isPortraitSubject = true;
+          st.key.position.set(-2.8 * f, 4.8, 4.8);
+          st.fill.position.set(3.0 * f, 1.4, 5.2);
+          this.RIM.a.value.set(-0.7 * f, 0.35, -0.75);
+          this.RIM.b.value.set(0.75 * f, 0.4, -0.55);
+          st.scene.add(chick.root);
+          st.cam.position.set(0, 0.40, 1.38);
+          st.cam.lookAt(0, 0.28, 0);
+          st.cam.updateProjectionMatrix();
+          return;
+        }
+      }
+      const chick = Stage3D.createRealisticChick(r, { withShell, tierCode: r.tierCode });
+      chick.root.rotation.set(0, f * 0.65, 0);
+      chick.root.userData.isPortraitSubject = true;
+      st.scene.add(chick.root);
+      st.cam.position.set(0, 0.30, 0.96);
+      st.cam.lookAt(0, 0.19, 0);
+      st.cam.updateProjectionMatrix();
+    });
+
+    if (url) {
+      this.portraitCache.set(key, url);
+      this._applyPortraitToDom(key, url);
+    }
+    return url;
+  },
+
+  _applyPortraitToDom(key, url) {
+    document.querySelectorAll(`img[data-portrait-key="${key}"]`).forEach(img => {
+      img.src = url;
+    });
+  },
+
+  requestPortrait(r, opts = {}) {
+    if (!r) return;
+    const facing = opts.facing < 0 ? -1 : 1;
+    const withShell = !!opts.withShell;
+    const key = getPortraitKey(r, facing, withShell);
+    if (this.portraitCache.has(key) || this._portraitPending.has(key)) return;
+    this._portraitPending.add(key);
+    this._portraitQueue.push({ r: { ...r }, facing, withShell, key });
+    this._drainPortraitQueue();
+  },
+
+  _drainPortraitQueue() {
+    if (this._portraitDraining) return;
+    if (!this.ready || typeof Stage3D === "undefined" || !Stage3D.renderer || !Stage3D.supported) return;
+    this._portraitDraining = true;
+    const step = async () => {
+      if (!this._portraitQueue.length) {
+        this._portraitDraining = false;
+        return;
+      }
+      const job = this._portraitQueue.shift();
+      try {
+        if (job.r.stage === "CHICK") {
+          await this.captureChickPortrait(job.r, job.withShell, job.facing);
+        } else {
+          await this.captureRoosterPortrait(job.r, job.facing);
+        }
+      } catch (_) {}
+      this._portraitPending.delete(job.key);
+      requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  },
+
+  prewarmRosterPortraits() {
+    if (!this.ready || typeof state === "undefined") return;
+    (state.roosters || []).forEach(r => {
+      this.requestPortrait(r, { facing: 1 });
+      if (r.gender === "HEN" && r.stage !== "CHICK") {
+        this.requestPortrait(r, { facing: -1 });
+      }
+    });
   }
 };
 window.V3Assets = V3Assets;
@@ -3996,14 +4432,14 @@ const Stage3D = {
       this.renderer.setSize(initW, initH);
       this.renderer.outputColorSpace = THREE.SRGBColorSpace;
       this.renderer.toneMapping = THREE.ACESFilmicToneMapping;
-      this.renderer.toneMappingExposure = 1.06;
+      this.renderer.toneMappingExposure = 0.90;
       this.renderer.shadowMap.enabled = true;
       this.renderer.shadowMap.type = THREE.PCFSoftShadowMap;
       mount.insertBefore(this.renderer.domElement, mount.firstChild);
 
       this.scene = new THREE.Scene();
-      this.scene.background = new THREE.Color(0x9ecdf0);
-      this.scene.fog = new THREE.FogExp2(0xcbe4f5, 0.017);
+      this.scene.background = new THREE.Color(0x9bc0de);
+      this.scene.fog = new THREE.FogExp2(0xcad6dc, 0.021);
 
       this.camera = new THREE.PerspectiveCamera(42, initW / initH, 0.1, 180);
       this.controls = new OrbitControls(this.camera, this.renderer.domElement);
@@ -4013,9 +4449,9 @@ const Stage3D = {
       this.controls.maxDistance = 16;
 
       // Daylight Farm Lighting (dynamically updated by envMood & zone)
-      this.lights.hemi = new THREE.HemisphereLight(0xdff0ff, 0x4f6134, 1.05);
+      this.lights.hemi = new THREE.HemisphereLight(0xcadcf0, 0x4d593a, 0.72);
       this.scene.add(this.lights.hemi);
-      this.lights.sun = new THREE.DirectionalLight(0xfff4d9, 2.35);
+      this.lights.sun = new THREE.DirectionalLight(0xffe9c8, 1.55);
       this.lights.sun.position.set(8, 13, 7);
       this.lights.sun.castShadow = true;
       this.lights.sun.shadow.mapSize.set(2048, 2048);
@@ -4027,7 +4463,7 @@ const Stage3D = {
       this.lights.sun.shadow.camera.near = 1;
       this.lights.sun.shadow.camera.far = 42;
       this.scene.add(this.lights.sun);
-      this.lights.rim = new THREE.DirectionalLight(0xffcf78, 0.65);
+      this.lights.rim = new THREE.DirectionalLight(0xf5cf90, 0.36);
       this.lights.rim.position.set(-7, 5, -6);
       this.scene.add(this.lights.rim);
 
@@ -4819,6 +5255,8 @@ const Stage3D = {
       const res = await V3Assets.loadAll();
       if (res.ok) {
         logApi("V3 OFFICIAL 3D READY", `rooster.bin + moves.bin (${res.movesCount} anims) · 30 skins · base=${V3_BASE}`);
+        V3Assets.prewarmRosterPortraits();
+        V3Assets._drainPortraitQueue();
       }
       if (res.envOk) {
         this.upgradeFarmWithOfficialAssets();
@@ -5244,46 +5682,55 @@ const Stage3D = {
       }
     } else {
       // Bright sunlit daytime farm
-      this.scene.background.setHex(0x9ecdf0);
-      this.scene.fog.color.setHex(0xcbe4f5);
-      this.scene.fog.density = isHatch ? 0.019 : 0.015;
+      this.scene.background.setHex(0x9bc0de);
+      this.scene.fog.color.setHex(0xcad6dc);
+      this.scene.fog.density = isHatch ? 0.022 : 0.021;
       if (this.lights.hemi) {
-        this.lights.hemi.color.setHex(0xdff2ff);
-        this.lights.hemi.groundColor.setHex(0x566c34);
-        this.lights.hemi.intensity = 1.12;
+        this.lights.hemi.color.setHex(0xcadcf0);
+        this.lights.hemi.groundColor.setHex(0x4d593a);
+        this.lights.hemi.intensity = 0.72;
       }
       if (this.lights.sun) {
-        this.lights.sun.color.setHex(0xfff4d9);
-        this.lights.sun.intensity = 2.35;
+        this.lights.sun.color.setHex(0xffe9c8);
+        this.lights.sun.intensity = 1.55;
         this.lights.sun.position.set(8, 13, 7);
       }
       if (this.lights.rim) {
-        this.lights.rim.color.setHex(0xffcf78);
-        this.lights.rim.intensity = 0.62;
+        this.lights.rim.color.setHex(0xf5cf90);
+        this.lights.rim.intensity = 0.36;
       }
     }
-    // Sync official v3.0.0 toon & feather shaders with current mood
+    // Sync official v3.0.0 toon & feather shaders with current mood (soft natural balance)
     if (mood === "sunset") {
-      V3Assets.U.uKey.value.setHex(0xffb46e);
-      V3Assets.U.uShade.value.setRGB(0.86, 0.72, 0.96);
-      V3Assets.U.uRef.value = 0.86;
-      V3Assets.RIM.ac.value.setHex(0x8890e8);
-      V3Assets.RIM.bc.value.setHex(0xffa458);
-      V3Assets.RIM.gain.value = 1.0;
+      if (this.lights.hemi) this.lights.hemi.intensity = 0.68;
+      if (this.lights.sun) this.lights.sun.intensity = 1.48;
+      if (this.lights.rim) this.lights.rim.intensity = 0.45;
+      V3Assets.U.uKey.value.setHex(0xf0b27a);
+      V3Assets.U.uShade.value.setRGB(0.80, 0.70, 0.88);
+      V3Assets.U.uRef.value = 0.78;
+      V3Assets.RIM.ac.value.setHex(0x8892d4);
+      V3Assets.RIM.bc.value.setHex(0xe8a060);
+      V3Assets.RIM.glow.value = 0.55;
+      V3Assets.RIM.gain.value = 0.90;
     } else if (mood === "night") {
-      V3Assets.U.uKey.value.setHex(0x9dc2ff);
-      V3Assets.U.uShade.value.setRGB(0.45, 0.56, 0.88);
-      V3Assets.U.uRef.value = 0.58;
-      V3Assets.RIM.ac.value.setHex(0x5f8dff);
-      V3Assets.RIM.bc.value.setHex(0xffb85c);
-      V3Assets.RIM.gain.value = 0.82;
+      if (this.lights.hemi) this.lights.hemi.intensity = 0.50;
+      if (this.lights.sun) this.lights.sun.intensity = 0.68;
+      if (this.lights.rim) this.lights.rim.intensity = 0.42;
+      V3Assets.U.uKey.value.setHex(0x94b8e8);
+      V3Assets.U.uShade.value.setRGB(0.45, 0.55, 0.82);
+      V3Assets.U.uRef.value = 0.56;
+      V3Assets.RIM.ac.value.setHex(0x5f88d8);
+      V3Assets.RIM.bc.value.setHex(0xe6ac60);
+      V3Assets.RIM.glow.value = 0.58;
+      V3Assets.RIM.gain.value = 0.80;
     } else {
-      V3Assets.U.uKey.value.setRGB(1.0, 0.94, 0.80);
-      V3Assets.U.uShade.value.setRGB(0.84, 0.91, 1.12);
-      V3Assets.U.uRef.value = 0.94;
-      V3Assets.RIM.ac.value.setHex(0x8cb8ff);
-      V3Assets.RIM.bc.value.setHex(0xffd284);
-      V3Assets.RIM.gain.value = 1.05;
+      V3Assets.U.uKey.value.setRGB(0.96, 0.90, 0.78);
+      V3Assets.U.uShade.value.setRGB(0.84, 0.89, 1.04);
+      V3Assets.U.uRef.value = 0.82;
+      V3Assets.RIM.ac.value.setHex(0x8cb0d8);
+      V3Assets.RIM.bc.value.setHex(0xebcb92);
+      V3Assets.RIM.glow.value = 0.46;
+      V3Assets.RIM.gain.value = 0.92;
     }
   },
 
@@ -6680,8 +7127,19 @@ const Stage3D = {
       spot.position.set(0, 2.5, 1.2);
       this.revealGroup.add(spot);
 
-      const chickRig = this.createRealisticChick(rooster, { withShell: true, tierCode: rooster.tierCode });
-      const grp = chickRig.root;
+      let grp, chickRig = null, revMixer = null, revInner = null, revActions = null;
+      const offChick = V3Assets.ready ? V3Assets.buildOfficialChick(rooster, { withShell: true, tierCode: rooster.tierCode }) : null;
+      if (offChick) {
+        grp = offChick.root;
+        revMixer = offChick.mixer;
+        revInner = offChick.inner;
+        revActions = offChick.actions;
+        const winAct = revActions["Idle_Shake"] || revActions["Idle"];
+        if (winAct) winAct.reset().play();
+      } else {
+        chickRig = this.createRealisticChick(rooster, { withShell: true, tierCode: rooster.tierCode });
+        grp = chickRig.root;
+      }
       grp.position.set(0, 0.27, 0.28);
       grp.rotation.y = 0.24;
       grp.scale.setScalar(0.28);
@@ -6693,7 +7151,9 @@ const Stage3D = {
         isChick: true,
         group: grp,
         chick: chickRig,
-        mixer: null,
+        mixer: revMixer,
+        v3Inner: revInner,
+        actions: revActions,
         ringMesh: glowRing,
         elapsed: 0
       };
@@ -6708,7 +7168,7 @@ const Stage3D = {
       const tCls = rooster.tierCode === "PAID_T3" ? "badge-gold" : rooster.tierCode === "PAID_T2" ? "badge-blue" : "badge-lime";
       card.innerHTML = `
         <div style="display:flex;align-items:center;gap:12px;min-width:0;">
-          <div class="rooster-avatar" style="width:50px;height:50px;flex-shrink:0;">${chickSvgMarkup(rooster, 44, true)}</div>
+          <div class="rooster-avatar" style="width:60px;height:60px;flex-shrink:0;">${chickSvgMarkup(rooster, 56, true, 1)}</div>
           <div style="min-width:0;">
             <div style="display:flex;align-items:center;gap:5px;flex-wrap:wrap;">
               <span class="badge ${tCls}">${tLabel}</span>
@@ -7559,12 +8019,10 @@ const Stage3D = {
         ai.timer = 3.2 + Math.random() * 1.8;
         this.switchActorAnim(actor, "Idle_Shake", 0.88);
       } else {
-        ai.mode = "WADE";
+        ai.mode = "RELAX";
         ai.speed = 0;
-        const a = Math.random() * Math.PI * 2;
-        ai.target.set(Math.cos(a) * 0.45, 0.08, Math.sin(a) * 0.45);
-        ai.timer = 3.2 + Math.random() * 1.8;
-        this.switchActorAnim(actor, "Idle_Peck", 0.95);
+        ai.timer = 3.4 + Math.random() * 2.0;
+        this.switchActorAnim(actor, actor.actions?.["WaitB"] ? "WaitB" : "Idle", 0.90);
       }
       return;
     }
@@ -7615,10 +8073,10 @@ const Stage3D = {
         ai.timer = 2.8 + Math.random() * 2.0;
         this.switchActorAnim(actor, "Idle_LookAround", 0.85);
       } else if (roll < 0.60) {
-        ai.mode = "PECK";
+        ai.mode = "WAIT_B";
         ai.speed = 0;
         ai.timer = 2.8 + Math.random() * 2.0;
-        this.switchActorAnim(actor, "Idle_Peck", 0.85);
+        this.switchActorAnim(actor, actor.actions?.["WaitB"] ? "WaitB" : "Idle_LookAround", 0.92);
       } else if (roll < 0.85) {
         ai.mode = "STRUT";
         ai.speed = 0.48;
@@ -7649,51 +8107,62 @@ const Stage3D = {
     const r = Math.random();
     const trainingBoost = roosterData?.status === "TRAINING";
 
-    if (trainingBoost || r < 0.34) {
+    if (trainingBoost || r < 0.36) {
       ai.mode = "STRUT";
       const wp = this.pickValidTarget(minR, 3.55, avoidRay, myUid);
       ai.target.set(wp.x, 0, wp.z);
-      ai.speed = trainingBoost ? 1.15 : (0.48 + Math.random() * 0.14);
-      ai.timer = 3.2 + Math.random() * 2.2;
-      this.switchActorAnim(actor, trainingBoost ? "RunFast" : "Walk", trainingBoost ? 0.85 : 1.10);
+      ai.speed = trainingBoost ? 1.15 : (0.46 + Math.random() * 0.14);
+      ai.timer = 3.2 + Math.random() * 2.0;
+      this.switchActorAnim(actor, trainingBoost ? "RunFast" : "Walk", trainingBoost ? 0.85 : 1.08);
     } else if (r < 0.56) {
-      ai.mode = "PECK";
-      ai.target.copy(pos);
-      ai.speed = 0;
-      ai.timer = 2.8 + Math.random() * 2.0;
-      this.switchActorAnim(actor, "Idle_Peck", 0.95);
-    } else if (r < 0.74) {
       ai.mode = "LOOK";
       ai.target.copy(pos);
       ai.speed = 0;
-      ai.timer = 2.8 + Math.random() * 1.8;
-      this.switchActorAnim(actor, "Idle_LookAround", 0.95);
-    } else if (r < 0.86) {
+      ai.timer = 2.6 + Math.random() * 1.6;
+      const calm = (Math.random() > 0.48 && actor.actions?.["WaitB"]) ? "WaitB" : "Idle_LookAround";
+      this.switchActorAnim(actor, calm, 0.92);
+    } else if (r < 0.72) {
       ai.mode = "IDLE";
       ai.target.copy(pos);
       ai.speed = 0;
-      ai.timer = 2.8 + Math.random() * 1.7;
-      this.switchActorAnim(actor, "Idle", 0.95);
-    } else if (r < 0.94) {
+      ai.timer = 2.6 + Math.random() * 1.4;
+      this.switchActorAnim(actor, "Idle", 0.92);
+    } else if (r < 0.80) {
       ai.mode = "SHAKE";
       ai.target.copy(pos);
       ai.speed = 0;
-      ai.timer = 2.2 + Math.random() * 1.2;
-      this.switchActorAnim(actor, "Idle_Shake", 0.95);
-    } else if (r < 0.97) {
+      ai.timer = 2.2 + Math.random() * 1.0;
+      const winClip = (Math.random() > 0.5 && actor.actions?.["WinB"]) ? "WinB" : "Idle_Shake";
+      this.switchActorAnim(actor, winClip, 0.92);
+    } else if (r < 0.96 && !actor.isChick) {
+      // Varied shadowboxing combat practice (8 official attack/defense moves, never repeats back-to-back)
+      const drills = V3Assets.COMBAT_DRILL_CLIPS.filter(c => actor.actions?.[c] && c !== ai.lastDrill);
+      const pool = drills.length ? drills : V3Assets.COMBAT_DRILL_CLIPS.filter(c => actor.actions?.[c]);
+      if (pool.length) {
+        const pick = pool[Math.floor(Math.random() * pool.length)];
+        ai.mode = "COMBAT_DRILL";
+        ai.drillPhase = "MOVE";
+        ai.drillClip = pick;
+        ai.lastDrill = pick;
+        ai.target.copy(pos);
+        ai.speed = 0;
+        const clipObj = actor.actions[pick]?.getClip?.();
+        ai.timer = (clipObj?.duration || 1.1) + 0.15;
+        this.switchActorAnim(actor, pick, 1.0, 0.20);
+      } else {
+        ai.mode = "IDLE";
+        ai.target.copy(pos);
+        ai.speed = 0;
+        ai.timer = 2.4;
+        this.switchActorAnim(actor, "Idle", 0.92);
+      }
+    } else {
       ai.mode = "TROT";
       const wp = this.pickValidTarget(minR, 3.55, avoidRay, myUid);
       ai.target.set(wp.x, 0, wp.z);
-      ai.speed = 1.15 + Math.random() * 0.20;
-      ai.timer = 2.2 + Math.random() * 1.0;
-      this.switchActorAnim(actor, "RunFast", 0.85);
-    } else {
-      ai.mode = "FLAP_HOP";
-      ai.target.copy(pos);
-      ai.speed = 0;
-      ai.hopDur = 0.65;
-      ai.timer = 1.8 + Math.random() * 0.7;
-      this.switchActorAnim(actor, "Sprint_Flap", 0.92);
+      ai.speed = 1.15 + Math.random() * 0.15;
+      ai.timer = 2.0 + Math.random() * 0.8;
+      this.switchActorAnim(actor, "RunFast", 0.82);
     }
   },
 
@@ -7721,8 +8190,14 @@ const Stage3D = {
 
       ai.timer -= dt;
       if (ai.timer <= 0) {
-        const rd = state.roosters.find(x => x.uid === grp.userData.roosterUid);
-        this.chooseNextAction(actor, rd);
+        if (ai.mode === "COMBAT_DRILL" && ai.drillPhase === "MOVE" && actor.actions?.["AtkWait"]) {
+          ai.drillPhase = "STANCE";
+          ai.timer = 1.25;
+          this.switchActorAnim(actor, "AtkWait", 0.95, 0.22);
+        } else {
+          const rd = state.roosters.find(x => x.uid === grp.userData.roosterUid);
+          this.chooseNextAction(actor, rd);
+        }
       }
 
       let hopOffset = 0;
@@ -7965,10 +8440,19 @@ const Stage3D = {
       let chickRig = null;
       const actions = {};
 
+      let v3Inner = null;
       if (isChick) {
-        chickRig = this.createRealisticChick(r, { withShell: false, tierCode: r.tierCode });
-        modelNode = chickRig.root;
-        modelNode.traverse(obj => { if (obj.isMesh) obj.userData.roosterUid = r.uid; });
+        const offChick = V3Assets.ready ? V3Assets.buildOfficialChick(r, { withShell: false }) : null;
+        if (offChick) {
+          modelNode = offChick.root;
+          mixer = offChick.mixer;
+          v3Inner = offChick.inner;
+          Object.assign(actions, offChick.actions);
+        } else {
+          chickRig = this.createRealisticChick(r, { withShell: false, tierCode: r.tierCode });
+          modelNode = chickRig.root;
+          modelNode.traverse(obj => { if (obj.isMesh) obj.userData.roosterUid = r.uid; });
+        }
       } else if (V3Assets.ready) {
         const off = V3Assets.buildOfficialRooster(r);
         if (off) {
@@ -8115,6 +8599,7 @@ const Stage3D = {
       const actor = {
         group: grp,
         mixer,
+        v3Inner,
         actions,
         active: null,
         activeClip: "Idle",
@@ -8333,7 +8818,10 @@ const Stage3D = {
         } else {
           rev.group.scale.setScalar(1.35);
         }
-        if (rev.chick) {
+        if (rev.mixer) {
+          rev.mixer.update(dt);
+          if (rev.v3Inner) V3Assets.applyChickProportions(rev.v3Inner, rev.rooster?.growthExp ?? 0);
+        } else if (rev.chick) {
           const { bodyGroup, headGroup, leftWing, rightWing, beakBot, leftLeg, rightLeg } = rev.chick;
           if (leftLeg) leftLeg.rotation.x = 0;
           if (rightLeg) rightLeg.rotation.x = 0;
@@ -8393,8 +8881,15 @@ const Stage3D = {
     } else {
       this.updateRoosters(dt);
       for (const a of this.roosterActors.values()) {
-        if (a.mixer) a.mixer.update(dt);
-        else if (a.chickRig) this.updateChickActorAnim(a, dt, t);
+        if (a.mixer) {
+          a.mixer.update(dt);
+          if (a.v3Inner) {
+            const rd = state.roosters.find(x => x.uid === a.group.userData?.roosterUid);
+            V3Assets.applyChickProportions(a.v3Inner, rd?.growthExp ?? 0);
+          }
+        } else if (a.chickRig) {
+          this.updateChickActorAnim(a, dt, t);
+        }
       }
       const steam = this.propsGroup.getObjectByName("steamPuffs");
       if (steam) {
@@ -9227,7 +9722,7 @@ window.openRoosterDetailModal = uid => {
   document.getElementById("modal-title").textContent = `${rName(r)} (${isEn() ? r.koName : r.name})`;
   document.getElementById("modal-body").innerHTML = `
     <div style="display:flex;align-items:center;gap:14px;">
-      <div class="rooster-avatar" style="width:72px;height:72px;">${getRoosterAvatarSvg(r, 64)}</div>
+      <div class="rooster-avatar" style="width:88px;height:88px;">${getRoosterAvatarSvg(r, 84, 1)}</div>
       <div style="flex:1;">
         <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px;">
           ${isChick ? `<span class="badge badge-gold">${L(`CHICK · ${r.growthExp}%`, `병아리 · 성장 ${r.growthExp}%`)}</span>` : `<span class="badge badge-lime">${L('ADULT', '성체')}</span>`}
@@ -9352,7 +9847,7 @@ window.openMasterModal = () => {
       ${MASTER_ROOSTERS_30.map(m => `
         <div style="display:flex;align-items:center;justify-content:space-between;padding:8px 10px;background:var(--bg-recessed);border:1px solid var(--border-subtle);border-radius:9px;gap:8px;">
           <div style="display:flex;align-items:center;gap:8px;">
-            ${roosterSvgMarkup(m, 34)}
+            <div class="rooster-avatar" style="width:46px;height:46px;">${roosterSvgMarkup(m, 44, 1)}</div>
             <div>
               <div style="font-weight:700;font-size:0.82rem;color:#fff;">#${m.no} ${rName(m)}</div>
               <div style="font-family:var(--font-mono);font-size:0.68rem;color:var(--text-sub);">${styleLabel(m)} · POT ${m.POT}</div>
@@ -9656,7 +10151,7 @@ function renderHome() {
     return `
       <div class="rooster-card ${r.uid === state.selectedUid ? 'selected' : ''}" onclick="selectRooster('${r.uid}')">
         <div class="rooster-card-top">
-          <div class="rooster-avatar">${getRoosterAvatarSvg(r, 38)}</div>
+          <div class="rooster-avatar">${getRoosterAvatarSvg(r, 52, 1)}</div>
           <div style="flex:1;min-width:0;">
             <div style="display:flex;align-items:center;gap:2px 6px;flex-wrap:wrap;">
               <strong style="font-size:0.9rem;color:#fff;">${rName(r)}</strong>
@@ -9863,10 +10358,10 @@ function renderBreeding() {
   const dSel = document.getElementById("breed-dam");
   const prevS = sSel.value, prevD = dSel.value;
   sSel.innerHTML = sires.length
-    ? sires.map(r => `<option value="${r.uid}">${rName(r)} (POT ${r.POT})</option>`).join("")
+    ? sires.map(r => `<option value="${r.uid}">${rName(r)} · ${r.POT}</option>`).join("")
     : `<option value="">${L('No Adult Sire', '성체 수컷 없음')}</option>`;
   dSel.innerHTML = dams.length
-    ? dams.map(r => `<option value="${r.uid}">${rName(r)} (POT ${r.POT})</option>`).join("")
+    ? dams.map(r => `<option value="${r.uid}">${rName(r)} · ${r.POT}</option>`).join("")
     : `<option value="">${L('No Adult Dam', '성체 암컷 없음')}</option>`;
   if (sires.some(r => r.uid === prevS)) sSel.value = prevS;
   if (dams.some(r => r.uid === prevD)) dSel.value = prevD;
@@ -9876,8 +10371,8 @@ function renderBreeding() {
 
   const sAv = document.getElementById("breed-sire-avatar");
   const dAv = document.getElementById("breed-dam-avatar");
-  if (sAv) sAv.innerHTML = sire ? roosterSvgMarkup(sire, 48) : `<span style="color:var(--text-muted);font-size:0.7rem;">-</span>`;
-  if (dAv) dAv.innerHTML = dam ? roosterSvgMarkup(dam, 48) : `<span style="color:var(--text-muted);font-size:0.7rem;">-</span>`;
+  if (sAv) sAv.innerHTML = sire ? roosterSvgMarkup(sire, 80, 1) : `<span style="color:var(--text-muted);font-size:0.7rem;">-</span>`;
+  if (dAv) dAv.innerHTML = dam ? roosterSvgMarkup(dam, 80, -1) : `<span style="color:var(--text-muted);font-size:0.7rem;">-</span>`;
 
   document.getElementById("breed-sire-info").innerHTML = sire
     ? `<span>POT ${sire.POT}</span><span>${L(`${sire.breedCount}/5${sire.breedCdSec > 0 ? ' · CD' : ''}`, `교배 ${sire.breedCount}/5${sire.breedCdSec > 0 ? ' · 쿨다운' : ''}`)}</span>`
@@ -10760,7 +11255,9 @@ window.__stage3dDebug = () => ({
       uid,
       stage: rd?.stage || "ADULT",
       growthExp: rd?.growthExp ?? 100,
-      isChickMesh: !!a.chickRig,
+      isChickMesh: !!(a.chickRig || a.v3Inner),
+      isOfficialChick: !!a.v3Inner,
+      lastDrill: a.ai?.lastDrill || null,
       role: a.ai?.role || "",
       mode: a.ai?.mode || "",
       clip: a.activeClip || "",

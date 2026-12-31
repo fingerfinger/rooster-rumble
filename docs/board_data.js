@@ -1,9 +1,9 @@
 // ROOSTER RUMBLE 웹보드 자동 생성 데이터 (v2.2 마크다운 본문 임베딩)
-// 생성 일시: 2026-12-31 16:10:03
+// 생성 일시: 2026-12-31 16:29:18
 window.BOARD_DATA = {
   "project_title": "ROOSTER RUMBLE 아카이브 & 웹보드",
   "project_subtitle": "프로젝트 최종 확정 산출물 포털",
-  "last_sync": "2026-12-31 16:10:03",
+  "last_sync": "2026-12-31 16:29:18",
   "total_items": 123,
   "menu_sections": [
     {
@@ -2482,9 +2482,9 @@ window.BOARD_DATA = {
         "캐주얼앱"
       ],
       "exists": true,
-      "file_size": "520.0 KB",
-      "bytes": 532478,
-      "updated_at": "2026-12-31 16:02",
+      "file_size": "539.3 KB",
+      "bytes": 552272,
+      "updated_at": "2026-12-31 16:25",
       "ext": "html",
       "url": "farm/demo/Rumble_Farm_Demo.html",
       "is_hidden": false,
