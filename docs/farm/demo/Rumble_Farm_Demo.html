@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>ROOSTER · RUMBLE / FARM</title>
+<title>ROOSTER · RUMBLE / FARM DEMO</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,500;0,600;0,700;0,800;1,700;1,800&family=JetBrains+Mono:wght@500;700;800&display=swap" rel="stylesheet">
@@ -2966,7 +2966,7 @@ i.rr-pulse, .rr-pulse, .status-dot {
   <div id="api-drawer-guide" style="padding:12px 16px;font-size:0.76rem;color:var(--text-sub);border-bottom:1px solid #262b35;line-height:1.5;">
     • <strong>Isolated VIP DB</strong>: Mobile-only currencies (Gold/Gem/Feed), Ads, Free Eggs, Market &amp; Quests are hidden.<br>
     • <strong>Points/Cashable</strong>: Spend Points on Gacha, Hatch, Boost Training, Spa &amp; Breeding. Match rewards credit Cashable; one-way <code>Cashable ➔ Points</code> exchange only.<br>
-    • <strong>3D Assets</strong>: <code>chicken-DvSN_enJ.glb</code> (8 anims) + real-time binding for 30 PBR textures.
+    • <strong>3D Assets</strong>: Official v3.0.0 <code>rooster.bin</code> + <code>moves.bin</code> (29 anims) · 30 official <code>skins/*.webp</code> · <code>A.glb</code> &amp; <code>gate.glb</code> &amp; <code>paint/*.webp</code>.
   </div>
   <div id="api-log-list" style="flex:1;overflow-y:auto;padding:12px 16px;display:flex;flex-direction:column;gap:8px;font-family:monospace;font-size:0.74rem;"></div>
 </aside>
@@ -2977,6 +2977,7 @@ i.rr-pulse, .rr-pulse, .status-dot {
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 import * as SkeletonUtils from 'three/addons/utils/SkeletonUtils.js';
 
 // ==================== MASTER DATA (FROM WORKSPACE CSVs & ASSETS) ====================
@@ -3278,6 +3279,659 @@ function showToast(msg) {
 }
 
 // ==================== 3D STAGE ENGINE (REAL GLB + 30 PBR TEXTURES) ====================
+
+// ==================== OFFICIAL ROOSTER RUMBLE v3.0.0 3D ASSET & SHADER ENGINE ====================
+// Note: "../../assets/v3_handoff/" is auto-rewritten to "../../assets/v3_handoff/" by sync_webboard.py in docs/farm/demo/
+const V3_ASSET_BASE_LIST = [
+  "../../assets/v3_handoff/",
+  "../../assets/v3_handoff/",
+  "./assets/v3_handoff/"
+];
+let V3_BASE = "../../assets/v3_handoff/";
+
+const V3Assets = {
+  roosterTpl: null,
+  moves: null,
+  skins: new Map(),
+  paintTex: new Map(),
+  paintMats: new Map(),
+  envProtos: null,
+  gateScene: null,
+  noiseTex: null,
+  ready: false,
+  propCounts: { houses: 0, trees: 0, palms: 0, bushes: 0, rocks: 0, fences: 0 },
+
+  // Shared shader uniforms ported from Web/play/stage/paint.js & stage.js
+  U: {
+    uN: { value: null },
+    uT: { value: 0 },
+    uRef: { value: 0.92 },
+    uKey: { value: new THREE.Color(1.0, 0.94, 0.80) },
+    uShade: { value: new THREE.Color(0.84, 0.91, 1.12) },
+    uWind: { value: new THREE.Vector2(0.55, 0.22) },
+    uWet: { value: 0 },
+    uSnow: { value: 0 },
+    uSkyL: { value: new THREE.Color(0x88b4e6) },
+    uMast: { value: new THREE.Vector4(0, 1, 0, 0) }
+  },
+  RIM: {
+    a: { value: new THREE.Vector3(-0.55, 0.52, -0.65) },
+    ac: { value: new THREE.Color(0x8cb8ff) },
+    b: { value: new THREE.Vector3(0.70, 0.44, -0.58) },
+    bc: { value: new THREE.Color(0xffd284) },
+    bump: { value: 0.010 },
+    toon: { value: 0.55 },
+    glow: { value: 0.88 },
+    gain: { value: 1.05 },
+    cel: { value: 0.62 },
+    mk: { value: 1.0 },
+    wet: { value: 0.0 }
+  },
+  OUT: {
+    px: { value: 1.25 },
+    size: { value: new THREE.Vector2(1280, 720) }
+  },
+
+  ensureNoise() {
+    if (this.noiseTex) return this.noiseTex;
+    const N = 256, d = new Uint8Array(N * N * 4);
+    const rnd = s => { const x = Math.sin(s) * 43758.5453; return x - Math.floor(x); };
+    const lat = (P, s) => {
+      const g = new Float32Array(P * P);
+      for (let i = 0; i < P * P; i++) g[i] = rnd(i * 12.9898 + s * 78.233 + 1.7);
+      return (x, y) => {
+        const X = Math.floor(x), Y = Math.floor(y), u = x - X, v = y - Y;
+        const a = u * u * (3 - 2 * u), b = v * v * (3 - 2 * v);
+        const q = (i, j) => g[((j % P + P) % P) * P + (i % P + P) % P];
+        return (q(X, Y) * (1 - a) + q(X + 1, Y) * a) * (1 - b) + (q(X, Y + 1) * (1 - a) + q(X + 1, Y + 1) * a) * b;
+      };
+    };
+    const fbm = (P0, n, s) => {
+      const L = Array.from({ length: n }, (_, i) => [lat(P0 << i, s + i * 7), P0 << i, 0.5 ** i]);
+      return (x, y) => { let a = 0, w = 0; for (const [f, P, k] of L) { a += f(x * P, y * P) * k; w += k; } return a / w; };
+    };
+    const F = [fbm(4, 5, 1), fbm(4, 5, 41), fbm(64, 2, 83), fbm(16, 3, 121)];
+    const raw = F.map(() => new Float32Array(N * N));
+    for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) for (let c = 0; c < 4; c++) raw[c][y * N + x] = F[c](x / N, y / N);
+    raw.forEach((a, c) => {
+      let m = 0, v = 0;
+      for (const x of a) m += x; m /= a.length;
+      for (const x of a) v += (x - m) ** 2; v = Math.sqrt(v / a.length) || 1;
+      for (let i = 0; i < a.length; i++) d[i * 4 + c] = Math.max(0, Math.min(255, 127.5 + (a[i] - m) / v * 52));
+    });
+    const tx = new THREE.DataTexture(d, N, N);
+    tx.wrapS = tx.wrapT = THREE.RepeatWrapping;
+    tx.magFilter = THREE.LinearFilter;
+    tx.minFilter = THREE.LinearMipmapLinearFilter;
+    tx.generateMipmaps = true;
+    tx.anisotropy = 4;
+    tx.needsUpdate = true;
+    this.noiseTex = tx;
+    this.U.uN.value = tx;
+    return tx;
+  },
+
+  makeEnvMap(renderer) {
+    const s = new THREE.Scene();
+    s.background = new THREE.Color(0x6da4dc);
+    const add = (c, i, x, y, z, w, h) => {
+      const m = new THREE.Mesh(
+        new THREE.PlaneGeometry(w, h),
+        new THREE.MeshBasicMaterial({ color: new THREE.Color(c).multiplyScalar(i), side: THREE.DoubleSide })
+      );
+      m.position.set(x, y, z); m.lookAt(0, 0, 0); s.add(m);
+    };
+    add(0xfff1cc, 6.5, 6, 8, 5, 6, 4);
+    add(0x9ec6ff, 3.2, -7, 5, -5, 6, 6);
+    add(0xffc988, 2.5, 5, 3, -7, 5, 3);
+    add(0xaad0ff, 1.8, 0, 10, 0, 14, 14);
+    add(0x56693a, 1.4, 0, -6, 0, 16, 16);
+    const pmrem = new THREE.PMREMGenerator(renderer);
+    const rt = pmrem.fromScene(s, 0.04);
+    pmrem.dispose();
+    return rt.texture;
+  },
+
+  async resolveBase() {
+    for (const base of V3_ASSET_BASE_LIST) {
+      try {
+        const res = await fetch(base + "rooster.bin");
+        if (res.ok) { V3_BASE = base; return base; }
+      } catch (_) {}
+    }
+    return V3_BASE;
+  },
+
+  async loadBin(name) {
+    const r = await fetch(V3_BASE + name + ".bin");
+    if (!r.ok) throw new Error(name + ".bin HTTP " + r.status);
+    const B = await r.arrayBuffer();
+    const k = new DataView(B).getUint32(0, true);
+    const hdr = JSON.parse(new TextDecoder().decode(new Uint8Array(B, 4, k)));
+    return [hdr, new Uint8Array(B, 4 + k)];
+  },
+
+  async loadRoosterTemplate() {
+    if (this.roosterTpl) return this.roosterTpl;
+    const [h, b] = await this.loadBin("rooster");
+    const n = h.n, W = n * 5 + h.i;
+    const G = new THREE.BufferGeometry();
+    let o = 0, at = W * 2;
+    const wide = (m, k, out, f) => {
+      for (let c = 0; c < k; c++) {
+        let v = 0;
+        for (let i = 0; i < m; i++, o++) {
+          v = (v + b[o] + (b[W + o] << 8)) & 65535;
+          out[i * k + c] = f ? f(v, c) : v;
+        }
+      }
+      return out;
+    };
+    const small = (k, out) => {
+      for (let c = 0; c < k; c++) {
+        let v = 0;
+        for (let i = 0; i < n; i++) {
+          v = (v + b[at++]) & 255;
+          out[i * k + c] = v;
+        }
+      }
+      return out;
+    };
+    const P = wide(n, 3, new Float32Array(n * 3), (v, c) => h.lo[c] + (h.hi[c] - h.lo[c]) * v / 65535);
+    const Y = wide(n, 2, new Float32Array(n * 2), (v, c) => h.ulo[c] + (h.uhi[c] - h.ulo[c]) * v / 65535);
+    const I = wide(h.i, 1, new Uint16Array(h.i));
+    const N = Float32Array.from(small(3, new Int8Array(n * 3)), v => v / 127);
+    G.setAttribute("position", new THREE.BufferAttribute(P, 3));
+    G.setAttribute("normal", new THREE.BufferAttribute(N, 3));
+    G.setAttribute("uv", new THREE.BufferAttribute(Y, 2));
+    G.setAttribute("skinIndex", new THREE.BufferAttribute(small(4, new Uint8Array(n * 4)), 4));
+    G.setAttribute("skinWeight", new THREE.BufferAttribute(small(4, new Uint8Array(n * 4)), 4, true));
+    G.setIndex(new THREE.BufferAttribute(I, 1));
+    G.userData.keep = 1;
+
+    const root = new THREE.Group();
+    const B = h.bones.map(([nm]) => { const e = new THREE.Bone(); e.name = nm; return e; });
+    B.forEach((e, i) => (h.bones[i][1] < 0 ? root : B[h.bones[i][1]]).add(e));
+    const an = new THREE.Object3D();
+    an.name = "Anchor";
+    an.position.set(...h.anchor);
+    root.add(an);
+    const M = new THREE.SkinnedMesh(G, new THREE.MeshBasicMaterial());
+    M.name = "Rooster_001_Mesh";
+    root.add(M);
+    M.bind(new THREE.Skeleton(B, h.inv.map(m => new THREE.Matrix4().fromArray(m))), new THREE.Matrix4());
+    this.roosterTpl = root;
+    return root;
+  },
+
+  async loadMovesClips() {
+    if (this.moves) return this.moves;
+    const [h, b] = await this.loadBin("moves");
+    const K = [
+      ["R", "quaternion", 4, THREE.QuaternionKeyframeTrack],
+      ["P", "position", 3, THREE.VectorKeyframeTrack],
+      ["S", "scale", 3, THREE.VectorKeyframeTrack]
+    ];
+    const act = {}, N = b.length / 2;
+    let o = 0;
+    for (const c of h.clips) {
+      let made = null;
+      const at = o;
+      for (const [k, , z] of K) for (const q of c[k]) o += q === "1" ? z * c.n : q === "0" ? z : 0;
+      act[c.name] = {
+        name: c.name,
+        duration: c.d,
+        get clip() {
+          if (made) return made;
+          let i = at;
+          const time = Float32Array.from({ length: c.n }, (_, j) => Math.min(j / h.fps, c.d));
+          const L = [];
+          for (const [k, prop, z, Y] of K) {
+            h.bones.forEach((bn, j) => {
+              const q = c[k][j];
+              if (q === ".") return;
+              const m = q === "1" ? c.n : 1;
+              const v = new Float32Array(m * z);
+              for (let e = 0; e < z; e++) {
+                let s = 0;
+                for (let t = 0; t < m; t++, i++) {
+                  s = ((s + b[i] + (b[N + i] << 8)) << 16) >> 16;
+                  v[t * z + e] = s / h.q;
+                }
+              }
+              L.push(new Y(bn + "." + prop, m === 1 ? time.slice(0, 1) : time, v));
+            });
+          }
+          made = new THREE.AnimationClip(c.name, c.d, L);
+          return made;
+        }
+      };
+    }
+    this.moves = act;
+    return act;
+  },
+
+  async loadSkin(slug) {
+    if (this.skins.has(slug)) return this.skins.get(slug);
+    const tl = new THREE.TextureLoader();
+    const tex = await tl.loadAsync(V3_BASE + "skins/" + slug + ".webp");
+    tex.flipY = false;
+    tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
+    tex.colorSpace = THREE.SRGBColorSpace;
+    tex.anisotropy = 8;
+    this.skins.set(slug, tex);
+    return tex;
+  },
+
+  async loadPaintTex(name, opts = {}) {
+    const key = name + (opts.repeat ? `_${opts.repeat[0]}x${opts.repeat[1]}` : "");
+    if (this.paintTex.has(key)) return this.paintTex.get(key);
+    const tl = new THREE.TextureLoader();
+    const tex = await tl.loadAsync(V3_BASE + "paint/" + name + ".webp");
+    tex.flipY = opts.flip ?? false;
+    tex.wrapS = tex.wrapT = opts.clamp ? THREE.ClampToEdgeWrapping : THREE.RepeatWrapping;
+    if (opts.repeat) tex.repeat.set(opts.repeat[0], opts.repeat[1]);
+    tex.colorSpace = THREE.SRGBColorSpace;
+    tex.anisotropy = 8;
+    this.paintTex.set(key, tex);
+    return tex;
+  },
+
+  createFeatherMaterial(map) {
+    this.ensureNoise();
+    const RIM = this.RIM, U = this.U;
+    const m = new THREE.MeshPhysicalMaterial({
+      map, roughness: 0.62, metalness: 0,
+      sheen: 0.55, sheenRoughness: 0.5, sheenColor: new THREE.Color(0xffe2c0),
+      side: THREE.DoubleSide, envMapIntensity: 0.65
+    });
+    m.userData.rk = { value: 1 };
+    m.userData.gr = { value: 0 };
+    m.onBeforeCompile = s => {
+      Object.assign(s.uniforms, {
+        rimA: RIM.a, rimAC: RIM.ac, rimB: RIM.b, rimBC: RIM.bc,
+        uBump: RIM.bump, uToon: RIM.toon, uGlow: RIM.glow, uGain: RIM.gain,
+        uRk: m.userData.rk, uGr: m.userData.gr, uCel: RIM.cel, uMk: RIM.mk,
+        uRef: U.uRef, uKeyC: U.uKey, uShd: U.uShade, uWetB: RIM.wet, uNz: U.uN
+      });
+      s.fragmentShader =
+        "uniform float uWetB;uniform sampler2D uNz;uniform vec3 rimA,rimAC,rimB,rimBC;uniform float uBump,uToon,uGlow,uGain,uRk,uGr,uCel,uMk,uRef;uniform vec3 uKeyC,uShd;\n" +
+        s.fragmentShader
+          .replace("#include <map_fragment>",
+            "#include <map_fragment>\ndiffuseColor.rgb=mix(diffuseColor.rgb,dot(diffuseColor.rgb,vec3(.3,.59,.11))*vec3(.80,.92,1.10),uGr);")
+          .replace("#include <normal_fragment_maps>",
+            `{ vec3 V_=normalize(vViewPosition),g_=cross(dFdx(vViewPosition),dFdy(vViewPosition)); float l_=length(g_); g_=l_>1e-12?g_/l_:normal; if(dot(g_,V_)<0.)g_=-g_; float nv_=dot(normal,V_); normal=normalize(mix(normal-2.*min(nv_,0.)*V_,g_,smoothstep(.55,1.3,dot(g_,V_)-nv_))); nonPerturbedNormal=normal; }
+            #include <normal_fragment_maps>`)
+          .replace("#include <opaque_fragment>",
+            `{ vec3 V=normalize(vViewPosition),Nr=normalize(mix(nonPerturbedNormal,normal,.25));
+              float fe=abs(dot(Nr,V)),fr=pow(1.-clamp(fe,0.,1.),2.6),fd_=1./(1.+4.5*fwidth(fe));
+              if(uCel>0.){
+                vec3 lw_=vec3(.3,.59,.11),al_=max(diffuseColor.rgb,vec3(.004)),d_=reflectedLight.directDiffuse/al_;
+                float k_=dot(d_,lw_)/max(uRef,1e-3),w_=min(.12,fwidth(k_)*.8);
+                float q_=.12+.36*smoothstep(.15-w_,.20+w_,k_)+.60*smoothstep(.44-w_,.52+w_,k_)+.20*smoothstep(.96-w_,1.02+w_,k_);
+                float g_=dot(al_,lw_); vec3 a2=max(mix(vec3(g_),al_,1.14),vec3(0.));
+                float f_=smoothstep(.40,.62,abs(dot(normal,V)))*.60+.40;
+                vec3 cel_=a2*(mix(uKeyC,vec3(1.,.92,.80),.35)*uRef*(q_*1.04+.36*f_*(1.-q_*.80))+reflectedLight.indirectDiffuse/al_*mix(uShd,vec3(1.05,1.,.98),.72)*.95);
+                outgoingLight=mix(outgoingLight,cel_,uCel);
+                fr=mix(fr,smoothstep(.16,.50,fr)*.58,uCel);
+              }
+              fr*=fd_;
+              vec3 a=normalize((viewMatrix*vec4(rimA,0.)).xyz),b=normalize((viewMatrix*vec4(rimB,0.)).xyz);
+              outgoingLight+=uGlow*uRk*(fr*(.22+diffuseColor.rgb*1.1))*(rimAC*smoothstep(-.1,.8,dot(Nr,a))*.8+rimBC*smoothstep(-.1,.8,dot(Nr,b))*.9);
+              float l0=max(1e-4,dot(outgoingLight,vec3(.3,.59,.11)));
+              float sq=log(l0)*3.+.5,sf=floor(sq),sw=clamp(fwidth(sq),.10,.5); sf+=smoothstep(1.-sw,1.,sq-sf);
+              float st=mix(l0,exp(sf/3.),.30*uToon*smoothstep(.04,.07,l0));
+              outgoingLight*=st/l0*uGain;
+              float hx=max(outgoingLight.r,max(outgoingLight.g,outgoingLight.b));
+              if(hx>1.4)outgoingLight*=(1.4+(hx-1.4)/(1.+(hx-1.4)*.7))/hx;
+            }
+            #include <opaque_fragment>`);
+    };
+    m.customProgramCacheKey = () => "v3_feather_toon";
+    return m;
+  },
+
+  createOutlineMaterial(map) {
+    const OUT = this.OUT, RIM = this.RIM;
+    return new THREE.ShaderMaterial({
+      side: THREE.BackSide,
+      fog: true,
+      uniforms: THREE.UniformsUtils.merge([
+        THREE.UniformsLib.fog,
+        { map: { value: map }, scr: OUT.size, wpx: OUT.px, bru: RIM.cel, uMk: RIM.mk }
+      ]),
+      vertexShader: `#include <common>
+uniform float bru;
+#include <skinning_pars_vertex>
+#include <fog_pars_vertex>
+uniform vec2 scr; uniform float wpx; varying vec2 u;
+void main(){
+  u=uv;
+  #include <beginnormal_vertex>
+  #include <skinbase_vertex>
+  #include <skinnormal_vertex>
+  #include <begin_vertex>
+  #include <skinning_vertex>
+  vec4 mvPosition=modelViewMatrix*vec4(transformed,1.);
+  vec4 p=projectionMatrix*mvPosition;
+  vec3 nW=normalize(mat3(modelMatrix)*objectNormal);
+  vec2 d=(projectionMatrix*viewMatrix*vec4(nW,0.)).xy;
+  float l=length(d); d=l>1e-5?d/l:vec2(0.);
+  float ppu=scr.y*.5*abs(projectionMatrix[1][1])/max(p.w,1e-3);
+  float w=clamp(.0013*ppu,.55,3.2)*wpx;
+  w*=mix(1.,.62+.85*pow(.5+.5*sin(position.x*31.+position.y*47.+position.z*39.),1.6),bru);
+  p.xy+=d*(w*2./scr)*p.w;
+  vec4 pb=projectionMatrix*vec4(mvPosition.xy,mvPosition.z-.025,1.);
+  p.z=pb.z/pb.w*p.w;
+  gl_Position=p;
+  #include <fog_vertex>
+}`,
+      fragmentShader: `#include <common>
+#include <fog_pars_fragment>
+uniform sampler2D map; uniform float uMk; varying vec2 u;
+void main(){
+  vec3 a=texture2D(map,u).rgb;
+  gl_FragColor=vec4(mix(vec3(.02,.015,.015),a*.18,.4),uMk);
+  #include <tonemapping_fragment>
+  #include <colorspace_fragment>
+  #include <fog_fragment>
+}`
+    });
+  },
+
+  // Painted 3-tone toon shader ported from Web/play/stage/paint.js
+  createToonMat(map, o = {}) {
+    this.ensureNoise();
+    const U = this.U;
+    const m = new THREE.MeshLambertMaterial({
+      map,
+      side: o.side ?? THREE.DoubleSide,
+      alphaTest: o.cut ?? 0,
+      color: o.col ?? 0xffffff
+    });
+    m.name = o.name || "";
+    const sway = o.sway || 0, leaf = o.leaf ? 1 : 0, low = o.low ?? 0.58, rim = o.rim ?? 0.28;
+    m.onBeforeCompile = s => {
+      Object.assign(s.uniforms, {
+        uN: U.uN, uT: U.uT, uRef: U.uRef, uKey: U.uKey, uShade: U.uShade, uWind: U.uWind
+      });
+      s.vertexShader =
+        "varying vec3 vWp;uniform float uT;uniform vec2 uWind;\n" +
+        s.vertexShader.replace("#include <project_vertex>",
+          `vec4 mvPosition=vec4(transformed,1.);
+          #ifdef USE_INSTANCING
+          mvPosition=instanceMatrix*mvPosition;
+          #endif
+          vec4 wp_=modelMatrix*mvPosition;
+          ${sway ? `{float h_=max(0.,wp_.y-${sway.toFixed(2)}),a_=sin(uT*1.25+wp_.x*.33+wp_.z*.27)+.45*sin(uT*2.9+wp_.x*1.1+wp_.z*.8);wp_.xz+=uWind*a_*.030*h_;wp_.y-=abs(a_)*.009*h_;}` : ""}
+          vWp=wp_.xyz; mvPosition=viewMatrix*wp_; gl_Position=projectionMatrix*mvPosition;`);
+      s.fragmentShader =
+        `uniform sampler2D uN;uniform float uT,uRef;uniform vec3 uKey,uShade;varying vec3 vWp;
+        float lm_(vec3 c){return dot(c,vec3(.3,.59,.11));}
+        float tone_(float x){return .16+.34*smoothstep(.09,.15,x)+.50*smoothstep(.43,.52,x);}
+        vec3 toned_(vec3 dl,float nz){float l=lm_(dl),k=l/max(uRef,1e-3),q=tone_(k+nz)*max(1.,k);return (dl+uKey*1e-3)/(l+1e-3*lm_(uKey))*q*uRef;}\n` +
+        s.fragmentShader
+          .replace("#include <normal_fragment_maps>",
+            leaf ? "#include <normal_fragment_maps>\nnormal=normalize(mix(normal,(viewMatrix*vec4(0.,1.,0.,0.)).xyz,.45));" : "#include <normal_fragment_maps>")
+          .replace(
+            "vec3 outgoingLight = reflectedLight.directDiffuse + reflectedLight.indirectDiffuse + totalEmissiveRadiance;",
+            `vec3 alb=max(diffuseColor.rgb,vec3(1e-3)),il=reflectedLight.indirectDiffuse/alb;
+             float nz=(texture2D(uN,vWp.xz*.13+vWp.y*vec2(.11,.17)).r-.5)*.28+(texture2D(uN,vWp.zx*.52+vWp.y*vec2(.47,.31)).a-.5)*.14;
+             vec3 dl=toned_(reflectedLight.directDiffuse/alb,nz);
+             float lw=mix(${low.toFixed(2)},1.,smoothstep(-.1,1.6,vWp.y+nz*1.6));
+             ${leaf ? "lw*=mix(.78,1.10,smoothstep(2.0,5.0,vWp.y));" : ""}
+             vec3 up_=(viewMatrix*vec4(0.,1.,0.,0.)).xyz;
+             float rm=pow(1.-abs(dot(normalize(normal),normalize(vViewPosition))),3.)*clamp(dot(normal,up_)*.7+.5,0.,1.);
+             vec3 outgoingLight=alb*lw*(dl+il*uShade+rm*uKey*uRef*${rim.toFixed(2)})+totalEmissiveRadiance;`
+          );
+    };
+    m.customProgramCacheKey = () => `v3_toon_${sway}_${leaf}_${low}_${rim}`;
+    return m;
+  },
+
+  async getPaintedMatByName(matName, fallbackMap = null, alphaTest = 0) {
+    if (this.paintMats.has(matName)) return this.paintMats.get(matName);
+    const NAME_MAP = {
+      Atlas1_transparency: "Atlas1",
+      PalmTree3_Bark_URP: "PalmTree3",
+      PalmTree3_Optimized_Leaf_Material: "PalmTree3",
+      Tree6_Bark_URP: "Tree6",
+      Tree6_Optimized_Leaf_Material: "Tree6",
+      Bush2_Optimized_Leaf_Material: "Bush2"
+    };
+    const HAVE = /^(Rock3|RocksLOD|Wood[1-4]|Atlas1|Roof1B?|Fabric1|Boat|Fence1|PalmTree3|Tree6|Bush2|grass|dirt|sand)$/;
+    const key = NAME_MAP[matName] || matName;
+    const leaf = /Leaf|Bush/.test(matName);
+    const tree = /Tree|Bush/.test(matName);
+    const rock = /Rock/.test(key);
+    let map = fallbackMap;
+    if (HAVE.test(key)) {
+      map = await this.loadPaintTex(key).catch(() => fallbackMap);
+    }
+    const mat = this.createToonMat(map, {
+      name: matName,
+      cut: leaf ? Math.max(alphaTest || 0, 0.42) : (matName === "Atlas1_transparency" ? 0.38 : alphaTest),
+      sway: tree ? (/Bush/.test(key) ? 0.14 : 1.2) : 0,
+      leaf,
+      low: rock ? 0.62 : leaf ? 0.68 : 0.60,
+      col: leaf ? 0xe6eee0 : rock ? 0xefe9e6 : 0xffffff,
+      rim: rock ? 0.40 : 0.25
+    });
+    this.paintMats.set(matName, mat);
+    return mat;
+  },
+
+  normalizeProto(group) {
+    group.updateMatrixWorld(true);
+    const box = new THREE.Box3().setFromObject(group);
+    const size = box.getSize(new THREE.Vector3());
+    const center = box.getCenter(new THREE.Vector3());
+    const wrap = new THREE.Group();
+    group.position.set(-center.x, -box.min.y, -center.z);
+    wrap.add(group);
+    wrap.userData.size = size;
+    return wrap;
+  },
+
+  async loadEnvPrototypes() {
+    if (this.envProtos) return this.envProtos;
+    const loader = new GLTFLoader();
+    loader.setMeshoptDecoder(MeshoptDecoder);
+    const [aGltf, gateGltf] = await Promise.all([
+      loader.loadAsync(V3_BASE + "A.glb"),
+      loader.loadAsync(V3_BASE + "gate.glb").catch(() => null)
+    ]);
+
+    const buckets = {
+      house3: [],
+      tree6: [],
+      palmTree3: [],
+      bush2: [],
+      rock3: [],
+      fence1C: []
+    };
+
+    const meshes = [];
+    aGltf.scene.traverse(obj => { if (obj.isMesh) meshes.push(obj); });
+
+    for (const obj of meshes) {
+      const mName = obj.material?.name || "";
+      if (mName === "terrain") continue;
+      const nName = obj.name || "";
+      let targetKey = null;
+      if (nName.startsWith("base") || nName.startsWith("stairs")) targetKey = "house3";
+      else if (nName.startsWith("Tree6")) targetKey = "tree6";
+      else if (nName.startsWith("PalmTree3")) targetKey = "palmTree3";
+      else if (nName.startsWith("Bush2")) targetKey = "bush2";
+      else if (nName === "Rock3(Clone)" || nName.startsWith("Rock3(")) targetKey = "rock3";
+      else if (nName.startsWith("Fence1C")) targetKey = "fence1C";
+      if (!targetKey) continue;
+
+      const mat = await this.getPaintedMatByName(mName, obj.material?.map || null, obj.material?.alphaTest || 0);
+      const instMat = new THREE.Matrix4();
+      if (obj.isInstancedMesh && obj.count > 0) {
+        obj.getMatrixAt(0, instMat);
+      } else {
+        obj.updateMatrix();
+        instMat.copy(obj.matrix);
+      }
+      buckets[targetKey].push({ geom: obj.geometry, mat, instMat, name: nName + "_" + mName, mName });
+    }
+
+    const protos = {};
+    for (const [k, items] of Object.entries(buckets)) {
+      if (!items.length) continue;
+      // Compute reference matrix from instance 0 of the primary part so all sub-parts keep exact Unity relative transform!
+      const refItem = items.find(it =>
+        (k === "house3" && it.name.startsWith("base_Wood4")) ||
+        (k === "tree6" && /Bark/.test(it.mName)) ||
+        (k === "palmTree3" && /Bark/.test(it.mName)) ||
+        (k === "fence1C" && it.mName === "Wood4")
+      ) || items[0];
+      const refPos = new THREE.Vector3(), refQuat = new THREE.Quaternion(), refScl = new THREE.Vector3();
+      refItem.instMat.decompose(refPos, refQuat, refScl);
+      const refFrame = new THREE.Matrix4().compose(refPos, refQuat, new THREE.Vector3(1, 1, 1)).invert();
+
+      const grp = new THREE.Group();
+      for (const it of items) {
+        const mesh = new THREE.Mesh(it.geom, it.mat);
+        const rel = new THREE.Matrix4().multiplyMatrices(refFrame, it.instMat);
+        mesh.applyMatrix4(rel);
+        mesh.castShadow = true;
+        mesh.receiveShadow = true;
+        mesh.name = it.name;
+        grp.add(mesh);
+      }
+      protos[k] = this.normalizeProto(grp);
+    }
+
+    if (gateGltf) {
+      const gRoot = gateGltf.scene;
+      gRoot.traverse(o => {
+        if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; }
+      });
+      this.gateScene = this.normalizeProto(gRoot);
+    }
+
+    this.envProtos = protos;
+    return protos;
+  },
+
+  async loadAll() {
+    this.ensureNoise();
+    await this.resolveBase();
+    const results = await Promise.allSettled([
+      this.loadRoosterTemplate(),
+      this.loadMovesClips(),
+      this.loadEnvPrototypes(),
+      this.loadPaintTex("grass", { repeat: [14, 14] }),
+      this.loadPaintTex("dirt", { repeat: [2, 2] }),
+      this.loadPaintTex("sand", { repeat: [4, 4] }),
+      this.loadPaintTex("Wood1", { repeat: [2, 2] }),
+      this.loadPaintTex("Wood2", { repeat: [2, 2] }),
+      this.loadPaintTex("Wood3", { repeat: [2, 2] }),
+      this.loadPaintTex("Wood4", { repeat: [2, 2] }),
+      this.loadPaintTex("Roof1", { repeat: [2, 2] })
+    ]);
+
+    // Initialize rooster template rest pose from clip 00_Idle_60f frame 0
+    if (this.roosterTpl && this.moves && !this.roosterTpl.userData.rest) {
+      const idleKey = Object.keys(this.moves).find(k => k.startsWith("00"));
+      if (idleKey) {
+        this.roosterTpl.userData.rest = 1;
+        for (const tr of this.moves[idleKey].clip.tracks) {
+          const [b, p] = tr.name.split(".");
+          const bone = this.roosterTpl.getObjectByName(b);
+          if (bone && p !== "scale") bone[p].fromArray(tr.values);
+        }
+      }
+    }
+
+    // Preload skins for initial 4 roosters
+    if (typeof state !== "undefined" && Array.isArray(state.roosters)) {
+      await Promise.allSettled(state.roosters.slice(0, 6).map(r => this.loadSkin(r.masterId)));
+    }
+    this.ready = !!(this.roosterTpl && this.moves);
+    return {
+      ok: this.ready,
+      envOk: !!this.envProtos,
+      movesCount: this.moves ? Object.keys(this.moves).length : 0,
+      errors: results.filter(x => x.status === "rejected").map(x => String(x.reason))
+    };
+  },
+
+  clipForAlias(alias, speed = 0) {
+    if (!this.moves) return null;
+    const keys = Object.keys(this.moves);
+    const find = pfx => keys.find(k => k.startsWith(pfx));
+    let prefix = "00_";
+    if (alias === "Idle_LookAround") prefix = Math.random() > 0.45 ? "01_" : "02_";
+    else if (alias === "Idle_Shake") prefix = Math.random() > 0.45 ? "19_" : "20_";
+    else if (alias === "Idle_Peck") prefix = "22_";
+    else if (alias === "Run") prefix = speed > 0.72 ? "07_" : "04_";
+    else if (alias === "Run_Overtake") prefix = "07_";
+    else if (alias === "Sprint_Flap") prefix = "25_";
+    else if (alias === "Race_Fly") prefix = "12_Jump_Attack_58f";
+    else if (alias === "Idle") prefix = "00_";
+    else if (this.moves[alias]) return this.moves[alias];
+    const k = find(prefix) || find("00_");
+    return k ? this.moves[k] : null;
+  },
+
+  buildOfficialRooster(r) {
+    if (!this.roosterTpl || !this.moves) return null;
+    const inner = SkeletonUtils.clone(this.roosterTpl);
+    const root = new THREE.Group();
+    inner.scale.setScalar(0.95 / 0.5923); // Official stage.js proportion (~0.95m tall)
+    root.add(inner);
+
+    let mesh = null;
+    inner.traverse(o => { if (o.isSkinnedMesh) mesh = o; });
+    if (!mesh) return null;
+
+    const cachedSkin = this.skins.get(r.masterId) || null;
+    const featherMat = this.createFeatherMaterial(cachedSkin);
+    mesh.material = featherMat;
+    mesh.castShadow = true;
+    mesh.receiveShadow = true;
+    mesh.frustumCulled = false;
+    mesh.userData.roosterUid = r.uid;
+
+    // Official back-face ink outline mesh
+    const outMat = this.createOutlineMaterial(cachedSkin);
+    const outMesh = new THREE.SkinnedMesh(mesh.geometry, outMat);
+    outMesh.bind(mesh.skeleton, mesh.bindMatrix);
+    outMesh.position.copy(mesh.position);
+    outMesh.quaternion.copy(mesh.quaternion);
+    outMesh.scale.copy(mesh.scale);
+    outMesh.frustumCulled = false;
+    outMesh.userData.isOutline = true;
+    mesh.parent.add(outMesh);
+
+    if (!cachedSkin) {
+      this.loadSkin(r.masterId).then(tex => {
+        featherMat.map = tex; featherMat.needsUpdate = true;
+        outMat.uniforms.map.value = tex;
+      }).catch(() => {});
+    }
+
+    const mixer = new THREE.AnimationMixer(inner);
+    const actions = {};
+    const aliasNames = ["Idle", "Idle_LookAround", "Idle_Shake", "Idle_Peck", "Run", "Run_Overtake", "Sprint_Flap", "Race_Fly"];
+    for (const al of aliasNames) {
+      const def = this.clipForAlias(al, al === "Run" ? 0.5 : 1.0);
+      if (def) actions[al] = mixer.clipAction(def.clip);
+    }
+    const walkDef = this.clipForAlias("Run", 0.45);
+    const runDef = this.clipForAlias("Run", 1.0);
+    if (walkDef) actions["Walk"] = mixer.clipAction(walkDef.clip);
+    if (runDef) actions["RunFast"] = mixer.clipAction(runDef.clip);
+
+    return { root, mixer, actions, isOfficialV3: true };
+  }
+};
+window.V3Assets = V3Assets;
+
 const Stage3D = {
   supported: false,
   renderer: null,
@@ -3368,6 +4022,7 @@ const Stage3D = {
       this.lights.rim.position.set(-7, 5, -6);
       this.scene.add(this.lights.rim);
 
+      this.scene.environment = V3Assets.makeEnvMap(this.renderer);
       this.createFarmTextures();
       this.buildSkyDome();
       this.buildFarmEnvironment();
@@ -4151,6 +4806,23 @@ const Stage3D = {
   },
 
   async loadSharedAssets() {
+    try {
+      const res = await V3Assets.loadAll();
+      if (res.ok) {
+        logApi("V3 OFFICIAL 3D READY", `rooster.bin + moves.bin (${res.movesCount} anims) · 30 skins · base=${V3_BASE}`);
+      }
+      if (res.envOk) {
+        this.upgradeFarmWithOfficialAssets();
+        logApi("V3 OFFICIAL ENV READY", `A.glb + gate.glb + paint/*.webp (${JSON.stringify(V3Assets.propCounts)})`);
+      }
+      if (res.errors?.length) {
+        console.warn("[V3Assets partial errors]", res.errors);
+      }
+      if (res.ok) return;
+    } catch (err) {
+      console.warn("[V3Assets load fallback]", err);
+    }
+    // Fallback to legacy chicken GLB only if official V3 assets cannot load
     const loader = new GLTFLoader();
     const loadOne = (url) => new Promise((res, rej) => loader.load(url, res, undefined, rej));
     let ck = null;
@@ -4162,27 +4834,149 @@ const Stage3D = {
       } catch (_) {}
     }
     this.glbs.chicken = ck;
-    try {
-      const [hay, sky] = await Promise.all([
-        loadOne(RESOLVED_ASSET_BASE + ENV_ASSETS.hayGlb).catch(() => null),
-        loadOne(RESOLVED_ASSET_BASE + ENV_ASSETS.skyGlb).catch(() => null),
-      ]);
-      this.glbs.hay = hay;
-      this.glbs.sky = sky;
-      if (sky) {
-        const skyObj = sky.scene;
-        skyObj.scale.setScalar(0.6);
-        skyObj.visible = false; // replaced by procedural sunlit farm sky dome
-        this.skyObj = skyObj;
-        this.scene.add(skyObj);
-      }
-      if (ck) {
-        logApi("3D ASSETS READY", `${ENV_ASSETS.chickenGlb} (${ck.animations.length} anims) · base=${RESOLVED_ASSET_BASE}`);
-      } else {
-        logApi("3D PROCEDURAL MODE", "GLB 외부 로드 제한 환경 — 3D 프로시저럴 닭 모델 활성화");
-      }
-    } catch (err) {
-      console.warn("Env GLB Load warning:", err);
+  },
+
+  upgradeFarmWithOfficialAssets() {
+    const protos = V3Assets.envProtos;
+    if (!protos) return;
+
+    // Update cached farmTex slots with official paint/*.webp so Gacha Nest & Hatchery Coop inherit them immediately
+    const grassRep = V3Assets.paintTex.get("grass_14x14") || V3Assets.paintTex.get("grass");
+    const dirtRep = V3Assets.paintTex.get("dirt_2x2") || V3Assets.paintTex.get("dirt");
+    const sandRep = V3Assets.paintTex.get("sand_4x4") || V3Assets.paintTex.get("sand");
+    const w1 = V3Assets.paintTex.get("Wood1_2x2") || V3Assets.paintTex.get("Wood1");
+    const w2 = V3Assets.paintTex.get("Wood2_2x2") || V3Assets.paintTex.get("Wood2");
+    const w4 = V3Assets.paintTex.get("Wood4_2x2") || V3Assets.paintTex.get("Wood4");
+    const rf = V3Assets.paintTex.get("Roof1_2x2") || V3Assets.paintTex.get("Roof1");
+    if (this.farmTex) {
+      if (grassRep) { this.farmTex.grass = grassRep; this.farmTex.grassBump = null; }
+      if (dirtRep) { this.farmTex.dirt = dirtRep; this.farmTex.dirtBump = null; }
+      if (w1) { this.farmTex.woodPlank = w1; this.farmTex.woodBump = null; }
+      if (w2) { this.farmTex.barnRed = w2; }
+      if (w4) { this.farmTex.darkWood = w4; }
+      if (rf) { this.farmTex.shingle = rf; this.farmTex.shingleBump = null; }
+    }
+
+    // Clear procedural ranchBaseGroup and rebuild purely from official v3.0.0 assets
+    while (this.ranchBaseGroup.children.length) {
+      this.ranchBaseGroup.remove(this.ranchBaseGroup.children[0]);
+    }
+    this.animEnv.clouds = [];
+    this.animEnv.windmill = null;
+    this.animEnv.lanternLights = [];
+    this.animEnv.farmMotes = null;
+    V3Assets.propCounts = { houses: 0, trees: 0, palms: 0, bushes: 0, rocks: 0, fences: 0 };
+
+    const cloneScaledToHeight = (proto, targetH) => {
+      const c = proto.clone(true);
+      const sz = proto.userData.size || new THREE.Vector3(1, 1, 1);
+      const s = targetH / Math.max(0.05, sz.y);
+      c.scale.setScalar(s);
+      c.traverse(o => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } });
+      return c;
+    };
+
+    // 1. Official Grass Meadow Ground + Dirt Paddock + Sand Ring
+    const grassMat = V3Assets.createToonMat(grassRep || this.farmTex.grass, { low: 0.78, rim: 0.14 });
+    const floor = new THREE.Mesh(new THREE.CircleGeometry(52, 64), grassMat);
+    floor.rotation.x = -Math.PI / 2;
+    floor.receiveShadow = true;
+    this.ranchBaseGroup.add(floor);
+
+    const dirtMat = V3Assets.createToonMat(dirtRep || this.farmTex.dirt, { low: 0.85, rim: 0.10 });
+    const dirt = new THREE.Mesh(new THREE.CircleGeometry(4.48, 48), dirtMat);
+    dirt.rotation.x = -Math.PI / 2;
+    dirt.position.y = 0.012;
+    dirt.receiveShadow = true;
+    this.ranchBaseGroup.add(dirt);
+
+    const sandMat = V3Assets.createToonMat(sandRep || dirtRep || this.farmTex.dirt, { low: 0.82, rim: 0.12 });
+    const ring = new THREE.Mesh(new THREE.RingGeometry(4.36, 4.92, 48), sandMat);
+    ring.rotation.x = -Math.PI / 2;
+    ring.position.y = 0.008;
+    ring.receiveShadow = true;
+    this.ranchBaseGroup.add(ring);
+
+    // 2. Distant rolling hills textured with official paint/grass.webp
+    [
+      [-20, -24, 13.5, 4.8], [0, -28, 16.0, 5.8], [21, -24, 13.5, 5.0],
+      [-28, -8, 11.5, 4.1], [28, -6, 12.0, 4.4], [-24, 16, 12.0, 3.6], [25, 16, 11.5, 3.4]
+    ].forEach(([hx, hz, hr, hh]) => {
+      const hill = new THREE.Mesh(
+        new THREE.SphereGeometry(hr, 22, 14, 0, Math.PI * 2, 0, Math.PI * 0.5),
+        grassMat
+      );
+      hill.scale.set(1.3, hh / hr, 0.96);
+      hill.position.set(hx, -0.4, hz);
+      hill.receiveShadow = true;
+      this.ranchBaseGroup.add(hill);
+    });
+
+    // 3. Official Wooden Houses from A.glb (House3) — Left & Right Farm Landmarks
+    if (protos.house3) {
+      [
+        { x: -9.8, z: -8.6, h: 5.2, ry: 0.58 },
+        { x: 9.8, z: -9.2, h: 4.8, ry: -0.62 }
+      ].forEach(sp => {
+        const hObj = cloneScaledToHeight(protos.house3, sp.h);
+        hObj.position.set(sp.x, 0, sp.z);
+        hObj.rotation.y = sp.ry;
+        this.ranchBaseGroup.add(hObj);
+        V3Assets.propCounts.houses++;
+      });
+    }
+
+    // 4. Official Trees from A.glb (Tree6 & PalmTree3)
+    if (protos.tree6) {
+      [
+        [-6.6, -5.8, 4.6, 0.2], [-14.2, -5.0, 5.4, 1.4], [-3.8, -9.2, 5.2, 2.3],
+        [4.2, -8.5, 4.7, 0.9], [13.2, -5.4, 5.3, 1.9], [7.6, -4.8, 4.1, 3.1],
+        [-10.4, 1.8, 4.5, 0.6], [10.8, 1.4, 4.4, 2.7], [0.4, -11.4, 5.6, 1.1]
+      ].forEach(([tx, tz, th, ry]) => {
+        const tr = cloneScaledToHeight(protos.tree6, th);
+        tr.position.set(tx, 0, tz);
+        tr.rotation.y = ry;
+        this.ranchBaseGroup.add(tr);
+        V3Assets.propCounts.trees++;
+      });
+    }
+    if (protos.palmTree3) {
+      [[-12.5, -12.0, 6.2, 0.5], [12.5, -12.5, 6.0, 2.1], [-1.5, -15.0, 6.6, 1.3]].forEach(([tx, tz, th, ry]) => {
+        const pm = cloneScaledToHeight(protos.palmTree3, th);
+        pm.position.set(tx, 0, tz);
+        pm.rotation.y = ry;
+        this.ranchBaseGroup.add(pm);
+        V3Assets.propCounts.palms++;
+      });
+    }
+
+    // 5. Official Bushes from A.glb (Bush2)
+    if (protos.bush2) {
+      [
+        [-5.4, 1.6, 0.95], [-5.5, -0.8, 1.05], [-4.8, -4.3, 1.10], [-2.1, -5.6, 0.98],
+        [1.7, -5.5, 1.02], [4.9, -4.1, 1.08], [5.7, -0.6, 0.96], [-4.2, 4.6, 0.92],
+        [6.1, 2.0, 1.02], [-7.8, -4.2, 1.25], [7.2, -7.2, 1.20], [0.0, -7.2, 1.15]
+      ].forEach(([bx, bz, bh], i) => {
+        const bu = cloneScaledToHeight(protos.bush2, bh);
+        bu.position.set(bx, 0, bz);
+        bu.rotation.y = i * 1.1;
+        this.ranchBaseGroup.add(bu);
+        V3Assets.propCounts.bushes++;
+      });
+    }
+
+    // 6. Official Painted Rocks from A.glb (Rock3)
+    if (protos.rock3) {
+      [
+        [-6.2, 0.5, 0.95], [5.6, -4.8, 1.15], [-0.8, -6.5, 1.25],
+        [-7.2, -4.6, 1.05], [7.1, -0.5, 0.90], [3.6, -6.8, 1.10]
+      ].forEach(([rx, rz, rh], i) => {
+        const rk = cloneScaledToHeight(protos.rock3, rh);
+        rk.position.set(rx, 0, rz);
+        rk.rotation.y = i * 0.95;
+        this.ranchBaseGroup.add(rk);
+        V3Assets.propCounts.rocks++;
+      });
     }
   },
 
@@ -4420,6 +5214,29 @@ const Stage3D = {
         this.lights.rim.color.setHex(0xffcf78);
         this.lights.rim.intensity = 0.62;
       }
+    }
+    // Sync official v3.0.0 toon & feather shaders with current mood
+    if (mood === "sunset") {
+      V3Assets.U.uKey.value.setHex(0xffb46e);
+      V3Assets.U.uShade.value.setRGB(0.86, 0.72, 0.96);
+      V3Assets.U.uRef.value = 0.86;
+      V3Assets.RIM.ac.value.setHex(0x8890e8);
+      V3Assets.RIM.bc.value.setHex(0xffa458);
+      V3Assets.RIM.gain.value = 1.0;
+    } else if (mood === "night") {
+      V3Assets.U.uKey.value.setHex(0x9dc2ff);
+      V3Assets.U.uShade.value.setRGB(0.45, 0.56, 0.88);
+      V3Assets.U.uRef.value = 0.58;
+      V3Assets.RIM.ac.value.setHex(0x5f8dff);
+      V3Assets.RIM.bc.value.setHex(0xffb85c);
+      V3Assets.RIM.gain.value = 0.82;
+    } else {
+      V3Assets.U.uKey.value.setRGB(1.0, 0.94, 0.80);
+      V3Assets.U.uShade.value.setRGB(0.84, 0.91, 1.12);
+      V3Assets.U.uRef.value = 0.94;
+      V3Assets.RIM.ac.value.setHex(0x8cb8ff);
+      V3Assets.RIM.bc.value.setHex(0xffd284);
+      V3Assets.RIM.gain.value = 1.05;
     }
   },
 
@@ -5323,9 +6140,17 @@ const Stage3D = {
     frontDirt.receiveShadow = true;
     chamber.add(frontDirt);
 
-    // 뒷마당 낮은 원목 울타리 & 초록 나무 4그루
-    [[-5.2, -3.5, "apple", 0.92], [5.4, -3.2, "oak", 0.96], [-4.2, -6.2, "pine", 1.05], [4.5, -5.8, "pine", 1.02]].forEach(([tx, tz, kind, sc]) => {
-      const tr = this.createFarmTree(kind, sc);
+    // 뒷마당 낮은 원목 울타리 & 공식 Tree6 나무 4그루
+    [[-5.2, -3.5, "apple", 0.92], [5.4, -3.2, "oak", 0.96], [-4.2, -6.2, "pine", 1.05], [4.5, -5.8, "pine", 1.02]].forEach(([tx, tz, kind, sc], idx) => {
+      let tr;
+      if (V3Assets.envProtos?.tree6) {
+        tr = V3Assets.envProtos.tree6.clone(true);
+        const sz = V3Assets.envProtos.tree6.userData.size || new THREE.Vector3(1, 1, 1);
+        tr.scale.setScalar((4.1 * sc) / Math.max(0.1, sz.y));
+        tr.rotation.y = idx * 1.4;
+      } else {
+        tr = this.createFarmTree(kind, sc);
+      }
       tr.position.set(tx, 0, tz);
       chamber.add(tr);
     });
@@ -5962,6 +6787,36 @@ const Stage3D = {
   },
 
   buildRanchFence() {
+    if (V3Assets.envProtos?.fence1C) {
+      const fenceGroup = new THREE.Group();
+      fenceGroup.name = "ranchFence";
+      const proto = V3Assets.envProtos.fence1C;
+      const sz = proto.userData.size || new THREE.Vector3(1.8, 1.0, 0.2);
+      const lenAlongZ = sz.z > sz.x;
+      const rawLen = lenAlongZ ? sz.z : sz.x;
+      const N = 14, R = 4.52;
+      const targetSegW = (2 * Math.PI * R / N) * 1.04;
+      const segScale = targetSegW / Math.max(0.1, rawLen);
+      const scaleY = 0.96 / Math.max(0.1, sz.y);
+      let cnt = 0;
+      for (let i = 0; i < N; i++) {
+        const ang = (i / N) * Math.PI * 2;
+        const z = Math.sin(ang) * R;
+        const x = Math.cos(ang) * R;
+        if (z > 2.8 && x > -2.8 && x < 3.8) continue;
+        const seg = proto.clone(true);
+        seg.scale.set(segScale, scaleY, segScale);
+        seg.position.set(x, 0, z);
+        // Align fence length axis tangent to the circular paddock
+        seg.rotation.y = lenAlongZ ? -ang : (-ang + Math.PI / 2);
+        seg.traverse(o => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } });
+        fenceGroup.add(seg);
+        cnt++;
+      }
+      V3Assets.propCounts.fences = cnt;
+      this.propsGroup.add(fenceGroup);
+      return;
+    }
     const tex = this.createFarmTextures();
     const fenceGroup = new THREE.Group();
     fenceGroup.name = "ranchFence";
@@ -6216,6 +7071,17 @@ const Stage3D = {
         line.position.y = 0.018;
         grp.add(line);
       });
+      // 공식 v3.0.0 출발 게이트 (gate.glb) 우선 배치 — 넓은 면(1~6번 게이트)이 카메라 정면을 향하도록 회전
+      if (V3Assets.gateScene) {
+        const gObj = V3Assets.gateScene.clone(true);
+        const gsz = V3Assets.gateScene.userData.size || new THREE.Vector3(1, 1.5, 3);
+        const wideZ = gsz.z > gsz.x;
+        const gs = 3.25 / Math.max(0.1, Math.max(gsz.x, gsz.z));
+        gObj.scale.setScalar(gs);
+        gObj.rotation.y = wideZ ? -Math.PI / 2 : 0;
+        gObj.position.set(0, 0, -2.35);
+        grp.add(gObj);
+      }
       // 출발 아치 게이트
       const pL = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.04, 1.05, 8), metalMat);
       pL.position.set(-0.98, 0.52, 0);
@@ -7037,6 +7903,16 @@ const Stage3D = {
         chickRig = this.createRealisticChick(r, { withShell: false, tierCode: r.tierCode });
         modelNode = chickRig.root;
         modelNode.traverse(obj => { if (obj.isMesh) obj.userData.roosterUid = r.uid; });
+      } else if (V3Assets.ready) {
+        const off = V3Assets.buildOfficialRooster(r);
+        if (off) {
+          modelNode = off.root;
+          mixer = off.mixer;
+          Object.assign(actions, off.actions);
+        } else {
+          modelNode = this.createProceduralRooster(r);
+          modelNode.traverse(obj => { if (obj.isMesh) obj.userData.roosterUid = r.uid; });
+        }
       } else if (this.glbs.chicken) {
         const clone = SkeletonUtils.clone(this.glbs.chicken.scene);
         const pbrMat = this.getPbrMaterial(r.masterId, r.colorBase);
@@ -7280,6 +8156,7 @@ const Stage3D = {
     this.camera.aspect = mount.clientWidth / mount.clientHeight;
     this.camera.updateProjectionMatrix();
     this.renderer.setSize(mount.clientWidth, mount.clientHeight, false);
+    V3Assets.OUT.size.value.set(mount.clientWidth, mount.clientHeight);
     if (this.controls) {
       this.controls.rotateSpeed = Math.max(0.55, Math.min(1.35, 1 / Math.max(0.5, sc)));
     }
@@ -7310,6 +8187,7 @@ const Stage3D = {
     requestAnimationFrame(() => this.animate());
     const dt = Math.min(this.clock.getDelta(), 0.05);
     const t = performance.now() * 0.001;
+    V3Assets.U.uT.value = t;
 
     if (state.activeTab === "tab-gacha") {
       if (this.gachaFx.burstTime > 0) {
@@ -8545,10 +9423,10 @@ window.setLang = lang => {
     guideEl.innerHTML = isEn()
       ? `• <strong>Isolated VIP DB</strong>: Mobile-only currencies (Gold/Gem/Feed), Ads, Free Eggs, Market &amp; Quests are hidden.<br>
          • <strong>Points/Cashable</strong>: Spend Points on Gacha, Hatch, Boost Training, Spa &amp; Breeding. Match rewards credit Cashable; one-way <code>Cashable ➔ Points</code> exchange only.<br>
-         • <strong>3D Assets</strong>: <code>chicken-DvSN_enJ.glb</code> (8 anims) + real-time binding for 30 PBR textures.`
+         • <strong>3D Assets</strong>: Official v3.0.0 <code>rooster.bin</code> + <code>moves.bin</code> (29 anims) · 30 official <code>skins/*.webp</code> · <code>A.glb</code> &amp; <code>gate.glb</code> &amp; <code>paint/*.webp</code>.`
       : `• <strong>VIP 분리 DB</strong>: 모바일 전용 재화(Gold/Gem/사료)·광고·무료알·거래소·퀘스트 비노출.<br>
          • <strong>Points/Cashable</strong>: Points로 가차·부화·급속훈련·스파·교배 결제, 경기 수익은 Cashable 귀속, <code>Cashable ➔ Points</code> 단방향 내부 환전만 허용.<br>
-         • <strong>3D 에셋</strong>: <code>chicken-DvSN_enJ.glb</code> (8애니) + 30두 PBR 텍스처 실시간 바인딩.`;
+         • <strong>3D 에셋</strong>: 공식 v3.0.0 <code>rooster.bin</code> + <code>moves.bin</code> (29모션) · 30두 공식 스킨 · <code>A.glb</code> / <code>gate.glb</code> / <code>paint/*.webp</code>.`;
   }
   if (Stage3D.hatchReveal?.rooster) {
     const rev = Stage3D.hatchReveal;
@@ -9798,6 +10676,11 @@ window.__stage3dDebug = () => ({
   activeTrainId: Stage3D.getActiveTrainingForSelected()?.trId || null,
   trainPropPresent: !!Stage3D.trainPropGroup,
   vfxParticleCount: Stage3D.vfxParticles.length,
+  v3RoosterLoaded: !!V3Assets.roosterTpl,
+  v3EnvLoaded: !!V3Assets.envProtos,
+  v3MovesCount: V3Assets.moves ? Object.keys(V3Assets.moves).length : 0,
+  v3Base: V3_BASE,
+  officialPropCounts: V3Assets.propCounts,
   roosterCount: Stage3D.roosterActors.size,
   roosters: Array.from(Stage3D.roosterActors.entries()).map(([uid, a]) => {
     const rd = state.roosters.find(x => x.uid === uid);
