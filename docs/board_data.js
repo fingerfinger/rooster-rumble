@@ -1,9 +1,9 @@
 // ROOSTER RUMBLE 웹보드 자동 생성 데이터 (v2.2 마크다운 본문 임베딩)
-// 생성 일시: 2026-12-31 16:03:29
+// 생성 일시: 2026-12-31 16:10:03
 window.BOARD_DATA = {
   "project_title": "ROOSTER RUMBLE 아카이브 & 웹보드",
   "project_subtitle": "프로젝트 최종 확정 산출물 포털",
-  "last_sync": "2026-12-31 16:03:29",
+  "last_sync": "2026-12-31 16:10:03",
   "total_items": 123,
   "menu_sections": [
     {
@@ -1738,9 +1738,10 @@ window.BOARD_DATA = {
       "src": "Rumble_Pit_03_베팅_배당_정산_정의서.html",
       "dest": "docs/pit/docs/Rumble_Pit_03_베팅_배당_정산_정의서.html",
       "is_final": true,
+      "is_issue": true,
       "badge": "03·베팅/배당",
       "badge_type": "primary",
-      "desc": "사전/인플레이 베팅 · 동적 배당 · 파이트 머니 연속 함수 · 수수료 8% (v2.3.0)",
+      "desc": "사전/인플레이 베팅 · 동적 배당 · 1인 단독 적중 예외(1.00배) · 파이트 머니 연속 함수 · 수수료 8% (v2.3.1)",
       "tags": [
         "격투",
         "베팅",
@@ -1755,7 +1756,7 @@ window.BOARD_DATA = {
       "ext": "html",
       "url": "pit/docs/Rumble_Pit_03_베팅_배당_정산_정의서.html",
       "is_hidden": false,
-      "is_pinned": false
+      "is_pinned": true
     },
     {
       "id": "doc_pit_03_betting_md",
