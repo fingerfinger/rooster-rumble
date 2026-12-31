@@ -19,16 +19,16 @@ ROOT_DIR = Path(r"d:\OneDrive\업무_진행\C\ROOSTER RUMBLE")
 
 # (src_md, dst_html, sidebar_title, pill_label, doc_title)
 DERBY_DOCS: list[tuple[str, str, str, str, str]] = [
-    ("Derby Race MVP 구성안.md", "Derby_Race_MVP_구성안.html", "통합 허브", "허브", "🏇 ROOSTER RUMBLE: Derby Race (경주 모드) MVP 기획 구성안 (v2.4.0)"),
-    ("Derby_Race_01_UI_UX_구성안.md", "Derby_Race_01_UI_UX_구성안.html", "01 UI/UX 구성안", "01 UI/UX", "🏇 ROOSTER RUMBLE: Derby Race 01 - UI/UX 구성안 (v2.4.0)"),
+    ("Derby Race MVP 구성안.md", "Derby_Race_MVP_구성안.html", "통합 허브", "허브", "🏇 ROOSTER RUMBLE: Derby Race (경주 모드) MVP 기획 구성안 (v2.5.1)"),
+    ("Derby_Race_01_UI_UX_구성안.md", "Derby_Race_01_UI_UX_구성안.html", "01 UI/UX 구성안", "01 UI/UX", "🏇 ROOSTER RUMBLE: Derby Race 01 - UI/UX 구성안 (v2.5.0)"),
     ("Derby_Race_02_대진표_스케줄_정의서.md", "Derby_Race_02_대진표_스케줄_정의서.html", "02 대진표·스케줄", "02 대진표", "🏇 ROOSTER RUMBLE: Derby Race 02 - 대진표 · 스케줄 정의서 (v2.4.0)"),
-    ("Derby_Race_03_베팅_배당_정산_정의서.md", "Derby_Race_03_베팅_배당_정산_정의서.html", "03 베팅·배당·정산", "03 베팅/배당", "🏇 ROOSTER RUMBLE: Derby Race 03 - 베팅 · 배당 · 정산 정의서 (v2.4.0)"),
+    ("Derby_Race_03_베팅_배당_정산_정의서.md", "Derby_Race_03_베팅_배당_정산_정의서.html", "03 베팅·배당·정산", "03 베팅/배당", "🏇 ROOSTER RUMBLE: Derby Race 03 - 베팅 · 배당 · 정산 정의서 (v2.5.1)"),
     ("Derby_Race_04_순위_산출_정의서.md", "Derby_Race_04_순위_산출_정의서.html", "04 순위 산출", "04 순위산출", "🏇 ROOSTER RUMBLE: Derby Race 04 - 순위 산출 정의서 (v2.4.0)"),
-    ("Derby_Race_05_인게임_주행_구성안.md", "Derby_Race_05_인게임_주행_구성안.html", "05 인게임 주행", "05 주행", "🏇 ROOSTER RUMBLE: Derby Race 05 - 인게임 주행 구성안 (v2.4.0)"),
-    ("Derby_Race_06_연출_사운드_에셋_구성안.md", "Derby_Race_06_연출_사운드_에셋_구성안.html", "06 연출·사운드·에셋", "06 사운드/에셋", "🏇 ROOSTER RUMBLE: Derby Race 06 - 연출 · 사운드 · 에셋 구성안 (v2.4.0)"),
+    ("Derby_Race_05_인게임_주행_구성안.md", "Derby_Race_05_인게임_주행_구성안.html", "05 인게임 주행", "05 주행", "🏇 ROOSTER RUMBLE: Derby Race 05 - 인게임 주행 구성안 (v2.5.0)"),
+    ("Derby_Race_06_연출_사운드_에셋_구성안.md", "Derby_Race_06_연출_사운드_에셋_구성안.html", "06 연출·사운드·에셋", "06 사운드/에셋", "🏇 ROOSTER RUMBLE: Derby Race 06 - 연출 · 사운드 · 에셋 구성안 (v2.5.0)"),
     ("Derby_Race_07_선수_스탯_스타일_정의서.md", "Derby_Race_07_선수_스탯_스타일_정의서.html", "07 스탯·스타일", "07 스탯/스타일", "🏇 ROOSTER RUMBLE: Derby Race 07 - 선수 스탯 · 스타일 정의서 (v2.4.0)"),
-    ("Derby_Race_08_DB_API_통신_예외_명세서.md", "Derby_Race_08_DB_API_통신_예외_명세서.html", "08 DB·API·예외", "08 DB/API", "🏇 ROOSTER RUMBLE: Derby Race 08 - DB · API · 통신 · 예외 명세서 (v2.4.0)"),
-    ("Derby Race 배당률 쉬운 요약 가이드.md", "Derby_Race_배당률_쉬운_요약_가이드.html", "배당률 요약 가이드", "배당요약", "🏇 ROOSTER RUMBLE: Derby Race - 배당률 요약 가이드 (v2.4.0)"),
+    ("Derby_Race_08_DB_API_통신_예외_명세서.md", "Derby_Race_08_DB_API_통신_예외_명세서.html", "08 DB·API·예외", "08 DB/API", "🏇 ROOSTER RUMBLE: Derby Race 08 - DB · API · 통신 · 예외 명세서 (v2.5.1)"),
+    ("Derby Race 배당률 쉬운 요약 가이드.md", "Derby_Race_배당률_쉬운_요약_가이드.html", "배당률 요약 가이드", "배당요약", "🏇 ROOSTER RUMBLE: Derby Race - 배당률 요약 가이드 (v2.5.1)"),
 ]
 
 MD_TO_HTML_MAP: dict[str, str] = {}
@@ -65,15 +65,7 @@ def resolve_href(target: str) -> str:
 
 
 def render_inline(text: str) -> str:
-    # Protect inline math $...$
-    math_tokens: list[str] = []
-    def save_math(m: re.Match[str]) -> str:
-        idx = len(math_tokens)
-        math_tokens.append(m.group(0))
-        return f"\x00MATH{idx}\x00"
-    text = re.sub(r"(?<!\$)\$(?!\$)(.+?)(?<!\$)\$(?!\$)", save_math, text)
-
-    # Convert Obsidian wikilinks BEFORE masking inline code so anchors with backticks slugify properly
+    # 1. Convert Obsidian wikilinks FIRST so anchors with backticks slugify properly
     def repl_wiki(m: re.Match[str]) -> str:
         inner = m.group(1)
         if "\\|" in inner:
@@ -94,7 +86,7 @@ def render_inline(text: str) -> str:
         return f"\x00LINKSTART{href}\x00{label}\x00LINKEND\x00"
     text = re.sub(r"\[\[([^\]]+)\]\]", repl_wiki, text)
 
-    # Protect inline code spans
+    # 2. Protect inline code spans BEFORE inline math so `$1.00~$100.00` inside backticks is never parsed as math
     code_tokens: list[str] = []
     def save_code(m: re.Match[str]) -> str:
         idx = len(code_tokens)
@@ -103,7 +95,18 @@ def render_inline(text: str) -> str:
         return f"\x00CODE{idx}\x00"
     text = re.sub(r"`([^`]+)`", save_code, text)
 
-    # Protect HTML <br> tags
+    # 3. Protect inline math $...$ (skip bare currency like `$1.00~$100.00` or `$50`)
+    math_tokens: list[str] = []
+    def save_math(m: re.Match[str]) -> str:
+        inner = m.group(1)
+        if re.match(r"^\s*\d+(?:,\d{3})*(?:\.\d+)?\s*(?:~|-|–|to)?\s*$", inner):
+            return m.group(0)
+        idx = len(math_tokens)
+        math_tokens.append(m.group(0))
+        return f"\x00MATH{idx}\x00"
+    text = re.sub(r"(?<!\$)\$(?!\$)(.+?)(?<!\$)\$(?!\$)", save_math, text)
+
+    # 4. Protect HTML <br> tags
     text = re.sub(r"<br\s*/?>", "\x00BR\x00", text, flags=re.IGNORECASE)
 
     # Escape remaining HTML (outside our tokens)
@@ -129,7 +132,7 @@ def render_inline(text: str) -> str:
     text = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", text)
     text = re.sub(r"(?<!\*)\*([^*]+?)\*(?!\*)", r"<em>\1</em>", text)
 
-    # Restore tokens
+    # Restore tokens (math first or code first — neither nests inside the other now)
     text = text.replace("\x00BR\x00", "<br>")
     for idx, tok in enumerate(math_tokens):
         text = text.replace(f"\x00MATH{idx}\x00", tok)
@@ -560,7 +563,7 @@ def build_doc(src_md: str, dst_html: str, sidebar_title: str, doc_title: str) ->
 <body>
 <aside class="sidebar">
   <div class="sidebar-header">
-    <div class="sidebar-title"><h2>{html.escape(sidebar_title)}</h2><p>Derby Race (v2.4.0)</p></div>
+    <div class="sidebar-title"><h2>{html.escape(sidebar_title)}</h2><p>Derby Race (v2.5.1)</p></div>
     <button class="theme-toggle-btn" onclick="toggleTheme()" type="button"><span id="theme-icon">☀️</span><span id="theme-text">화이트</span></button>
   </div>
   <div class="sidebar-toolbar">
@@ -569,7 +572,7 @@ def build_doc(src_md: str, dst_html: str, sidebar_title: str, doc_title: str) ->
   </div>
   <nav class="toc-nav">{toc_html}</nav>
   <div class="sidebar-footer">
-    <div>📂 <strong>더비레이스 v2.4.0 분리 문서</strong></div>
+    <div>📂 <strong>더비레이스 v2.5.1 분리 문서</strong></div>
     <div class="sidebar-nav-pills">{pills_html}</div>
   </div>
 </aside>
@@ -592,7 +595,7 @@ def build_doc(src_md: str, dst_html: str, sidebar_title: str, doc_title: str) ->
 
 
 def main() -> int:
-    print("=== Derby Race v2.3.0 HTML 10종 빌드 시작 ===")
+    print("=== Derby Race v2.5.1 HTML 10종 빌드 시작 ===")
     for src_md, dst_html, sidebar_title, _, doc_title in DERBY_DOCS:
         build_doc(src_md, dst_html, sidebar_title, doc_title)
     print(f"=== 완료: {len(DERBY_DOCS)}종 ===")

@@ -1,7 +1,7 @@
 # 🏇 ROOSTER RUMBLE: Derby Race 03 - 베팅 · 배당 · 정산 정의서
 
-* **현재 문서 버전**: `v2.4.0`
-* **최종 개정일**: 2026-12-29
+* **현재 문서 버전**: `v2.5.1`
+* **최종 개정일**: 2026-12-31
 * **문서 정체성**:
   - 적용 대상: Derby Race 단승식(`Win`)·복승식(`Quinella`) 베팅 규칙, **무베팅(`P=0`) 초기 참고 배당률(신규)**, **실적용 순수 파리뮤추얼(현행 유지)** 분리 풀 연산 및 정산 규격 단독 정의서
   - 기준 정본: 경제 밸런스 · 백엔드 정산 · 결제/VIP 라운지 · QA 실무 담당자 참조 정본
@@ -16,6 +16,7 @@
 | **v2.1.0** | 2026-12-17 | 순수 파리뮤추얼 단일 모델 전환(단판 시스템 손실 0): 가상 금액 합산 폐기, `Clamp(1.00, 99.00)` + `Floor_2` 절사, 무베팅(`P=0`) 표시 전용 참고 배당 분리, 슬립 금액 조회(`simulateBetOdds`) 및 `NO_WINNER` 환불 반영 | [[#4. 2단계: 베팅 풀 연동 순수 파리뮤추얼 배당률 산출 (현행 유지)\|4장 순수 파리뮤추얼]] |
 | **v2.3.0** | 2026-12-29 | **[MVP 8대 모듈 분리 개편 · 무베팅 초기 배당률 수식 개편]**<br>1. 기존 `배당률 산출 정의` §1~§6·§8 및 `베팅 및 배당 정의` §1~§4·§6·§7 통합 분리 신설 (API·DB·예외는 `08번` 이관)<br>2. **무베팅(`P=0`) 초기 배당 산출식만 단승·복승 공통 초간단 선형식 `1.11 + 0.01 × (평균W - S)` (`Clamp 0.98~1.24`, `Floor_2`)으로 개편** (`S`=선택 대상 가중 능력치)<br>3. **실베팅 유입(`P>0`) 시 적용되는 순수 파리뮤추얼 배당률·정산·환불 규격은 100% 현행 유지** | • (`versions/legacy_derby_v230/` 보관) |
 | **v2.4.0** | 2026-12-29 | **[일일 48회 스케줄 검증 동기화]**<br>1. `§3.4` 스케줄 검증 기준을 `01_derby_race_daily_schedule_48.csv`(`30분` 간격, 중/장거리 `3:1`)로 갱신 (초기 배당 `0.98~1.24x` · 실배당 순수 파리뮤추얼 규칙 불변)<br>2. 한글 개념식 내 `선택 대상 가중 능력치` 명확화 내용 유지 | • [[#3.4 실제 48경기 스케줄 분포 검증 (30분 간격 · 3:1)\|3.4절 분포 검증]] |
+| **v2.5.1** | 2026-12-31 | **[1인 단독 베팅 승리 적중 예외 추가]**<br>해당 경기(또는 해당 승식 독립 풀)에 고유 유저 `1명`만 베팅해 승리 적중 시 수수료(`10%`) 미차감 및 확정 배당률 **`1.00배`**(베팅 원금 `100%`) 배당 예외 규정 신설 (`§0`, `§4`, `§6.3`, `§6.4`, `§7`) | • [[#4.4 수수료율, Clamp(1.00~99.00), Floor_2 절사 및 특례 환불 규정\|4.4절 예외 규정]]<br>• [[#6.4 언어 중립 구현 참조 의사코드 (Pseudocode)\|6.4절 의사코드]] |
 
 ---
 
@@ -57,7 +58,7 @@
 
 1. **초기 배당(`P=0`)만 단순화 개편**: 무베팅 오픈 직후 UI 표시 전용 초기 배당률을 단승·복승 공통 **`Floor_2(Clamp(1.11 + 0.01 × (평균W - S), 0.98, 1.24))`** 로 개편 (`S` = 선택 대상 가중 능력치: 단승 해당 선수 `W_i`, 복승 조합 2두 평균 `(W_i + W_j) ÷ 2`). **실제 정산에 미사용**.
 2. **실적용 배당(`P>0`) 현행 유지**: 실베팅 유입 시 단승(`pool_win`)·복승(`pool_quinella`) 독립 풀의 `90%`(수수료 `10%` 공제)만 적중자에게 비례 분배하는 **순수 파리뮤추얼 모델 유지** (단판 시스템 손실 `0`).
-3. **안전장치 및 특례 환불**: `Clamp(1.00, 99.00)` + `Floor_2` 버림 절사, 시작 `30초 전` 마감 동결(`is_final = true`), 건당 상한 `MaxPayout = 10,000`, 적중자 `0명`(`NO_WINNER`) 원금 `100%` 환불 유지.
+3. **안전장치 및 특례 환불·배당 예외**: `Clamp(1.00, 99.00)` + `Floor_2` 버림 절사, 시작 `30초 전` 마감 동결(`is_final = true`), 건당 상한 `MaxPayout = 10,000`, 적중자 `0명`(`NO_WINNER`) 원금 `100%` 환불 유지. 고유 유저 `1명` 단독 베팅 승리 적중 시 수수료(`10%`) 미차감 · **`1.00배`**(원금 `100%`) 배당 예외 적용.
 
 ### 0.2 주요 용어 정의
 
@@ -68,6 +69,7 @@
 | **선택 대상 가중 능력치 (`S`)** | 초기 배당 계산용 컨디션 반영 스타일 가중 능력치 (단승: 해당 선수 `W_i`, 복승: 조합 2두 평균 `(W_i+W_j)÷2`). 카드 `종합 평가값`·`raceSeed` 난수 제외 | [[#3.1 단승·복승 공통 초기 참고 배당 공식\|3.1절]] |
 | **배당 클램프·`Floor_2`** | 범위 고정(`Clamp`) 먼저 실행 후 소수점 셋째 자리 이하 버림(`Floor_2`, 둘째 자리까지 표시) | [[#4.4 수수료율, Clamp(1.00~99.00), Floor_2 절사 및 특례 환불 규정\|4.4절]] |
 | **`NO_WINNER` 환불** | 실제 풀 `P>0`이나 우승 대상 베팅금이 `0`일 경우 해당 승식 전원 원금 `100%` 환불(`1.00x`) | [[#4.4 수수료율, Clamp(1.00~99.00), Floor_2 절사 및 특례 환불 규정\|4.4절]] |
+| **1인 단독 베팅 적중 예외 (`1.00x`)** | 해당 경기(또는 승식 풀) 고유 베팅 유저 `1명` 승리 적중 시 수수료(`10%`) 미차감 · 배당 `1.00x` · 원금 `100%` 배당 (`UNCLAIMED`) | [[#4.4 수수료율, Clamp(1.00~99.00), Floor_2 절사 및 특례 환불 규정\|4.4절]] |
 | **VIP 단일 포인트 (`1P=$0.01`)** | 베팅 전용 `Points`와 적중 정산·출금 전용 `Cashable` 분리 (`Cashable ➔ Points` 단방향 전환) | [[#5.2 베팅 한도, 다중 베팅, VIP 재화 분리 및 Claim Payout\|5.2절]] |
 
 ### 0.3 단일 경주 베팅·정산 흐름 예시 (4단계)
@@ -208,6 +210,7 @@ $$S_{i,j} = \frac{W_i + W_j}{2}, \qquad O_{\text{Quin, ref}}(i, j) = \text{Floor
   1. **실제 풀 단독 분배**: 전체 환급 대상액 = $P \times (1 - h) = 0.90 P$.
   2. **하한 `1.00x` (`Clamp 1.00 ~ 99.00`)**: 특정 대상 베팅 비율 `90%` 초과($0.90 P < B \le P$) 시 원시 배당 `1.00` 미만 하락을 막고 `1.00x`(원금 환급, 수수료 면제) 고정 ➔ 지급 총액 $= B \le P$ 유지.
   3. **소수점 셋째 자리 이하 버림 (`Floor_2`)**: `B × Floor_2(0.90 × P / B) <= 0.90 × P` 상시 유지.
+  4. **1인 단독 베팅 승리 적중 예외**: 해당 경기(또는 해당 승식 독립 풀 `pool_win` / `pool_quinella`)의 유효 베팅 고유 유저 수(`COUNT(DISTINCT user_id)`)가 `1명`이고 승리 적중 시 수수료(`10%`) 미차감 · 배당률 **`1.00배`** · 원금 `100%` 지급(`B = P`, 하우스 손익 `0`).
 
 ### 4.2 단승식(Win) 순수 파리뮤추얼 배당률 공식 및 경계 조건
 
@@ -234,7 +237,7 @@ $$O_{\text{Win}}(i) = \text{Floor}_2\left(\text{Clamp}\left(\frac{P_{\text{Win}}
   - **1번 닭**: `(20,000 × 0.90) ÷ 7,000 = 2.5714...` ➔ **`2.57배`** *(지급 `17,990`, 하우스 `+2,010`)*
   - **6번 닭**: `18,000 ÷ 1,000 = 18.00` ➔ **`18.00배`** *(지급 `18,000`, 하우스 `+2,000`)*
   - **단독 쏠림 (`P_Win=10,000`, `B_Win(1)=9,500`)**: `9,000 ÷ 9,500 = 0.9473...` ➔ `Clamp` **`1.00배`** *(원금 `9,500` 반환, 하우스 `+500`)*
-* **경계 조건**: ① 전체 무베팅($P_{\text{Win}}=0$) 시 3장 초기 참고 배당 반환(`is_reference=true`) / ② 단독·초과 쏠림 시 `1.00x` / ③ 극소액 고배당 시 `99.00x` 및 `MaxPayout(10,000)` 이중 상한.
+* **경계 조건**: ① 전체 무베팅($P_{\text{Win}}=0$) 시 3장 초기 참고 배당 반환(`is_reference=true`) / ② 2인 이상 참여 후 단독·초과 쏠림 시 `1.00x` / ③ 고유 유저 `1명` 단독 베팅 승리 적중 시 수수료(`10%`) 미차감 · `1.00x`(원금 `100%`) 배당 예외 적용(`claim_status = 'UNCLAIMED'`, 미적중 시 `NO_WINNER` 환불 `REFUNDED`) / ④ 극소액 고배당 시 `99.00x` 및 `MaxPayout(10,000)` 이중 상한.
 
 ### 4.3 복승식(Quinella) 순수 파리뮤추얼 배당률 공식 및 경계 조건
 
@@ -247,6 +250,7 @@ $$O_{\text{Quin}}(i, j) = \text{Floor}_2\left(\text{Clamp}\left(\frac{P_{\text{Q
 * **[즉시 숫자 대입 예시]** (`P_Quin = 30,000`, 환급 풀 `27,000`):
   - **인기 조합 `"1-2"` (`B=9,000`)**: `27,000 ÷ 9,000` ➔ **`3.00배`** *(지급 `27,000`, 하우스 `+3,000`)*
   - **무베팅 조합 `"5-6"` (`B=0`)**: 배당판 `"-"` ➔ `500` 입력 조회 시 `((30,000 + 500) × 0.90) ÷ 500` ➔ **`54.90배`** *(체결·적중 시 `27,450` ➔ `MaxPayout 10,000` 상한 적용, 하우스 `+20,500`)*
+* **경계 조건**: ① 전체 무베팅($P_{\text{Quin}}=0$) 시 3장 초기 참고 배당 반환(`is_reference=true`) / ② 고유 유저 `1명` 단독 베팅 승리 적중 시 수수료(`10%`) 미차감 · `1.00x`(원금 `100%`) 배당 예외 적용(`claim_status = 'UNCLAIMED'`, 미적중 시 `NO_WINNER` 환불 `REFUNDED`).
 
 ### 4.4 수수료율, Clamp(1.00~99.00), Floor_2 절사 및 특례 환불 규정
 
@@ -258,6 +262,7 @@ $$O_{\text{Quin}}(i, j) = \text{Floor}_2\left(\text{Clamp}\left(\frac{P_{\text{Q
 | **배당률 단수 처리** | 소수점 셋째 자리 이하 **버림** (`Floor_2`) | `floor(x * 100 + 1e-9) / 100` |
 | **지급금 단수 처리** | 소수점 둘째 자리 이하 **버림** (`Floor_1`, 정수 재화 시 `Math.floor`) | 지급 합계 $\le P$ 유지 |
 | **적중자 0명 (`NO_WINNER`)** | 우승 대상 `B(winner) = 0` (`P > 0`) 시 **참여 마권 전액 원금 환불(`1.00x`)** | `claim_status = 'REFUNDED'`, 단판 손실 `0` |
+| **1인 단독 베팅 승리 적중 예외** | 해당 경기(또는 해당 승식 풀) `COUNT(DISTINCT user_id) == 1` 상태에서 승리 적중 시 **수수료(`10%`) 미차감 · 확정 배당 `1.00x` · 원금 `100%` 지급** | `claim_status = 'UNCLAIMED'`, `fee = 0`, 하우스 손익 `0` (`NO_WINNER` 환불 `REFUNDED`와 구분). 2인 이상 참여 후 `90%` 초과 쏠림 시 기존 `Clamp(1.00, 99.00)` 하한 유지 |
 
 ---
 
@@ -357,7 +362,7 @@ $$\text{최종 정산금} = \min\left(\text{Floor}_1\left(\text{베팅 금액} \
 | **복승 적중** | `Quinella` · 1-2 | `30,000` | `1,000` *(전체 9,000 중)* | `3.00x` | `3,000` | **`3,000`** (`1-2` 총 지급 `27,000`) | **`+3,000`** |
 | **무베팅 조합 신규 체결 적중** | `Quinella` · 5-6 | `30,500` | `500` *(단독)* | `54.90x` | `27,450` | **`10,000`** (`MAX PAYOUT APPLIED`) | **`+20,500`** |
 | **단독/초과 쏠림** | `Win` · 1번 | `10,000` | `9,500` | `1.00x` | `9,500` | **`9,500`** (원금 환급) | **`+500`** |
-| **1인 단독 베팅 적중** | `Win` · 1번 | `1,000` | `1,000` | `1.00x` | `1,000` | **`1,000`** (원금 `100%` 환급) | **`0`** |
+| **1인 단독 베팅 적중 (수수료 `0%` 예외 · 단승/복승 공통)** | `Win` · 1번 | `1,000` | `1,000` | `1.00x` | `1,000` | **`1,000`** (수수료 미차감 · 원금 `100%` 배당) | **`0`** |
 
 ### 6.4 언어 중립 구현 참조 의사코드 (Pseudocode)
 
@@ -393,10 +398,11 @@ function calcReferenceOdds(weightedStats: float[6]):
 
     return (refWinOdds, refQuinOdds)
 
-// 2. 실시간 순수 파리뮤추얼 단승 배당 산출 (현행 유지, B=0 대상은 null 반환)
+// 2. 실시간 순수 파리뮤추얼 단승 배당 산출 (현행 유지, B=0 대상은 null 반환, 1인 단독 베팅 예외 반영)
 function calcPureWinOdds(
     winBets: number[6],
     weightedStats: float[6],
+    uniqueBettorCount: int,
     houseEdge: float = 0.10
 ) -> (isReference: boolean, oddsWin: (float | null)[6]):
     realPoolWin = sum(winBets[0..5])
@@ -404,18 +410,23 @@ function calcPureWinOdds(
         (refWin, _) = calcReferenceOdds(weightedStats)
         return (true, refWin)
 
-    prizePool = realPoolWin * (1.0 - houseEdge)
+    effectiveHouseEdge = (uniqueBettorCount == 1) ? 0.0 : houseEdge
+    prizePool = realPoolWin * (1.0 - effectiveHouseEdge)
     oddsWin = array(6, null)
     for i from 0 to 5:
         if winBets[i] > 0:
-            rawOdds = prizePool / winBets[i]
-            oddsWin[i] = floorTo(clamp(rawOdds, 1.00, 99.00), 2)
+            if uniqueBettorCount == 1:
+                oddsWin[i] = 1.00
+            else:
+                rawOdds = prizePool / winBets[i]
+                oddsWin[i] = floorTo(clamp(rawOdds, 1.00, 99.00), 2)
     return (false, oddsWin)
 
-// 3. 실시간 순수 파리뮤추얼 복승 배당 산출 (현행 유지, B=0 조합은 null 반환)
+// 3. 실시간 순수 파리뮤추얼 복승 배당 산출 (현행 유지, B=0 조합은 null 반환, 1인 단독 베팅 예외 반영)
 function calcPureQuinellaOdds(
     quinBets: map<string, number>,
     weightedStats: float[6],
+    uniqueBettorCount: int,
     houseEdge: float = 0.10
 ) -> (isReference: boolean, oddsQuin: map<string, float | null>):
     realPoolQuin = sum(values(quinBets))
@@ -423,15 +434,19 @@ function calcPureQuinellaOdds(
         (_, refQuin) = calcReferenceOdds(weightedStats)
         return (true, refQuin)
 
-    prizePool = realPoolQuin * (1.0 - houseEdge)
+    effectiveHouseEdge = (uniqueBettorCount == 1) ? 0.0 : houseEdge
+    prizePool = realPoolQuin * (1.0 - effectiveHouseEdge)
     oddsQuin = empty map
     for i from 1 to 5:
         for j from (i + 1) to 6:
             key = i + "-" + j
             betOnPair = quinBets[key] ?? 0
             if betOnPair > 0:
-                rawOdds = prizePool / betOnPair
-                oddsQuin[key] = floorTo(clamp(rawOdds, 1.00, 99.00), 2)
+                if uniqueBettorCount == 1:
+                    oddsQuin[key] = 1.00
+                else:
+                    rawOdds = prizePool / betOnPair
+                    oddsQuin[key] = floorTo(clamp(rawOdds, 1.00, 99.00), 2)
             else:
                 oddsQuin[key] = null
     return (false, oddsQuin)
@@ -446,18 +461,29 @@ function simulateBetOdds(
     rawOdds = ((realPoolTotal + simAmount) * (1.0 - houseEdge)) / (targetCurrentBet + simAmount)
     return floorTo(clamp(rawOdds, 1.00, 99.00), 2)
 
-// 5. 최종 정산금 및 적중자 0명 특례 환불 처리 (현행 유지)
+// 5. 최종 정산금, 1인 단독 베팅 적중 예외 및 적중자 0명 특례 환불 처리
 function settlePoolTickets(
     tickets: Ticket[],
     winnerKey: string,
     confirmedOdds: float | null,
     maxPayout: number = 10000
 ):
+    uniqueBettorCount = countDistinct(t.userId for t in tickets)
     winnerBetSum = sum(t.amount for t in tickets if t.targetKey == winnerKey)
     if winnerBetSum <= 0:
         for t in tickets:
             t.payout = t.amount
+            t.fee = 0
             t.status = "REFUNDED"
+        return
+
+    if uniqueBettorCount == 1:
+        for t in tickets:
+            t.confirmedOdds = 1.00
+            t.fee = 0
+            t.payout = t.amount
+            t.isMaxPayoutApplied = false
+            t.status = "UNCLAIMED"
         return
 
     for t in tickets:
@@ -488,3 +514,4 @@ function settlePoolTickets(
 | **9** | 적중자 0명(`NO_WINNER`) 환불 | `P>0`, 우승 대상 `B=0`일 때 해당 승식 참여자 전원 `1.00x` 원금 환불(`REFUNDED`) | §4.4, §6.4 |
 | **10** | 한도·다중베팅·VIP 분리 | 최소/최대 한도, 승식당 1건 중복 차단, `Cashable ➔ Points` `1:1` 단방향 전환 | §5.2 |
 | **11** | 마감 확정·상한·수령 | `is_final: true` 기준 정산, `MaxPayout(10,000)` 뱃지, `Unclaimed→Processing→Claimed`, `30일` 만료 | §5.1, §5.2 |
+| **12** | **1인 단독 베팅 승리 적중 예외** | `COUNT(DISTINCT user_id) == 1` 적중 시 수수료(`10%`) 미차감, `confirmed_odds = 1.00`, 원금 `100%` 지급(`UNCLAIMED`), 하우스 손익 `0` 확인 (`NO_WINNER` 환불 `REFUNDED`와 구분) | §4.1, §4.4, §6.3, §6.4 |

@@ -399,7 +399,7 @@
       "src": "Derby_Race_MVP_구성안.html",
       "dest": "docs/race/docs/Derby_Race_MVP_구성안.html",
       "is_final": true,
-      "badge": "통합허브·v2.4.0",
+      "badge": "통합허브·v2.5.1",
       "badge_type": "primary",
       "desc": "기획용 통합 마스터 허브 — 30분 48회·중/장거리 3:1·시골 오솔길·초기 배당 단순화 (v2.4.0)",
       "tags": [
@@ -739,7 +739,7 @@
       "src": "Derby_Race_배당률_쉬운_요약_가이드.html",
       "dest": "docs/race/docs/Derby_Race_배당률_쉬운_요약_가이드.html",
       "is_final": true,
-      "badge": "배당요약·v2.4.0",
+      "badge": "배당요약·v2.5.1",
       "badge_type": "success",
       "desc": "초기 배당(0.98~1.24배 · 선택 대상 가중 능력치) 및 순수 파리뮤추얼 요약 가이드 (v2.4.0)",
       "tags": [
@@ -1123,7 +1123,7 @@
       "src": "Rumble_Pit_MVP_구성안.html",
       "dest": "docs/pit/docs/Rumble_Pit_MVP_구성안.html",
       "is_final": true,
-      "badge": "통합허브·v2.3.0",
+      "badge": "통합허브·v2.3.1",
       "badge_type": "primary",
       "desc": "기획용 통합 마스터 허브 (실무 작업자는 01~08 개별 정본 참조)",
       "tags": [
@@ -1679,7 +1679,7 @@
     },
     {
       "id": "demo_farm_prototype",
-      "title": "Rumble Farm Demo (공식 v3.0.0 3D · PC/모바일 · VIP/APP)",
+      "title": "Rumble Farm Demo",
       "category": "demos",
       "subcat": "demo",
       "game_mode": "farm",

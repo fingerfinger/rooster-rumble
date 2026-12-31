@@ -72,6 +72,10 @@ R38,race,cue,race.env.head,*,always,-,-,-,0,0,-,-,0,-,2,대사만 · 깃발과 �
 R39,race,cue,race.env.tail,*,always,-,-,-,0,0,-,-,0,-,2,대사만 · 깃발과 흙먼지가 바람 쪽으로(경기 화면이 열릴 때부터)
 R40,race,cue,preview.race.welcome,*,always,-,-,-,0,0,-,-,0,-,2,베팅 시간의 대사 · 대진 화면에는 3D 장면이 없어 대사와 자막만
 R41,race,cue,preview.longshot,*,always,-,-,-,0,0,-,-,0,-,2,베팅 시간의 대사 · 대사와 자막만
+R43,race,cue,race.lane_intrusion,2,on_camera,-,-,-,0,0,-,SFX_Gallop,3,-,2,[v2.5.0] 트랙 침범 · 진로 끼어들기(클라 진행 데이터 참고 생성)
+R44,race,cue,race.collision,2,on_camera,-,Stumble_Bump,vfx_sys_bump_feather,0.06,0,-,SFX_DERBY_BUMP+CROWD_OH,4,-,2,[v2.5.0] 선수 간 몸싸움 · 충돌(깃털 비산 FX · SFX_DERBY_BUMP · 동일 선수 4초 쿨다운)
+R45,race,cue,race.path_block,1,on_camera,-,-,-,0,0,-,-,3,-,2,[v2.5.0] 진로 방해 · 일시 막힘 후 측면 우회
+R46,race,cue,race.finish_ortho,3,always,R_FINISH_ORTHO_SIDE,Finish_Burst,FX_Finish_01,0.12,0,POSITIONS_FINAL+PHOTO_INSET,SFX_LineCross+SFX_Shutter+CROWD_ROAR,0,-,2,[v2.5.0] 피니시 90도 정측면 준직교 전환 · 테이프 브레이크 0.12s 플래시 · 통과 순위 핀 고정
 A01,any,cue,preview.favorite,*,always,-,-,-,0,0,-,-,0,-,2,베팅 시간의 대사(두 모드) · 대사와 자막만
 A02,any,cue,preview.open,*,always,-,-,-,0,0,-,-,0,-,2,베팅 시작 · 화면은 화면 흐름 문서의 BETTING
 A03,any,cue,preview.close,*,always,-,-,-,0,0,-,-,0,-,2,마감 10초 전 · 남은 시간 칸의 모습은 화면 흐름 · 아트 바이블의 LAST CALL

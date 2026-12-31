@@ -1,6 +1,6 @@
 # 🏇 ROOSTER RUMBLE: Derby Race 06 - 연출 · 사운드 · 에셋 구성안
 
-* **현재 문서 버전**: `v2.4.0`
+* **현재 문서 버전**: `v2.5.0`
 * **최종 개정일**: 2026-12-29
 * **문서 정체성**:
   - 적용 대상: Derby Race 3D 모델·애니메이션·VFX 최적화 제약, 4대 연출 CSV 파이프라인, 4대 오디오 레이어·동적 덕킹·BGM/SFX/영문 보이스 27종·에셋 리스트 정본
@@ -16,6 +16,7 @@
 | :---: | :---: | :--- | :--- |
 | **v2.3.0** | 2026-12-29 | **[MVP 8대 모듈 분리 개편]**<br>기존 `Derby Race MVP 구성안` §7~§8, `인게임 사운드 구성안`(상세/MVP), `통합 MVP 구성안` §3.6 에셋·모션·CSV 규격을 통합 분리 신설 | • (`versions/legacy_derby_v230/` 보관) |
 | **v2.4.0** | 2026-12-29 | **[시골 오솔길 트랙 · 충돌 연출 에셋 갱신]**<br>직선 트랙(`bg_race_track.fbx`)을 구불구불 시골 오솔길 곡선 트랙으로 전환, 침범/충돌 깃털 비산 VFX 및 `SFX_DERBY_BUMP` 에셋 목록 추가 | • [[#4. 필수 리소스 에셋 총괄 리스트\|4장 에셋]] |
+| **v2.5.0** | 2026-12-29 | **[중·장거리 진행률 오디오 윈도우 재편 · 보이스 쿨다운 · 큐 R43~R46 연동]**<br>1. §3.3 `W-1~W-5` 윈도우를 구 `26초` 고정에서 **진행률(`0~100%`) 및 중거리(`90~120초`)/장거리(`240~300초`) 매핑**으로 전면 재편<br>2. 장거리 보이스 피로 방지 쿨다운·중간 이슈 5종 오디오 트리거 매핑표·`sfx_derby_bump` 정식 등록(총 `44종`)<br>3. §2 `camera_frames_v3.csv` 피니시 정측면(`R_FINISH_APPROACH`, `R_FINISH_ORTHO_SIDE`) 및 `cue_table_v6.csv` **`R01~R46`** 반영 | • [[#2. 데이터 주도형 4대 연출 CSV 파이프라인\|2장 CSV]]<br>• [[#3.3 주행 5대 오디오 윈도우 및 영문 보이스 27종\|3.3절 윈도우·쿨다운]] |
 
 ---
 
@@ -42,8 +43,8 @@
 ### 0.1 핵심 요약
 
 1. **경량 3D 단일 리그 규격**: 수탉 메쉬 `Max 3,000 Tris` · `30 Bones` 이하 · 텍스처 `1024×1024`, RGB 채널 분리 마스킹(`Draw Call 1개`), 단일 기본 리그 + 3단계 등급별 외형 파츠 + 바리에이션 텍스처 `300종`(예정).
-2. **4대 연출 CSV 파이프라인**: `camera_frames_v3.csv` · `shake_presets_v3.csv` · `cue_table_v6.csv`(`R01~R27`) · `fx_names_v5.csv` 기반 데이터 주도 제어 및 `edited/` 격리 배포.
-3. **4대 오디오 레이어 · 43종 마스터 에셋**: `BGM 3종+합본 1종`, `주행/UI SFX 13종`, 순수 영문 아나운서 보이스 `27종`(5대 윈도우). 보이스 출력 시 BGM `-5.7~-6.5dB` · SFX `-3.0~-4.0dB` 자동 덕킹.
+2. **4대 연출 CSV 파이프라인**: `camera_frames_v3.csv`(피니시 정측면 프리셋 2종 추가) · `shake_presets_v3.csv` · `cue_table_v6.csv`(`R01~R46`) · `fx_names_v5.csv` 기반 데이터 주도 제어 및 `edited/` 격리 배포.
+3. **4대 오디오 레이어 · 44종 마스터 에셋**: `BGM 3종+합본 1종`(중·장거리 심리스 루프), `주행/UI SFX 13종(17파일, sfx_derby_bump 포함)`, 순수 영문 아나운서 보이스 `27종`(진행률 기반 5대 윈도우 + 쿨다운). 보이스 출력 시 BGM `-5.7~-6.5dB` · SFX `-3.0~-4.0dB` 자동 덕킹.
 
 ### 0.2 주요 용어 정의
 
@@ -52,14 +53,14 @@
 | **단일 기본 리그 (`Rig`)** | 모델별 리깅 분리 결함 방지용 공용 골격 및 애니메이션 체계 | [[#1.1 단일 리그 · 등급별 파츠 · 블렌드 트리\|1.1절]] |
 | **동적 덕킹 (`Dynamic Ducking`)** | 아나운서 보이스 출력 시 BGM/SFX 볼륨을 일시 감쇄해 가청도 확보 | [[#3.1 4대 오디오 채널 레이어 및 동적 덕킹\|3.1절]] |
 | **`cooldown_s` / `min_gap_s`** | 연속 연출 이벤트 과다 발생·멀미 방지용 안전 제어 파라미터 | [[#2. 데이터 주도형 4대 연출 CSV 파이프라인\|2장]] |
-| **오디오 윈도우 (`W-1 ~ W-5`)** | 출발·초반·중반·스퍼트·골인 5구간별 아나운서 보이스 편성 타임라인 | [[#3.3 주행 5대 오디오 윈도우 및 영문 보이스 27종\|3.3절]] |
+| **오디오 윈도우 (`W-1 ~ W-5`)** | 진행률(`0~100%`) 기반 출발·초반·중반 이슈·스퍼트·골인 5구간별 아나운서 보이스 편성 타임라인 (`MID` / `LONG` 자동 매핑) | [[#3.3 주행 5대 오디오 윈도우 및 영문 보이스 27종\|3.3절]] |
 
 ### 0.3 단일 경주 오디오 재생·덕킹 흐름 예시 (4단계)
 
-1. **1단계 (`W-1` 출발)**: `"Ready..."` ➔ 3초 카운트 비프 ➔ `GO` 비프·신호총 발포, 질주 BGM 시작, 관중 함성 서지(`0.68`)
-2. **2단계 (`W-2~W-3` 중반)**: 보이스 출력 트리거 시 선행 어택 `40ms`로 BGM `0.52배`·SFX `0.75배` 덕킹, 종료 후 `120ms` 릴리즈 복귀
-3. **3단계 (`W-4` 스퍼트)**: 질주 BGM `0.4초` 페이드아웃 + 관중 크레센도(`0.80`) + 수탉 풀 포효(`sfx_race_cluck_3`)
-4. **4단계 (`W-5` 골인)**: 관중 대환호(`0.82`) + 우승 번호·선언 콜 + 결과 팡파레(`bgm_result_theme.mp3`, `5.75초` 전곡 완주)
+1. **1단계 (`W-1` 출발, `0~5%`)**: `"Ready..."` ➔ 3초 카운트 비프 ➔ `GO` 비프·신호총 발포, 질주 BGM 심리스 루프 시작, 관중 함성 서지(`0.68`)
+2. **2단계 (`W-2~W-3` 초~중반, `5~75%`)**: 이슈 반응형 트리거(`SFX_DERBY_BUMP`, `vo_us_over_*`)·보이스 출력 시 선행 어택 `40ms`로 BGM `0.52배`·SFX `0.75배` 덕킹, 종료 후 `120ms` 릴리즈 복귀 (쿨다운 준수)
+3. **3단계 (`W-4` 스퍼트, `75~95%`)**: 관중 크레센도(`0.80`) + 수탉 풀 포효(`sfx_race_cluck_3`) + 스퍼트 보이스
+4. **4단계 (`W-5` 골인, `95~100%+7초`)**: 결승 약 `5초 전` 질주 BGM `0.4초` 페이드아웃 ➔ `SFX_LineCross`·`SFX_Shutter`·관중 대환호(`0.82`) + 우승 콜 + 결과 팡파레(`bgm_result_theme.mp3`, `5.75초` 전곡 완주)
 
 ---
 
@@ -95,9 +96,9 @@
 
 | CSV 파일 | 제어 항목 | 비고 |
 | :--- | :--- | :--- |
-| [camera_frames_v3.csv](camera_frames_v3.csv) | 카메라 타겟, 거리, 높이, FOV, Pitch, Damping, 복귀 시간 | 3종 워킹 프리셋 연동 |
+| [camera_frames_v3.csv](camera_frames_v3.csv) | 카메라 타겟, 거리, 높이, FOV, Pitch, Damping, 복귀 시간 | 중계 3종 + 피니시 정측면(`R_FINISH_APPROACH`, `R_FINISH_ORTHO_SIDE`) 프리셋 연동 |
 | `shake_presets_v3.csv` | 화면 흔들림 강도, 속도, 틸트, 감쇠 곡선 | 공용 흔들림 프리셋 |
-| [cue_table_v6.csv](cue_table_v6.csv) | 사건별 카메라·쉐이크·SFX 통합 허브 | 경주 큐 **`R01 ~ R27`** (격투 `F01 ~ F32`) |
+| [cue_table_v6.csv](cue_table_v6.csv) | 사건별 카메라·쉐이크·SFX 통합 허브 | 경주 큐 **`R01 ~ R46`** (격투 `F01 ~ F32`) |
 | [fx_names_v5.csv](fx_names_v5.csv) | 화면 딤(Dim), 레터박스, 조명/배경 전환 | 환경 연출 제어 |
 
 ---
@@ -123,7 +124,7 @@ flowchart TD
 | **SFX 덕킹** | 보이스 출력 시 `-3.0dB ~ -4.0dB` (`0.75배`) 감쇄 | 주행 SFX 가청도 균형 |
 | **어택 / 릴리즈** | 선행 어택 `40ms`, 릴리즈 `120ms` | Moving Average 스무딩 |
 | **오디오 권한 / UI 덕킹** | 로비 최초 터치 시 `AudioContext.resume()` / 팝업·오류·결승 시 `0.5초간 -10dB` | 브라우저 자동재생 대응 |
-| **관중 볼륨 엔벨로프** | 출발 서지(`0.68`) ➔ 중반(`0.48`) ➔ 결승 `15m` 크레센도(`0.80`) ➔ 골인(`0.82`) | `sfx_crowd_cheer.mp3` |
+| **관중 볼륨 엔벨로프** | 출발 서지(`W-1`, `0.68`) ➔ 중반 기본(`W-2~W-3`, `0.48`, 충돌·추월 이슈 시 일시 `+0.12` 피크) ➔ 스퍼트 크레센도(`W-4 75~95%`, `0.80`) ➔ 골인(`W-5 95~100%`, `0.82`) | `sfx_crowd_cheer.mp3` |
 
 ### 3.2 BGM · SFX · UI 사운드 명세
 
@@ -132,7 +133,7 @@ flowchart TD
 | 에셋 ID | 파일명 | 콘셉트 / 형식 | 재생 제어 |
 | :--- | :--- | :--- | :--- |
 | `bgm_lobby` | `bgm_lobby_theme.mp3` | `110BPM` 챔버 오케스트라 (`Loop`) | 로비 진입 `500ms` 페이드인 |
-| `bgm_race` | `bgm_ingame_race.mp3` | `150BPM` 브라스/오케스트라 질주 (`Loop`) | 총성 시작, 보이스 `-5.7dB`, 결승 `15m` `0.4s` 페이드아웃 |
+| `bgm_race` | `bgm_ingame_race.mp3` | `150BPM` 브라스/오케스트라 질주 (`Seamless Loop`) | 총성 시작, 중거리(`1.5~2분`)·장거리(`4~5분`) 심리스 루프, 보이스 `-5.7dB`, `W-5` 진입(결승 약 `5초 전`) 시 `0.4s` 페이드아웃 |
 | `bgm_result` | `bgm_result_theme.mp3` | 승리 축하 팡파레 `5.75s` (`One-shot`) | 중간 페이드아웃 없이 전곡 완주 |
 | `bgm_race_crowd` | `bgm_ingame_race_with_crowd.mp3` | 질주 + 관중 합본 샘플 `30.04s` (`Loop/Sample`) | 단일 트랙 샘플용 |
 
@@ -146,6 +147,7 @@ flowchart TD
 | `sfx_startgun` | `sfx_race_startgun.mp3` | 스타트건 단발 총성 (`0.48s`, MVP 번들 내 합본 버전 `1.31s` 병행) |
 | `sfx_gallop_1~3` | `sfx_race_gallop_[1~3].mp3` | 수탉 발굽/지면 마찰 `3종` (`1200Hz` LPF, 패닝 `-0.35~+0.40`) |
 | `sfx_cluck_1~3` | `sfx_race_cluck_[1~3].mp3` | 기합/포효 `3종` (단발 `0.39s` / 연타 `0.60s` / 풀 포효 `1.78s`) |
+| `sfx_derby_bump` | `sfx_derby_bump.mp3` (`SFX_DERBY_BUMP`) | 선수 간 몸싸움·충돌 타격음 (동일 선수 `4.0초` 쿨다운, `R44` 연동) |
 | `sfx_crowd` | `sfx_crowd_cheer.mp3` | 야외 관중 함성 앰비언스 |
 | `sfx_heartbeat` | `sfx_race_heartbeat.mp3` | 심장 박동음 (옵션 에셋) |
 | `sfx_ui_click` / `confirm` / `error` | `sfx_ui_[click/confirm/error].mp3` | 버튼 터치 / 베팅 확정 / 에러·경고(`2회` 단속) |
@@ -153,7 +155,30 @@ flowchart TD
 
 ### 3.3 주행 5대 오디오 윈도우 및 영문 보이스 27종
 
-* **오디오 윈도우**: `W-1 출발(0.0~4.0s)` ➔ `W-2 초반 선두(4.0~9.0s)` ➔ `W-3 중반 역전(9.0~15.0s)` ➔ `W-4 스퍼트(15.0~22.5s)` ➔ `W-5 골인/판독(22.5~29.5s)`.
+* **진행률 기반 5대 오디오 윈도우 매핑 (`MID 90~120초` / `LONG 240~300초` 공통 적용)**:
+
+| 윈도우 | 진행률 구간 | 중거리 (`MID`, 기준 `105초`) | 장거리 (`LONG`, 기준 `270초`) | 주요 트리거 · 보이스 / SFX | 우선순위 |
+| :---: | :---: | :---: | :---: | :--- | :---: |
+| **`W-1 출발`** | `0% ~ 5%` | `0 ~ 5초` | `0 ~ 13초` | 카운트다운·출발 신호총·`vo_us_start_01~03` / `vo_us_flinch_01~02` | `P2` |
+| **`W-2 초반 선두`** | `5% ~ 25%` | `5 ~ 26초` | `13 ~ 68초` | 초반 선두 확정 콜 `vo_us_early_01~03` | `P3` |
+| **`W-3 중반 경합·돌발 이슈`** | `25% ~ 75%` | `26 ~ 79초` | `68 ~ 203초` | 이슈 반응형 트리거(`vo_us_over_01~03`, `vo_us_side_01`, `SFX_DERBY_BUMP`, `SFX_Stumble`) | `P1` |
+| **`W-4 라스트 스퍼트`** | `75% ~ 95%` | `79 ~ 100초` | `203 ~ 256초` | 관중 크레센도·`vo_us_stretch_01~03`, `vo_us_stretch_chui` | `P1` |
+| **`W-5 결승·판독·우승`** | `95% ~ 100% + 종료 7초` | `100초 ~ 종료 후 7초` | `256초 ~ 종료 후 7초` | 질주 BGM 페이드아웃·`SFX_LineCross`·`SFX_Shutter`·`vo_us_win_01~03` / `vo_us_photo_01~02`·결과 팡파레 | `P0` |
+
+* **장기 주행(`4~5분`) 보이스 피로 방지 쿨다운 규칙**:
+  - **최소 발화 간격**: `MID` 최소 **`8~12초`**, `LONG` 최소 **`15~20초`** (`P0` 골인·포토 피니시 예외).
+  - **연속 중복 금지**: 직전 `3회` 재생된 보이스 클립 재선택 배제(라운드 로빈 풀 적용).
+  - **무음 공백 보호**: `W-3` 중반에서 `MID 25초` / `LONG 40초` 이상 보이스 미발화 시 선두 호명(`vo_rooster_num_01~06` + `vo_us_early_03` / `race.order_call`) `1회` 보완.
+* **중간 돌발 이슈 5종 ↔ 오디오 트리거 매핑**:
+
+| 이슈 유형 코드 | 큐 ID | SFX | 조건부 보이스 | 최소 쿨다운 |
+| :--- | :---: | :--- | :--- | :---: |
+| **`LANE_INTRUSION`** | `R43` | `SFX_Gallop` | - (관중 피크 `+0.06` 옵션) | `3.0초` |
+| **`RUNNER_COLLISION`** | `R44` | `SFX_DERBY_BUMP` + `CROWD_OH` | `vo_us_side_01` (쿨다운 허용 시) | 동일 선수 `4.0초` |
+| **`PATH_BLOCK`** | `R45` | - | - (밀집 경합 시 `vo_us_side_01`) | `3.0초` |
+| **`STUMBLE_RECOVER`** | `R17` | `SFX_Stumble` | `vo_us_flinch_01~02` (`W-1~W-3`) | 동일 선수 `4.0초` |
+| **`OVERTAKE_SURGE`** | `R15` | `SFX_Spurt` | `vo_us_over_01~03` (선두권 변동 시) | `3.0초` |
+
 * **저장 경로**: `assets/audio/race/voice/` (`44.1kHz, 192kbps MP3`, 순수 보이스).
 
 | 분류 (수량) | 에셋 ID | 영문 대사 (대표 길이) | 우선순위 |
@@ -169,10 +194,10 @@ flowchart TD
 | **W-5 골인/판독 (5종)** | `vo_us_win_01~03` | `"Wins it wire-to-wire!"` (`1.04s`), `"It is all victory at the wire!"` (`1.21s`), `"Takes the victory in Rooster Rumble!"` (`1.29s`) | `P0` |
 | | `vo_us_photo_01~02` | `"Too close to call! They cross the line together!"` (`1.91s`), `"Nose to nose at the wire! Who took it?!"` (`1.74s`) | `P0` |
 
-### 3.4 사운드 마스터 리스트(43종) 및 풀 레이스 샘플 3종
+### 3.4 사운드 마스터 리스트(44종) 및 풀 레이스 샘플 3종
 
-* **에셋 총수**: BGM `4종` + SFX `12종(16파일: Ready, 카운트비프, GO비프, 스타트건, 관중, 발굽3, 기합3, 심박, UI 5)` + Voice `27종` = 총 **`43종`** (`assets/audio/race/{bgm,sfx,voice,demo}/`).
-* **풀 레이스 시뮬레이션 샘플 3종** (`32.55초`, 결과 팡파레 `5.75초` 완주):
+* **에셋 총수**: BGM `4종` + SFX `13종(17파일: Ready, 카운트비프, GO비프, 스타트건, 관중, 발굽3, 기합3, 심박, 충돌 sfx_derby_bump, UI 5)` + Voice `27종` = 총 **`44종`** (`assets/audio/race/{bgm,sfx,voice,demo}/`).
+* **레거시 `26초` 쇼트 데모 3종** (`32.55초`, 결과 팡파레 `5.75초` 완주 — 음색·덕킹 검수 참고용):
 
 | 트랙 구분 | 파일 경로 | 주요 시나리오 | 우승 |
 | :--- | :--- | :--- | :---: |
@@ -189,4 +214,4 @@ flowchart TD
 | **3D 캐릭터/배경** | `ch_rooster_base.fbx`, `tex_rooster_albedo.png`, `tex_rooster_mask.png`, `anim_rooster_{idle,walk,run,sprint,flinch,bump}.anim`, `bg_country_trail_track.fbx` *(구 직선 `bg_race_track.fbx` 대체)*, `bg_start_gate.fbx`, `anim_gate_open.anim`, `bg_finish_line.fbx`, `anim_finish_break.anim`, `bg_stadium_props.fbx`, `tex_skybox_day.png` | `Max 3,000 Tris`, `30 Bones`, `1024px`, 1식 |
 | **UI / 2D 그래픽** | `ui_badge_{live,upcoming,result,max_payout,mid,long}.png`, `ui_icon_{coin,chip}.png`, `ui_btn_{normal,hover,active,disabled}.png`, `ui_minimap_track.png`, `ui_minimap_marker_[1~6].png`, `ui_ingame_nametag.png`, `ui_result_{bg_fx,receipt}.png`, `ui_anim_{rotate,loading}.gif` | 각 `1종` (미니맵 마커 `6종`) |
 | **VFX / 파티클** | `vfx_tex_{dust,confetti,feather}.png`, `vfx_sys_{dust_trail,gate_burst,confetti_burst,bump_feather}.prefab`, `vfx_post_vignette.mat` | 흙먼지 `15/s`, 폭죽 `30개/회`, 충돌 깃털 비산 1식 |
-| **오디오 (참조)** | §3.2 ~ §3.4 명세 `assets/audio/race/` + 충돌 효과음 `SFX_DERBY_BUMP` | 총 `43종` (`MP3`) + 충돌 `1종` + 샘플 `3종` |
+| **오디오 (참조)** | §3.2 ~ §3.4 명세 `assets/audio/race/` (`sfx_derby_bump` 포함) | 총 `44종` (`MP3`) + 레거시 쇼트 데모 `3종` |
