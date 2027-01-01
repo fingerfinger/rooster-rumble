@@ -1,9 +1,9 @@
 // ROOSTER RUMBLE 웹보드 자동 생성 데이터 (v2.2 마크다운 본문 임베딩)
-// 생성 일시: 2027-01-01 17:08:42
+// 생성 일시: 2027-01-01 17:14:56
 window.BOARD_DATA = {
   "project_title": "ROOSTER RUMBLE 아카이브 & 웹보드",
   "project_subtitle": "프로젝트 최종 확정 산출물 포털",
-  "last_sync": "2027-01-01 17:08:42",
+  "last_sync": "2027-01-01 17:14:56",
   "total_items": 124,
   "menu_sections": [
     {
@@ -3036,7 +3036,7 @@ window.BOARD_DATA = {
       "is_final": false,
       "badge": "회의록·비공개",
       "badge_type": "secondary",
-      "desc": "2026-12-31 회의 녹취록 3건 교차 청취 분석 — 실행 할 일 21건(AI-01~AI-21), 영역별 피드백, 확인 필요 사항 6건 (마스터 전용 비공개)",
+      "desc": "2026-12-31 회의 핵심 요약 및 현행 정본 상호 검증 — 실행 할 일 21건(AI-01~AI-21), 정본 대조 3분류, 확정 필요 8건 (마스터 전용 비공개)",
       "tags": [
         "회의록",
         "비공개",
@@ -3045,9 +3045,9 @@ window.BOARD_DATA = {
         "261231"
       ],
       "exists": true,
-      "file_size": "67.7 KB",
-      "bytes": 69300,
-      "updated_at": "2027-01-01 17:08",
+      "file_size": "77.2 KB",
+      "bytes": 79056,
+      "updated_at": "2027-01-01 17:14",
       "ext": "html",
       "url": "common/qa/회의_기획개발_피드백_및_할일_261231.html",
       "is_hidden": true,
