@@ -1,9 +1,9 @@
 // ROOSTER RUMBLE 웹보드 자동 생성 데이터 (v2.2 마크다운 본문 임베딩)
-// 생성 일시: 2027-01-01 17:41:08
+// 생성 일시: 2027-01-01 17:45:43
 window.BOARD_DATA = {
   "project_title": "ROOSTER RUMBLE 아카이브 & 웹보드",
   "project_subtitle": "프로젝트 최종 확정 산출물 포털",
-  "last_sync": "2027-01-01 17:41:08",
+  "last_sync": "2027-01-01 17:45:43",
   "total_items": 124,
   "menu_sections": [
     {
@@ -3046,8 +3046,8 @@ window.BOARD_DATA = {
       ],
       "exists": true,
       "file_size": "77.0 KB",
-      "bytes": 78799,
-      "updated_at": "2027-01-01 17:40",
+      "bytes": 78804,
+      "updated_at": "2027-01-01 17:45",
       "ext": "html",
       "url": "common/qa/회의_기획개발_피드백_및_할일_261231.html",
       "is_hidden": true,

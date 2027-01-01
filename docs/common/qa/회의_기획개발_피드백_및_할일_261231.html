@@ -91,7 +91,7 @@
   --muted-pill-border: #cbd5e1;
 }
 * { box-sizing: border-box; margin: 0; padding: 0; }
-html { scroll-behavior: smooth; font-size: calc(16px * var(--font-scale, 1)); }
+html { scroll-behavior: smooth; font-size: calc(19.2px * var(--font-scale, 1)); }
 a { color: var(--link); text-decoration: none; font-weight: 500; transition: color 0.15s; }
 a:visited { color: var(--link); }
 a:hover { color: var(--link-hover); text-decoration: underline; }
@@ -643,7 +643,7 @@ function toggleTheme() {
   } catch (e) {}
 })();
 
-const FONT_SCALE_KEY = 'rr_meeting_font_scale';
+const FONT_SCALE_KEY = 'rr_meeting_font_scale_v2';
 const FONT_SCALE_MIN = 85;
 const FONT_SCALE_MAX = 135;
 let currentFontPct = 100;
