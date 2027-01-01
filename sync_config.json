@@ -1978,6 +1978,26 @@
         "doc_pit_04_win_judgment_html",
         "data_pit_seq_master_csv"
       ]
+    },
+    {
+      "id": "doc_meeting_261231_html",
+      "title": "투계·레이싱 기획 및 개발 피드백·할 일 목록 (2026-12-31)",
+      "category": "docs",
+      "subcat": "qa",
+      "game_mode": "common",
+      "src": "회의록/261231/회의_기획개발_피드백_및_할일_261231.html",
+      "dest": "docs/common/qa/회의_기획개발_피드백_및_할일_261231.html",
+      "is_final": false,
+      "badge": "회의록·비공개",
+      "badge_type": "secondary",
+      "desc": "2026-12-31 회의 녹취록 3건 교차 청취 분석 — 실행 할 일 21건(AI-01~AI-21), 영역별 피드백, 확인 필요 사항 6건 (마스터 전용 비공개)",
+      "tags": [
+        "회의록",
+        "비공개",
+        "피드백",
+        "할일",
+        "261231"
+      ]
     }
   ]
 }
