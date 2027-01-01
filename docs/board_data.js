@@ -1,9 +1,9 @@
 // ROOSTER RUMBLE 웹보드 자동 생성 데이터 (v2.2 마크다운 본문 임베딩)
-// 생성 일시: 2027-01-01 17:45:43
+// 생성 일시: 2027-01-01 17:48:03
 window.BOARD_DATA = {
   "project_title": "ROOSTER RUMBLE 아카이브 & 웹보드",
   "project_subtitle": "프로젝트 최종 확정 산출물 포털",
-  "last_sync": "2027-01-01 17:45:43",
+  "last_sync": "2027-01-01 17:48:03",
   "total_items": 124,
   "menu_sections": [
     {
@@ -3032,7 +3032,7 @@ window.BOARD_DATA = {
       "subcat": "qa",
       "game_mode": "common",
       "src": "회의록/261231/회의_기획개발_피드백_및_할일_261231.html",
-      "dest": "docs/common/qa/회의_기획개발_피드백_및_할일_261231.html",
+      "dest": "docs/common/qa/meeting_261231.html",
       "is_final": false,
       "badge": "회의록·비공개",
       "badge_type": "secondary",
@@ -3049,7 +3049,7 @@ window.BOARD_DATA = {
       "bytes": 78804,
       "updated_at": "2027-01-01 17:45",
       "ext": "html",
-      "url": "common/qa/회의_기획개발_피드백_및_할일_261231.html",
+      "url": "common/qa/meeting_261231.html",
       "is_hidden": true,
       "is_pinned": false
     },
