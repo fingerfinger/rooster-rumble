@@ -1,9 +1,9 @@
 // ROOSTER RUMBLE 웹보드 자동 생성 데이터 (v2.2 마크다운 본문 임베딩)
-// 생성 일시: 2027-01-01 18:58:58
+// 생성 일시: 2027-01-01 19:16:36
 window.BOARD_DATA = {
   "project_title": "ROOSTER RUMBLE 아카이브 & 웹보드",
   "project_subtitle": "프로젝트 최종 확정 산출물 포털",
-  "last_sync": "2027-01-01 18:58:58",
+  "last_sync": "2027-01-01 19:16:36",
   "total_items": 124,
   "menu_sections": [
     {
@@ -3036,7 +3036,7 @@ window.BOARD_DATA = {
       "is_final": false,
       "badge": "회의록·비공개",
       "badge_type": "secondary",
-      "desc": "2026-12-31 회의 핵심 요약 및 현행 정본 상호 검증 — 실행 할 일 21건(AI-01~AI-21), 정본 대조 3분류, 확정 필요 8건 (마스터 전용 비공개)",
+      "desc": "2026-12-31 회의 핵심 요약 및 현행 정본 상호 검증 — 실행 할 일 21건(AI-01~AI-21), 정본 대조 3분류, 확정 필요 7건 (마스터 전용 비공개)",
       "tags": [
         "회의록",
         "비공개",
@@ -3045,9 +3045,9 @@ window.BOARD_DATA = {
         "261231"
       ],
       "exists": true,
-      "file_size": "90.1 KB",
-      "bytes": 92293,
-      "updated_at": "2027-01-01 18:58",
+      "file_size": "89.7 KB",
+      "bytes": 91820,
+      "updated_at": "2027-01-01 19:16",
       "ext": "html",
       "url": "common/qa/meeting_261231.html",
       "is_hidden": true,
