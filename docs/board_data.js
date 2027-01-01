@@ -1,9 +1,9 @@
 // ROOSTER RUMBLE 웹보드 자동 생성 데이터 (v2.2 마크다운 본문 임베딩)
-// 생성 일시: 2027-01-01 18:55:46
+// 생성 일시: 2027-01-01 18:58:58
 window.BOARD_DATA = {
   "project_title": "ROOSTER RUMBLE 아카이브 & 웹보드",
   "project_subtitle": "프로젝트 최종 확정 산출물 포털",
-  "last_sync": "2027-01-01 18:55:46",
+  "last_sync": "2027-01-01 18:58:58",
   "total_items": 124,
   "menu_sections": [
     {
@@ -3045,9 +3045,9 @@ window.BOARD_DATA = {
         "261231"
       ],
       "exists": true,
-      "file_size": "90.3 KB",
-      "bytes": 92420,
-      "updated_at": "2027-01-01 18:55",
+      "file_size": "90.1 KB",
+      "bytes": 92293,
+      "updated_at": "2027-01-01 18:58",
       "ext": "html",
       "url": "common/qa/meeting_261231.html",
       "is_hidden": true,
