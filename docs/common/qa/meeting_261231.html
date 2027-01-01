@@ -91,7 +91,7 @@
   --muted-pill-border: #cbd5e1;
 }
 * { box-sizing: border-box; margin: 0; padding: 0; }
-html { scroll-behavior: smooth; font-size: calc(19.2px * var(--font-scale, 1)); }
+html { scroll-behavior: smooth; font-size: calc(19.2px * var(--font-scale, 1)); overflow-x: clip; }
 a { color: var(--link); text-decoration: none; font-weight: 500; transition: color 0.15s; }
 a:visited { color: var(--link); }
 a:hover { color: var(--link-hover); text-decoration: underline; }
@@ -103,7 +103,86 @@ body {
   line-height: 1.72;
   display: flex;
   min-height: 100vh;
+  overflow-x: clip;
 }
+.mobile-topbar {
+  display: none;
+  position: sticky;
+  top: 0;
+  z-index: 160;
+  width: 100%;
+  background: var(--bg-secondary);
+  border-bottom: 1px solid var(--border);
+  padding: 8px 12px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.mobile-bar-left { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.mobile-menu-btn {
+  flex: 0 0 auto;
+  width: 36px;
+  height: 36px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: var(--bg-accent);
+  color: var(--text-main);
+  font-size: 1.05rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.mobile-bar-title {
+  font-size: 0.88rem;
+  font-weight: 800;
+  color: var(--text-heading);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.mobile-bar-actions { display: flex; align-items: center; gap: 4px; flex: 0 0 auto; }
+.mobile-font-controls { display: inline-flex; align-items: center; gap: 3px; }
+.mobile-font-controls .font-btn { padding: 5px 7px; font-size: 0.72rem; }
+.mobile-font-controls .font-btn.font-reset { min-width: 40px; }
+.mobile-theme-btn {
+  width: 34px;
+  height: 32px;
+  padding: 0;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: var(--bg-accent);
+  color: var(--text-main);
+  font-size: 0.9rem;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.drawer-backdrop {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(2, 6, 23, 0.62);
+  z-index: 240;
+}
+.drawer-close-btn {
+  display: none;
+  width: 32px;
+  height: 32px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: var(--bg-primary);
+  color: var(--text-main);
+  font-size: 1.15rem;
+  line-height: 1;
+  cursor: pointer;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+}
+.sidebar-header-actions { display: flex; align-items: center; gap: 6px; flex: 0 0 auto; }
 aside.sidebar {
   position: fixed;
   top: 0;
@@ -302,7 +381,10 @@ code {
   border-radius: 4px;
   color: var(--code-text);
   font-size: 0.83em;
+  overflow-wrap: anywhere;
+  word-break: break-word;
 }
+main.content, .detail-card, .meta-card, .callout-card, td, li { overflow-wrap: anywhere; word-break: keep-all; }
 .filter-toolbar {
   background: var(--bg-card);
   border: 1px solid var(--border);
@@ -463,27 +545,171 @@ tr:hover td { background-color: var(--table-hover); }
   .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 960px) {
+  html { font-size: calc(16px * var(--font-scale, 1)); }
   body { flex-direction: column; }
-  aside.sidebar { position: static; width: 100%; height: auto; border-right: none; border-bottom: 1px solid var(--border); }
-  main.content { margin-left: 0; padding: 20px 16px 48px; }
+  body.drawer-open { overflow: hidden; }
+  body.drawer-open .drawer-backdrop { display: block; }
+  .mobile-topbar { display: flex; }
+  .drawer-close-btn { display: inline-flex; }
+  aside.sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: min(320px, 86vw);
+    height: 100dvh;
+    border-right: 1px solid var(--border);
+    border-bottom: none;
+    box-shadow: 0 20px 40px rgba(2, 6, 23, 0.45);
+    transform: translateX(-105%);
+    transition: transform 0.24s ease;
+    z-index: 260;
+  }
+  body.drawer-open aside.sidebar { transform: translateX(0); }
+  main.content { margin-left: 0; padding: 18px 18px 52px; max-width: 100%; }
+  h2, h3 { scroll-margin-top: 72px; }
+}
+@media (max-width: 768px) {
+  main.content { padding: 14px 14px 48px; }
+  header.doc-header { margin-bottom: 16px; padding-bottom: 14px; }
+  header.doc-header h1 { font-size: 1.38rem; line-height: 1.35; }
+  .private-banner { font-size: 0.82rem; padding: 10px 12px; }
+  .meta-grid { grid-template-columns: 1fr; gap: 8px; }
+  .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin: 14px 0 20px; }
+  .kpi-card { padding: 11px 12px; }
+  .kpi-value { font-size: 1.4rem; }
+  .kpi-sub { font-size: 0.72rem; }
+  h2 { font-size: 1.15rem; margin: 20px 0 12px; padding-left: 10px; }
+  h3 { font-size: 0.98rem; margin: 16px 0 8px; }
+  .detail-card { padding: 11px 14px 6px; }
+  .detail-card ul { padding-left: 17px; }
+  .filter-toolbar { padding: 10px 11px; gap: 8px; }
+  .filter-row { flex-direction: column; align-items: stretch; gap: 5px; }
+  .filter-row-label { min-width: 0; }
+  .filter-buttons {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    padding-bottom: 4px;
+    scrollbar-width: thin;
+  }
+  .filter-btn, .vfilter-btn { flex: 0 0 auto; min-height: 34px; padding: 5px 10px; white-space: nowrap; }
+  .table-search-wrap input { min-width: 0; width: 100%; font-size: 16px; padding: 8px 11px; }
+  .match-count { font-size: 0.76rem; }
+  .table-container { background: transparent; border: none; border-radius: 0; overflow-x: visible; }
+  .responsive-table, .responsive-table tbody, .responsive-table tr, .responsive-table td { display: block; width: 100%; }
+  .responsive-table thead { display: none; }
+  .responsive-table tbody { display: flex; flex-direction: column; gap: 10px; }
+  .responsive-table tbody tr {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    padding: 13px 14px;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+  }
+  .responsive-table tbody tr:hover td { background: transparent; }
+  .responsive-table tbody td {
+    min-width: 0 !important;
+    white-space: normal !important;
+    border: none;
+    padding: 0;
+  }
+  .responsive-table tbody td::before {
+    content: attr(data-label);
+    display: block;
+    font-size: 0.71rem;
+    font-weight: 700;
+    color: var(--text-muted);
+    margin-bottom: 2px;
+  }
+  .responsive-table tbody td.cell-badge-lead::before { display: none; }
+  .responsive-table.action-table tbody tr {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 8px;
+  }
+  .responsive-table.action-table tbody td { width: auto; }
+  .responsive-table.action-table tbody td::before { display: none; }
+  .responsive-table.action-table tbody td.cell-id { order: 1; }
+  .responsive-table.action-table tbody td.cell-area { order: 2; }
+  .responsive-table.action-table tbody td.cell-status { order: 3; margin-left: auto; }
+  .responsive-table.action-table tbody td.cell-task {
+    order: 4;
+    flex: 1 0 100%;
+    font-weight: 600;
+    padding-top: 4px;
+    font-size: 0.9rem;
+    line-height: 1.55;
+  }
+  .responsive-table.action-table tbody td.cell-verify {
+    order: 5;
+    flex: 1 0 100%;
+    background: var(--bg-primary);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 8px 10px;
+    margin-top: 2px;
+  }
+  .responsive-table.action-table tbody td.cell-owner {
+    order: 6;
+    flex: 1 0 100%;
+    font-size: 0.79rem;
+    color: var(--text-muted);
+    padding-top: 5px;
+    border-top: 1px dashed var(--border);
+  }
+  .responsive-table.action-table tbody td.cell-owner::before {
+    display: inline;
+    content: "담당/협의 · ";
+    font-weight: 700;
+    color: var(--text-dim);
+    margin: 0;
+  }
+  .doc-footer { flex-direction: column; gap: 4px; font-size: 0.75rem; }
+  .toast { left: 16px; right: 16px; bottom: 16px; text-align: center; }
+}
+@media (max-width: 480px) {
+  html { font-size: calc(15px * var(--font-scale, 1)); }
+  .mobile-bar-title { max-width: 118px; }
 }
 @media print {
-  aside.sidebar, .filter-toolbar, .theme-toggle-btn, .toast { display: none !important; }
+  .mobile-topbar, .drawer-backdrop, aside.sidebar, .filter-toolbar, .theme-toggle-btn, .toast { display: none !important; }
   main.content { margin-left: 0; padding: 0; max-width: 100%; }
   body { background: #ffffff; color: #0f172a; }
 }
 </style>
 </head>
 <body>
+<header class="mobile-topbar">
+  <div class="mobile-bar-left">
+    <button class="mobile-menu-btn" onclick="openDrawer()" type="button" aria-label="목차 열기">☰</button>
+    <span class="mobile-bar-title">261231 회의 요약</span>
+  </div>
+  <div class="mobile-bar-actions">
+    <div class="mobile-font-controls" role="group" aria-label="모바일 글자 크기 조정">
+      <button class="font-btn" id="m-font-dec-btn" onclick="changeFontScale(-5)" type="button" aria-label="글자 축소">가-</button>
+      <button class="font-btn font-reset" id="m-font-reset-btn" onclick="resetFontScale()" type="button" aria-label="글자 크기 초기화">100%</button>
+      <button class="font-btn" id="m-font-inc-btn" onclick="changeFontScale(5)" type="button" aria-label="글자 확대">가+</button>
+    </div>
+    <button class="mobile-theme-btn" onclick="toggleTheme()" type="button" aria-label="테마 전환"><span id="m-theme-icon">☀️</span></button>
+  </div>
+</header>
+<div class="drawer-backdrop" onclick="closeDrawer()" aria-hidden="true"></div>
 <aside class="sidebar">
   <div class="sidebar-header">
     <div class="sidebar-title">
       <h2>회의 핵심 요약 · 대조</h2>
       <p>2026-12-31 · ROOSTER RUMBLE</p>
     </div>
-    <button class="theme-toggle-btn" onclick="toggleTheme()" type="button">
-      <span id="theme-icon">☀️</span><span id="theme-text">화이트</span>
-    </button>
+    <div class="sidebar-header-actions">
+      <button class="theme-toggle-btn" onclick="toggleTheme()" type="button">
+        <span id="theme-icon">☀️</span><span id="theme-text">화이트</span>
+      </button>
+      <button class="drawer-close-btn" onclick="closeDrawer()" type="button" aria-label="목차 닫기">×</button>
+    </div>
   </div>
   <div class="sidebar-toolbar">
     <div class="sidebar-search">
@@ -547,7 +773,7 @@ tr:hover td { background-color: var(--table-hover); }
   
 <section class="doc-section" id="sec-0">
   <h2 id="0-현행-정본-대비-상호-검증-핵심-요약">0. 현행 정본 대비 상호 검증 핵심 요약</h2>
-  <div class="detail-card"><ul><li><strong>분류 기준</strong>: 실행 할 일 <code>21건</code>(<code>AI-01</code>~<code>AI-21</code>)을 현행 정본 문서와 1:1 대조해 3개 군으로 분류 (<code>2 + 7 + 12 = 21건</code>)</li><li><strong>별도 정합 항목(연관)</strong>: <code>AI-15</code>에서 언급된 단독 1인 배팅 원금 보존 예외(<code>100</code> 배팅 → 수수료 차감 <code>90</code> 방지)는 <code>Derby_Race_03 v2.5.1 §4.4</code>·<code>Rumble_Pit_03 v2.3.1 §2.3</code>에 고유 유저 <code>1명</code> 승리 적중 시 수수료 <code>0%</code>·<code>1.00배</code> 지급 예외로 이미 반영 완료</li></ul></div><div class="table-container"><table><thead><tr><th>정본 대조 분류</th><th>건수</th><th>해당 ID</th><th>현행 정본 상태 및 핵심 조치</th></tr></thead><tbody><tr><td class="cell-status"><span class="verify-badge v-done">기반영</span><div class="verify-note"></div></td><td class="cell-count"><strong><strong>2건</strong></strong></td><td class="cell-ids"><code>AI-09</code>, <code>AI-12</code></td><td>경주 시간 <code>3:1</code> 편성(<code>MID 90~120초</code> / <code>LONG 240~300초</code>) 및 무베팅 초기 배당(<code>0.98~1.24x</code>) 정본 반영 완료. 테스트 빌드 더미 정리 및 최종 수치 확인만 잔여</td></tr><tr><td class="cell-status"><span class="verify-badge v-adjust">조율 필요</span><div class="verify-note"></div></td><td class="cell-count"><strong><strong>7건</strong></strong></td><td class="cell-ids"><code>AI-03</code>, <code>AI-08</code>, <code>AI-10</code>, <code>AI-13</code>, <code>AI-14</code>, <code>AI-17</code>, <code>AI-18</code></td><td>실거리 표기(<code>m</code>/마일), 배당 갱신 주기(<code>1초</code> vs <code>5~20초</code>), 후반 카메라 전환 지점(<code>90%/98%</code> vs 후반 <code>10~30%</code>), 경기 간격(<code>30분</code> vs <code>15~20분</code>), 날씨(<code>4종</code> vs <code>5타입</code>)·연승식, 마감·사전 생성·봇 보정 타임라인, RTP 정책(<code>90%</code> 고정 vs 단계별 <code>100~105%→93%</code>) 조율 필요</td></tr><tr><td class="cell-status"><span class="verify-badge v-new">신규 보강</span><div class="verify-note"></div></td><td class="cell-count"><strong><strong>12건</strong></strong></td><td class="cell-ids"><code>AI-01</code>, <code>AI-02</code>, <code>AI-04</code>, <code>AI-05</code>, <code>AI-06</code>, <code>AI-07</code>, <code>AI-11</code>, <code>AI-15</code>, <code>AI-16</code>, <code>AI-19</code>, <code>AI-20</code>, <code>AI-21</code></td><td>탐색 동선·예상지형 박스 전적·레이더 차트·전체 명부(<code>30→300두</code>)·마이페이지 통합·패배 화면 1등 상금, 투계 미구현 모션, 매 경기 봇 투입 정책, 동시 배팅 어뷰징 점검, 그랑프리·커뮤니티 프라이즈, 1월 업데이트 순연 및 출장 데모 신규 정의 필요</td></tr></tbody></table></div>
+  <div class="detail-card"><ul><li><strong>분류 기준</strong>: 실행 할 일 <code>21건</code>(<code>AI-01</code>~<code>AI-21</code>)을 현행 정본 문서와 1:1 대조해 3개 군으로 분류 (<code>2 + 7 + 12 = 21건</code>)</li><li><strong>별도 정합 항목(연관)</strong>: <code>AI-15</code>에서 언급된 단독 1인 배팅 원금 보존 예외(<code>100</code> 배팅 → 수수료 차감 <code>90</code> 방지)는 <code>Derby_Race_03 v2.5.1 §4.4</code>·<code>Rumble_Pit_03 v2.3.1 §2.3</code>에 고유 유저 <code>1명</code> 승리 적중 시 수수료 <code>0%</code>·<code>1.00배</code> 지급 예외로 이미 반영 완료</li></ul></div><div class="table-container"><table class="responsive-table"><thead><tr><th>정본 대조 분류</th><th>건수</th><th>해당 ID</th><th>현행 정본 상태 및 핵심 조치</th></tr></thead><tbody><tr><td class="cell-status cell-badge-lead" data-label="정본 대조 분류"><span class="verify-badge v-done">기반영</span><div class="verify-note"></div></td><td class="cell-count" data-label="건수"><strong><strong>2건</strong></strong></td><td class="cell-ids" data-label="해당 ID"><code>AI-09</code>, <code>AI-12</code></td><td data-label="현행 정본 상태 및 핵심 조치">경주 시간 <code>3:1</code> 편성(<code>MID 90~120초</code> / <code>LONG 240~300초</code>) 및 무베팅 초기 배당(<code>0.98~1.24x</code>) 정본 반영 완료. 테스트 빌드 더미 정리 및 최종 수치 확인만 잔여</td></tr><tr><td class="cell-status cell-badge-lead" data-label="정본 대조 분류"><span class="verify-badge v-adjust">조율 필요</span><div class="verify-note"></div></td><td class="cell-count" data-label="건수"><strong><strong>7건</strong></strong></td><td class="cell-ids" data-label="해당 ID"><code>AI-03</code>, <code>AI-08</code>, <code>AI-10</code>, <code>AI-13</code>, <code>AI-14</code>, <code>AI-17</code>, <code>AI-18</code></td><td data-label="현행 정본 상태 및 핵심 조치">실거리 표기(<code>m</code>/마일), 배당 갱신 주기(<code>1초</code> vs <code>5~20초</code>), 후반 카메라 전환 지점(<code>90%/98%</code> vs 후반 <code>10~30%</code>), 경기 간격(<code>30분</code> vs <code>15~20분</code>), 날씨(<code>4종</code> vs <code>5타입</code>)·연승식, 마감·사전 생성·봇 보정 타임라인, RTP 정책(<code>90%</code> 고정 vs 단계별 <code>100~105%→93%</code>) 조율 필요</td></tr><tr><td class="cell-status cell-badge-lead" data-label="정본 대조 분류"><span class="verify-badge v-new">신규 보강</span><div class="verify-note"></div></td><td class="cell-count" data-label="건수"><strong><strong>12건</strong></strong></td><td class="cell-ids" data-label="해당 ID"><code>AI-01</code>, <code>AI-02</code>, <code>AI-04</code>, <code>AI-05</code>, <code>AI-06</code>, <code>AI-07</code>, <code>AI-11</code>, <code>AI-15</code>, <code>AI-16</code>, <code>AI-19</code>, <code>AI-20</code>, <code>AI-21</code></td><td data-label="현행 정본 상태 및 핵심 조치">탐색 동선·예상지형 박스 전적·레이더 차트·전체 명부(<code>30→300두</code>)·마이페이지 통합·패배 화면 1등 상금, 투계 미구현 모션, 매 경기 봇 투입 정책, 동시 배팅 어뷰징 점검, 그랑프리·커뮤니티 프라이즈, 1월 업데이트 순연 및 출장 데모 신규 정의 필요</td></tr></tbody></table></div>
 </section>
 
   
@@ -568,12 +794,12 @@ tr:hover td { background-color: var(--table-hover); }
     </div>
   </div>
   <div class="table-container">
-    <table id="action-table">
+    <table id="action-table" class="responsive-table action-table">
       <thead>
         <tr><th>ID</th><th>영역</th><th>핵심 실행 내용</th><th>현행 정본 대조</th><th>담당/협의</th><th>유형</th></tr>
       </thead>
       <tbody>
-        <tr data-group="ui" data-verify="new" data-search="ai-01 ui/ux 배팅 전 탐색 동선 통합 정비(`배당률 → 전적 → 컨디션 → 날씨·스탯` 비교 후 즉시 배팅) **`[신규 보강]`** `derby_race_01 v2.5.0` §1~§2 화면 분산 구조 개편 필요 지명우 부장·김상엽 이사 확정"><td class="cell-id"><code>AI-01</code></td><td class="cell-area"><span class="area-pill">UI/UX</span></td><td class="cell-task">배팅 전 탐색 동선 통합 정비(<code>배당률 → 전적 → 컨디션 → 날씨·스탯</code> 비교 후 즉시 배팅)</td><td class="cell-verify"><span class="verify-badge v-new">신규 보강</span><div class="verify-note"><code>Derby_Race_01 v2.5.0</code> §1~§2 화면 분산 구조 개편 필요</div></td><td class="cell-owner">지명우 부장·김상엽 이사</td><td class="cell-status"><span class="status-badge badge-confirmed">확정</span></td></tr><tr data-group="ui" data-verify="new" data-search="ai-02 ui/ux 전적 ui를 경마 예상지형 박스로 개편(최근 `5~10경기` 순위, 1등 흰 바탕 알파값 강조, 가능 범위 내 당시 거리 병기) **`[신규 보강]`** `derby_race_01 v2.5.0` §1.4 최근 전적 요약 텍스트 표기 기준만 존재 지명우 부장·김상엽 이사 확정 (거리 병기 가능 범위)"><td class="cell-id"><code>AI-02</code></td><td class="cell-area"><span class="area-pill">UI/UX</span></td><td class="cell-task">전적 UI를 경마 예상지형 박스로 개편(최근 <code>5~10경기</code> 순위, 1등 흰 바탕 알파값 강조, 가능 범위 내 당시 거리 병기)</td><td class="cell-verify"><span class="verify-badge v-new">신규 보강</span><div class="verify-note"><code>Derby_Race_01 v2.5.0</code> §1.4 최근 전적 요약 텍스트 표기 기준만 존재</div></td><td class="cell-owner">지명우 부장·김상엽 이사</td><td class="cell-status"><span class="status-badge badge-confirmed">확정 (거리 병기 가능 범위)</span></td></tr><tr data-group="ui" data-verify="adjust" data-search="ai-03 ui/ux 경기장 정보 내 거리(`m` 또는 마일 단위) 표시 추가 (`김상엽 이사` 버전 누락 보완) **`[조율 필요]`** `derby_race_01 v2.5.0`·`05 v2.5.0`은 구 `130m` 폐기 후 시간 뱃지(`mid 1.5~2분`/`long 4~5분`)만 표기 김상엽 이사·지명우 부장 확정"><td class="cell-id"><code>AI-03</code></td><td class="cell-area"><span class="area-pill">UI/UX</span></td><td class="cell-task">경기장 정보 내 거리(<code>m</code> 또는 마일 단위) 표시 추가 (<code>김상엽 이사</code> 버전 누락 보완)</td><td class="cell-verify"><span class="verify-badge v-adjust">조율 필요</span><div class="verify-note"><code>Derby_Race_01 v2.5.0</code>·<code>05 v2.5.0</code>은 구 <code>130m</code> 폐기 후 시간 뱃지(<code>MID 1.5~2분</code>/<code>LONG 4~5분</code>)만 표기</div></td><td class="cell-owner">김상엽 이사·지명우 부장</td><td class="cell-status"><span class="status-badge badge-confirmed">확정</span></td></tr><tr data-group="ui" data-verify="new" data-search="ai-04 ui/ux 배팅창 내 닭 상세(`info`) 진입 동선 개선 및 레이싱용 육각형 레이더 차트 도입 검토(초기 ux 버전 참고) **`[신규 보강]`** `derby_race_01 v2.5.0` §1.4 레이더 차트 미정의 (투계 vs 비교 그래프는 현행 유지) 지명우 부장·김상엽 이사 검토"><td class="cell-id"><code>AI-04</code></td><td class="cell-area"><span class="area-pill">UI/UX</span></td><td class="cell-task">배팅창 내 닭 상세(<code>Info</code>) 진입 동선 개선 및 레이싱용 육각형 레이더 차트 도입 검토(초기 UX 버전 참고)</td><td class="cell-verify"><span class="verify-badge v-new">신규 보강</span><div class="verify-note"><code>Derby_Race_01 v2.5.0</code> §1.4 레이더 차트 미정의 (투계 VS 비교 그래프는 현행 유지)</div></td><td class="cell-owner">지명우 부장·김상엽 이사</td><td class="cell-status"><span class="status-badge badge-review">검토</span></td></tr><tr data-group="ui" data-verify="new" data-search="ai-05 ui/ux 마이페이지 전체 닭 명부 스크롤 페이지 복원·구축(`30두 → 50~100두 → 최대 300두`, 이름·전적·핵심 스탯·네임드·계급 딱지) **`[신규 보강]`** `derby_race_07 v2.4.0` 데이터는 30두 정본 보유, ui 명부 페이지 명세 미정의 지명우 부장·김상엽 이사 확정"><td class="cell-id"><code>AI-05</code></td><td class="cell-area"><span class="area-pill">UI/UX</span></td><td class="cell-task">마이페이지 전체 닭 명부 스크롤 페이지 복원·구축(<code>30두 → 50~100두 → 최대 300두</code>, 이름·전적·핵심 스탯·네임드·계급 딱지)</td><td class="cell-verify"><span class="verify-badge v-new">신규 보강</span><div class="verify-note"><code>Derby_Race_07 v2.4.0</code> 데이터는 30두 정본 보유, UI 명부 페이지 명세 미정의</div></td><td class="cell-owner">지명우 부장·김상엽 이사</td><td class="cell-status"><span class="status-badge badge-confirmed">확정</span></td></tr><tr data-group="ui" data-verify="new" data-search="ai-06 ui/ux 마이페이지 내 정보·배팅 내역 통합 및 퀵 이동 메뉴(`내 농장 가기`·`전체 닭 보기`·`지난 경기 보기`) 검토 **`[신규 보강]`** `derby_race_01 v2.5.0` §1.1 하단 탭(`로비 홈/전적/충전소`) 분리 구조 대비 통합 설계 미정의 지명우 부장·김상엽 이사 검토"><td class="cell-id"><code>AI-06</code></td><td class="cell-area"><span class="area-pill">UI/UX</span></td><td class="cell-task">마이페이지 내 정보·배팅 내역 통합 및 퀵 이동 메뉴(<code>내 농장 가기</code>·<code>전체 닭 보기</code>·<code>지난 경기 보기</code>) 검토</td><td class="cell-verify"><span class="verify-badge v-new">신규 보강</span><div class="verify-note"><code>Derby_Race_01 v2.5.0</code> §1.1 하단 탭(<code>로비 홈/전적/충전소</code>) 분리 구조 대비 통합 설계 미정의</div></td><td class="cell-owner">지명우 부장·김상엽 이사</td><td class="cell-status"><span class="status-badge badge-review">검토</span></td></tr><tr data-group="ui" data-verify="new" data-search="ai-07 ui/ux 패배 결과 화면 기존 유저 중심 연출(마권 찢기·낙담) 유지 및 1등 당첨 상금(숫자) 표시 추가 **`[신규 보강]`** `derby_race_01 v2.5.0` §4.1 미적중 회색 `0` 표기만 정의, 1등 상금 병기 없음 김상엽 이사·지명우 부장 확정"><td class="cell-id"><code>AI-07</code></td><td class="cell-area"><span class="area-pill">UI/UX</span></td><td class="cell-task">패배 결과 화면 기존 유저 중심 연출(마권 찢기·낙담) 유지 및 1등 당첨 상금(숫자) 표시 추가</td><td class="cell-verify"><span class="verify-badge v-new">신규 보강</span><div class="verify-note"><code>Derby_Race_01 v2.5.0</code> §4.1 미적중 회색 <code>0</code> 표기만 정의, 1등 상금 병기 없음</div></td><td class="cell-owner">김상엽 이사·지명우 부장</td><td class="cell-status"><span class="status-badge badge-confirmed">확정</span></td></tr><tr data-group="odds" data-verify="adjust" data-search="ai-08 배당·ui 배당률 실시간 갱신 중단 및 `5초`(또는 `5~10초`) 주기 리프레시 복구, `15~20초` 쿨타임 추가 검토 **`[조율 필요]`** `derby_race_08 v2.5.1` §2.2 `derby:odds_update` 최소 `1초` 스로틀링과 주기 상이 지명우 부장·김상엽 이사 확정 (주기 연장 검토)"><td class="cell-id"><code>AI-08</code></td><td class="cell-area"><span class="area-pill">배당·UI</span></td><td class="cell-task">배당률 실시간 갱신 중단 및 <code>5초</code>(또는 <code>5~10초</code>) 주기 리프레시 복구, <code>15~20초</code> 쿨타임 추가 검토</td><td class="cell-verify"><span class="verify-badge v-adjust">조율 필요</span><div class="verify-note"><code>Derby_Race_08 v2.5.1</code> §2.2 <code>derby:odds_update</code> 최소 <code>1초</code> 스로틀링과 주기 상이</div></td><td class="cell-owner">지명우 부장·김상엽 이사</td><td class="cell-status"><span class="status-badge badge-confirmed">확정 (주기 연장 검토)</span></td></tr><tr data-group="odds" data-verify="done" data-search="ai-09 배당·데이터 배팅 시작 초기값 더미 숫자 정리 및 경마 표준 기준 초기 표시(기본 `1`/수수료 `10%` 차감 `0.9`/승률 기반 `0.98~1.24` 또는 `0.92~1.22`) 점검 **`[기반영]`** `derby_race_03 v2.5.1` §3에 `p=0` 표시 전용 `0.98~1.24x` 선형식 반영 완료 (`0.92~1.22` 대안 및 테스트 더미 정리 점검) 지명우 부장 검토"><td class="cell-id"><code>AI-09</code></td><td class="cell-area"><span class="area-pill">배당·데이터</span></td><td class="cell-task">배팅 시작 초기값 더미 숫자 정리 및 경마 표준 기준 초기 표시(기본 <code>1</code>/수수료 <code>10%</code> 차감 <code>0.9</code>/승률 기반 <code>0.98~1.24</code> 또는 <code>0.92~1.22</code>) 점검</td><td class="cell-verify"><span class="verify-badge v-done">기반영</span><div class="verify-note"><code>Derby_Race_03 v2.5.1</code> §3에 <code>P=0</code> 표시 전용 <code>0.98~1.24x</code> 선형식 반영 완료 (<code>0.92~1.22</code> 대안 및 테스트 더미 정리 점검)</div></td><td class="cell-owner">지명우 부장</td><td class="cell-status"><span class="status-badge badge-review">검토</span></td></tr><tr data-group="direct" data-verify="adjust" data-search="ai-10 연출·카메라 후반 피니시 구간(후반 `20~30%` 또는 마지막 `10~20%`) 측면 팬아웃 횡이동 카메라 테스트(선두 `3~4마리` 동시 프레이밍, 선행마 화면 중앙 약간 앞 배치) **`[조율 필요]`** `derby_race_05 v2.5.0` §2.1은 `90~98%` `r_finish_approach` ➔ `98~100%` `r_finish_ortho_side`(90° 정측면) 지명우 부장 확정 (테스트)"><td class="cell-id"><code>AI-10</code></td><td class="cell-area"><span class="area-pill">연출·카메라</span></td><td class="cell-task">후반 피니시 구간(후반 <code>20~30%</code> 또는 마지막 <code>10~20%</code>) 측면 팬아웃 횡이동 카메라 테스트(선두 <code>3~4마리</code> 동시 프레이밍, 선행마 화면 중앙 약간 앞 배치)</td><td class="cell-verify"><span class="verify-badge v-adjust">조율 필요</span><div class="verify-note"><code>Derby_Race_05 v2.5.0</code> §2.1은 <code>90~98%</code> <code>R_FINISH_APPROACH</code> ➔ <code>98~100%</code> <code>R_FINISH_ORTHO_SIDE</code>(90° 정측면)</div></td><td class="cell-owner">지명우 부장</td><td class="cell-status"><span class="status-badge badge-confirmed">확정 (테스트)</span></td></tr><tr data-group="direct" data-verify="new" data-search="ai-11 연출·모션 투계 격투 동작 추가 및 자연스러운 모션·상태 표시 보강 **`[신규 보강]`** `rumble_pit_애니메이션_연출_기획대비_작업현황_비교.md` 기준 공격 `4종 중 3종`·방어 `3종`(가드 `방1` 포함)·그로기/벽충돌/패배 모션 미구현, 레이스 fsm `0개` 개발팀·지명우 부장 확정"><td class="cell-id"><code>AI-11</code></td><td class="cell-area"><span class="area-pill">연출·모션</span></td><td class="cell-task">투계 격투 동작 추가 및 자연스러운 모션·상태 표시 보강</td><td class="cell-verify"><span class="verify-badge v-new">신규 보강</span><div class="verify-note"><code>Rumble_Pit_애니메이션_연출_기획대비_작업현황_비교.md</code> 기준 공격 <code>4종 중 3종</code>·방어 <code>3종</code>(가드 <code>방1</code> 포함)·그로기/벽충돌/패배 모션 미구현, 레이스 FSM <code>0개</code></div></td><td class="cell-owner">개발팀·지명우 부장</td><td class="cell-status"><span class="status-badge badge-confirmed">확정</span></td></tr><tr data-group="balance" data-verify="done" data-search="ai-12 밸런스·시간 단거리 폐기, 중거리(`1분 30초~2분 미만`, 기본 `1분 40~50초`) : 장거리·그랑프리(`4~5분`) = 약 `3:1` 편성, 일반 경주 `3분 미만` 유지 **`[기반영]`** `derby_race_02 v2.4.0`·`04 v2.4.0` 반영 완료 (`mid 36회` 실측 `100.04~106.16초`, `long 12회` 실측 `258.87~272.93초`) 지명우 부장·강윤석 차장 진행 중/확정"><td class="cell-id"><code>AI-12</code></td><td class="cell-area"><span class="area-pill">밸런스·시간</span></td><td class="cell-task">단거리 폐기, 중거리(<code>1분 30초~2분 미만</code>, 기본 <code>1분 40~50초</code>) : 장거리·그랑프리(<code>4~5분</code>) = 약 <code>3:1</code> 편성, 일반 경주 <code>3분 미만</code> 유지</td><td class="cell-verify"><span class="verify-badge v-done">기반영</span><div class="verify-note"><code>Derby_Race_02 v2.4.0</code>·<code>04 v2.4.0</code> 반영 완료 (<code>MID 36회</code> 실측 <code>100.04~106.16초</code>, <code>LONG 12회</code> 실측 <code>258.87~272.93초</code>)</div></td><td class="cell-owner">지명우 부장·강윤석 차장</td><td class="cell-status"><span class="status-badge badge-progress">진행 중/확정</span></td></tr><tr data-group="balance" data-verify="adjust" data-search="ai-13 밸런스·시간 경기 간격 `15~20분`(2경기 교차 `7분 30초~10분`, 탐색 `3~5분`, 종료 후 대기 `5분` 이내, 서버 클립 정리 시간 고려) 재밸런싱 (`30분` 과다, `5분` 불가) **`[조율 필요]`** `derby_race_02 v2.4.0` 현행 `30분` 간격 일일 `48회`(`01_derby_race_daily_schedule_48.csv`)와 상이 지명우 부장 검토/진행 중"><td class="cell-id"><code>AI-13</code></td><td class="cell-area"><span class="area-pill">밸런스·시간</span></td><td class="cell-task">경기 간격 <code>15~20분</code>(2경기 교차 <code>7분 30초~10분</code>, 탐색 <code>3~5분</code>, 종료 후 대기 <code>5분</code> 이내, 서버 클립 정리 시간 고려) 재밸런싱 (<code>30분</code> 과다, <code>5분</code> 불가)</td><td class="cell-verify"><span class="verify-badge v-adjust">조율 필요</span><div class="verify-note"><code>Derby_Race_02 v2.4.0</code> 현행 <code>30분</code> 간격 일일 <code>48회</code>(<code>01_derby_race_daily_schedule_48.csv</code>)와 상이</div></td><td class="cell-owner">지명우 부장</td><td class="cell-status"><span class="status-badge badge-progress">검토/진행 중</span></td></tr><tr data-group="balance" data-verify="adjust" data-search="ai-14 밸런스·스토리 막판 `20초` 선행·추입 경합, 루키(데뷔 `8전` 안팎)·컨디션·날씨 `5타입` 상성, 독보적 1등 약 `10%` 유지, 복승·연승 `2~3등` 경합, 화면 이탈 과격차 방지 (`41671번 경기` 기준) **`[조율 필요]`** `derby_race_08 v2.5.1` §2.3 날씨 `4종`(`clear/rain/wind/heat`) · `03 v2.5.1` §1 연승식(`place`) 미사용과 차이 지명우 부장·김상엽 이사 진행 중/유지"><td class="cell-id"><code>AI-14</code></td><td class="cell-area"><span class="area-pill">밸런스·스토리</span></td><td class="cell-task">막판 <code>20초</code> 선행·추입 경합, 루키(데뷔 <code>8전</code> 안팎)·컨디션·날씨 <code>5타입</code> 상성, 독보적 1등 약 <code>10%</code> 유지, 복승·연승 <code>2~3등</code> 경합, 화면 이탈 과격차 방지 (<code>41671번 경기</code> 기준)</td><td class="cell-verify"><span class="verify-badge v-adjust">조율 필요</span><div class="verify-note"><code>Derby_Race_08 v2.5.1</code> §2.3 날씨 <code>4종</code>(<code>CLEAR/RAIN/WIND/HEAT</code>) · <code>03 v2.5.1</code> §1 연승식(<code>Place</code>) 미사용과 차이</div></td><td class="cell-owner">지명우 부장·김상엽 이사</td><td class="cell-status"><span class="status-badge badge-progress">진행 중/유지</span></td></tr><tr data-group="bot" data-verify="new" data-search="ai-15 봇·어뷰징 기록 공백 방지용 매 경기 기본 봇 투입(심야·한산 시간 소량, 실유저 비례: `1명→1~2명`, `3~4명→4~5명`, 과다 투입 금지) **`[신규 보강]`** 정본 내 실유저 비례 봇 투입 정책 미정의 (단독 1인 적중 `1.00x` 원금 보존 예외는 `derby_race_03`·`rumble_pit_03` 기반영) 지명우 부장 확정"><td class="cell-id"><code>AI-15</code></td><td class="cell-area"><span class="area-pill">봇·어뷰징</span></td><td class="cell-task">기록 공백 방지용 매 경기 기본 봇 투입(심야·한산 시간 소량, 실유저 비례: <code>1명→1~2명</code>, <code>3~4명→4~5명</code>, 과다 투입 금지)</td><td class="cell-verify"><span class="verify-badge v-new">신규 보강</span><div class="verify-note">정본 내 실유저 비례 봇 투입 정책 미정의 (단독 1인 적중 <code>1.00x</code> 원금 보존 예외는 <code>Derby_Race_03</code>·<code>Rumble_Pit_03</code> 기반영)</div></td><td class="cell-owner">지명우 부장</td><td class="cell-status"><span class="status-badge badge-confirmed">확정</span></td></tr><tr data-group="bot" data-verify="new" data-search="ai-16 봇·어뷰징 투계 전체 닭 동시 배팅(고배당 케이스 포함) 어뷰징 가능성 재점검 **`[신규 보강]`** `rumble_pit_03 v2.3.1` 정산 공식·수수료 `8%` 기준 양방/고배당 시뮬레이션 검증 항목 미정의 지명우 부장 확정 (점검)"><td class="cell-id"><code>AI-16</code></td><td class="cell-area"><span class="area-pill">봇·어뷰징</span></td><td class="cell-task">투계 전체 닭 동시 배팅(고배당 케이스 포함) 어뷰징 가능성 재점검</td><td class="cell-verify"><span class="verify-badge v-new">신규 보강</span><div class="verify-note"><code>Rumble_Pit_03 v2.3.1</code> 정산 공식·수수료 <code>8%</code> 기준 양방/고배당 시뮬레이션 검증 항목 미정의</div></td><td class="cell-owner">지명우 부장</td><td class="cell-status"><span class="status-badge badge-confirmed">확정 (점검)</span></td></tr><tr data-group="bot" data-verify="adjust" data-search="ai-17 봇·시스템 배팅 마감 직전(`5초 전`) 몰림 대응: 경기 `30분 전` 승패 사전 생성·은닉 논의, 마감 후 확정 배당 전 `15~20초` 연출 구간 활용 봇 보정 및 경기 전 배당 확정 **`[조율 필요]`** 현행 경주 `30초 전` 마감(`derby_race_08`), 격투 사전 `10초 전`/인플레이 `5.0초 전` 락(`rumble_pit_03`)·`jit` 보안(`08 v2.3.1` §3.2)과 타임라인 정합 필요 지명우 부장 진행 중"><td class="cell-id"><code>AI-17</code></td><td class="cell-area"><span class="area-pill">봇·시스템</span></td><td class="cell-task">배팅 마감 직전(<code>5초 전</code>) 몰림 대응: 경기 <code>30분 전</code> 승패 사전 생성·은닉 논의, 마감 후 확정 배당 전 <code>15~20초</code> 연출 구간 활용 봇 보정 및 경기 전 배당 확정</td><td class="cell-verify"><span class="verify-badge v-adjust">조율 필요</span><div class="verify-note">현행 경주 <code>30초 전</code> 마감(<code>Derby_Race_08</code>), 격투 사전 <code>10초 전</code>/인플레이 <code>5.0초 전</code> 락(<code>Rumble_Pit_03</code>)·<code>JIT</code> 보안(<code>08 v2.3.1</code> §3.2)과 타임라인 정합 필요</div></td><td class="cell-owner">지명우 부장</td><td class="cell-status"><span class="status-badge badge-progress">진행 중</span></td></tr><tr data-group="bot" data-verify="adjust" data-search="ai-18 rtp·프로모션 단계별·계정별 rtp 운영: 초반 전체 `100~105%`(루키 `105~110%`, 일반 `92~94%`) → `3~4개월` 후 일반 `89%`대 점진 하향·전체 `93%`대 수렴, 회원 평가 가중치 연동 및 고액 경기 반대쪽 더미 방어 **`[조율 필요]`** 현행 정본 순수 파리뮤추얼 고정 수수료(경주 `10%`·목표 rtp `90%`, 격투 `8%`, 단판 손실 `0`)와 상이 (`03 v2.5.1` §4.4는 차등 rtp 확장 파라미터만 예약) 지명우 부장 확정/진행 중"><td class="cell-id"><code>AI-18</code></td><td class="cell-area"><span class="area-pill">RTP·프로모션</span></td><td class="cell-task">단계별·계정별 RTP 운영: 초반 전체 <code>100~105%</code>(루키 <code>105~110%</code>, 일반 <code>92~94%</code>) → <code>3~4개월</code> 후 일반 <code>89%</code>대 점진 하향·전체 <code>93%</code>대 수렴, 회원 평가 가중치 연동 및 고액 경기 반대쪽 더미 방어</td><td class="cell-verify"><span class="verify-badge v-adjust">조율 필요</span><div class="verify-note">현행 정본 순수 파리뮤추얼 고정 수수료(경주 <code>10%</code>·목표 RTP <code>90%</code>, 격투 <code>8%</code>, 단판 손실 <code>0</code>)와 상이 (<code>03 v2.5.1</code> §4.4는 차등 RTP 확장 파라미터만 예약)</div></td><td class="cell-owner">지명우 부장</td><td class="cell-status"><span class="status-badge badge-progress">확정/진행 중</span></td></tr><tr data-group="special" data-verify="new" data-search="ai-19 스페셜·이벤트 그랑프리(오프로드 랠리 `4~5분`, 물웅덩이·쓰러진 나무 불특정 장애물) 및 커뮤니티 프라이즈(수수료 `10%` 일부 적립 노출, 사전 예고·팡파레, 실유저 최다 배팅 닭 당첨 및 타 닭 더미 노이즈) 설계 **`[신규 보강]`** `derby_race` 정본 내 스페셜 경기·적립 풀 규칙서 미정의 지명우 부장·김상엽 이사 확정 (상세 설계)"><td class="cell-id"><code>AI-19</code></td><td class="cell-area"><span class="area-pill">스페셜·이벤트</span></td><td class="cell-task">그랑프리(오프로드 랠리 <code>4~5분</code>, 물웅덩이·쓰러진 나무 불특정 장애물) 및 커뮤니티 프라이즈(수수료 <code>10%</code> 일부 적립 노출, 사전 예고·팡파레, 실유저 최다 배팅 닭 당첨 및 타 닭 더미 노이즈) 설계</td><td class="cell-verify"><span class="verify-badge v-new">신규 보강</span><div class="verify-note"><code>Derby_Race</code> 정본 내 스페셜 경기·적립 풀 규칙서 미정의</div></td><td class="cell-owner">지명우 부장·김상엽 이사</td><td class="cell-status"><span class="status-badge badge-confirmed">확정 (상세 설계)</span></td></tr><tr data-group="schedule" data-verify="new" data-search="ai-20 일정·빌드 1월 마지막 데이터 업데이트 일정을 기존 예고 대비 `1~2주` 순연, 개발팀 인계 후 완성도 보강 버전으로 일괄 공개 **`[신규 보강]`** `rooster_rumble_스토어 및 라운지 통합 일정.md` 5차(`2027-01-22`) 일정 재조정 반영 필요 개발팀·대표님 확정"><td class="cell-id"><code>AI-20</code></td><td class="cell-area"><span class="area-pill">일정·빌드</span></td><td class="cell-task">1월 마지막 데이터 업데이트 일정을 기존 예고 대비 <code>1~2주</code> 순연, 개발팀 인계 후 완성도 보강 버전으로 일괄 공개</td><td class="cell-verify"><span class="verify-badge v-new">신규 보강</span><div class="verify-note"><code>ROOSTER_RUMBLE_스토어 및 라운지 통합 일정.md</code> 5차(<code>2027-01-22</code>) 일정 재조정 반영 필요</div></td><td class="cell-owner">개발팀·대표님</td><td class="cell-status"><span class="status-badge badge-confirmed">확정</span></td></tr><tr data-group="schedule" data-verify="new" data-search="ai-21 일정·데모 `3~4월` 기기 발주 출장(`지명우 부장`·`김상엽 이사` 2인)용 경량 레이아웃 데모 제작(디스플레이 출력 확인 전용, 1월 말 제주도 협의 후 착수 확정) **`[신규 보강]`** `스토어·라운지 통합 일정` 내 `3~4월` 출장 데모 마일스톤 미기재 지명우 부장·김상엽 이사·개발팀 확정 (착수 조건부)"><td class="cell-id"><code>AI-21</code></td><td class="cell-area"><span class="area-pill">일정·데모</span></td><td class="cell-task"><code>3~4월</code> 기기 발주 출장(<code>지명우 부장</code>·<code>김상엽 이사</code> 2인)용 경량 레이아웃 데모 제작(디스플레이 출력 확인 전용, 1월 말 제주도 협의 후 착수 확정)</td><td class="cell-verify"><span class="verify-badge v-new">신규 보강</span><div class="verify-note"><code>스토어·라운지 통합 일정</code> 내 <code>3~4월</code> 출장 데모 마일스톤 미기재</div></td><td class="cell-owner">지명우 부장·김상엽 이사·개발팀</td><td class="cell-status"><span class="status-badge badge-confirmed">확정 (착수 조건부)</span></td></tr>
+        <tr data-group="ui" data-verify="new" data-search="ai-01 ui/ux 배팅 전 탐색 동선 통합 정비(`배당률 → 전적 → 컨디션 → 날씨·스탯` 비교 후 즉시 배팅) **`[신규 보강]`** `derby_race_01 v2.5.0` §1~§2 화면 분산 구조 개편 필요 지명우 부장·김상엽 이사 확정"><td class="cell-id" data-label="ID"><code>AI-01</code></td><td class="cell-area" data-label="영역"><span class="area-pill">UI/UX</span></td><td class="cell-task" data-label="핵심 실행 내용">배팅 전 탐색 동선 통합 정비(<code>배당률 → 전적 → 컨디션 → 날씨·스탯</code> 비교 후 즉시 배팅)</td><td class="cell-verify" data-label="현행 정본 대조"><span class="verify-badge v-new">신규 보강</span><div class="verify-note"><code>Derby_Race_01 v2.5.0</code> §1~§2 화면 분산 구조 개편 필요</div></td><td class="cell-owner" data-label="담당/협의">지명우 부장·김상엽 이사</td><td class="cell-status" data-label="유형"><span class="status-badge badge-confirmed">확정</span></td></tr><tr data-group="ui" data-verify="new" data-search="ai-02 ui/ux 전적 ui를 경마 예상지형 박스로 개편(최근 `5~10경기` 순위, 1등 흰 바탕 알파값 강조, 가능 범위 내 당시 거리 병기) **`[신규 보강]`** `derby_race_01 v2.5.0` §1.4 최근 전적 요약 텍스트 표기 기준만 존재 지명우 부장·김상엽 이사 확정 (거리 병기 가능 범위)"><td class="cell-id" data-label="ID"><code>AI-02</code></td><td class="cell-area" data-label="영역"><span class="area-pill">UI/UX</span></td><td class="cell-task" data-label="핵심 실행 내용">전적 UI를 경마 예상지형 박스로 개편(최근 <code>5~10경기</code> 순위, 1등 흰 바탕 알파값 강조, 가능 범위 내 당시 거리 병기)</td><td class="cell-verify" data-label="현행 정본 대조"><span class="verify-badge v-new">신규 보강</span><div class="verify-note"><code>Derby_Race_01 v2.5.0</code> §1.4 최근 전적 요약 텍스트 표기 기준만 존재</div></td><td class="cell-owner" data-label="담당/협의">지명우 부장·김상엽 이사</td><td class="cell-status" data-label="유형"><span class="status-badge badge-confirmed">확정 (거리 병기 가능 범위)</span></td></tr><tr data-group="ui" data-verify="adjust" data-search="ai-03 ui/ux 경기장 정보 내 거리(`m` 또는 마일 단위) 표시 추가 (`김상엽 이사` 버전 누락 보완) **`[조율 필요]`** `derby_race_01 v2.5.0`·`05 v2.5.0`은 구 `130m` 폐기 후 시간 뱃지(`mid 1.5~2분`/`long 4~5분`)만 표기 김상엽 이사·지명우 부장 확정"><td class="cell-id" data-label="ID"><code>AI-03</code></td><td class="cell-area" data-label="영역"><span class="area-pill">UI/UX</span></td><td class="cell-task" data-label="핵심 실행 내용">경기장 정보 내 거리(<code>m</code> 또는 마일 단위) 표시 추가 (<code>김상엽 이사</code> 버전 누락 보완)</td><td class="cell-verify" data-label="현행 정본 대조"><span class="verify-badge v-adjust">조율 필요</span><div class="verify-note"><code>Derby_Race_01 v2.5.0</code>·<code>05 v2.5.0</code>은 구 <code>130m</code> 폐기 후 시간 뱃지(<code>MID 1.5~2분</code>/<code>LONG 4~5분</code>)만 표기</div></td><td class="cell-owner" data-label="담당/협의">김상엽 이사·지명우 부장</td><td class="cell-status" data-label="유형"><span class="status-badge badge-confirmed">확정</span></td></tr><tr data-group="ui" data-verify="new" data-search="ai-04 ui/ux 배팅창 내 닭 상세(`info`) 진입 동선 개선 및 레이싱용 육각형 레이더 차트 도입 검토(초기 ux 버전 참고) **`[신규 보강]`** `derby_race_01 v2.5.0` §1.4 레이더 차트 미정의 (투계 vs 비교 그래프는 현행 유지) 지명우 부장·김상엽 이사 검토"><td class="cell-id" data-label="ID"><code>AI-04</code></td><td class="cell-area" data-label="영역"><span class="area-pill">UI/UX</span></td><td class="cell-task" data-label="핵심 실행 내용">배팅창 내 닭 상세(<code>Info</code>) 진입 동선 개선 및 레이싱용 육각형 레이더 차트 도입 검토(초기 UX 버전 참고)</td><td class="cell-verify" data-label="현행 정본 대조"><span class="verify-badge v-new">신규 보강</span><div class="verify-note"><code>Derby_Race_01 v2.5.0</code> §1.4 레이더 차트 미정의 (투계 VS 비교 그래프는 현행 유지)</div></td><td class="cell-owner" data-label="담당/협의">지명우 부장·김상엽 이사</td><td class="cell-status" data-label="유형"><span class="status-badge badge-review">검토</span></td></tr><tr data-group="ui" data-verify="new" data-search="ai-05 ui/ux 마이페이지 전체 닭 명부 스크롤 페이지 복원·구축(`30두 → 50~100두 → 최대 300두`, 이름·전적·핵심 스탯·네임드·계급 딱지) **`[신규 보강]`** `derby_race_07 v2.4.0` 데이터는 30두 정본 보유, ui 명부 페이지 명세 미정의 지명우 부장·김상엽 이사 확정"><td class="cell-id" data-label="ID"><code>AI-05</code></td><td class="cell-area" data-label="영역"><span class="area-pill">UI/UX</span></td><td class="cell-task" data-label="핵심 실행 내용">마이페이지 전체 닭 명부 스크롤 페이지 복원·구축(<code>30두 → 50~100두 → 최대 300두</code>, 이름·전적·핵심 스탯·네임드·계급 딱지)</td><td class="cell-verify" data-label="현행 정본 대조"><span class="verify-badge v-new">신규 보강</span><div class="verify-note"><code>Derby_Race_07 v2.4.0</code> 데이터는 30두 정본 보유, UI 명부 페이지 명세 미정의</div></td><td class="cell-owner" data-label="담당/협의">지명우 부장·김상엽 이사</td><td class="cell-status" data-label="유형"><span class="status-badge badge-confirmed">확정</span></td></tr><tr data-group="ui" data-verify="new" data-search="ai-06 ui/ux 마이페이지 내 정보·배팅 내역 통합 및 퀵 이동 메뉴(`내 농장 가기`·`전체 닭 보기`·`지난 경기 보기`) 검토 **`[신규 보강]`** `derby_race_01 v2.5.0` §1.1 하단 탭(`로비 홈/전적/충전소`) 분리 구조 대비 통합 설계 미정의 지명우 부장·김상엽 이사 검토"><td class="cell-id" data-label="ID"><code>AI-06</code></td><td class="cell-area" data-label="영역"><span class="area-pill">UI/UX</span></td><td class="cell-task" data-label="핵심 실행 내용">마이페이지 내 정보·배팅 내역 통합 및 퀵 이동 메뉴(<code>내 농장 가기</code>·<code>전체 닭 보기</code>·<code>지난 경기 보기</code>) 검토</td><td class="cell-verify" data-label="현행 정본 대조"><span class="verify-badge v-new">신규 보강</span><div class="verify-note"><code>Derby_Race_01 v2.5.0</code> §1.1 하단 탭(<code>로비 홈/전적/충전소</code>) 분리 구조 대비 통합 설계 미정의</div></td><td class="cell-owner" data-label="담당/협의">지명우 부장·김상엽 이사</td><td class="cell-status" data-label="유형"><span class="status-badge badge-review">검토</span></td></tr><tr data-group="ui" data-verify="new" data-search="ai-07 ui/ux 패배 결과 화면 기존 유저 중심 연출(마권 찢기·낙담) 유지 및 1등 당첨 상금(숫자) 표시 추가 **`[신규 보강]`** `derby_race_01 v2.5.0` §4.1 미적중 회색 `0` 표기만 정의, 1등 상금 병기 없음 김상엽 이사·지명우 부장 확정"><td class="cell-id" data-label="ID"><code>AI-07</code></td><td class="cell-area" data-label="영역"><span class="area-pill">UI/UX</span></td><td class="cell-task" data-label="핵심 실행 내용">패배 결과 화면 기존 유저 중심 연출(마권 찢기·낙담) 유지 및 1등 당첨 상금(숫자) 표시 추가</td><td class="cell-verify" data-label="현행 정본 대조"><span class="verify-badge v-new">신규 보강</span><div class="verify-note"><code>Derby_Race_01 v2.5.0</code> §4.1 미적중 회색 <code>0</code> 표기만 정의, 1등 상금 병기 없음</div></td><td class="cell-owner" data-label="담당/협의">김상엽 이사·지명우 부장</td><td class="cell-status" data-label="유형"><span class="status-badge badge-confirmed">확정</span></td></tr><tr data-group="odds" data-verify="adjust" data-search="ai-08 배당·ui 배당률 실시간 갱신 중단 및 `5초`(또는 `5~10초`) 주기 리프레시 복구, `15~20초` 쿨타임 추가 검토 **`[조율 필요]`** `derby_race_08 v2.5.1` §2.2 `derby:odds_update` 최소 `1초` 스로틀링과 주기 상이 지명우 부장·김상엽 이사 확정 (주기 연장 검토)"><td class="cell-id" data-label="ID"><code>AI-08</code></td><td class="cell-area" data-label="영역"><span class="area-pill">배당·UI</span></td><td class="cell-task" data-label="핵심 실행 내용">배당률 실시간 갱신 중단 및 <code>5초</code>(또는 <code>5~10초</code>) 주기 리프레시 복구, <code>15~20초</code> 쿨타임 추가 검토</td><td class="cell-verify" data-label="현행 정본 대조"><span class="verify-badge v-adjust">조율 필요</span><div class="verify-note"><code>Derby_Race_08 v2.5.1</code> §2.2 <code>derby:odds_update</code> 최소 <code>1초</code> 스로틀링과 주기 상이</div></td><td class="cell-owner" data-label="담당/협의">지명우 부장·김상엽 이사</td><td class="cell-status" data-label="유형"><span class="status-badge badge-confirmed">확정 (주기 연장 검토)</span></td></tr><tr data-group="odds" data-verify="done" data-search="ai-09 배당·데이터 배팅 시작 초기값 더미 숫자 정리 및 경마 표준 기준 초기 표시(기본 `1`/수수료 `10%` 차감 `0.9`/승률 기반 `0.98~1.24` 또는 `0.92~1.22`) 점검 **`[기반영]`** `derby_race_03 v2.5.1` §3에 `p=0` 표시 전용 `0.98~1.24x` 선형식 반영 완료 (`0.92~1.22` 대안 및 테스트 더미 정리 점검) 지명우 부장 검토"><td class="cell-id" data-label="ID"><code>AI-09</code></td><td class="cell-area" data-label="영역"><span class="area-pill">배당·데이터</span></td><td class="cell-task" data-label="핵심 실행 내용">배팅 시작 초기값 더미 숫자 정리 및 경마 표준 기준 초기 표시(기본 <code>1</code>/수수료 <code>10%</code> 차감 <code>0.9</code>/승률 기반 <code>0.98~1.24</code> 또는 <code>0.92~1.22</code>) 점검</td><td class="cell-verify" data-label="현행 정본 대조"><span class="verify-badge v-done">기반영</span><div class="verify-note"><code>Derby_Race_03 v2.5.1</code> §3에 <code>P=0</code> 표시 전용 <code>0.98~1.24x</code> 선형식 반영 완료 (<code>0.92~1.22</code> 대안 및 테스트 더미 정리 점검)</div></td><td class="cell-owner" data-label="담당/협의">지명우 부장</td><td class="cell-status" data-label="유형"><span class="status-badge badge-review">검토</span></td></tr><tr data-group="direct" data-verify="adjust" data-search="ai-10 연출·카메라 후반 피니시 구간(후반 `20~30%` 또는 마지막 `10~20%`) 측면 팬아웃 횡이동 카메라 테스트(선두 `3~4마리` 동시 프레이밍, 선행마 화면 중앙 약간 앞 배치) **`[조율 필요]`** `derby_race_05 v2.5.0` §2.1은 `90~98%` `r_finish_approach` ➔ `98~100%` `r_finish_ortho_side`(90° 정측면) 지명우 부장 확정 (테스트)"><td class="cell-id" data-label="ID"><code>AI-10</code></td><td class="cell-area" data-label="영역"><span class="area-pill">연출·카메라</span></td><td class="cell-task" data-label="핵심 실행 내용">후반 피니시 구간(후반 <code>20~30%</code> 또는 마지막 <code>10~20%</code>) 측면 팬아웃 횡이동 카메라 테스트(선두 <code>3~4마리</code> 동시 프레이밍, 선행마 화면 중앙 약간 앞 배치)</td><td class="cell-verify" data-label="현행 정본 대조"><span class="verify-badge v-adjust">조율 필요</span><div class="verify-note"><code>Derby_Race_05 v2.5.0</code> §2.1은 <code>90~98%</code> <code>R_FINISH_APPROACH</code> ➔ <code>98~100%</code> <code>R_FINISH_ORTHO_SIDE</code>(90° 정측면)</div></td><td class="cell-owner" data-label="담당/협의">지명우 부장</td><td class="cell-status" data-label="유형"><span class="status-badge badge-confirmed">확정 (테스트)</span></td></tr><tr data-group="direct" data-verify="new" data-search="ai-11 연출·모션 투계 격투 동작 추가 및 자연스러운 모션·상태 표시 보강 **`[신규 보강]`** `rumble_pit_애니메이션_연출_기획대비_작업현황_비교.md` 기준 공격 `4종 중 3종`·방어 `3종`(가드 `방1` 포함)·그로기/벽충돌/패배 모션 미구현, 레이스 fsm `0개` 개발팀·지명우 부장 확정"><td class="cell-id" data-label="ID"><code>AI-11</code></td><td class="cell-area" data-label="영역"><span class="area-pill">연출·모션</span></td><td class="cell-task" data-label="핵심 실행 내용">투계 격투 동작 추가 및 자연스러운 모션·상태 표시 보강</td><td class="cell-verify" data-label="현행 정본 대조"><span class="verify-badge v-new">신규 보강</span><div class="verify-note"><code>Rumble_Pit_애니메이션_연출_기획대비_작업현황_비교.md</code> 기준 공격 <code>4종 중 3종</code>·방어 <code>3종</code>(가드 <code>방1</code> 포함)·그로기/벽충돌/패배 모션 미구현, 레이스 FSM <code>0개</code></div></td><td class="cell-owner" data-label="담당/협의">개발팀·지명우 부장</td><td class="cell-status" data-label="유형"><span class="status-badge badge-confirmed">확정</span></td></tr><tr data-group="balance" data-verify="done" data-search="ai-12 밸런스·시간 단거리 폐기, 중거리(`1분 30초~2분 미만`, 기본 `1분 40~50초`) : 장거리·그랑프리(`4~5분`) = 약 `3:1` 편성, 일반 경주 `3분 미만` 유지 **`[기반영]`** `derby_race_02 v2.4.0`·`04 v2.4.0` 반영 완료 (`mid 36회` 실측 `100.04~106.16초`, `long 12회` 실측 `258.87~272.93초`) 지명우 부장·강윤석 차장 진행 중/확정"><td class="cell-id" data-label="ID"><code>AI-12</code></td><td class="cell-area" data-label="영역"><span class="area-pill">밸런스·시간</span></td><td class="cell-task" data-label="핵심 실행 내용">단거리 폐기, 중거리(<code>1분 30초~2분 미만</code>, 기본 <code>1분 40~50초</code>) : 장거리·그랑프리(<code>4~5분</code>) = 약 <code>3:1</code> 편성, 일반 경주 <code>3분 미만</code> 유지</td><td class="cell-verify" data-label="현행 정본 대조"><span class="verify-badge v-done">기반영</span><div class="verify-note"><code>Derby_Race_02 v2.4.0</code>·<code>04 v2.4.0</code> 반영 완료 (<code>MID 36회</code> 실측 <code>100.04~106.16초</code>, <code>LONG 12회</code> 실측 <code>258.87~272.93초</code>)</div></td><td class="cell-owner" data-label="담당/협의">지명우 부장·강윤석 차장</td><td class="cell-status" data-label="유형"><span class="status-badge badge-progress">진행 중/확정</span></td></tr><tr data-group="balance" data-verify="adjust" data-search="ai-13 밸런스·시간 경기 간격 `15~20분`(2경기 교차 `7분 30초~10분`, 탐색 `3~5분`, 종료 후 대기 `5분` 이내, 서버 클립 정리 시간 고려) 재밸런싱 (`30분` 과다, `5분` 불가) **`[조율 필요]`** `derby_race_02 v2.4.0` 현행 `30분` 간격 일일 `48회`(`01_derby_race_daily_schedule_48.csv`)와 상이 지명우 부장 검토/진행 중"><td class="cell-id" data-label="ID"><code>AI-13</code></td><td class="cell-area" data-label="영역"><span class="area-pill">밸런스·시간</span></td><td class="cell-task" data-label="핵심 실행 내용">경기 간격 <code>15~20분</code>(2경기 교차 <code>7분 30초~10분</code>, 탐색 <code>3~5분</code>, 종료 후 대기 <code>5분</code> 이내, 서버 클립 정리 시간 고려) 재밸런싱 (<code>30분</code> 과다, <code>5분</code> 불가)</td><td class="cell-verify" data-label="현행 정본 대조"><span class="verify-badge v-adjust">조율 필요</span><div class="verify-note"><code>Derby_Race_02 v2.4.0</code> 현행 <code>30분</code> 간격 일일 <code>48회</code>(<code>01_derby_race_daily_schedule_48.csv</code>)와 상이</div></td><td class="cell-owner" data-label="담당/협의">지명우 부장</td><td class="cell-status" data-label="유형"><span class="status-badge badge-progress">검토/진행 중</span></td></tr><tr data-group="balance" data-verify="adjust" data-search="ai-14 밸런스·스토리 막판 `20초` 선행·추입 경합, 루키(데뷔 `8전` 안팎)·컨디션·날씨 `5타입` 상성, 독보적 1등 약 `10%` 유지, 복승·연승 `2~3등` 경합, 화면 이탈 과격차 방지 (`41671번 경기` 기준) **`[조율 필요]`** `derby_race_08 v2.5.1` §2.3 날씨 `4종`(`clear/rain/wind/heat`) · `03 v2.5.1` §1 연승식(`place`) 미사용과 차이 지명우 부장·김상엽 이사 진행 중/유지"><td class="cell-id" data-label="ID"><code>AI-14</code></td><td class="cell-area" data-label="영역"><span class="area-pill">밸런스·스토리</span></td><td class="cell-task" data-label="핵심 실행 내용">막판 <code>20초</code> 선행·추입 경합, 루키(데뷔 <code>8전</code> 안팎)·컨디션·날씨 <code>5타입</code> 상성, 독보적 1등 약 <code>10%</code> 유지, 복승·연승 <code>2~3등</code> 경합, 화면 이탈 과격차 방지 (<code>41671번 경기</code> 기준)</td><td class="cell-verify" data-label="현행 정본 대조"><span class="verify-badge v-adjust">조율 필요</span><div class="verify-note"><code>Derby_Race_08 v2.5.1</code> §2.3 날씨 <code>4종</code>(<code>CLEAR/RAIN/WIND/HEAT</code>) · <code>03 v2.5.1</code> §1 연승식(<code>Place</code>) 미사용과 차이</div></td><td class="cell-owner" data-label="담당/협의">지명우 부장·김상엽 이사</td><td class="cell-status" data-label="유형"><span class="status-badge badge-progress">진행 중/유지</span></td></tr><tr data-group="bot" data-verify="new" data-search="ai-15 봇·어뷰징 기록 공백 방지용 매 경기 기본 봇 투입(심야·한산 시간 소량, 실유저 비례: `1명→1~2명`, `3~4명→4~5명`, 과다 투입 금지) **`[신규 보강]`** 정본 내 실유저 비례 봇 투입 정책 미정의 (단독 1인 적중 `1.00x` 원금 보존 예외는 `derby_race_03`·`rumble_pit_03` 기반영) 지명우 부장 확정"><td class="cell-id" data-label="ID"><code>AI-15</code></td><td class="cell-area" data-label="영역"><span class="area-pill">봇·어뷰징</span></td><td class="cell-task" data-label="핵심 실행 내용">기록 공백 방지용 매 경기 기본 봇 투입(심야·한산 시간 소량, 실유저 비례: <code>1명→1~2명</code>, <code>3~4명→4~5명</code>, 과다 투입 금지)</td><td class="cell-verify" data-label="현행 정본 대조"><span class="verify-badge v-new">신규 보강</span><div class="verify-note">정본 내 실유저 비례 봇 투입 정책 미정의 (단독 1인 적중 <code>1.00x</code> 원금 보존 예외는 <code>Derby_Race_03</code>·<code>Rumble_Pit_03</code> 기반영)</div></td><td class="cell-owner" data-label="담당/협의">지명우 부장</td><td class="cell-status" data-label="유형"><span class="status-badge badge-confirmed">확정</span></td></tr><tr data-group="bot" data-verify="new" data-search="ai-16 봇·어뷰징 투계 전체 닭 동시 배팅(고배당 케이스 포함) 어뷰징 가능성 재점검 **`[신규 보강]`** `rumble_pit_03 v2.3.1` 정산 공식·수수료 `8%` 기준 양방/고배당 시뮬레이션 검증 항목 미정의 지명우 부장 확정 (점검)"><td class="cell-id" data-label="ID"><code>AI-16</code></td><td class="cell-area" data-label="영역"><span class="area-pill">봇·어뷰징</span></td><td class="cell-task" data-label="핵심 실행 내용">투계 전체 닭 동시 배팅(고배당 케이스 포함) 어뷰징 가능성 재점검</td><td class="cell-verify" data-label="현행 정본 대조"><span class="verify-badge v-new">신규 보강</span><div class="verify-note"><code>Rumble_Pit_03 v2.3.1</code> 정산 공식·수수료 <code>8%</code> 기준 양방/고배당 시뮬레이션 검증 항목 미정의</div></td><td class="cell-owner" data-label="담당/협의">지명우 부장</td><td class="cell-status" data-label="유형"><span class="status-badge badge-confirmed">확정 (점검)</span></td></tr><tr data-group="bot" data-verify="adjust" data-search="ai-17 봇·시스템 배팅 마감 직전(`5초 전`) 몰림 대응: 경기 `30분 전` 승패 사전 생성·은닉 논의, 마감 후 확정 배당 전 `15~20초` 연출 구간 활용 봇 보정 및 경기 전 배당 확정 **`[조율 필요]`** 현행 경주 `30초 전` 마감(`derby_race_08`), 격투 사전 `10초 전`/인플레이 `5.0초 전` 락(`rumble_pit_03`)·`jit` 보안(`08 v2.3.1` §3.2)과 타임라인 정합 필요 지명우 부장 진행 중"><td class="cell-id" data-label="ID"><code>AI-17</code></td><td class="cell-area" data-label="영역"><span class="area-pill">봇·시스템</span></td><td class="cell-task" data-label="핵심 실행 내용">배팅 마감 직전(<code>5초 전</code>) 몰림 대응: 경기 <code>30분 전</code> 승패 사전 생성·은닉 논의, 마감 후 확정 배당 전 <code>15~20초</code> 연출 구간 활용 봇 보정 및 경기 전 배당 확정</td><td class="cell-verify" data-label="현행 정본 대조"><span class="verify-badge v-adjust">조율 필요</span><div class="verify-note">현행 경주 <code>30초 전</code> 마감(<code>Derby_Race_08</code>), 격투 사전 <code>10초 전</code>/인플레이 <code>5.0초 전</code> 락(<code>Rumble_Pit_03</code>)·<code>JIT</code> 보안(<code>08 v2.3.1</code> §3.2)과 타임라인 정합 필요</div></td><td class="cell-owner" data-label="담당/협의">지명우 부장</td><td class="cell-status" data-label="유형"><span class="status-badge badge-progress">진행 중</span></td></tr><tr data-group="bot" data-verify="adjust" data-search="ai-18 rtp·프로모션 단계별·계정별 rtp 운영: 초반 전체 `100~105%`(루키 `105~110%`, 일반 `92~94%`) → `3~4개월` 후 일반 `89%`대 점진 하향·전체 `93%`대 수렴, 회원 평가 가중치 연동 및 고액 경기 반대쪽 더미 방어 **`[조율 필요]`** 현행 정본 순수 파리뮤추얼 고정 수수료(경주 `10%`·목표 rtp `90%`, 격투 `8%`, 단판 손실 `0`)와 상이 (`03 v2.5.1` §4.4는 차등 rtp 확장 파라미터만 예약) 지명우 부장 확정/진행 중"><td class="cell-id" data-label="ID"><code>AI-18</code></td><td class="cell-area" data-label="영역"><span class="area-pill">RTP·프로모션</span></td><td class="cell-task" data-label="핵심 실행 내용">단계별·계정별 RTP 운영: 초반 전체 <code>100~105%</code>(루키 <code>105~110%</code>, 일반 <code>92~94%</code>) → <code>3~4개월</code> 후 일반 <code>89%</code>대 점진 하향·전체 <code>93%</code>대 수렴, 회원 평가 가중치 연동 및 고액 경기 반대쪽 더미 방어</td><td class="cell-verify" data-label="현행 정본 대조"><span class="verify-badge v-adjust">조율 필요</span><div class="verify-note">현행 정본 순수 파리뮤추얼 고정 수수료(경주 <code>10%</code>·목표 RTP <code>90%</code>, 격투 <code>8%</code>, 단판 손실 <code>0</code>)와 상이 (<code>03 v2.5.1</code> §4.4는 차등 RTP 확장 파라미터만 예약)</div></td><td class="cell-owner" data-label="담당/협의">지명우 부장</td><td class="cell-status" data-label="유형"><span class="status-badge badge-progress">확정/진행 중</span></td></tr><tr data-group="special" data-verify="new" data-search="ai-19 스페셜·이벤트 그랑프리(오프로드 랠리 `4~5분`, 물웅덩이·쓰러진 나무 불특정 장애물) 및 커뮤니티 프라이즈(수수료 `10%` 일부 적립 노출, 사전 예고·팡파레, 실유저 최다 배팅 닭 당첨 및 타 닭 더미 노이즈) 설계 **`[신규 보강]`** `derby_race` 정본 내 스페셜 경기·적립 풀 규칙서 미정의 지명우 부장·김상엽 이사 확정 (상세 설계)"><td class="cell-id" data-label="ID"><code>AI-19</code></td><td class="cell-area" data-label="영역"><span class="area-pill">스페셜·이벤트</span></td><td class="cell-task" data-label="핵심 실행 내용">그랑프리(오프로드 랠리 <code>4~5분</code>, 물웅덩이·쓰러진 나무 불특정 장애물) 및 커뮤니티 프라이즈(수수료 <code>10%</code> 일부 적립 노출, 사전 예고·팡파레, 실유저 최다 배팅 닭 당첨 및 타 닭 더미 노이즈) 설계</td><td class="cell-verify" data-label="현행 정본 대조"><span class="verify-badge v-new">신규 보강</span><div class="verify-note"><code>Derby_Race</code> 정본 내 스페셜 경기·적립 풀 규칙서 미정의</div></td><td class="cell-owner" data-label="담당/협의">지명우 부장·김상엽 이사</td><td class="cell-status" data-label="유형"><span class="status-badge badge-confirmed">확정 (상세 설계)</span></td></tr><tr data-group="schedule" data-verify="new" data-search="ai-20 일정·빌드 1월 마지막 데이터 업데이트 일정을 기존 예고 대비 `1~2주` 순연, 개발팀 인계 후 완성도 보강 버전으로 일괄 공개 **`[신규 보강]`** `rooster_rumble_스토어 및 라운지 통합 일정.md` 5차(`2027-01-22`) 일정 재조정 반영 필요 개발팀·대표님 확정"><td class="cell-id" data-label="ID"><code>AI-20</code></td><td class="cell-area" data-label="영역"><span class="area-pill">일정·빌드</span></td><td class="cell-task" data-label="핵심 실행 내용">1월 마지막 데이터 업데이트 일정을 기존 예고 대비 <code>1~2주</code> 순연, 개발팀 인계 후 완성도 보강 버전으로 일괄 공개</td><td class="cell-verify" data-label="현행 정본 대조"><span class="verify-badge v-new">신규 보강</span><div class="verify-note"><code>ROOSTER_RUMBLE_스토어 및 라운지 통합 일정.md</code> 5차(<code>2027-01-22</code>) 일정 재조정 반영 필요</div></td><td class="cell-owner" data-label="담당/협의">개발팀·대표님</td><td class="cell-status" data-label="유형"><span class="status-badge badge-confirmed">확정</span></td></tr><tr data-group="schedule" data-verify="new" data-search="ai-21 일정·데모 `3~4월` 기기 발주 출장(`지명우 부장`·`김상엽 이사` 2인)용 경량 레이아웃 데모 제작(디스플레이 출력 확인 전용, 1월 말 제주도 협의 후 착수 확정) **`[신규 보강]`** `스토어·라운지 통합 일정` 내 `3~4월` 출장 데모 마일스톤 미기재 지명우 부장·김상엽 이사·개발팀 확정 (착수 조건부)"><td class="cell-id" data-label="ID"><code>AI-21</code></td><td class="cell-area" data-label="영역"><span class="area-pill">일정·데모</span></td><td class="cell-task" data-label="핵심 실행 내용"><code>3~4월</code> 기기 발주 출장(<code>지명우 부장</code>·<code>김상엽 이사</code> 2인)용 경량 레이아웃 데모 제작(디스플레이 출력 확인 전용, 1월 말 제주도 협의 후 착수 확정)</td><td class="cell-verify" data-label="현행 정본 대조"><span class="verify-badge v-new">신규 보강</span><div class="verify-note"><code>스토어·라운지 통합 일정</code> 내 <code>3~4월</code> 출장 데모 마일스톤 미기재</div></td><td class="cell-owner" data-label="담당/협의">지명우 부장·김상엽 이사·개발팀</td><td class="cell-status" data-label="유형"><span class="status-badge badge-confirmed">확정 (착수 조건부)</span></td></tr>
       </tbody>
     </table>
     <div class="empty-state" id="action-empty" style="display:none;">검색·필터 조건과 일치하는 할 일 항목 없음</div>
@@ -594,9 +820,9 @@ tr:hover td { background-color: var(--table-hover); }
     <p>회의 발화 확인 사항과 현행 정본 상호 검증에서 도출된 정합 점검 항목 통합</p>
   </div>
   <div class="table-container">
-    <table>
+    <table class="responsive-table">
       <thead><tr><th>구분</th><th>항목</th><th>확인·결정 내용</th><th>관련 정본 / 항목</th></tr></thead>
-      <tbody><tr><td class="cell-status"><span class="verify-badge v-src">회의 발화</span></td><td class="cell-item"><strong>후반 카메라 팬아웃 시작 지점</strong></td><td>회의 전반(후반 <code>20~30%</code>) vs 후반(마지막 <code>10~20%</code>) vs 정본(<code>90%</code> 접근/<code>98%</code> 정측면) 최종 기준 통일 필요</td><td class="cell-ref"><code>Derby_Race_05 v2.5.0</code> §2.1</td></tr><tr><td class="cell-status"><span class="verify-badge v-src">회의 발화</span></td><td class="cell-item"><strong>경기 교차 간격 구두 수치</strong></td><td>대표님 발화(<code>5분</code> 절반 <code>&quot;2분 50초&quot;</code>, <code>15분</code> 절반 <code>&quot;7분 50초&quot;</code>) vs 실제 절반(<code>2분 30초</code>, <code>7분 30초</code>) 및 정본(<code>30분</code> 간격 <code>48회</code>) 기준 확인 필요</td><td class="cell-ref"><code>Derby_Race_02 v2.4.0</code></td></tr><tr><td class="cell-status"><span class="verify-badge v-src">회의 발화</span></td><td class="cell-item"><strong>그랑프리·커뮤니티 프라이즈 주기·구현 방식</strong></td><td>개최 주기(하루 <code>1~2회</code> / 이틀 <code>1회</code> / 주 <code>1회</code>) 및 최다 배팅 닭 당첨 유도 방식(오프로드 장애물 변수 vs 마감 후 연출 구간 활용) 결정 필요</td><td class="cell-ref"><code>AI-19</code></td></tr><tr><td class="cell-status"><span class="verify-badge v-src">회의 발화</span></td><td class="cell-item"><strong>배당 갱신 쿨타임 최종 수치</strong></td><td><code>5초</code> / <code>10초</code> / <code>15~20초</code> / 현행 정본 <code>1초</code> 스로틀링 중 최종 적용 주기 확정 필요</td><td class="cell-ref"><code>Derby_Race_08 v2.5.1</code> §2.2</td></tr><tr><td class="cell-status"><span class="verify-badge v-src">회의 발화</span></td><td class="cell-item"><strong>마이페이지 통합 범위</strong></td><td>내 정보 화면 내 통합 배팅 내역 범위 및 퀵 이동 메뉴(<code>내 농장</code>·<code>전체 닭</code>·<code>지난 경기</code>) 배치 위치 확정 필요</td><td class="cell-ref"><code>Derby_Race_01 v2.5.0</code> §1.1</td></tr><tr><td class="cell-status"><span class="verify-badge v-src">회의 발화</span></td><td class="cell-item"><strong><code>3~4월</code> 출장지 지명</strong></td><td>녹취 표기(<code>항저우 부산</code>) — 중국 공장 방문 맥락상 항저우 인근 지명 오기 추정, 정확한 도시명 확인 필요</td><td class="cell-ref"><code>AI-21</code></td></tr><tr><td class="cell-status"><span class="verify-badge v-adjust">정본 대조</span></td><td class="cell-item"><strong>날씨 타입 수 및 연승식 도입 경계</strong></td><td>현행 정본 날씨 <code>4종</code>(<code>CLEAR/RAIN/WIND/HEAT</code>) vs 회의 <code>5타입</code>, 현행 연승식(<code>Place</code>) 미사용 vs 회의 복승·연승 <code>2~3등</code> 경합 언급 정합 필요</td><td class="cell-ref"><code>Derby_Race_03 v2.5.1</code> §1 · <code>08 v2.5.1</code> §2.3 / <code>AI-14</code></td></tr><tr><td class="cell-status"><span class="verify-badge v-adjust">정본 대조</span></td><td class="cell-item"><strong>마감·사전 생성·봇 보정·RTP 타임라인</strong></td><td>경주 <code>30초 전</code> 마감·격투 사전 <code>10초 전</code>/인플레이 <code>5초 전</code> 락·목표 RTP <code>90%</code>(단판 손실 <code>0</code>) vs 회의 <code>30분 전</code> 사전 생성·마감 후 <code>15~20초</code> 봇 보정·초기 RTP <code>100~105%</code> 정합 및 프로모션 재원 계정 분리 확정 필요</td><td class="cell-ref"><code>Derby_Race_03</code>/<code>08 v2.5.1</code> · <code>Rumble_Pit_03</code>/<code>08 v2.3.1</code> / <code>AI-17</code>, <code>AI-18</code></td></tr></tbody>
+      <tbody><tr><td class="cell-status cell-badge-lead" data-label="구분"><span class="verify-badge v-src">회의 발화</span></td><td class="cell-item" data-label="항목"><strong>후반 카메라 팬아웃 시작 지점</strong></td><td data-label="확인·결정 내용">회의 전반(후반 <code>20~30%</code>) vs 후반(마지막 <code>10~20%</code>) vs 정본(<code>90%</code> 접근/<code>98%</code> 정측면) 최종 기준 통일 필요</td><td class="cell-ref" data-label="관련 정본 / 항목"><code>Derby_Race_05 v2.5.0</code> §2.1</td></tr><tr><td class="cell-status cell-badge-lead" data-label="구분"><span class="verify-badge v-src">회의 발화</span></td><td class="cell-item" data-label="항목"><strong>경기 교차 간격 구두 수치</strong></td><td data-label="확인·결정 내용">대표님 발화(<code>5분</code> 절반 <code>&quot;2분 50초&quot;</code>, <code>15분</code> 절반 <code>&quot;7분 50초&quot;</code>) vs 실제 절반(<code>2분 30초</code>, <code>7분 30초</code>) 및 정본(<code>30분</code> 간격 <code>48회</code>) 기준 확인 필요</td><td class="cell-ref" data-label="관련 정본 / 항목"><code>Derby_Race_02 v2.4.0</code></td></tr><tr><td class="cell-status cell-badge-lead" data-label="구분"><span class="verify-badge v-src">회의 발화</span></td><td class="cell-item" data-label="항목"><strong>그랑프리·커뮤니티 프라이즈 주기·구현 방식</strong></td><td data-label="확인·결정 내용">개최 주기(하루 <code>1~2회</code> / 이틀 <code>1회</code> / 주 <code>1회</code>) 및 최다 배팅 닭 당첨 유도 방식(오프로드 장애물 변수 vs 마감 후 연출 구간 활용) 결정 필요</td><td class="cell-ref" data-label="관련 정본 / 항목"><code>AI-19</code></td></tr><tr><td class="cell-status cell-badge-lead" data-label="구분"><span class="verify-badge v-src">회의 발화</span></td><td class="cell-item" data-label="항목"><strong>배당 갱신 쿨타임 최종 수치</strong></td><td data-label="확인·결정 내용"><code>5초</code> / <code>10초</code> / <code>15~20초</code> / 현행 정본 <code>1초</code> 스로틀링 중 최종 적용 주기 확정 필요</td><td class="cell-ref" data-label="관련 정본 / 항목"><code>Derby_Race_08 v2.5.1</code> §2.2</td></tr><tr><td class="cell-status cell-badge-lead" data-label="구분"><span class="verify-badge v-src">회의 발화</span></td><td class="cell-item" data-label="항목"><strong>마이페이지 통합 범위</strong></td><td data-label="확인·결정 내용">내 정보 화면 내 통합 배팅 내역 범위 및 퀵 이동 메뉴(<code>내 농장</code>·<code>전체 닭</code>·<code>지난 경기</code>) 배치 위치 확정 필요</td><td class="cell-ref" data-label="관련 정본 / 항목"><code>Derby_Race_01 v2.5.0</code> §1.1</td></tr><tr><td class="cell-status cell-badge-lead" data-label="구분"><span class="verify-badge v-src">회의 발화</span></td><td class="cell-item" data-label="항목"><strong><code>3~4월</code> 출장지 지명</strong></td><td data-label="확인·결정 내용">녹취 표기(<code>항저우 부산</code>) — 중국 공장 방문 맥락상 항저우 인근 지명 오기 추정, 정확한 도시명 확인 필요</td><td class="cell-ref" data-label="관련 정본 / 항목"><code>AI-21</code></td></tr><tr><td class="cell-status cell-badge-lead" data-label="구분"><span class="verify-badge v-adjust">정본 대조</span></td><td class="cell-item" data-label="항목"><strong>날씨 타입 수 및 연승식 도입 경계</strong></td><td data-label="확인·결정 내용">현행 정본 날씨 <code>4종</code>(<code>CLEAR/RAIN/WIND/HEAT</code>) vs 회의 <code>5타입</code>, 현행 연승식(<code>Place</code>) 미사용 vs 회의 복승·연승 <code>2~3등</code> 경합 언급 정합 필요</td><td class="cell-ref" data-label="관련 정본 / 항목"><code>Derby_Race_03 v2.5.1</code> §1 · <code>08 v2.5.1</code> §2.3 / <code>AI-14</code></td></tr><tr><td class="cell-status cell-badge-lead" data-label="구분"><span class="verify-badge v-adjust">정본 대조</span></td><td class="cell-item" data-label="항목"><strong>마감·사전 생성·봇 보정·RTP 타임라인</strong></td><td data-label="확인·결정 내용">경주 <code>30초 전</code> 마감·격투 사전 <code>10초 전</code>/인플레이 <code>5초 전</code> 락·목표 RTP <code>90%</code>(단판 손실 <code>0</code>) vs 회의 <code>30분 전</code> 사전 생성·마감 후 <code>15~20초</code> 봇 보정·초기 RTP <code>100~105%</code> 정합 및 프로모션 재원 계정 분리 확정 필요</td><td class="cell-ref" data-label="관련 정본 / 항목"><code>Derby_Race_03</code>/<code>08 v2.5.1</code> · <code>Rumble_Pit_03</code>/<code>08 v2.3.1</code> / <code>AI-17</code>, <code>AI-18</code></td></tr></tbody>
     </table>
   </div>
 </section>
@@ -616,12 +842,15 @@ let activeVerifyGroup = 'all';
 function applyTheme(theme) {
   document.documentElement.setAttribute('data-theme', theme);
   const icon = document.getElementById('theme-icon');
+  const mIcon = document.getElementById('m-theme-icon');
   const label = document.getElementById('theme-text');
   if (theme === 'light') {
     if (icon) icon.textContent = '🌙';
+    if (mIcon) mIcon.textContent = '🌙';
     if (label) label.textContent = '다크';
   } else {
     if (icon) icon.textContent = '☀️';
+    if (mIcon) mIcon.textContent = '☀️';
     if (label) label.textContent = '화이트';
   }
 }
@@ -652,12 +881,18 @@ function applyFontScale(pct, silent) {
   const clamped = Math.max(FONT_SCALE_MIN, Math.min(FONT_SCALE_MAX, pct));
   currentFontPct = clamped;
   document.documentElement.style.setProperty('--font-scale', (clamped / 100).toFixed(2));
-  const resetBtn = document.getElementById('font-reset-btn');
-  const decBtn = document.getElementById('font-dec-btn');
-  const incBtn = document.getElementById('font-inc-btn');
-  if (resetBtn) resetBtn.textContent = `${clamped}%`;
-  if (decBtn) decBtn.disabled = clamped <= FONT_SCALE_MIN;
-  if (incBtn) incBtn.disabled = clamped >= FONT_SCALE_MAX;
+  ['font-reset-btn', 'm-font-reset-btn'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.textContent = `${clamped}%`;
+  });
+  ['font-dec-btn', 'm-font-dec-btn'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.disabled = clamped <= FONT_SCALE_MIN;
+  });
+  ['font-inc-btn', 'm-font-inc-btn'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.disabled = clamped >= FONT_SCALE_MAX;
+  });
   try { localStorage.setItem(FONT_SCALE_KEY, String(clamped)); } catch (e) {}
   if (!silent) showToast(`글자 크기 ${clamped}%`);
 }
@@ -670,6 +905,20 @@ function resetFontScale() {
   applyFontScale(100, false);
 }
 
+function openDrawer() {
+  document.body.classList.add('drawer-open');
+}
+
+function closeDrawer() {
+  document.body.classList.remove('drawer-open');
+}
+
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape' && document.body.classList.contains('drawer-open')) {
+    closeDrawer();
+  }
+});
+
 document.addEventListener('DOMContentLoaded', () => {
   let savedPct = 100;
   try {
@@ -677,6 +926,11 @@ document.addEventListener('DOMContentLoaded', () => {
     if (!Number.isNaN(raw)) savedPct = raw;
   } catch (e) {}
   applyFontScale(savedPct, true);
+  document.querySelectorAll('.toc-nav a[href^="#"]').forEach(a => {
+    a.addEventListener('click', () => {
+      if (window.matchMedia('(max-width: 960px)').matches) closeDrawer();
+    });
+  });
 });
 
 function toggleGroupManual(id) {
