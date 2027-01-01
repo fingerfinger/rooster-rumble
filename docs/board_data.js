@@ -1,9 +1,9 @@
 // ROOSTER RUMBLE 웹보드 자동 생성 데이터 (v2.2 마크다운 본문 임베딩)
-// 생성 일시: 2027-01-01 19:16:36
+// 생성 일시: 2027-01-01 20:16:20
 window.BOARD_DATA = {
   "project_title": "ROOSTER RUMBLE 아카이브 & 웹보드",
   "project_subtitle": "프로젝트 최종 확정 산출물 포털",
-  "last_sync": "2027-01-01 19:16:36",
+  "last_sync": "2027-01-01 20:16:20",
   "total_items": 124,
   "menu_sections": [
     {
@@ -3034,23 +3034,22 @@ window.BOARD_DATA = {
       "src": "회의록/261231/회의_기획개발_피드백_및_할일_261231.html",
       "dest": "docs/common/qa/meeting_261231.html",
       "is_final": false,
-      "badge": "회의록·비공개",
+      "badge": "회의록",
       "badge_type": "secondary",
-      "desc": "2026-12-31 회의 핵심 요약 및 현행 정본 상호 검증 — 실행 할 일 21건(AI-01~AI-21), 정본 대조 3분류, 확정 필요 7건 (마스터 전용 비공개)",
+      "desc": "2026-12-31 회의 핵심 요약 및 현행 정본 상호 검증 — 실행 할 일 21건(AI-01~AI-21), 정본 대조 3분류, 확정 필요 7건",
       "tags": [
         "회의록",
-        "비공개",
         "피드백",
         "할일",
         "261231"
       ],
       "exists": true,
-      "file_size": "89.7 KB",
-      "bytes": 91820,
-      "updated_at": "2027-01-01 19:16",
+      "file_size": "89.6 KB",
+      "bytes": 91774,
+      "updated_at": "2027-01-01 20:16",
       "ext": "html",
       "url": "common/qa/meeting_261231.html",
-      "is_hidden": true,
+      "is_hidden": false,
       "is_pinned": false
     },
     {
