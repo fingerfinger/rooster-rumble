@@ -358,9 +358,45 @@ def main():
 
     print(f"\n[보안 설정] 문서 상태: 공개 {public_count}개, 감추기(기본) {hidden_count}개, 필독 {len(pinned_set)}개")
 
+    # 3.9 직전 board_data.json 스냅샷 로드 (변경 사항 알림 초안 생성용)
+    json_path = docs_dir / "board_data.json"
+    prev_items_by_id = {}
+    if json_path.exists():
+        try:
+            with open(json_path, "r", encoding="utf-8") as f:
+                prev_meta = json.load(f)
+            for pit in prev_meta.get("items", []):
+                prev_items_by_id[pit.get("id")] = {
+                    "title": pit.get("title", ""),
+                    "size": pit.get("size", ""),
+                    "updated": pit.get("updated", ""),
+                    "is_hidden": pit.get("is_hidden", True),
+                    "content_len": len(pit.get("content", "") or ""),
+                    "url": pit.get("url", "")
+                }
+        except Exception:
+            prev_items_by_id = {}
+
     # 4. 메타데이터 JS 및 JSON 출력
     print("\n[4/4] 웹보드 배포 데이터 파일 갱신...")
     now_str = datetime.datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+
+    # 변경 사항 diff 계산 (공개 문서 기준 + 전체 변경 추적)
+    added_docs = []
+    updated_docs = []
+    for it in processed_items:
+        it_id = it.get("id")
+        if it.get("is_hidden"):
+            continue
+        prev = prev_items_by_id.get(it_id)
+        if not prev or prev.get("is_hidden"):
+            added_docs.append(it.get("title", it_id))
+        else:
+            cur_len = len(it.get("content", "") or "")
+            if (prev.get("updated") != it.get("updated") or
+                prev.get("size") != it.get("size") or
+                prev.get("content_len") != cur_len):
+                updated_docs.append(it.get("title", it_id))
 
     board_meta = {
         "project_title": config.get("project_title", "ROOSTER RUMBLE 웹보드"),
@@ -372,7 +408,6 @@ def main():
     }
 
     # board_data.json 저장
-    json_path = docs_dir / "board_data.json"
     with open(json_path, "w", encoding="utf-8") as f:
         json.dump(board_meta, f, ensure_ascii=False, indent=2)
 
@@ -400,6 +435,16 @@ def main():
                     r'<script\s+src=["\']board_data\.js(?:\?[^"\']*)?["\']\s*></script>',
                     f'<script src="board_data.js?v={ver_tag}"></script>',
                     ht_content
+                )
+                ht_fixed = re.sub(
+                    r'<script\s+src=["\']auth_config\.js(?:\?[^"\']*)?["\']\s*></script>',
+                    f'<script src="auth_config.js?v={ver_tag}"></script>',
+                    ht_fixed
+                )
+                ht_fixed = re.sub(
+                    r'<script\s+src=["\']auth_client\.js(?:\?[^"\']*)?["\']\s*></script>',
+                    f'<script src="auth_client.js?v={ver_tag}"></script>',
+                    ht_fixed
                 )
                 with open(html_file, "w", encoding="utf-8") as f:
                     f.write(ht_fixed)
@@ -488,8 +533,14 @@ def main():
                             selected_files = [f for _, f in file_items]
                         else:
                             selected_files = [file_items[i][1] for i in sorted(chosen_indices)]
-                            # 웹보드 데이터 파일이 변경된 경우 웹보드 동작을 위해 함께 포함
-                            essential_docs = ["docs/board_data.js", "docs/board_data.json", "docs/board_visibility.json"]
+                            # 웹보드 데이터 및 인증 파일이 변경된 경우 함께 포함
+                            essential_docs = [
+                                "docs/board_data.js",
+                                "docs/board_data.json",
+                                "docs/board_visibility.json",
+                                "docs/auth_config.js",
+                                "docs/auth_client.js",
+                            ]
                             for ed in essential_docs:
                                 for _, fn in file_items:
                                     if fn == ed and fn not in selected_files:
@@ -538,8 +589,28 @@ def main():
                 if share_script.exists():
                     print("\n[연동] 공유 폴더(01_Documents) 동일 상태 자동 동기화 실행...")
                     subprocess.run([sys.executable, str(share_script)], check=True)
+
+                # 웹보드 변경 알림 초안 자동 생성 (마스터 사전 검토·수정 후 회원 발송)
+                if "--no-notify" not in sys.argv:
+                    send_update_notification_draft(
+                        project_root=Path(__file__).resolve().parent,
+                        now_str=now_str,
+                        commit_msg=commit_msg,
+                        added_docs=added_docs,
+                        updated_docs=updated_docs,
+                        selected_files=selected_files
+                    )
         except Exception as e:
             print(f"\n❌ Git 푸시 중 오류 발생: {e}")
+    elif "--notify-draft" in sys.argv:
+        send_update_notification_draft(
+            project_root=Path(__file__).resolve().parent,
+            now_str=now_str,
+            commit_msg=f"웹보드 수동 업데이트 알림 ({now_str})",
+            added_docs=added_docs,
+            updated_docs=updated_docs,
+            selected_files=[]
+        )
     elif "--share" in sys.argv:
         import subprocess
         share_script = Path(__file__).resolve().parent / "tools" / "sync_share_docs.py"
@@ -547,6 +618,95 @@ def main():
             subprocess.run([sys.executable, str(share_script)], check=True)
     else:
         print("\n[안내] 공유 폴더(01_Documents) 동시 동기화: --share 또는 --push 옵션 사용")
+
+
+def send_update_notification_draft(project_root, now_str, commit_msg, added_docs, updated_docs, selected_files):
+    """배포 변경 사항을 요약해 Apps Script 알림 초안(Draft)으로 등록하고 마스터에게 사전 검토 메일 발송"""
+    import urllib.request
+
+    secret_file = project_root / ".webboard_notify_secret.json"
+    if not secret_file.exists():
+        print("\n[알림 안내] .webboard_notify_secret.json 미설정으로 변경 알림 초안 전송을 건너뜁니다.")
+        print("           설정 방법: tools/auth_backend/설치_및_운영_가이드.md 참고")
+        return
+
+    try:
+        with open(secret_file, "r", encoding="utf-8") as f:
+            secret = json.load(f)
+        api_url = str(secret.get("api_url", "")).strip()
+        sync_api_key = str(secret.get("sync_api_key", "")).strip()
+        if not api_url or not sync_api_key:
+            print("\n[알림 안내] .webboard_notify_secret.json에 api_url 또는 sync_api_key가 비어 있습니다.")
+            return
+
+        date_only = now_str.split(" ")[0]
+        subject = f"[ROOSTER RUMBLE 웹보드] 업데이트 안내 ({date_only})"
+
+        lines = [
+            "안녕하세요.",
+            "ROOSTER RUMBLE 산출물 웹보드에 최신 변경 사항이 반영되었습니다.",
+            "",
+            f"■ 배포 일시: {now_str}",
+            f"■ 업데이트 메모: {commit_msg}",
+            ""
+        ]
+
+        if added_docs:
+            lines.append(f"■ 신규/공개 문서 ({len(added_docs)}건)")
+            for d in added_docs[:20]:
+                lines.append(f"  - {d}")
+            if len(added_docs) > 20:
+                lines.append(f"  - 외 {len(added_docs) - 20}건")
+            lines.append("")
+
+        if updated_docs:
+            lines.append(f"■ 수정된 문서 ({len(updated_docs)}건)")
+            for d in updated_docs[:20]:
+                lines.append(f"  - {d}")
+            if len(updated_docs) > 20:
+                lines.append(f"  - 외 {len(updated_docs) - 20}건")
+            lines.append("")
+
+        if not added_docs and not updated_docs and selected_files:
+            doc_files = [sf for sf in selected_files if sf.startswith("docs/") and not sf.endswith(("board_data.js", "board_data.json"))]
+            if doc_files:
+                lines.append(f"■ 변경된 파일 ({len(doc_files)}건)")
+                for sf in doc_files[:15]:
+                    lines.append(f"  - {sf}")
+                if len(doc_files) > 15:
+                    lines.append(f"  - 외 {len(doc_files) - 15}건")
+                lines.append("")
+
+        lines.append("웹보드에 로그인하여 변경된 최신 문서를 확인해 주세요.")
+        body = "\n".join(lines)
+        summary = f"신규 {len(added_docs)}건 · 수정 {len(updated_docs)}건 ({date_only})"
+
+        payload = json.dumps({
+            "action": "notify_create_draft",
+            "api_key": sync_api_key,
+            "subject": subject,
+            "body": body,
+            "changed_summary": summary,
+            "recipients_mode": "all",
+            "notify_master": True
+        }, ensure_ascii=False).encode("utf-8")
+
+        req = urllib.request.Request(
+            api_url,
+            data=payload,
+            headers={"Content-Type": "text/plain;charset=utf-8"},
+            method="POST"
+        )
+        print("\n[연동] 웹보드 변경 알림 초안 등록 및 마스터 확인 메일 발송 중...")
+        with urllib.request.urlopen(req, timeout=25) as resp:
+            resp_data = json.loads(resp.read().decode("utf-8", errors="replace"))
+        if resp_data.get("ok"):
+            print(f"  ✅ {resp_data.get('message', '초안 등록 완료')} (ID: {resp_data.get('draft_id')})")
+            print("  👉 마스터 메일 또는 웹보드 [관리자 > 변경 알림 발송함]에서 내용을 수정 후 발송해 주세요.")
+        else:
+            print(f"  ⚠️ 알림 초안 등록 실패: {resp_data.get('error')}")
+    except Exception as e:
+        print(f"  ⚠️ 변경 알림 초안 전송 중 오류(배포 자체는 정상 완료): {e}")
 
 if __name__ == "__main__":
     main()

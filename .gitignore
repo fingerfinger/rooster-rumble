@@ -30,3 +30,8 @@ tools/source_cache/
 # Internal confidential meeting notes (never push to GitHub / webboard)
 내부회의록_261211_대표_부장.md
 회의록/
+
+# Webboard Auth & Notification local secret (SYNC_API_KEY & Apps Script backend)
+.webboard_notify_secret.json
+tools/auth_backend/.env*
+tools/auth_backend/Code.gs
