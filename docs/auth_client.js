@@ -10,6 +10,8 @@
   const USER_CACHE_KEY = 'rooster_auth_user_cache_v2';
 
   let currentUser = null;
+  let currentIsLocalBypass = false;
+  let originalVisibilitySnapshot = null;
   let signupVerifiedToken = '';
   let signupVerifiedEmail = '';
   let signupCooldownTimer = null;
@@ -173,7 +175,7 @@
   // =========================================================================
 
   function switchAuthView(viewName) {
-    const views = ['login', 'signup', 'forgot', 'signupDone'];
+    const views = ['checking', 'login', 'signup', 'forgot', 'signupDone'];
     views.forEach(v => {
       const el = document.getElementById('authView_' + v);
       if (el) el.style.display = (v === viewName) ? 'block' : 'none';
@@ -193,6 +195,30 @@
       const el = document.getElementById('forgotEmailInput');
       if (el) setTimeout(() => el.focus(), 60);
     }
+  }
+
+  function snapshotOriginalBoardVisibility() {
+    if (originalVisibilitySnapshot || !window.BOARD_DATA || !window.BOARD_DATA.items) return;
+    originalVisibilitySnapshot = {};
+    window.BOARD_DATA.items.forEach(item => {
+      originalVisibilitySnapshot[item.id] = {
+        is_hidden: item.is_hidden === true,
+        is_pinned: item.is_pinned === true,
+        is_issue: item.is_issue === true
+      };
+    });
+  }
+
+  function restoreOriginalBoardVisibility() {
+    if (!originalVisibilitySnapshot || !window.BOARD_DATA || !window.BOARD_DATA.items) return;
+    window.BOARD_DATA.items.forEach(item => {
+      const orig = originalVisibilitySnapshot[item.id];
+      if (orig) {
+        item.is_hidden = orig.is_hidden;
+        item.is_pinned = orig.is_pinned;
+        item.is_issue = orig.is_issue;
+      }
+    });
   }
 
   function resetSignupForm() {
@@ -233,8 +259,8 @@
       return;
     }
 
-    setMsg('gateLoginMsg', '로그인 확인 중...', 'info');
-    setButtonLoading(btn, true, '로그인 확인 중...');
+    setMsg('gateLoginMsg', '⏳ 인증 서버에서 로그인 정보를 확인하고 있습니다 (약 1~3초 소요)...', 'info');
+    setButtonLoading(btn, true, '⏳ 로그인 확인 중...');
 
     const res = await apiCall('login', { email: email, password: password });
     setButtonLoading(btn, false);
@@ -259,8 +285,8 @@
       return;
     }
 
-    setMsg('gateSignupMsg', '인증메일을 발송하는 중입니다...', 'info');
-    setButtonLoading(btn, true, '발송 중...');
+    setMsg('gateSignupMsg', '⏳ 인증메일을 발송하는 중입니다 (약 1~3초 소요)...', 'info');
+    setButtonLoading(btn, true, '⏳ 발송 중...');
 
     const res = await apiCall('request_signup_code', { email: email });
     setButtonLoading(btn, false);
@@ -343,8 +369,8 @@
       return;
     }
 
-    setMsg('gateSignupMsg', '가입 신청 및 마스터 알림 발송 중...', 'info');
-    setButtonLoading(btn, true, '신청 처리 중...');
+    setMsg('gateSignupMsg', '⏳ 가입 신청 및 마스터 알림 발송 중입니다 (약 2~4초 소요)...', 'info');
+    setButtonLoading(btn, true, '⏳ 신청 처리 중...');
 
     const res = await apiCall('submit_signup', {
       email: signupVerifiedEmail,
@@ -375,8 +401,8 @@
       return;
     }
 
-    setMsg('gateForgotMsg', '임시 비밀번호 발급 및 발송 중...', 'info');
-    setButtonLoading(btn, true, '발송 중...');
+    setMsg('gateForgotMsg', '⏳ 임시 비밀번호 발급 및 메일 발송 중입니다 (약 1~3초 소요)...', 'info');
+    setButtonLoading(btn, true, '⏳ 발송 중...');
 
     const res = await apiCall('forgot_password', { email: email });
     setButtonLoading(btn, false);
@@ -397,8 +423,12 @@
 
   function completeAuthorization(user, isLocalBypass) {
     currentUser = user;
+    currentIsLocalBypass = !!isLocalBypass;
     window.isAppAuthorized = true;
     window.currentUserRole = (user && user.role === 'master') ? 'master' : 'viewer';
+
+    snapshotOriginalBoardVisibility();
+    restoreOriginalBoardVisibility();
 
     const overlay = document.getElementById('authGateOverlay');
     if (overlay) {
@@ -410,21 +440,24 @@
     if (typeof window.launchAppContent === 'function') {
       window.launchAppContent();
     }
-    updateAuthHeaderUI(isLocalBypass);
+    updateAuthHeaderUI(currentIsLocalBypass);
 
+    // 권한 전환(마스터 <-> 일반) 및 재로그인 시에도 필독·사이드바·목록을 확실히 최신 상태로 재렌더링
     if (window.BOARD_DATA && window.BOARD_DATA.items) {
-      if (typeof window.loadMasterVisibilityOverrides === 'function') {
-        window.loadMasterVisibilityOverrides(window.BOARD_DATA.items);
+      if (typeof window.loadPinnedIssues === 'function') {
+        window.loadPinnedIssues(window.BOARD_DATA.items);
       }
       if (typeof window.renderSidebarMenu === 'function') {
         window.renderSidebarMenu(window.BOARD_DATA.menu_sections, window.BOARD_DATA.items);
       }
-      if (typeof window.renderCurrentItems === 'function') {
+      if (typeof window.selectMenuItem === 'function') {
+        window.selectMenuItem('view_issues');
+      } else if (typeof window.renderCurrentItems === 'function') {
         window.renderCurrentItems();
       }
     }
 
-    if (isLocalBypass) {
+    if (currentIsLocalBypass) {
       if (typeof window.showToast === 'function') {
         window.showToast('로컬 미리보기(file://) 모드로 열람 중입니다.', '💻');
       }
@@ -450,16 +483,17 @@
   }
 
   function updateAuthHeaderUI(isLocalBypass) {
+    const bypass = (typeof isLocalBypass === 'boolean') ? isLocalBypass : currentIsLocalBypass;
     const isMaster = (window.currentUserRole === 'master');
     const masterBadge = document.getElementById('masterHeaderBadge');
     if (masterBadge) masterBadge.style.display = isMaster ? 'flex' : 'none';
 
     const adminBtn = document.getElementById('btnOpenAdminPanel');
-    if (adminBtn) adminBtn.style.display = (isMaster && !isLocalBypass) ? 'inline-flex' : 'none';
+    if (adminBtn) adminBtn.style.display = (isMaster && !bypass) ? 'inline-flex' : 'none';
 
     const accountBtn = document.getElementById('btnOpenAccountModal');
     if (accountBtn) {
-      if (currentUser && !isLocalBypass) {
+      if (currentUser && !bypass) {
         accountBtn.style.display = 'inline-flex';
         const label = document.getElementById('headerUserLabel');
         if (label) label.textContent = currentUser.name || currentUser.email;
@@ -469,7 +503,7 @@
     }
 
     const lockBtn = document.getElementById('btnHeaderLogout');
-    if (lockBtn) lockBtn.style.display = isLocalBypass ? 'none' : 'inline-flex';
+    if (lockBtn) lockBtn.style.display = bypass ? 'none' : 'inline-flex';
 
     const masterCacheSection = document.getElementById('masterCacheResetSection');
     if (masterCacheSection) masterCacheSection.style.display = isMaster ? 'block' : 'none';
@@ -1105,18 +1139,21 @@
       setupWarn.style.display = cfg.apiUrl ? 'none' : 'block';
     }
 
-    // 2) 저장된 세션 토큰이 있으면 백엔드에 유효성 검증
+    // 2) 저장된 세션 토큰이 있으면 로딩 스피너 표시 후 백엔드에 유효성 검증
     const savedToken = getStoredToken();
     if (savedToken && cfg.apiUrl) {
-      setMsg('gateLoginMsg', '로그인 세션 확인 중...', 'info');
+      const overlay = document.getElementById('authGateOverlay');
+      if (overlay) {
+        overlay.style.display = 'flex';
+        overlay.style.opacity = '1';
+      }
+      switchAuthView('checking');
       const res = await apiCall('check_session', { token: savedToken });
       if (res.ok && res.user) {
-        setMsg('gateLoginMsg', '', '');
         completeAuthorization(res.user, false);
         return;
       }
       clearSessionToken();
-      setMsg('gateLoginMsg', '', '');
     }
 
     // 3) 미로그인 상태 -> 로그인 게이트 표시
@@ -1132,6 +1169,7 @@
   // 전역 공개 API
   window.WebboardAuth = {
     init: initWebboardAuth,
+    updateHeaderUI: updateAuthHeaderUI,
     switchAuthView: switchAuthView,
     resetSignupForm: resetSignupForm,
     handleLoginSubmit: handleLoginSubmit,

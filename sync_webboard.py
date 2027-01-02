@@ -368,8 +368,8 @@ def main():
             for pit in prev_meta.get("items", []):
                 prev_items_by_id[pit.get("id")] = {
                     "title": pit.get("title", ""),
-                    "size": pit.get("size", ""),
-                    "updated": pit.get("updated", ""),
+                    "size": pit.get("file_size", ""),
+                    "updated_at": pit.get("updated_at", ""),
                     "is_hidden": pit.get("is_hidden", True),
                     "content_len": len(pit.get("content", "") or ""),
                     "url": pit.get("url", "")
@@ -393,8 +393,8 @@ def main():
             added_docs.append(it.get("title", it_id))
         else:
             cur_len = len(it.get("content", "") or "")
-            if (prev.get("updated") != it.get("updated") or
-                prev.get("size") != it.get("size") or
+            if (prev.get("updated_at") != it.get("updated_at") or
+                prev.get("size") != it.get("file_size") or
                 prev.get("content_len") != cur_len):
                 updated_docs.append(it.get("title", it_id))
 

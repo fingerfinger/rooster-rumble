@@ -158,7 +158,8 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 0 20px;
+      gap: 12px;
+      padding: 0 16px;
       flex-shrink: 0;
       z-index: 100;
     }
@@ -206,9 +207,17 @@
     .header-right {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 8px;
       white-space: nowrap;
-      flex-shrink: 0;
+      min-width: 0;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .header-right::-webkit-scrollbar {
+      display: none;
+    }
+    @media (max-width: 1480px) {
+      .sync-status { display: none; }
     }
 
     .sync-status {
@@ -238,14 +247,14 @@
       background: var(--bg-surface);
       color: var(--text-main);
       border: 1px solid var(--border-subtle);
-      padding: 6px 12px;
+      padding: 5px 10px;
       border-radius: var(--radius-sm);
-      font-size: 0.8rem;
+      font-size: 0.79rem;
       font-weight: 600;
       cursor: pointer;
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 5px;
       transition: var(--transition);
       text-decoration: none;
       white-space: nowrap;
@@ -2340,6 +2349,94 @@
       font-size: 0.82rem;
       line-height: 1.5;
     }
+    .auth-checking-box {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 22px 10px 16px;
+      gap: 12px;
+    }
+    .auth-spinner {
+      width: 34px;
+      height: 34px;
+      border: 3px solid var(--border-subtle);
+      border-top-color: #60a5fa;
+      border-radius: 50%;
+      animation: authSpin 0.8s linear infinite;
+    }
+    @keyframes authSpin {
+      to { transform: rotate(360deg); }
+    }
+    .auth-checking-title {
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+    .auth-checking-desc {
+      font-size: 0.81rem;
+      color: var(--text-muted);
+      line-height: 1.55;
+    }
+
+    /* File List Sort Controls */
+    .sort-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+    .sort-select {
+      background: var(--bg-surface);
+      color: var(--text-main);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      padding: 7px 10px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      outline: none;
+      transition: var(--transition);
+    }
+    .sort-select:hover,
+    .sort-select:focus {
+      border-color: #60a5fa;
+    }
+    .btn-sort-dir {
+      background: var(--bg-surface);
+      color: var(--text-secondary);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      padding: 7px 10px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: var(--transition);
+      font-variant-numeric: tabular-nums;
+    }
+    .btn-sort-dir:hover:not(:disabled) {
+      border-color: #60a5fa;
+      color: #60a5fa;
+    }
+    .btn-sort-dir:disabled {
+      opacity: 0.45;
+      cursor: default;
+    }
+    [data-theme="light"] .sort-select,
+    [data-theme="light"] .btn-sort-dir {
+      background: #ffffff;
+      border-color: #cbd5e1;
+      color: #0f172a;
+    }
+    [data-theme="light"] .sort-select:hover,
+    [data-theme="light"] .sort-select:focus,
+    [data-theme="light"] .btn-sort-dir:hover:not(:disabled) {
+      border-color: #1d4ed8;
+      color: #1d4ed8;
+    }
 
     /* Account & Master Admin Modals */
     .admin-pending-pill {
@@ -3466,6 +3563,17 @@
             <button id="searchClear" class="search-clear" onclick="clearSearch()">✕</button>
           </div>
 
+          <div class="sort-controls" title="파일 목록 정렬 방식 선택">
+            <select id="sortFieldSelect" class="sort-select" aria-label="정렬 기준" onchange="handleSortFieldChange(this.value)">
+              <option value="default">정렬: 기본 (중요도순)</option>
+              <option value="updated_at">정렬: 수정 날짜</option>
+              <option value="title">정렬: 이름</option>
+              <option value="ext">정렬: 파일 종류</option>
+              <option value="bytes">정렬: 파일 크기</option>
+            </select>
+            <button type="button" id="btnSortDir" class="btn-sort-dir" onclick="toggleSortDirection()" title="오름차순 / 내림차순 전환" disabled>↓ 기본</button>
+          </div>
+
           <div class="view-toggles">
             <button class="btn-view-toggle active" id="btnViewGrid" title="그리드 보기" onclick="setViewMode('grid')">▦</button>
             <button class="btn-view-toggle" id="btnViewList" title="목록 보기" onclick="setViewMode('list')">▤</button>
@@ -3810,6 +3918,17 @@
         인증 백엔드 URL이 미설정 상태입니다. Google Apps Script 배포 후 <code>docs/auth_config.js</code>의 <code>API_URL</code>을 입력해 주세요.
       </div>
 
+      <!-- View 0: Session Checking Spinner -->
+      <div id="authView_checking" style="display:none;">
+        <div class="auth-checking-box">
+          <div class="auth-spinner"></div>
+          <div class="auth-checking-title" id="authCheckingTitle">로그인 세션을 확인하고 있습니다</div>
+          <div class="auth-checking-desc" id="authCheckingDesc">
+            인증 서버와 연결 중입니다. 잠시만 기다려 주세요 (약 1~3초 소요).
+          </div>
+        </div>
+      </div>
+
       <!-- View 1: Login -->
       <div id="authView_login">
         <form id="authGateForm" onsubmit="window.WebboardAuth.handleLoginSubmit(event)">
@@ -3916,13 +4035,17 @@
 
   <audio id="coreAudioPlayer" preload="none"></audio>
   <script src="board_data.js?v=270101201620"></script>
-  <script src="auth_config.js?v=270102180100"></script>
-  <script src="auth_client.js?v=270102180100"></script>
+  <script src="auth_config.js?v=270102182200"></script>
+  <script src="auth_client.js?v=270102182200"></script>
 
   <script>
     let activeMenuId = 'view_issues';
     let searchQuery = '';
     let viewMode = 'grid';
+    let currentSortField = 'default';
+    let currentSortDir = 'desc';
+    const SORT_FIELD_STORAGE_KEY = 'rooster_webboard_sort_field';
+    const SORT_DIR_STORAGE_KEY = 'rooster_webboard_sort_dir';
     let selectedCardId = null;
     let currentPlayingItem = null;
     let currentRawContent = '';
@@ -4177,6 +4300,12 @@
     var appContentLaunched = false;
     var currentUserRole = 'viewer'; // 'master' or 'viewer'
 
+    function updateMasterUIState() {
+      if (window.WebboardAuth && typeof window.WebboardAuth.updateHeaderUI === 'function') {
+        window.WebboardAuth.updateHeaderUI();
+      }
+    }
+
     document.addEventListener('DOMContentLoaded', async () => {
       loadUserSettings();
       setupAudioEvents();
@@ -4405,11 +4534,130 @@
       if (data.last_sync) {
         document.getElementById('syncDate').textContent = `최근 동기화: ${data.last_sync}`;
       }
+      loadSortPreference();
       updateMasterUIState();
       loadPinnedIssues(data.items);
       loadCollapsedSections();
       renderSidebarMenu(data.menu_sections, data.items);
       selectMenuItem('view_issues');
+    }
+
+    function loadSortPreference() {
+      try {
+        const savedField = localStorage.getItem(SORT_FIELD_STORAGE_KEY);
+        const savedDir = localStorage.getItem(SORT_DIR_STORAGE_KEY);
+        if (['default', 'updated_at', 'title', 'ext', 'bytes'].includes(savedField)) {
+          currentSortField = savedField;
+        }
+        if (savedDir === 'asc' || savedDir === 'desc') {
+          currentSortDir = savedDir;
+        }
+      } catch (e) {}
+      syncSortControlUI();
+    }
+
+    function saveSortPreference() {
+      try {
+        localStorage.setItem(SORT_FIELD_STORAGE_KEY, currentSortField);
+        localStorage.setItem(SORT_DIR_STORAGE_KEY, currentSortDir);
+      } catch (e) {}
+    }
+
+    function syncSortControlUI() {
+      const sel = document.getElementById('sortFieldSelect');
+      const btn = document.getElementById('btnSortDir');
+      if (sel) sel.value = currentSortField;
+      if (!btn) return;
+      if (currentSortField === 'default') {
+        btn.disabled = true;
+        btn.textContent = '↓ 기본';
+        btn.title = '기본 정렬 사용 중';
+      } else {
+        btn.disabled = false;
+        const labels = {
+          updated_at: currentSortDir === 'desc' ? '↓ 최신순' : '↑ 오래된순',
+          title: currentSortDir === 'asc' ? '↑ 가나다순' : '↓ 역순',
+          ext: currentSortDir === 'asc' ? '↑ 종류 A→Z' : '↓ 종류 Z→A',
+          bytes: currentSortDir === 'desc' ? '↓ 큰 순' : '↑ 작은 순'
+        };
+        btn.textContent = labels[currentSortField] || (currentSortDir === 'asc' ? '↑ 오름차순' : '↓ 내림차순');
+        btn.title = '클릭하여 오름차순 / 내림차순 전환';
+      }
+    }
+
+    function handleSortFieldChange(field) {
+      currentSortField = field || 'default';
+      if (currentSortField === 'updated_at' || currentSortField === 'bytes') {
+        currentSortDir = 'desc';
+      } else if (currentSortField === 'title' || currentSortField === 'ext') {
+        currentSortDir = 'asc';
+      } else {
+        currentSortDir = 'desc';
+      }
+      saveSortPreference();
+      syncSortControlUI();
+      renderCurrentItems();
+    }
+
+    function toggleSortDirection() {
+      if (currentSortField === 'default') return;
+      currentSortDir = (currentSortDir === 'asc') ? 'desc' : 'asc';
+      saveSortPreference();
+      syncSortControlUI();
+      renderCurrentItems();
+    }
+
+    function sortBoardItems(items) {
+      const dir = (currentSortDir === 'asc') ? 1 : -1;
+      const compareTitle = (a, b) => String(a.title || '').localeCompare(String(b.title || ''), 'ko', { numeric: true, sensitivity: 'base' });
+
+      if (currentSortField === 'updated_at') {
+        items.sort((a, b) => {
+          const av = String(a.updated_at || '');
+          const bv = String(b.updated_at || '');
+          if (av !== bv) return av.localeCompare(bv) * dir;
+          return compareTitle(a, b);
+        });
+        return;
+      }
+
+      if (currentSortField === 'title') {
+        items.sort((a, b) => compareTitle(a, b) * dir);
+        return;
+      }
+
+      if (currentSortField === 'ext') {
+        items.sort((a, b) => {
+          const aExt = String(a.ext || a.category || 'zzz').toLowerCase();
+          const bExt = String(b.ext || b.category || 'zzz').toLowerCase();
+          if (aExt !== bExt) return aExt.localeCompare(bExt) * dir;
+          return compareTitle(a, b);
+        });
+        return;
+      }
+
+      if (currentSortField === 'bytes') {
+        items.sort((a, b) => {
+          const diff = (Number(a.bytes) || 0) - (Number(b.bytes) || 0);
+          if (diff !== 0) return diff * dir;
+          return compareTitle(a, b);
+        });
+        return;
+      }
+
+      // 기본 정렬 (필독 -> 데모 -> 최종확정 -> 크기순)
+      items.sort((a, b) => {
+        const aIssue = pinnedIssueIds.has(a.id) ? 1 : 0;
+        const bIssue = pinnedIssueIds.has(b.id) ? 1 : 0;
+        if (bIssue !== aIssue) return bIssue - aIssue;
+        const aDemo = (a.is_demo || a.category === 'demos') ? 1 : 0;
+        const bDemo = (b.is_demo || b.category === 'demos') ? 1 : 0;
+        if (bDemo !== aDemo) return bDemo - aDemo;
+        const aFinal = (a.is_final || (a.badge && a.badge.includes('최종'))) ? 1 : 0;
+        const bFinal = (b.is_final || (b.badge && b.badge.includes('최종'))) ? 1 : 0;
+        if (bFinal !== aFinal) return bFinal - aFinal;
+        return (b.bytes || 0) - (a.bytes || 0);
+      });
     }
 
     function stripLeadingEmoji(str) {
@@ -4994,18 +5242,7 @@
         });
       }
 
-      items.sort((a, b) => {
-        const aIssue = pinnedIssueIds.has(a.id) ? 1 : 0;
-        const bIssue = pinnedIssueIds.has(b.id) ? 1 : 0;
-        if (bIssue !== aIssue) return bIssue - aIssue;
-        const aDemo = (a.is_demo || a.category === 'demos') ? 1 : 0;
-        const bDemo = (b.is_demo || b.category === 'demos') ? 1 : 0;
-        if (bDemo !== aDemo) return bDemo - aDemo;
-        const aFinal = (a.is_final || (a.badge && a.badge.includes('최종'))) ? 1 : 0;
-        const bFinal = (b.is_final || (b.badge && b.badge.includes('최종'))) ? 1 : 0;
-        if (bFinal !== aFinal) return bFinal - aFinal;
-        return (b.bytes || 0) - (a.bytes || 0);
-      });
+      sortBoardItems(items);
 
       // 서브 필터 탭 바 렌더링
       renderSubFilterBar(items);
